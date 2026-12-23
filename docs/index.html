@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flexora — Open-source cloth tearing for Blender</title>
-<meta name="description" content="Watch knitwear unravel, woven fabric rip and fishnet strands snap. Explore five Blender simulations frame by frame and download the free Flexora add-on and sample scenes.">
+<meta name="description" content="Follow the WhiteStocking MIZI walkthrough, step through a two-layer cloth simulation and download Flexora 1.5, an open-source Blender add-on powered by NeDO.">
 <link rel="canonical" href="https://recode2025.github.io/Flexora/">
 <meta property="og:title" content="Flexora — Cloth tearing in Blender">
 <meta property="og:type" content="website">
@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Flexora for Blender and a close-up of the simulated yarn loops">
-<meta property="og:description" content="What breaks first, the knit or the net? Scrub through five cloth simulations and try the open-source Blender add-on.">
+<meta property="og:image:alt" content="A cloth simulation rendered in Blender with Flexora">
+<meta property="og:description" content="Explore seven Blender animations frame by frame, from a run in a white stocking to individual plies snapping in a two-layer knit and net.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230071ec'/%3E%3Cpath fill='white' d='M6 32L13 8H35L33 14H18L13 32ZM17 32L21 18H32L30 24H25L23 32Z'/%3E%3C/svg%3E">
 <style>
@@ -139,11 +139,11 @@ h1 {font-size:clamp(2.65rem,5vw,4.75rem);letter-spacing:-.061em;line-height:1.08
 .intro p {color:var(--label-2);font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.4;letter-spacing:-.018em;margin-top:14px;font-weight:500}
 :lang(zh) h1 {letter-spacing:-.04em;line-height:1.2}
 .viewer {display:grid;grid-template-columns:clamp(230px,22vw,278px) minmax(0,1fr);gap:clamp(20px,2.6vw,40px);align-items:start}
-#scenes {display:grid;gap:6px}
-.scene {display:flex;text-align:left;justify-content:flex-start;align-items:center;padding:11px 12px;gap:14px;border-radius:16px;position:relative}
-.scene img {width:37%;aspect-ratio:1.36;object-fit:cover;border-radius:9px}
-.scene span {font-size:1rem;font-weight:600;letter-spacing:-.02em;line-height:1.28}
-.scene small {display:block;color:var(--label-2);font-size:var(--text-footnote);font-weight:400;margin-top:5px;letter-spacing:0}
+#scenes {display:grid;gap:4px}
+.scene {text-align:left;justify-content:flex-start;padding:8px 12px;gap:13px;border-radius:14px}
+.scene img {width:34%;aspect-ratio:1.6;object-fit:cover;border-radius:8px}
+.scene span {font-size:1rem;font-weight:600;letter-spacing:-.02em;line-height:1.28;overflow-wrap:anywhere}
+.scene small {display:block;color:var(--label-2);font-size:var(--text-footnote);font-weight:400;margin-top:3px;letter-spacing:0}
 .scene[aria-pressed=true] {background:var(--bg-2)}
 .scene[aria-pressed=true] img {outline:2px solid var(--accent);outline-offset:2px}
 .scene[aria-pressed=true] span {color:var(--accent-text);font-weight:700}
@@ -169,17 +169,17 @@ video {display:block;aspect-ratio:1600/850;object-fit:contain;width:100%;height:
 #moments button + button:before {content:"";border-left:1px solid var(--separator);height:.85em;margin-right:6px}
 #share svg {width:1rem}
 #message {text-align:right;color:var(--label);font-size:var(--text-subhead)}
-#manual {width:100%;padding:10px;background:var(--bg-2)}
-.samples {margin:28px auto 52px;text-align:center}
+#manual {width:100%;min-height:44px;padding:10px;background:var(--bg-2)}
+.samples {margin:20px auto 48px;text-align:center;text-wrap:balance}
 .samples a {font-weight:600;letter-spacing:-.015em}
 .samples>span {display:block;color:var(--label-2);font-size:var(--text-subhead)}
 #download {background:var(--bg-grouped);padding-block:clamp(44px,7vw,90px)}
-.install {display:grid;grid-template-columns:1fr 1.05fr;gap:10%;align-items:start;max-width:67rem}
+.install {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start;max-width:67rem}
 .install>* {min-width:0}
-h2 {font-size:clamp(2.125rem,4vw,3.25rem);letter-spacing:-.05em;line-height:1.1;font-weight:700}
-.install p {margin-top:16px;color:var(--label-2)}
-.install .guide {margin-top:10px;padding-left:0}
-.downloads {border-radius:var(--radius-lg);background:var(--bg-cell);padding:0 20px}
+h2 {font-size:clamp(1.875rem,3.3vw,2.625rem);letter-spacing:-.04em;line-height:1.15;font-weight:700;overflow-wrap:anywhere}
+.install p {margin-top:16px;color:var(--label-2);text-wrap:pretty}
+.guide {margin-top:6px;padding-left:0}
+.downloads {margin-top:22px;border-radius:var(--radius-lg);background:var(--bg-cell);padding:0 20px}
 .downloads a {width:100%;color:var(--label);justify-content:space-between;padding:17px 0;overflow-wrap:anywhere}
 .downloads strong {font-weight:600}
 .downloads svg {color:var(--accent-text);width:1.375rem;height:1.375rem}
@@ -193,13 +193,13 @@ footer a {padding:0}
 @media(max-width:56.24rem) {
   .viewer {display:flex;flex-direction:column;gap:14px}
   #player {order:-1;width:100%}
-  #scenes {width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-  .scene {flex-direction:column;justify-content:flex-start;padding:6px;gap:9px;text-align:center}
+  #scenes {display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;width:100%;gap:7px}
+  .scene {flex:0 0 max(5rem,calc((100% - 42px)/7));flex-direction:column;justify-content:flex-start;padding:5px;gap:9px;text-align:center}
   .scene img {width:100%;aspect-ratio:1.6}
   .scene span {font-size:.875rem;letter-spacing:-.01em}
   .scene small {display:none}
   .scene[aria-pressed=true] {background:none}
-  .install {grid-template-columns:1fr;gap:24px;max-width:38rem}
+  .install {grid-template-columns:1fr;gap:36px;max-width:38rem}
   #moments button {font-size:var(--text-footnote)}
   .intro {margin-block:36px 30px}
 }
@@ -220,20 +220,25 @@ footer a {padding:0}
   #moments button+button:before {display:none}
   #moments {flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
   #moments button b {display:block;width:100%}
-  #scenes {gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(3.4rem,100%),1fr))}
-  .scene {padding:4px;gap:7px}
-  .scene img {aspect-ratio:1.08;max-width:6rem}
-  .scene span {font-size:.8125rem;overflow-wrap:anywhere}
-  .samples {margin-block:23px 36px}
+  #scenes {gap:6px}
+  .scene {flex-basis:min(100%,max(4.1rem,calc((100% - 18px)/4)));padding:4px;gap:7px}
+  .scene img {aspect-ratio:1.6;max-width:8rem}
+  .scene span {font-size:.8125rem}
+  .samples {margin-block:16px 36px}
   .samples>span {font-size:.875rem}
   footer {line-height:1.45}
   footer>span {flex-basis:100%}
 }
+@media(max-width:28rem) {
+  nav {gap:3px}
+  nav a,nav button {padding:0 4px}
+  .star svg {display:none}
+}
 @media(max-width:24rem) {
   .wrap {padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   nav {gap:2px}
-  .star svg {display:none}
-  .brand svg {width:1.25rem}
+  .brand svg {display:none}
+  .pill span {padding-inline:9px}
   .counter {font-size:.75rem}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -267,6 +272,7 @@ footer a {padding:0}
   <nav class="wrap">
     <a class="brand" href="#top" aria-label="Flexora"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 35 10 5H39L36.8 12.5H16L9.3 35ZM14 35 19.5 17H35.5L33.1 24.5H25.6L22.5 35Z"/></svg>Flexora</a>
     <button id="language" lang="zh-CN">中文</button>
+    <a href="wiki/">Wiki</a>
     <a class="star" href="https://github.com/recode2025/Flexora"><svg class="star" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-star"/></svg><span>GitHub</span></a>
     <a href="#download" class="pill"><span data-zh="下载">Download</span></a>
   </nav>
@@ -275,14 +281,14 @@ footer a {padding:0}
   <section class="wrap" aria-labelledby="title">
     <div class="intro">
       <h1 id="title" data-zh="在 Blender 里撕开布料。">Cloth tearing in Blender.</h1>
-      <p data-zh="针织物和渔网，哪边先断？逐帧看清五组布料模拟。">What breaks first, the knit or the net? Explore five simulations frame by frame.</p>
+      <p id="caption" aria-live="polite">Two grips pull the MIZI stocking apart. Pause at frame 22 to see the threads bridging the tear.</p>
     </div>
     <div class="viewer">
       <div id="scenes" role="group" aria-label="Scenes" data-label="示例场景"></div>
       <div id="player">
         <div class="screen">
-          <video id="film" width="1152" height="612" controls playsinline muted loop preload="metadata" poster="media/knit.jpg" aria-label="Knitted fabric and fishnet pulled apart by two gloved hands" src="media/knit.mp4"></video>
-          <div id="fallback" hidden><a href="media/knit.mp4" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
+          <video id="film" width="1152" height="612" controls playsinline muted loop preload="none" poster="media/mizi.jpg" aria-labelledby="caption" src="media/mizi.mp4"></video>
+          <div id="fallback" hidden><a href="media/mizi.mp4" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
         </div>
         <div id="transport" hidden>
           <div class="controls">
@@ -303,30 +309,48 @@ footer a {padding:0}
         </div>
       </div>
     </div>
-    <p class="samples"><a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Samples.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载五个 Blender 示例工程">Get All Five Blender Scenes</span></a>
-      <span data-zh="约 40 MB · 回放无需插件或 CUDA">40 MB · Playback needs no add-on or CUDA</span></p>
+    <p class="samples" data-resource="mizi">
+      <a class="guide" href="wiki/WhiteStocking-MIZI.html"><span data-zh="查看 MIZI 白丝袜制作教程">Read the MIZI Walkthrough (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <span data-zh="跟着教程在自己的模型上设置抓点和易撕区。示例包不含 MIZI 模型。">Use your own mesh to follow the steps. The MIZI model is not included in the downloads.</span>
+    </p>
+    <p class="samples" data-resource="layers" hidden>
+      <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载双层工程与缓存">Download the Two-Layer Scene</span></a>
+      <span data-zh="129 MB · 解压后打开 Flexora_Layers.blend，逐帧查看两层织物。">129 MB · Extract the archive and open Flexora_Layers.blend to inspect both layers.</span>
+    </p>
+    <p class="samples" data-resource="samples" hidden>
+      <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Samples-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载五个早期示例工程">Download the Five Original Scenes</span></a>
+      <span data-zh="41 MB · 保留了 1.0 至 1.2 版的缓存，回放无需安装插件。">41 MB · These scenes include their original caches from versions 1.0–1.2.</span>
+    </p>
   </section>
   <section id="download" aria-labelledby="get">
     <div class="wrap install">
       <div>
-        <h2 id="get" data-zh="下载 Flexora">Get Flexora</h2>
-        <p data-zh="画出易撕区，给抓握动作打上关键帧，再把结果烘焙到新物体。你可以随时回到原网格调整动作。">Paint a weak spot, animate a grip and bake the tear to a new object. Your original mesh stays editable.</p>
-        <a class="guide" href="https://github.com/recode2025/Flexora#bake-your-own-animation" data-en-url="https://github.com/recode2025/Flexora#bake-your-own-animation" data-zh-url="https://github.com/recode2025/Flexora/blob/main/README_zh.md#安装"><span data-zh="查看中文安装指南">Read the Setup Guide</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+        <h2 id="get" data-zh="安装 Flexora 1.5">Install Flexora 1.5</h2>
+        <div class="downloads">
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.5.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.5.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py"><span><strong data-zh="计算环境安装脚本">Runtime Setup Script</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+        </div>
+        <p class="requirements" data-zh="在 Blender 偏好设置里直接安装对应的 ZIP。第一次烘焙前，按指南运行安装脚本。Windows 下需要 64 位 Python 3.12–3.14 和驱动支持 CUDA 13 的 NVIDIA 显卡。">Install the matching ZIP in Blender Preferences. The controls are in Chinese. For new bakes, run the setup script with 64-bit Python 3.12–3.14 and an NVIDIA driver that supports CUDA 13. Tested on Windows.</p>
+        <a class="guide" href="wiki/First-bake.html"><span data-zh="安装与第一次烘焙">Follow the Setup Guide (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       </div>
       <div>
+        <h2 data-zh="示例工程">Blender Scenes</h2>
         <div class="downloads">
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/nedo_cloth-1.2.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.2.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/nedo_cloth-1.2.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.2.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/setup_runtime.py"><span><strong data-zh="下载计算环境安装脚本">Get the Runtime Installer</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><span><strong data-zh="双层手撕 · 针织与渔网">Two-Layer Knit and Net</strong><small>Flexora-Layers-1.5.0.zip · 129 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Samples-1.5.0.zip"><span><strong data-zh="五个早期示例 · 1.0 至 1.2 版">Five Original Scenes</strong><small>Flexora-Samples-1.5.0.zip · 41 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip"><span><strong data-zh="完整工具包与离线指南">Full Kit and Offline Guide</strong><small>Flexora-1.5.0-Bundle.zip · 523 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
         </div>
-        <p class="requirements" data-zh="将对应的 ZIP 直接安装到 Blender，启用 NeDO Cloth。新烘焙已在 Windows 上测试，需要 64 位 Python 3.12–3.14 和支持 CUDA 13 的 NVIDIA 驱动。">Install the matching ZIP as NeDO Cloth. The add-on UI is in Chinese. New bakes were tested on Windows with 64-bit Python 3.12–3.14 and an NVIDIA driver compatible with CUDA 13.</p>
+        <p class="requirements" data-zh="完整解压后打开 .blend，保留旁边的 NeDO_Cache 文件夹。回放无需插件或 CUDA。完整工具包含安装包、视频和示例，不含 MIZI 原模型。">Extract the whole archive and keep NeDO_Cache beside each .blend file. Playback works without the add-on or CUDA. The full kit includes installers, videos and samples, excluding the MIZI model.</p>
+        <a class="guide" href="wiki/Panel.html"><span data-zh="面板与操作按键">Explore the Controls (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 <footer class="wrap">
   <span><span data-zh="独立开源插件，基于">An independent open-source add-on powered by</span> <a href="https://github.com/zhojyu/nedo">NeDO</a></span>
-  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.2.0">Flexora v1.2.0</a>
+  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">Flexora v1.5.0</a>
+  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.2.0" data-zh="旧版 v1.2.0">Version 1.2.0</a>
   <a href="https://github.com/recode2025/Flexora/issues" data-zh="反馈问题">Report an Issue</a>
 </footer>
 <script src="player.js"></script>

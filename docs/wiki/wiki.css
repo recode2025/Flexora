@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --bg-2: #f2f2f7;
+  --label: #1d1d1f;
+  --label-2: #56565b;
+  --accent-text: #0062ce;
+  --separator: rgba(60,60,67,.23);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --bg-2: #1c1c1e;
+    --label: #fff;
+    --label-2: #b7b7bd;
+    --accent-text: #64adff;
+    --separator: rgba(175,175,185,.3);
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 1.0625rem/1.8 var(--font); color: var(--label); background: var(--bg) }
+a { color: var(--accent-text); text-underline-offset: .19em; text-decoration-thickness: 1px }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px }
+header { border-bottom: 1px solid var(--separator) }
+header nav, .layout { width: min(1120px, 92%); margin: auto }
+header nav, footer { display: flex; align-items: center; gap: 1.25rem; font-size: .9375rem }
+header a, aside a, footer a { text-decoration: none; display: flex; align-items: center; min-height: 44px }
+header a { color: inherit }
+.brand { min-height: 64px; margin-right: auto; font-size: 1.25rem; font-weight: 650; letter-spacing: -.03em }
+.brand span { margin-left: .35em; color: var(--label-2); font-weight: 400 }
+.layout { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); padding-top: 44px }
+aside { position: sticky; align-self: start; top: 18px; max-height: calc(100vh - 36px); overflow: auto; font-size: .9375rem; line-height: 1.45 }
+aside a { padding: 4px 12px; color: var(--label); border-radius: 10px }
+aside a[aria-current] { color: var(--accent-text); background: var(--bg-2); font-weight: 600 }
+aside details { margin-top: 20px; border-top: 1px solid var(--separator); padding-top: 12px }
+summary { padding: 12px; cursor: pointer; font-weight: 600 }
+aside ul { list-style: none; margin: 0; padding: 0 }
+.toc a { font-size: .875rem; color: var(--label-2) }
+main { min-width: 0; overflow-wrap: anywhere }
+h1, h2, h3 { line-height: 1.32; text-wrap: balance; letter-spacing: -.025em; scroll-margin-top: 24px }
+h1 { margin: 0 0 24px; font-size: clamp(2rem, 3.6vw, 2.75rem) }
+h2 { font-size: 1.6rem; margin: 2em 0 .65em; padding-top: 1em; border-top: 1px solid var(--separator) }
+h3 { font-size: 1.25rem; margin: 1.8em 0 .5em }
+article img { display: block; width: 100%; height: auto; margin: 1.5em auto; border-radius: 14px }
+article img[src$="panel.png"] { max-width: 660px }
+article li { margin-bottom: .7em; padding-left: .3em }
+article ul, article ol { padding-left: 1.4em }
+article li::marker { color: var(--label-2); font-weight: 600 }
+code { color: var(--label); background: var(--bg-2); padding: .1em .3em; border-radius: 5px; font: .9em/1.6 ui-monospace, Menlo, Consolas, monospace }
+pre { background: var(--bg-2); overflow: auto; padding: 16px; border-radius: 12px }
+pre code { padding: 0 }
+.table { overflow-x: auto; margin: 1.5em 0 }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.65 }
+td, th { padding: 10px 12px; border-bottom: 1px solid var(--separator); text-align: left; vertical-align: top; min-width: 6em }
+td:first-child { min-width: 7.5em; font-weight: 500 }
+th { background: var(--bg-2) }
+footer { justify-content: space-between; margin: 48px 0 80px; padding-top: 20px; border-top: 1px solid var(--separator) }
+@media (max-width: 840px) {
+  .layout { display: block; padding-top: 0 }
+  aside { position: static; max-height: none; margin: 14px 0 28px }
+  aside nav { display: flex; flex-wrap: wrap }
+  aside details { display: none }
+  aside a { padding: 4px 10px }
+  .brand { min-height: 56px }
+  header nav, footer { gap: .75rem; flex-wrap: wrap }
+  h2 { font-size: 1.375rem }
+  td, th { padding: 8px }
+  body { font-size: 1rem }
+}
+@media print {
+  header, aside, footer { display: none }
+  .layout { display: block; width: 100%; padding: 0 }
+  tr, img { break-inside: avoid }
+}

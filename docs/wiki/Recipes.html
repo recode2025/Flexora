@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按效果选模拟方式 · Flexora Wiki</title>
+<link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Recipes.html">
+<link rel="stylesheet" href="wiki.css">
+<meta name="description" content="Flexora 1.5.0 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+</head>
+<body>
+<header><nav aria-label="项目">
+<a class="brand" href="index.html">Flexora <span>Wiki</span></a>
+<a href="../?lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+</nav></header>
+<div class="layout">
+<aside>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Panel.html">面板与按键</a><a href="Recipes.html" aria-current="page">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<details open><summary>本页目录</summary><div class="toc">
+<ul>
+<li><a href="#section">从布面裂口到两层纱线，怎么选模拟方法</a><ul>
+<li><a href="#section_1">1. 普通衣料，把第一道裂口放在指定位置</a></li>
+<li><a href="#section_2">2. 面片丝袜，保留原来的图案和顶点色</a></li>
+<li><a href="#section_3">3. 逐针编织，看一根纱线怎样脱圈</a></li>
+<li><a href="#section_4">4. 渔网，两种建模方式</a></li>
+<li><a href="#section_5">5. 让指尖碰到布料</a></li>
+<li><a href="#section_6">6. 让同一束纱线里的几股先后断开</a></li>
+<li><a href="#section_7">7. 两层联合烘焙，让网眼压在针织层上</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</aside>
+<main>
+<article><h1 id="section">从布面裂口到两层纱线，怎么选模拟方法</h1>
+<p>先定下镜头最近能看清什么。如果镜头里看得见织物上的印花，却分不清每一个线圈，从面片开始。只有需要看纱线互相穿过、脱圈或某一股单独断开时，才值得增加几何量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想看到的效果</th>
+<th>选什么</th>
+<th>先准备什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>衣料沿拉力裂开，保留印花</td>
+<td>普通衣料</td>
+<td>单层、边长较均匀的带面网格</td>
+</tr>
+<tr>
+<td>贴身袜料抽开，裂口之间留细丝</td>
+<td>丝袜 · 抽丝，关闭逐针编织</td>
+<td>贴身网格、袜口固定组、身体碰撞体。见 <a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI</a></td>
+</tr>
+<tr>
+<td>纱线弯成线圈，一针针松脱</td>
+<td>丝袜 · 抽丝，开启逐针编织</td>
+<td>方向连续的规则四边面</td>
+</tr>
+<tr>
+<td>网眼收窄、绷断、线头回弹</td>
+<td>渔网袜 · 逐线</td>
+<td>真正的线网，或能转成菱形网眼的表面</td>
+</tr>
+<tr>
+<td>近看一束里的几股先后断开</td>
+<td>逐针或渔网，再启用微纤维和全空间碰撞</td>
+<td>先让单束模式的运动正确</td>
+</tr>
+<tr>
+<td>同一双手拉开两件能互相接触的衣物</td>
+<td>两件都开启全空间碰撞，联合烘焙</td>
+<td>两件源网格、各自的顶点组、共用或独立的控制器</td>
+</tr>
+</tbody>
+</table></div>
+<p>以下设置适用于 Flexora 1.5.0。每次改变参数后都要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=fabrics&amp;lang=zh&amp;frame=27"><img alt="机织布、针织面片和菱形渔网在相同方向拉伸下的表现" src="../media/fabrics.jpg" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=fabrics&amp;lang=zh&amp;frame=27">逐帧比较三种样布</a>，留意斜向裂口、残余横丝与逐根断线的区别。</p>
+<h2 id="section_1">1. 普通衣料，把第一道裂口放在指定位置</h2>
+<p><strong>练习</strong>。先点「拉伸 → 衣料」，用均衡档烘焙。左右边缘会逐渐分开，中央有一条偏斜的弱区。暂停在第一道裂口出现时，看看它是否从那一带起裂。</p>
+<p><strong>换成自己的网格</strong>。选「普通衣料」，勾选「允许撕裂」。固定一端，另一端用控制器拉动，或让两端固定点随形态键向相反方向运动。给预期断点画一小条 <code>Weak</code> 顶点组，中心 0.8、边缘 0.4，指定给「易撕区」。先用断裂拉伸比 <strong>1.42</strong>，裂尖扩展 <strong>0.30</strong>，方向性 <strong>0.12</strong>。</p>
+<p>弱区改变局部强度。若某条边两端权重都为 1，弱区这一项会将基准断裂应变降低 72%。其他地方拉得足够紧也会开裂。想让裂口往特定方向延伸，可先画窄一些的弱区，再看是否需要提高方向性。</p>
+<p><strong>怎么判断网格够不够密</strong>。放大裂口。若裂口只能顺着几条特别长的三角边拐弯，先把「局部细分」调到 1，并指定易撕区。若裂口一下贯穿整个中段，先缩短弱区或减小权重，保持其他数值不动。</p>
+<h2 id="section_2">2. 面片丝袜，保留原来的图案和顶点色</h2>
+<ol>
+<li>另存工程。把时间轴停在烘焙起始帧，临时关闭实体化和过高的视图细分。看侧面，先处理已经穿过身体的布面。带骨骼或形态键的衣物会以该帧的可见形状作为起点。</li>
+<li>选「丝袜 · 抽丝」，关「逐针编织」。固定袜口或腰口，把腿部或身体的简化模型指定为「碰撞体」。身体网格法线朝外，动画期间保持拓扑不变。</li>
+<li>左右各画一小块抓握组，控制器先把布提离身体，再沿表面向两侧拉开。具体按键见<a href="Panel.html">面板和抓握</a>。在两块抓区之间画一条从中间向边缘渐弱的易撕区。</li>
+<li>检查活动 UV。若 UV 的竖向沿袜长，选 <strong>UV · V 方向</strong>，横向沿袜长就选 <strong>UV · U 方向</strong>。没有有效 UV 时按物体 Z 轴回退，也可明确指定衣物的局部轴。</li>
+<li>从下表第一列试一遍。局部网格已够密时可把细分设为 0。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">自有网格试算</th>
+<th>观察和修改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>断裂拉伸比</td>
+<td style="text-align: right;">1.68</td>
+<td>夹紧时就破，先提高阈值或减小抓区附近的弱化</td>
+</tr>
+<tr>
+<td>方向性</td>
+<td style="text-align: right;">0.82</td>
+<td>裂纹转了 90° 时先换 U/V</td>
+</tr>
+<tr>
+<td>局部细分</td>
+<td style="text-align: right;">1</td>
+<td>让裂纹在易撕区有更多路径</td>
+</tr>
+<tr>
+<td>残留横丝比例</td>
+<td style="text-align: right;">0.75</td>
+<td>裂口太干净可升到 0.9。设为 0 可对照有无横丝</td>
+</tr>
+<tr>
+<td>横丝断裂跨度</td>
+<td style="text-align: right;">6</td>
+<td>单位是裂口附近的原始边长。想让横丝多撑一会儿，可试 8–10</td>
+</tr>
+<tr>
+<td>线半径</td>
+<td style="text-align: right;">0.13 毫米</td>
+<td>影响横丝粗细。先确认衣物尺寸，再看渲染效果</td>
+</tr>
+</tbody>
+</table></div>
+<p>「手撕 → 丝袜」样布为了突出横丝，用的是比例 <strong>0.92</strong>、跨度 <strong>9</strong>。面片结果会保留材质槽、UV 和常用颜色属性，横丝由独立子物体显示。若横丝颜色不对，检查第一个非空材质是否依赖原表面 UV。</p>
+<h2 id="section_3">3. 逐针编织，看一根纱线怎样脱圈</h2>
+<p>先用「手撕丝袜 · 逐针编织」做参照。自己的模型要用连续四边面，不能留三角面、孤点、松散边或三面共边。检查修改器求值后的网格，尤其是三角化。袜筒可以整圈闭合，脚尖和脚跟有很多极点时，建议单独做一块规则的近景区域。分开的面片不会自动缝合。</p>
+<ul>
+<li>选「丝袜 · 抽丝」，开 <strong>逐针编织</strong>。让「纵行方向」顺着袜长。先设「每边针数」为 1。</li>
+<li>默认「线圈咬合」为 <strong>0.65</strong>。先看断口旁边的完好线圈是否会脱出。若希望更多线圈顺着纵行松开，试着略降咬合强度再烘焙。</li>
+<li>内置逐针手撕样布用 <strong>1.49</strong> 断裂拉伸比、<strong>0.22</strong> 纱线抗弯、<strong>0.30 毫米</strong>线半径。自己的网格切换到丝袜预设后，先核对这几项，特别是线径相对线圈的大小。</li>
+<li>近看时，断纱指纱线本身断掉，脱圈指两排线圈之间的咬合松开。一处断纱可能牵连多处脱圈，侧栏分开统计。</li>
+</ul>
+<p>每边针数 1、2、3 分别代表每个四边面排 1、4、9 针。一张 36 × 48 格的布以每边 1 针烘焙，起始有 1,728 针、20,736 个动态点。改为每边 2 针后就有 82,944 个点。先调动作，最后再加密。原来的面片横丝和局部细分在这里停用。</p>
+<h2 id="section_4">4. 渔网，两种建模方式</h2>
+<p><strong>已有真实线网</strong>，选「渔网袜 · 逐线 → 原始网格边」。允许没有面。每条边都会成为一段线，三角化产生的对角线也算。烘焙后放大观察，网线断开时会形成两个独立的线头。</p>
+<p><strong>已有规则四边面袜筒</strong>，选「渔网袜 · 逐线 → 面转菱形网眼」。插件连接相邻边的中点。固定组要包含完整的边，抓握组之间要留空隙。网眼大小由原网格疏密决定。仅在材质里用透明贴图画菱形，无法让每根线独立承力。</p>
+<p>先试断裂拉伸比 <strong>1.65</strong>、线半径 <strong>0.48 毫米</strong>。如果拉扯时网眼几乎挤成一条线，逐渐增加「网结抗剪」，可从内置手撕样布的 <strong>0.025</strong> 开始，再在 0.01–0.05 之间试。0 允许网眼自由收窄。</p>
+<h2 id="section_5">5. 让指尖碰到布料</h2>
+<p><strong>局部抓握</strong> 让指定的顶点跟着控制器走，<strong>逐指碰撞</strong> 让旁边的布碰到手指时绕开。只做手指扫过布面的镜头，可单独开逐指碰撞。要捏住并持续拉扯，还要设抓握组。</p>
+<p>在衣物上勾选 <strong>逐指碰撞</strong>，按手部来源选一种做法。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>手部来源</th>
+<th>怎么设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自带演示手套</td>
+<td>「手指集合」留空，插件会从抓握控制器下面读取带指节数据的演示手套</td>
+</tr>
+<tr>
+<td>已有手骨</td>
+<td>把骨架放进专用集合，指定给「手指集合」。例如 <code>DEF-f_index.01.L</code>、<code>RightHandThumb1</code> 或「右手食指」等变形骨。骨头首尾定义胶囊轴线，默认半径 8 毫米</td>
+</tr>
+<tr>
+<td>自己做指节代理</td>
+<td>给每个指节建一个空物体，局部 Z 轴沿指节方向。让它跟着手骨或关键帧动，再把这些空物体单独放进一个集合</td>
+</tr>
+</tbody>
+</table></div>
+<p>空物体的半长默认等于显示尺寸。建议到「物体属性 → 自定义属性」明确填写 <code>nedo_half_length</code> 和 <code>nedo_radius</code>。例如场景单位比例 1、物体缩放 1 时，填 0.012 和 0.006，轴线长 24 毫米、半径 6 毫米。让同一根手指上的几段使用相同的非负整数 <code>nedo_finger_id</code>，各指编号分开。指定集合后也会读到子集合里的空物体，避免混入抓握控制器。</p>
+<p>先用指面间距 <strong>0.4 毫米</strong>、接触摩擦 <strong>0.45</strong>。逐针和渔网还有「高速扫掠」，建议保留。烘焙后检查侧栏「手指接触」的分子。若是 0，先看代理在镜头中有没有真正碰到布。面片按顶点检查，稀疏的大三角形中间仍可能被指尖穿过。</p>
+<h2 id="section_6">6. 让同一束纱线里的几股先后断开</h2>
+<p>先选逐针或渔网源网格，再按顺序调。普通面片没有这一组控件。</p>
+<ol>
+<li>打开 <strong>微纤维</strong>。每束 <strong>4 股</strong>、纤维间摩擦 <strong>0.35</strong>、捻度 <strong>24 捻/米</strong>。此时可以观察沿纱线方向的滑移。捻度设为 0 时不加捻。</li>
+<li>打开 <strong>全空间独立碰撞</strong>，纤维碰撞轮数先用 <strong>3</strong>。每股有自己的三维轨迹，紧密交叠处可试 4–6 轮。布料的「自碰撞 · DAT」单独控制。</li>
+<li>勾选 <strong>允许撕裂</strong>，确认 <strong>逐股独立断裂</strong> 开着。股间强度差异默认 <strong>0.16</strong>，即 16%。设成 0 后，受力和滑移不同的股仍可能先后断开。想整束同时断开，应取消「逐股独立断裂」。</li>
+<li>勾选 <strong>近景分股几何</strong> 再烘焙，才能在回放里看到单股和断头。关闭它可减少缓存及显示开销，仍然会算分股运动。</li>
+</ol>
+<p>读结果时把几个数分开。「断股」按单股累计。「部分断开」只数最后一帧还有其他股承力的束。「分次断股」数发生过至少两批断裂的束。最后一股失效，才计一次整束断开。</p>
+<h2 id="section_7">7. 两层联合烘焙，让网眼压在针织层上</h2>
+<p>可以先下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">双层成品和缓存</a>，完整解压，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>。如需自己搭建，下面按发行版双层样片的设置走一遍。</p>
+<ol>
+<li>在新的空场景中把 3D 游标放到世界原点，单位比例 1，时间轴 1–48 帧，24 fps。先保存工程。点「手撕丝袜 · 逐针编织」，保留手套、逐指碰撞和 36 × 48 格。把网格命名为 <code>01 · 针织内层</code>，物体位置 Y 设为 <strong>0.002 米</strong>。记下「左手控制器」「右手控制器」的物体名。</li>
+<li>游标仍在原点，点「手撕 → 渔网袜」，马上按 <code>F9</code>，改为 <strong>36 × 48</strong> 格，关闭「显示演示手套」。网格命名为 <code>02 · 网眼外层</code>，Y 设为 <strong>−0.002 米</strong>。外层默认只固定上沿，进入编辑模式另选最下面一排点，以权重 1 加入已有的「固定」组。</li>
+<li>回物体模式。在外层面板将左、右控制器分别换成内层正在使用的那两个。保留外层自己的左右抓握顶点组。第二次生成的两个空物体不再参与抓握，可在大纲视图中隐藏。两件都勾选「逐指碰撞」「高速扫掠」，手指集合留空，共用内层那双手套。</li>
+<li>按下表设两件衣物。两件都打开 <strong>微纤维、全空间独立碰撞、允许撕裂、逐股独立断裂、近景分股几何</strong>。场景质量用「均衡」，重力 1.5，空气阻尼 4。为了容易分辨，给内外层分别用红色和青色材质。</li>
+<li>在物体模式只选这两件源网格，按住 <code>Shift</code> 加选第二件，保持其中一件为活动物体。检查「跨物体微纤维碰撞」下方是否写着 <strong>4 轮碰撞</strong>，点 <strong>联合烘焙所选 2 件衣物</strong>。上方「烘焙到新物体」只会计算当前一件。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>层</th>
+<th style="text-align: right;">线半径</th>
+<th style="text-align: right;">断裂拉伸比</th>
+<th style="text-align: right;">每束股数</th>
+<th style="text-align: right;">捻度</th>
+<th style="text-align: right;">纤维碰撞轮数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>针织内层</td>
+<td style="text-align: right;">0.33 毫米</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">32 捻/米</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>渔网外层</td>
+<td style="text-align: right;">0.53 毫米</td>
+<td style="text-align: right;">1.55</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">32 捻/米</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如何确认联合生效</strong>。选中任一结果，侧栏应有「联合烘焙 2 件」和「跨物体接触」。若两件在运动中相遇，后者应有计数。接触次数包含同一对线段在不同时刻的反复接触。每件的断裂统计单独显示，耗时按整组显示。不同衣物的碰撞轮数可以不同，联合计算取最高值。</p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=layers&amp;lang=zh&amp;frame=16"><img alt="里层针织和外层渔网的联合烘焙" src="../media/layers.jpg" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=layers&amp;lang=zh&amp;frame=16">前往双层演示第 16 帧</a>，按一次右箭头看下一帧。</p>
+<p><strong>对照发行版缓存</strong>。在<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">完整工具包</a>解压后的 <code>Flexora.html</code> 中查看单束特写。第 16 帧外层第 913 号网线的第 4 股已经断开，另外三股仍连着。第 17 帧余下三股也断开了。这个帧号属于随包提供的烘焙，自己改动作、网格或环境后以自己的缓存为准。</p>
+<p><a href="Troubleshooting.html">排查穿插和缓存问题，输出渲染动画</a> · <a href="index.html">返回 Wiki 首页</a></p></article>
+<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Recipes.md">查看 Markdown</a>
+<a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作 →</a></footer>
+</main>
+</div>
+</body></html>

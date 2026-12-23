@@ -1,71 +1,77 @@
 # Flexora
 
-**[Try the interactive demo](https://recode2025.github.io/Flexora/)** · [Download v1.2.0](https://github.com/recode2025/Flexora/releases/tag/v1.2.0) · [中文安装与使用指南](README_zh.md)
+Cloth tearing for Blender. Pin a hem, animate a grip and bake the tear to a mesh you can scrub, light and render.
 
-**Flexora is an open-source Blender add-on for cloth tearing.** Paint where a tear should start, animate a grip and pull the fabric apart. Flexora simulates the motion with [NeDO](https://github.com/zhojyu/nedo) and bakes the result into your scene. You can scrub, reverse and render the animation without the add-on or CUDA.
+[Download 1.5.0](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [Wiki (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
-[![Gloved hands pulling apart knitted loops on the left and diamond mesh on the right](assets/flexora.gif)](https://recode2025.github.io/Flexora/)
+[![Two grips stretch a white stocking over a teal form. A run opens and a few rows of thread hold on.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
 
-*Which breaks first, the knit or the net? [Pause at frame 15](https://recode2025.github.io/Flexora/?scene=knit&lang=en&frame=15) and step forward one frame to compare. [Download the slow-motion clip](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4).*
+**WhiteStocking_MIZI** · [Step through 48 frames](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=22) · [MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Reproduce the shot](examples/mizi/)
 
-## Features
+The first three edges break at frame 12. By frame 22 you can see through the stocking. Look at the same frame from three bakes below, with the grip animation and camera held fixed.
 
-Flexora uses the solver and original `2026-12-05.pt` weights from [NeDO at `7fdfb8c`](https://github.com/zhojyu/nedo/tree/7fdfb8c074c44d8257089f992e37cb431ed58933). As NeDO moves the fabric, Flexora uses local strain and material settings to decide where it breaks and updates the mesh as the tear spreads.
+![Frame 22, from left to right. Stretch only, tearing with no cross threads, tearing with cross threads.](docs/media/mizi-comparison.jpg)
 
-| Task | NeDO already provides | Flexora adds |
+| Frame 22 | Setting | Broken edges over 48 frames | Cross threads generated |
+| --- | --- | ---: | ---: |
+| Left | Stretch only | 0 | 0 |
+| Middle | Tearing on, thread retention 0 | 219 | 0 |
+| Right | Tearing on, thread retention 0.95 | 219 | 218 |
+
+The two torn takes have the same break count. The thread setting changes what stays across the opening. The counts cover the whole bake, so only a fraction of those threads appear in the still. [Bake data](docs/validation/mizi.json)
+
+The clip uses a shell made from the calf surface of the original Blender scene. Cloth and cross threads come from Flexora. The weave is a shader, and the orange clamps follow the grip controls. Rendered in Cycles and shown at half speed. The source model stays with its owner.
+
+## What Flexora adds to NeDO
+
+Flexora uses [NeDO’s original model weights](docs/DEVELOPMENT.md). It adds tools for deciding **where the cloth gives way** and for getting the result back into a Blender shot.
+
+- **Fit the tear to an existing costume.** Paint fixed edges, grip patches and a weak zone on a mesh. Refine the weak zone locally. Sheet bakes carry over UVs, material slots and supported color attributes.
+- **Animate contact.** Use one or two animated controls to pinch, slide and release. Add finger collisions for a close-up, or use an expanding collider to [split a sleeve from inside](https://recode2025.github.io/Flexora/?scene=sleeves&lang=en&frame=25).
+- **Choose the detail the camera can see.** Use a sheet for a run like MIZI. Switch to [knitted loops or a fishnet](https://recode2025.github.io/Flexora/?scene=knit&lang=en&frame=16) to follow a strand as it breaks.
+- **Bake two layers together.** In [the knit and net scene](https://recode2025.github.io/Flexora/?scene=layers&lang=en&frame=16), one ply in the outer net breaks at frame 16. Step forward once to see the other three go.
+- **Keep the rig.** A bake creates a separate object with a Blender Mesh Cache modifier. The source mesh, shape keys and armature stay editable. Keep the `NeDO_Cache` folder beside the saved project.
+
+## Try it in Blender
+
+**Playback only** — [Download the two-layer scene](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip), extract the whole folder and open `Flexora_Layers.blend`. Press Space to play. The included caches work without the add-on or CUDA.
+
+**For new bakes** the tested setup is Windows, an NVIDIA GPU with a CUDA 13-compatible driver and separate 64-bit Python 3.12–3.14. The add-on controls are in Chinese.
+
+| Blender | ZIP to install | Preferences → Add-ons |
 | --- | --- | --- |
-| Work in Blender | Run a scene from a configuration file and [export the simulation to Blender](render_blender.py). | Select an animated mesh, set up grips and colliders, then bake to a new object. Keep the source mesh for another take. |
-| Tear woven fabric | Triangles stretch and bend under load. | Paint a weak region and tune the stretch threshold, fatigue and grain direction. [Cracks split shared edges](nedo_cloth/runtime/fracture.py) and preserve the faces on both sides. |
-| Unravel knitwear | [Seam constraints](nedo/energy/stitch.py) join garment panels. | Turn a regular quad mesh into [interlocking yarn loops](nedo_cloth/runtime/stitches.py). A yarn can break and neighboring loops can slip free. A lighter surface mode leaves cross threads across a run. |
-| Break a net | Mesh edges connect the triangles of a cloth surface. | Use an edge-only mesh or generate a diamond net from quads. Each [strand](nedo_cloth/runtime/yarns.py) can snap into two free ends that move independently. |
-| Animate hands | Pins, moving attachment targets, friction and collision handling. | [One or two grips](nedo_cloth/runtime/grasp.py) can tighten, slip and release. [Finger capsules](nedo_cloth/runtime/fingers.py) follow bones or animated objects and work independently of the grips. |
-| Replay a tear | The Blender exporter writes fixed-size PC2 point caches. | The [cache writer](nedo_cloth/runtime/cache.py) fills in earlier positions for vertices created by a tear. Scrub backward through a split or render between frames. |
+| 4.2 and later | [nedo_cloth-1.5.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0.zip) | Menu → Install from Disk |
+| 3.6, 4.0, 4.1 | [nedo_cloth-1.5.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0-legacy.zip) | Install |
 
-## Try the baked scenes
+1. Install the matching ZIP as downloaded and enable **Flexora**. The package keeps the original `nedo_cloth` identifier.
+2. Download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py). In PowerShell, run `python .\setup_runtime.py` from its folder. Skip this if a working NeDO runtime is already registered.
+3. Save a new scene at 24 fps, remove the default cube and go to frame 1. In Object Mode, press **N → Flexora → 手撕丝袜 · 逐针编织** to create the knit sample.
+4. Click **烘焙到新物体** (bake to new object). When **缓存就绪** appears, save and step through frames 1–48. Use **切回源网格** to change the settings and bake another take.
 
-Download the [five sample projects](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Samples.zip) and extract the whole archive. Open `NeDO_Stitches/NeDO_Stitches.blend` and play frames 1–48. Keep each `NeDO_Cache` folder beside its `.blend` file.
+[First bake](https://recode2025.github.io/Flexora/wiki/First-bake.html) · [Panel and keys](https://recode2025.github.io/Flexora/wiki/Panel.html) · [Simulation recipes](https://recode2025.github.io/Flexora/wiki/Recipes.html) · [MIZI walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Troubleshooting](https://recode2025.github.io/Flexora/wiki/Troubleshooting.html)
 
-| Frame 1 · Interlocked loops | Frame 18 · Broken yarn near the fingertips |
-| --- | --- |
-| ![Intact rows of knitted loops](assets/NeDO_Stitches/NeDO_Loops.png) | ![Loose yarn ends and stretched loops beside the glove](assets/NeDO_Stitches/NeDO_Rupture.png) |
+## How long does a frame take?
 
-In this bake, the first yarn breaks on **frame 15** and the first fishnet strand snaps on **frame 16**. The knit has 11 yarn breaks and 27 released interlocks over the full clip. A single break can release several interlocks, and neighboring loops can come loose while their yarn stays intact.
+GPU solver time in **ms/frame**, lower is faster. These six tests compare Flexora versions on the same RTX 5070 Laptop GPU. The MIZI sheet above uses a different mesh and solver settings.
 
-Compare [three fabrics under tension](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Preview.mp4) with a [two-handed pull](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Grip.mp4).
+| Fabric | Plies | 1.4 whole yarn | 1.5 whole yarn | 1.5 individual plies |
+| --- | ---: | ---: | ---: | ---: |
+| Net | 4 | 25.62 | 19.93 | 19.53 |
+| Net | 8 | 39.35 | 27.70 | 27.93 |
+| Knit, 1 stitch per edge | 4 | 52.40 | 37.72 | 36.82 |
+| Knit, 1 stitch per edge | 8 | 66.01 | 55.01 | 53.00 |
+| Knit, 2 stitches per edge | 4 | 158.31 | 138.00 | 143.53 |
+| Knit, 2 stitches per edge | 8 | 267.62 | 242.79 | 245.77 |
 
-The [full bundle](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Bundle.zip) also includes both installers, the runtime setup script, five videos and a Chinese offline guide. Extract the bundle and open `Flexora.html` to step through the first break in each clip.
+With whole-yarn breaks, 1.5 took **9–30% less solver time** than 1.4 in these runs. Breaking individual plies changes the contacts that follow, so it can cost more or less depending on the mesh.
 
-## Bake your own animation
+Each cell is the median of three run means over frames 3–48. Balanced quality, swept finger contact and three spatial contact passes were enabled. Close-up ply geometry was off. Setup, animation sampling, cache writes and rendering are excluded. [1.4 control](docs/validation/benchmarks_14_control.json) · [1.5 results](docs/validation/benchmarks_breaks.json)
 
-Flexora 1.2 ships the **NeDO Cloth** add-on. Its controls are in Chinese. Look for **NeDO Cloth** in Preferences and **NeDO** in the 3D Viewport sidebar.
+## Development and support
 
-| Blender | Download | Installation |
-| --- | --- | --- |
-| 4.2 and newer | [nedo_cloth-1.2.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.2.0/nedo_cloth-1.2.0.zip) | Preferences → Add-ons → menu → Install from Disk |
-| 3.6, 4.0 or 4.1 | [nedo_cloth-1.2.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.2.0/nedo_cloth-1.2.0-legacy.zip) | Preferences → Add-ons → Install |
-
-1. Install the matching ZIP **without unzipping it** and enable **NeDO Cloth**. The bundle and GitHub source archives contain multiple components and cannot be installed directly.
-2. For a new bake on Windows, use a CUDA 13-compatible NVIDIA driver and standalone 64-bit Python 3.12–3.14. Download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.2.0/setup_runtime.py) and run `python .\setup_runtime.py` from its folder in PowerShell. The first run downloads PyTorch and the other dependencies into a separate environment. Blender's Python stays unchanged.
-3. Save a scene at 24 fps. In Object Mode, press **N** in the 3D Viewport and open **NeDO**. Choose **手撕丝袜 · 逐针编织** to create the knitted sample and animated grips.
-4. Click **烘焙到新物体** to bake a new object. Play the result, then choose **切回源网格** to adjust the original mesh and try another take.
-
-See the [Windows compatibility results](docs/validation/compatibility.json) for tested builds and cases. The first bake can take longer while GPU kernels compile.
-
-## How the solver handles a tear
-
-When a break creates vertices, [Flexora transfers](nedo_cloth/runtime/engine.py) their positions, velocities and optimizer history from the original mesh. The only change inside the upstream `nedo/` library is in [`nn/fused.py`](nedo/nn/fused.py). It accepts a variable buffer stride and excludes unused vertex slots from the network's pooling step.
-
-With CUDA Graphs and pin protection enabled and self-collision off, Flexora can [reuse GPU buffers](nedo_cloth/runtime/buffers.py) until their capacity runs out. Each of the [18 recorded knit and fishnet runs](docs/validation/benchmarks_stitches.json) needed just one solver build over 48 frames. The benchmarks cover Flexora alone, so relative speed versus NeDO remains unmeasured.
-
-**Limits.** The presets are for animation and have no physical calibration. Finger capsules approximate the hand. Fast motion and sparse meshes can still cause intersections. The [contact check](docs/validation/finger_contact.json) samples node centers at whole frames and excludes yarn thickness, edges and subframes.
-
-## Build and verify
-
-From the repository root, run `python scripts/build_addon.py` with Python 3.12–3.14. Both installable ZIPs are written to `dist/`. Building the add-on requires no Blender installation or GPU.
-
-- [Development and test instructions (中文)](docs/DEVELOPMENT.md) cover GPU tests, Blender compatibility and demo generation.
-- [Standalone NeDO guide](docs/NeDO.md) covers solver inference, training, Blender export and the original paper citation.
-- [Release checksums](https://github.com/recode2025/Flexora/releases/download/v1.2.0/SHA256SUMS.txt) cover the downloadable files.
+- [Build and test](docs/DEVELOPMENT.md) · [Compatibility results for 14 Blender builds](docs/validation/compatibility.json) · [Checksums](https://github.com/recode2025/Flexora/releases/download/v1.5.0/SHA256SUMS.txt)
+- [NeDO inference, training and citation](docs/NeDO.md) · [Wiki source](wiki/Home.md)
+- [Report an issue](https://github.com/recode2025/Flexora/issues). Include the Blender and Flexora versions, GPU, fabric mode and the first frame that looks wrong.
 
 ## Credits and licenses
 

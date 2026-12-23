@@ -182,3 +182,9 @@ $b = "C:\Blender\blender.exe"
 6. 离线指南按录制版本展示缓存，完整分发包含八个视频，默认选中双层手撕。`--whole-frames` 将烘焙整帧重复两次以避免插值。离线播放器按每秒 24 帧、片头静止 10 帧、每步 2 张画面定位。更改导出参数时，同步检查播放器的 `fps`、`intro`、`samples` 和 `scripts/build_addon.py` 内的影片与海报对应关系。
 
 这些命令按需执行，不会常驻、修改用户日常 Blender 偏好或自行发布任何文件。未来 Blender 版本仍需实测。
+
+## 更新 Wiki 和案例
+
+[Wiki 首页](../wiki/Home.md)及其余五篇教程保存在 `wiki/`。使用 Python 3.12 或更高版本，在文档环境安装 `python -m pip install Markdown==3.10.2`，从仓库根目录运行 `python scripts/build_wiki.py`。同时提交 Markdown 与生成的 `docs/wiki/*.html`。样式在 `docs/wiki/wiki.css`。本地运行 `python -m http.server 8000 --directory docs` 可预览演示站和 Wiki。
+
+MIZI 案例的输入、对照组和渲染命令见 [examples/mizi](../examples/mizi/)。公开仓库仅保存复现脚本、统计、截图和渲染媒体。原始模型和两套 PC2 缓存保留在本机。

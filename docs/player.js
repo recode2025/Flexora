@@ -1,6 +1,16 @@
 // Each original MP4 has ten lead-in frames, then two samples per Blender frame at 24 fps.
 const scenes = [
   {
+    id: 'mizi', name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
+    description: ['Two grips pull the MIZI stocking apart. Pause at frame 22 to see the threads bridging the tear.', '两只夹具向两侧拉开 MIZI 白丝袜。停在第 22 帧，看看裂口间留住的横丝。'],
+    moments: [[12, 'First tear', '初裂'], [22, 'Threads', '横丝'], [31, 'Released', '放开']]
+  },
+  {
+    id: 'layers', name: ['Two layers', '双层手撕'], note: ['Knit under net', '内层针织，外层渔网'],
+    description: ['One ply in the outer net breaks at frame 16. The other three snap one frame later.', '第 16 帧，外层渔网的一根网线先断一股。再往后一帧，剩下三股也断了。'],
+    moments: [[15, 'Knit breaks', '内层断纱'], [16, 'One ply', '单股断开'], [17, 'All four', '整束断开']]
+  },
+  {
     id: 'knit', name: ['Knit & net', '逐针编织'], note: ['1,728 loops', '1,728 个线圈'],
     description: ['Gloved hands stretch knitted loops on the left and a fishnet on the right.', '左边的针织物逐针脱圈，右边的渔网逐线断开。'],
     moments: [[15, 'Yarn breaks', '断纱'], [16, 'Net snaps', '断线'], [27, 'Release', '松手']]
@@ -34,7 +44,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let zh = query.has('lang') ? query.get('lang') === 'zh' : /^zh/i.test(navigator.language);
 let selected = scenes.find(scene => scene.id === query.get('scene')) || scenes[0];
 let frame = 1;
-let messageTimer;
+let messageTimer, animation;
 const tr = (en, cn) => zh ? cn : en;
 const text = pair => tr(...pair);
 const clamp = n => Math.max(1, Math.min(48, Math.round(n)));
@@ -53,7 +63,7 @@ function showFrame(n) {
 function seek(n) {
   film.pause();
   showFrame(n);
-  film.currentTime = timeAt(frame);
+  if (film.readyState >= 1) film.currentTime = timeAt(frame);
 }
 function updatePlay() {
   play.classList.toggle('playing', !film.paused);
@@ -65,7 +75,8 @@ function resume() {
 }
 function toggle() {
   if (film.paused) resume();
-  else film.pause();
+  else seek(frame);
+  updateURL();
 }
 function updateURL() {
   const url = new URL(location.href);
@@ -100,7 +111,11 @@ function renderScene() {
     detail.textContent = text(item.note);
     caption.append(detail);
   });
-  film.setAttribute('aria-label', text(selected.description));
+  byId('caption').textContent = text(selected.description);
+  const resource = ['mizi', 'layers'].includes(selected.id) ? selected.id : 'samples';
+  for (const item of document.querySelectorAll('[data-resource]')) {
+    item.hidden = item.dataset.resource !== resource;
+  }
   byId('moments').replaceChildren(...selected.moments.map(([n, en, cn]) => {
     const button = document.createElement('button');
     const value = document.createElement('b');
@@ -124,11 +139,6 @@ function translate() {
     el.dataset.original ??= el.getAttribute('aria-label');
     el.setAttribute('aria-label', tr(el.dataset.original, el.dataset.label));
   }
-  const guide = document.querySelector('.guide');
-  guide.href = tr(guide.dataset.enUrl, guide.dataset.zhUrl);
-  renderScene();
-  showFrame(frame);
-  updatePlay();
 }
 function loadScene(start = 0) {
   const src = 'media/' + selected.id;
@@ -139,37 +149,56 @@ function loadScene(start = 0) {
   byId('message').textContent = '';
   film.poster = src + '.jpg';
   renderScene();
-  const still = start || (reduced.matches ? selected.moments[0][0] + 5 : 1);
-  showFrame(still);
+  showFrame(start || (reduced.matches ? selected.moments[1][0] : 1));
+  updatePlay();
   film.onloadedmetadata = () => {
     film.playbackRate = Number(byId('speed').value);
-    if (start || reduced.matches) seek(still);
+    if (film.paused) seek(frame);
   };
-  film.src = src + '.mp4';
   film.preload = 'auto';
+  film.src = src + '.mp4';
   film.load();
   if (!start && !reduced.matches) resume();
 }
+function syncFrame() {
+  const n = clamp(1 + Math.floor((film.currentTime * 24 - 10) / 2));
+  if (frame !== n) showFrame(n);
+}
 function tick() {
-  if (!film.paused && !film.seeking) {
-    const n = clamp(1 + Math.floor((film.currentTime * 24 - 10) / 2));
-    if (frame !== n) showFrame(n);
-  }
-  if (!film.paused) requestAnimationFrame(tick);
+  if (!film.paused && !film.seeking) syncFrame();
+  if (!film.paused) animation = requestAnimationFrame(tick);
 }
 film.controls = false;
 film.muted = true;
 byId('transport').hidden = false;
-film.addEventListener('play', () => {updatePlay(); tick();});
-film.addEventListener('pause', updatePlay);
+film.addEventListener('play', () => {
+  updatePlay();
+  cancelAnimationFrame(animation);
+  tick();
+});
+film.addEventListener('pause', () => {
+  updatePlay();
+  if (film.paused) cancelAnimationFrame(animation);
+});
+// The native full-screen player can seek while paused.
+film.addEventListener('seeked', syncFrame);
 film.addEventListener('error', () => {byId('fallback').hidden = false;});
 film.onclick = () => { if (!film.controls) toggle(); };
-play.onclick = () => { toggle(); updateURL(); };
+play.onclick = toggle;
 reduced.addEventListener('change', () => { if (reduced.matches) film.pause(); });
 scrub.oninput = () => seek(Number(scrub.value));
 scrub.onchange = updateURL;
 byId('speed').onchange = event => {film.playbackRate = Number(event.target.value);};
-byId('language').onclick = () => {zh = !zh; translate(); updateURL();};
+byId('language').onclick = () => {
+  zh = !zh;
+  translate();
+  renderScene();
+  byId('manual').hidden = true;
+  byId('message').textContent = '';
+  showFrame(frame);
+  updatePlay();
+  updateURL();
+};
 byId('expand').hidden = !(film.requestFullscreen || film.webkitEnterFullscreen);
 byId('expand').onclick = async () => {
   if (film.requestFullscreen) {
@@ -179,23 +208,29 @@ byId('expand').onclick = async () => {
 };
 document.addEventListener('fullscreenchange', () => {film.controls = document.fullscreenElement === film;});
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select,input,a,button,video')) return;
-  if (event.key === ' ') toggle();
-  else if (event.key === 'ArrowLeft') seek(frame - 1);
-  else if (event.key === 'ArrowRight') seek(frame + 1);
-  else return;
-  updateURL();
+  if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+  if (event.target.matches('select,a,video,input:not(#scrub)') || document.fullscreenElement) return;
+  if (event.key === ' ') {
+    // A focused button already handles Space. Keep focus on the slider after a jump.
+    if (event.target.matches('button')) return;
+    if (!event.repeat) toggle();
+  } else {
+    if (event.target === scrub || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    seek(frame + (event.key === 'ArrowLeft' ? -1 : 1));
+    updateURL();
+  }
   event.preventDefault();
 });
 byId('share').onclick = async () => {
-  film.pause();
+  seek(frame);
   const url = updateURL();
   url.hash = '';
+  const copiedFrame = frame;
   const note = byId('message'), manual = byId('manual');
   clearTimeout(messageTimer);
   try {
     await navigator.clipboard.writeText(url.href);
-    note.textContent = tr('Link to frame ' + frame + ' copied', '已复制第 ' + frame + ' 帧的链接');
+    note.textContent = tr('Link to frame ' + copiedFrame + ' copied', '已复制第 ' + copiedFrame + ' 帧的链接');
     manual.hidden = true;
     messageTimer = setTimeout(() => {note.textContent = '';}, 3000);
   } catch {

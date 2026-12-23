@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用指南 · Flexora Wiki</title>
+<link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/">
+<link rel="stylesheet" href="wiki.css">
+<meta name="description" content="Flexora 1.5.0 中文指南 · 使用指南。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+</head>
+<body>
+<header><nav aria-label="项目">
+<a class="brand" href="index.html">Flexora <span>Wiki</span></a>
+<a href="../?lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+</nav></header>
+<div class="layout">
+<aside>
+<nav aria-label="指南"><a href="index.html" aria-current="page">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<details open><summary>本页目录</summary><div class="toc">
+<ul>
+<li><a href="#section">Flexora 使用指南</a><ul>
+<li><a href="#section_1">你现在做到哪一步了？</a></li>
+<li><a href="#section_2">先看成品</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</aside>
+<main>
+<article><h1 id="section">Flexora 使用指南</h1>
+<p>在 Blender 里抓住一块布，拉开它，再决定裂口里要留下多少根线。这里按 <strong>Flexora 1.5.0</strong> 的中文面板讲操作。</p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=22"><img alt="白丝袜开裂之后，横丝仍然跨在裂口两侧" src="../media/mizi.jpg" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=22">逐帧看 MIZI 案例</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">下载插件与示例工程</a> · <a href="https://github.com/recode2025/Flexora">项目源码</a></p>
+<h2 id="section_1">你现在做到哪一步了？</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想做的事</th>
+<th>从这里开始</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>刚装好 Blender，想看布真的动起来</td>
+<td><a href="First-bake.html">第一次烘焙</a>带你从安装到回放。先用自带手套和 36 × 48 的样布</td>
+</tr>
+<tr>
+<td>已经有衣服和动作，想让手抓住一小片布</td>
+<td><a href="Panel.html">面板与按键</a>讲固定、抓握、权重、关键帧和缓存</td>
+</tr>
+<tr>
+<td>要做拉伸、破洞、抽丝、逐针脱圈、断股或两层衣物</td>
+<td><a href="Recipes.html">按效果选模拟方式</a>列出网格要求、设置顺序和判断结果的方法</td>
+</tr>
+<tr>
+<td>想重现仓库首页那段动画</td>
+<td><a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 实作</a>从取出小腿曲面到三组对照渲染，附脚本和实测数据</td>
+</tr>
+<tr>
+<td>找不到插件、布没有动、穿模或换电脑后缓存丢了</td>
+<td><a href="Troubleshooting.html">常见问题</a>按屏幕上看到的现象逐项检查</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section_2">先看成品</h2>
+<p>没有 NVIDIA 显卡也可以看烘焙结果。下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">双层工程</a>，解压整个目录，保留 <code>NeDO_Cache</code>，用 Blender 打开里面的 <code>.blend</code>。在时间轴输入 <code>16</code>，朝渔网断头处放大，按一次 <code>→</code> 比较下一帧。</p>
+<p>如果要自己改动作或换模型，请按<a href="First-bake.html">首次烘焙</a>配置求解环境。建议第一次只改一个参数，每次烘焙保留一个独立结果。这样切换前后两个物体，就能看出改动影响的是开裂时间、裂口走向，还是剩下的纱线。</p></article>
+<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Home.md">查看 Markdown</a>
+<a href="First-bake.html">安装与首次烘焙 →</a></footer>
+</main>
+</div>
+</body></html>
