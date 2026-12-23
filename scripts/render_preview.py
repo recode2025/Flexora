@@ -18,6 +18,8 @@ def main():
     parser.add_argument("output", type=Path, help="New H.264 MP4 file")
     parser.add_argument("--device", choices=("CPU", "CUDA", "OPTIX"), default="CPU")
     parser.add_argument("--samples", type=int, default=24)
+    parser.add_argument("--whole-frames", action="store_true",
+                        help="Hold each baked frame for two ticks. Avoid temporal interpolation at a rupture.")
     parser.add_argument("--ffmpeg", default=shutil.which("ffmpeg"))
     opts = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if not bpy.app.background or not bpy.data.filepath:
@@ -52,17 +54,19 @@ def main():
     with tempfile.TemporaryDirectory(prefix="nedo_preview_", dir=out.parent) as temp:
         directory = Path(temp)
         first = scene.frame_start
-        count = 2 * (scene.frame_end - first) + 1
+        stride = 1 if opts.whole_frames else 2
+        count = stride * (scene.frame_end - first) + 1
         for i in range(count):
-            scene.frame_set(first + i // 2, subframe=0.5 * (i % 2))
+            scene.frame_set(first + i // stride, subframe=(i % stride) / stride)
             scene.render.filepath = str(directory / f"{i:04d}.png")
             if bpy.ops.render.render(write_still=True) != {"FINISHED"}:
                 raise RuntimeError(f"Render cancelled at sample {i}")
         movie = directory / out.name
+        rate = scene.render.fps / scene.render.fps_base
         subprocess.run([opts.ffmpeg, "-hide_banner", "-loglevel", "error", "-framerate",
-                        str(scene.render.fps / scene.render.fps_base), "-start_number", "0",
+                        str(rate * stride / 2), "-start_number", "0",
                         "-i", str(directory / "%04d.png"), "-vf",
-                        "tpad=start_mode=clone:start_duration=0.4:stop_mode=clone:stop_duration=1",
+                        f"fps={rate},tpad=start_mode=clone:start_duration=0.4:stop_mode=clone:stop_duration=1",
                         "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "medium",
                         "-crf", "15", "-movflags", "+faststart", "-an", str(movie)], check=True)
         subprocess.run([opts.ffmpeg, "-v", "error", "-xerror", "-i", str(movie), "-f", "null", "-"],

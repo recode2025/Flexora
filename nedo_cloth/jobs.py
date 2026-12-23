@@ -8,8 +8,8 @@ import time
 
 import bpy
 
-from .capture import Capture
-from .playback import publish
+from .capture import Capture, GroupCapture
+from .playback import publish, publish_group
 from .properties import read_settings
 
 
@@ -72,8 +72,29 @@ def launch(exe, folder):
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
+def joint_objects(context):
+    """Stable input order, independent of selection history and active layer."""
+    selected = [obj for obj in context.selected_objects if obj.type == "MESH"]
+    if len(selected) < 2 or context.active_object not in selected:
+        raise ValueError("请同时选中至少两件源衣物网格，活动物体也要选中")
+    items = []
+    for obj in sorted(selected, key=lambda o: (o.name_full, o.library.filepath if o.library else "")):
+        if obj.mode != "OBJECT" or obj.get("nedo_source") or obj.get("nedo_rungs"):
+            raise ValueError(f"{obj.name} 不是可参与联合烘焙的源衣物")
+        try:
+            cfg = read_settings(context.scene, obj)
+        except ValueError as error:
+            raise ValueError(f"{obj.name} · {error}") from error
+        if not cfg.fiber_collision:
+            raise ValueError(f"{obj.name} 需要逐针丝袜或渔网模式，并开启微纤维和全空间独立碰撞")
+        if obj.nedo_cloth.collider in selected:
+            raise ValueError(f"{obj.name} 的碰撞体也被选中，请取消选择身体网格或移除重复碰撞体")
+        items.append((obj, cfg))
+    return items
+
+
 class BakeJob:
-    def __init__(self, context):
+    def __init__(self, context, *, coupled=False):
         self.exe = interpreter(context)
         if not self.exe:
             raise ValueError("找不到 NeDO 环境。请在插件偏好设置指定独立环境的 Python")
@@ -83,10 +104,13 @@ class BakeJob:
             raise ValueError("请在物体模式选中源网格")
         if context.screen and context.screen.is_animation_playing:
             raise ValueError("请先暂停时间轴播放")
+        items = joint_objects(context) if coupled else None
         self.settings = cfg = read_settings(scene, obj)
         self.hide_source = scene.nedo_bake.hide_source
         self.folder = _directory(scene)
-        self.capture = Capture(scene, obj, cfg, self.folder)
+        self.coupled = coupled
+        self.capture = (GroupCapture(scene, obj, items, self.folder) if coupled
+                        else Capture(scene, obj, cfg, self.folder))
         self.process = None
         self.timer = None
         self.message = "采样动画"
@@ -125,7 +149,7 @@ class BakeJob:
             except (OSError, KeyError, json.JSONDecodeError):
                 pass
             raise RuntimeError(f"{reason}  日志 {self.folder / 'worker.log'}")
-        self.result = publish(context, self.capture, self.hide_source)
+        self.result = (publish_group if self.coupled else publish)(context, self.capture, self.hide_source)
         # Some foreground dependency-graph refreshes snap the current
         # frame to its integer part when the PC2 modifier is activated.
         # Keep a user scrub to a different frame during the solve intact.
@@ -149,14 +173,18 @@ class BakeJob:
         self.capture.close()
         # Remove only this job's transient files. Finished takes and logs
         # remain independent, including when the source is baked again.
-        for name in ("pins.npy", "body.npy", "hands.npy", "fingers.npy", "mesh.npz", "progress.json", "progress.part",
-                     "cloth.pc2.part", "rungs.pc2.part", "result.part", "error.part", "cancel"):
-            try:
-                (self.folder / name).unlink(missing_ok=True)
-            except OSError:
-                pass
-        if not self.process:
-            try:
-                self.folder.rmdir()
-            except OSError:
-                pass
+        folders = [item.folder for item in self.capture.items] if self.coupled else []
+        for folder in [*folders, self.folder]:
+            for name in ("pins.npy", "body.npy", "hands.npy", "fingers.npy", "mesh.npz",
+                         "progress.json", "progress.part", "cloth.pc2.part", "rungs.pc2.part",
+                         "fibers.pc2.part", "result.part", "error.part", "cancel"):
+                try:
+                    (folder / name).unlink(missing_ok=True)
+                except OSError:
+                    pass
+            if not self.process:
+                try:
+                    (folder / "job.json").unlink(missing_ok=True)
+                    folder.rmdir()
+                except OSError:
+                    pass

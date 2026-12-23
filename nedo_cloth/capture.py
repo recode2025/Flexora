@@ -312,6 +312,10 @@ class Capture:
         frame = cfg.start + self.index
         self.scene.frame_set(frame)
         depsgraph = context.evaluated_depsgraph_get()
+        return self.sample(context, depsgraph, frame, restore=True)
+
+    def sample(self, context, depsgraph, frame, *, restore):
+        cfg = self.settings
         if self.index == 0:
             self._first(depsgraph)
         for key, (item, net) in self.targets.items():
@@ -339,9 +343,54 @@ class Capture:
             self.arrays["fingers"][self.index] = sample
         self.index += 1
         if self.index >= max((len(a) for a in self.arrays.values()), default=1):
-            self.close()
+            self.close(restore=restore)
             request = {"protocol": PROTOCOL, "settings": asdict(cfg)}
             (self.folder / "job.json").write_text(json.dumps(request), encoding="utf-8")
+            self.done = True
+        return self.done
+
+    def close(self, *, restore=True):
+        if not self.closed:
+            self.closed = True
+            try:
+                for a in self.arrays.values():
+                    a.flush()
+                self.arrays.clear()
+            finally:
+                if restore:
+                    frame, sub = self.old_frame
+                    self.scene.frame_set(frame, subframe=sub)
+
+
+class GroupCapture:
+    """Read each Blender dependency graph once, including shared rigs."""
+
+    def __init__(self, scene, active, items, folder):
+        self.scene, self.obj, self.folder = scene, active, folder
+        self.old_frame = scene.frame_current, scene.frame_subframe
+        self.index = 0
+        self.closed = self.done = False
+        self.items = []
+        for i, (obj, cfg) in enumerate(items):
+            sub = folder / f"object_{i:04d}"
+            sub.mkdir()
+            self.items.append(Capture(scene, obj, cfg, sub))
+        self.settings = self.items[0].settings
+
+    def advance(self, context):
+        if context.scene != self.scene:
+            raise ValueError("采样过程中场景发生变化")
+        frame = self.settings.start + self.index
+        self.scene.frame_set(frame)
+        depsgraph = context.evaluated_depsgraph_get()
+        for item in self.items:
+            if not item.done:
+                item.sample(context, depsgraph, frame, restore=False)
+        self.index += 1
+        if all(item.done for item in self.items):
+            self.close()
+            request = {"protocol": PROTOCOL, "objects": [item.obj.name_full for item in self.items]}
+            (self.folder / "job.json").write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
             self.done = True
         return self.done
 
@@ -349,9 +398,8 @@ class Capture:
         if not self.closed:
             self.closed = True
             try:
-                for a in self.arrays.values():
-                    a.flush()
-                self.arrays.clear()
+                for item in self.items:
+                    item.close(restore=False)
             finally:
                 frame, sub = self.old_frame
                 self.scene.frame_set(frame, subframe=sub)

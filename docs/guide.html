@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flexora · Blender 逐针编织与逐指碰撞</title>
+<title>Flexora · Blender 手撕布料与微纤维指南</title>
 <style>
 :root{--ink:#152f3a;--ocean:#006961;--shade:#53696e;--mist:#e9f0ef;--line:#c8d7d4;--teal:#006e65;--red:#af3d30;--blue:#325492}
 *{box-sizing:border-box}
@@ -83,6 +83,28 @@ section{padding:38px 0}
 .grip li+li{margin-top:6px}
 .grip li::marker{font-weight:650;color:var(--ocean)}
 .grip p{color:var(--shade)}
+.gallery{padding-bottom:30px}
+.gallery .title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.gallery .download{width:auto;padding:0 19px}
+.gallery p{margin:12px 0 18px;font-size:15px;color:var(--shade)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.photos a{text-decoration:none;font-size:15px;font-weight:550}
+.photos a:hover span{text-decoration:underline}
+.photos img{width:100%;border-radius:6px;display:block;margin-bottom:7px}
+.rupture{margin:24px 0 15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:center;gap:4vw}
+.rupture h3{margin:0 0 8px;font-size:18px}
+.rupture p{margin:0}
+.rupture table{margin:0}
+.rupture button{color:var(--teal);text-decoration:underline;text-underline-offset:4px;padding:3px 0}
+.rupture tr:nth-child(2){background:#ebf6f4}
+@media(max-width:820px){.rupture{display:block}.rupture table{margin-top:10px}}
+.bundle-plot{min-width:0}
+.bundle-plot canvas{width:100%;display:block;border-radius:6px;background:#eaf3f1}
+.bundle-plot .settings{display:grid;grid-template-columns:1fr 1.65fr;gap:22px;margin:13px 0 5px}
+.bundle-plot label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;min-width:0}
+.bundle-plot input{display:block;margin:6px 0;width:100%;min-width:0;accent-color:var(--teal);cursor:pointer}
+.bundle-plot output{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:600}
+.bundle-plot p{font-size:14px;margin:0}
 .materials{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3.2vw,50px)}
 article svg{width:100%;height:63px;color:var(--fabric);background:var(--swatch);border-radius:5px;display:block}
 article h3{display:flex;align-items:baseline;justify-content:space-between;color:var(--fabric);margin:18px 0 10px;font-size:19px}
@@ -134,6 +156,8 @@ footer a:first-of-type{margin-left:auto}
   nav{gap:15px;font-size:14px}
   nav a:last-child,.brand small{display:none}
   figure{padding:13px 12px 15px}
+  .switch a:nth-child(n+7){grid-column:2/-1;justify-self:end}
+  .switch a:nth-child(9){grid-column:3}
   .switch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 2vw;margin-bottom:16px}
   .switch button{font-size:14px;justify-self:start}
   .switch a,.events{font-size:12px}
@@ -143,9 +167,14 @@ footer a:first-of-type{margin-left:auto}
   #play{width:30px;min-height:30px}
   .events>span{width:100%}
   .events{gap:4px 15px}
+  #markers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
   #markers button{gap:4px;min-height:28px}
   aside{padding:20px}
   section{padding:28px 0}
+  .photos{grid-template-columns:1fr 1fr;gap:14px 10px}
+  .photos a{font-size:12px}
+  .photos a:first-child:nth-last-child(odd){grid-column:1/-1}
+  .gallery .download{font-size:14px;height:40px}
   .section-lead{font-size:15px}
   article{display:block}
   article svg{height:54px}
@@ -154,6 +183,9 @@ footer a:first-of-type{margin-left:auto}
   td{font-size:13px}
 }
 @media(max-width:390px){
+  nav{gap:11px}
+  .bundle-plot .settings{gap:12px}
+  .bundle-plot label{font-size:13px}
   .switch{gap:12px 2vw}
   .switch button{font-size:13px}
   .switch a{font-size:11px}
@@ -164,23 +196,19 @@ footer a:first-of-type{margin-left:auto}
 </head>
 <body>
 <header>
-  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3.3"><path d="M5 35V5H36M12 35V12H33M19 35V19H30M19 26H26"/></svg>Flexora <small>v{{VERSION}}</small></div>
-  <nav aria-label="页内导航"><a href="#install">安装</a><a href="#grip">手撕</a><a href="#materials">织物</a><a href="#help">性能与排错</a></nav>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3.3"><path stroke-linecap="round" d="M4 34V15Q4 5 14 5H36M11 34V17Q11 12 16 12H32M18 34V24Q18 19 23 19H29"/></svg>Flexora <small>v{{VERSION}}</small></div>
+  <nav aria-label="页内导航"><a href="#install">安装</a><a href="#fibers">纱线</a><a href="#grip">手撕</a><a href="#materials">织物</a><a href="#help">性能与排错</a></nav>
 </header>
 <main>
 <div class="workbench">
-  <figure aria-label="NeDO 烘焙回放">
+  <figure aria-label="Flexora 工程回放">
     <div class="switch">
-      <button type="button" data-film="0" aria-pressed="true">逐针手撕</button>
-      <button type="button" data-film="1" aria-pressed="false">双手撕扯</button>
-      <button type="button" data-film="2" aria-pressed="false">手撕袜筒</button>
-      <button type="button" data-film="3" aria-pressed="false">样布拉伸</button>
-      <button type="button" data-film="4" aria-pressed="false">曲面碰撞</button>
-      <a id="open" href="NeDO_Stitches.mp4" target="_blank" rel="noopener">打开视频 ↗</a>
+      {{FILM_TABS}}
+      <a id="open" href="{{INITIAL_VIDEO}}" target="_blank" rel="noopener">打开视频 ↗</a>
     </div>
     <div class="stage">
       <video id="film" muted playsinline preload="metadata" aria-label="48 帧布料撕裂演示"></video>
-      <div id="issue" role="alert" hidden>无法打开视频。请将这份指南与五个 MP4 文件放在同一文件夹内，或用下方的工程包查看原始动画。</div>
+      <div id="issue" role="alert" hidden>无法打开视频。请将这份指南与配套的 MP4 文件放在同一文件夹内，或用下方的工程包查看原始动画。</div>
     </div>
     <div class="timeline">
       <button type="button" id="play" aria-label="播放"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 2L19 10L6 18Z" fill="currentColor"/></svg><i></i></button>
@@ -191,32 +219,94 @@ footer a:first-of-type{margin-left:auto}
       </select>
       <button type="button" id="expand" aria-label="全屏查看视频"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 7V2H7M18 7V2H13M2 13V18H7M18 13V18H13"/></svg></button>
     </div>
-    <figcaption class="events"><span>点击跳帧</span><span id="markers"></span></figcaption>
+    <figcaption class="events"><span id="recording">{{INITIAL_RELEASE}} 版 · 跳帧</span><span id="markers"></span></figcaption>
   </figure>
   <aside id="install">
     <h1>在 Blender 里手撕布料</h1>
-    <p>逐帧观察指节接触、丝袜线圈拉开和渔网逐线崩断。重新烘焙需要 NVIDIA 显卡和独立的 NeDO 环境。</p>
+    <p>1.5 版支持<a href="#fibers">逐股断裂和跨物体碰撞</a>。让一双手同时撕开两层织物，近看单股断开、回缩和其余纤维继续承力。重新烘焙需要 NVIDIA 显卡和独立的 NeDO 环境。</p>
     <label for="version">你的 Blender 版本</label>
     <select id="version"><option value="modern">4.2 至 5.3</option><option value="legacy">3.6、4.0 或 4.1</option></select>
     <a class="download" id="package" href="nedo_cloth-{{VERSION}}.zip" download><svg viewBox="0 0 20 20" width="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>另存安装包</a>
     <span id="zip" aria-live="polite">nedo_cloth-{{VERSION}}.zip</span>
     <ol>
-      <li>进入「编辑 / 偏好设置 / 插件」，<span id="method">在右上角选择「从磁盘安装」</span>。选上面的 ZIP，启用 NeDO Cloth。</li>
-      <li>在 3D 视图按 <kbd>N</kbd> 打开 NeDO，点「手撕丝袜 · 逐针编织」。试渔网时，在「手撕」一行点「渔网袜」。</li>
-      <li>点「烘焙到新物体」。完成后回到起始帧，按空格播放。</li>
+      <li>进入「编辑 / 偏好设置 / 插件」，<span id="method">在右上角选择「从磁盘安装」</span>。选上面的 ZIP，启用 Flexora。</li>
+      <li>在 3D 视图按 <kbd>N</kbd> 打开 Flexora，点「手撕丝袜 · 逐针编织」。试渔网时，在「手撕」一行点「渔网袜」。</li>
+      <li>开启「微纤维」和「全空间独立碰撞」。单件点「烘焙到新物体」。两件叠穿时多选源网格，点「联合烘焙」。</li>
     </ol>
   </aside>
 </div>
 
 <div class="actions">
-  <a href="Flexora-{{VERSION}}-Samples.zip" download><svg viewBox="0 0 22 22" width="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V4h7l2 2h9v12H2Z M2 9h18 M11 10v6 M8 13l3 3 3-3"/></svg>另存五个示例工程</a>
+  <a href="Flexora-Samples-{{VERSION}}.zip" download><svg viewBox="0 0 22 22" width="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V4h7l2 2h9v12H2Z M2 9h18 M11 10v6 M8 13l3 3 3-3"/></svg>另存五个示例工程</a>
   <a href="NeDO_Stitches/NeDO_Stitches.png" target="_blank" rel="noopener">逐针大图</a>
   <a href="NeDO_Grip/NeDO_Grip.png" target="_blank" rel="noopener">手撕大图</a>
   <a href="NeDO_Fitted/NeDO_Fitted.png" target="_blank" rel="noopener">袜筒大图</a>
   <a href="NeDO_Study/NeDO_Study.png" target="_blank" rel="noopener">样布大图</a>
   <a href="NeDO_Sleeves/NeDO_Sleeves.png" target="_blank" rel="noopener">碰撞大图</a>
-  <span>工程与各自的 NeDO_Cache 一起移动，播放不需要插件。</span>
+  <span>1.0–1.2 版缓存不含高速扫掠或微纤维。回放请保留 NeDO_Cache。</span>
 </div>
+<section id="fibers">
+  <!-- LAYERS_DEMO -->
+  <div class="gallery" id="layers">
+    <div class="title">
+      <h2>1.5 版手撕示例 · 两层织物同时受力</h2>
+      <a class="download" download href="Flexora-Layers-{{VERSION}}.zip">另存双层手撕工程 ↓</a>
+    </div>
+    <p>红色为逐针丝袜织片，青色为渔网。两件独立物体各用 4 股纤维和 4 轮碰撞。点「渔网断股」再单步前进，观察一股松脱后整束断开的过程。解压工程后打开 Flexora_Layers.blend，保留旁边的 NeDO_Cache 即可直接回放。</p>
+    <div class="photos">{{LAYERS_PHOTOS}}</div>
+    <div class="rupture">
+      <div>
+        <h3>一根网线分两次断开</h3>
+        <p>跟踪外层编号为 {{LAYERS_BOND}} 的纱线。表里是从缓存量出的断头间距，单位为毫米。点帧号回看全景。下方单独显示这段纱线，橙色标出先断的第四股。三张图各自调整了取景范围。</p>
+      </div>
+      <table aria-label="四股纤维断头间距，单位为毫米">
+        <thead><tr><th>回放</th><th>第 1 股</th><th>第 2 股</th><th>第 3 股</th><th>第 4 股</th></tr></thead>
+        <tbody>{{LAYERS_GAPS}}</tbody>
+      </table>
+    </div>
+    <div class="photos">{{LAYERS_CLOSEUPS}}</div>
+    <p>{{LAYERS_CONTACT}} <a href="joint_contact.json">逐帧间距与高速扫掠</a> · <a href="joint_fingers.json">逐指检查</a> · <a href="repeatability.json">重复烘焙记录</a></p>
+  </div>
+  <!-- /LAYERS_DEMO -->
+  <!-- SPATIAL_DEMO -->
+  <div class="gallery">
+    <div class="title">
+      <h2>1.4 版手撕示例 · 全空间独立碰撞</h2>
+      <a class="download" download href="Flexora-Spatial-{{VERSION}}.zip">另存全空间碰撞工程 ↓</a>
+    </div>
+    <p>点「丝袜初裂」或「渔网初断」跳到断裂帧。放大下方图片可看清线圈、网结和回缩的断头。完整解压后打开 Flexora_Spatial.blend，保留同目录的 NeDO_Cache。两块样布分别烘焙，每束 4 股。</p>
+    <div class="photos">{{SPATIAL_PHOTOS}}</div>
+    <p>{{SPATIAL_CONTACT}}<a href="spatial_contact.json">股间距离与高速穿越试验</a> · <a href="spatial_fingers.json">逐指距离检查</a> · <a href="spatial_stress.json">8 股压力测试</a></p>
+  </div>
+  <!-- /SPATIAL_DEMO -->
+  <!-- FIBER_DEMO -->
+  <div class="gallery">
+    <div class="title">
+      <h2>1.3 版手撕示例 · 轴向滑移</h2>
+      <a class="download" download href="Flexora-Fibers-{{VERSION}}.zip">另存四股纱线工程 ↓</a>
+    </div>
+    <p>两块样布的上下沿固定，都启用逐指碰撞、线段扫掠和四股微纤维。点图片看大图。完整解压后打开 Flexora_Fibers.blend，保留同目录的 NeDO_Cache。{{FIBER_CONTACT}}</p>
+    <div class="photos">{{FIBER_PHOTOS}}</div>
+  </div>
+  <!-- /FIBER_DEMO -->
+  <div class="grip">
+    <div>
+      <h2>从一根纱线看到每一股</h2>
+      <p>在逐针丝袜或渔网上开启「微纤维」。只开这一项时，各股共用纱线中心线，沿线分别滑动。再选「全空间独立碰撞」，各股就能在三维空间中彼此挤开和摩擦。</p>
+      <p>开启「逐股独立断裂」后，各股按自身伸长和疲劳断开。默认强度差异为 16%。剩余股继续承力，最后一股断开时纱线才分成两段。同一段纱线使用一个断面。</p>
+      <p>两件衣物都开启「全空间独立碰撞」后，在物体模式多选源网格，点「联合烘焙」。统一帧范围、子步和断裂检查次数。股数和线径可以不同。单独烘焙的缓存互不影响。</p>
+      <p>先试 4 股、3 轮，保留「逐指碰撞」和「高速扫掠」。需要看清每一股时再开「近景分股几何」。密集交叠时可提高「纤维碰撞轮数」和子步数。<a href="#help">比较求解耗时</a></p>
+    </div>
+    <div class="bundle-plot">
+      <canvas id="yarn" width="1600" height="320" role="img" aria-label="左侧为截面，右侧为 40 毫米纱线的加捻示意"></canvas>
+      <div class="settings">
+        <label for="plies">每束股数 <output for="plies" id="ply-count">4 股</output><input id="plies" type="range" min="2" max="8" value="4"></label>
+        <label for="twist">捻度 <output for="twist" id="twist-count">24 捻/米</output><input id="twist" type="range" min="0" max="500" value="24"></label>
+      </div>
+      <p>40 毫米纱线绕轴 <output id="turns" for="twist">0.96</output> 圈。图示放大了纱线直径，仅展示几何关系。调整滑块不会运行求解器或改动 Blender 设置。</p>
+    </div>
+  </div>
+</section>
 <section id="grip" class="grip">
   <div>
     <h2>让衣物跟着手指走</h2>
@@ -265,15 +355,40 @@ footer a:first-of-type{margin-left:auto}
 </section>
 <section class="help" id="help">
   <div>
-    <h2>逐指碰撞时的求解耗时</h2>
+    <!-- LAYERS_DEMO -->
+    <h2>1.5 版 GPU 求解耗时</h2>
+    <table>
+      <thead><tr><th>织物</th><th>股数</th><th>1.4 整束</th><th>1.5 整束</th><th>1.5 逐股</th></tr></thead>
+      <tbody>{{LAYERS_BENCHMARKS}}</tbody>
+    </table>
+    <p class="note">单位为毫秒/帧。单件织物，RTX 5070 Laptop，均衡档，3 轮全空间碰撞，双手抓握、逐指碰撞和高速扫掠。每组取 3 次实验中第 3–48 帧平均求解耗时的中位数。未计入环境启动、采样、缓存写入和渲染。双层联合烘焙的耗时另计。</p>
+    <p class="note"><a href="benchmarks_14_control.json">1.4 同机对照</a> · <a href="benchmarks_breaks.json">1.5 各次耗时与显存</a> · <a href="breaks_stress.json">8 股缓存检查</a></p>
+    <!-- /LAYERS_DEMO -->
+    <!-- SPATIAL_DEMO -->
+    <h2>1.4 版逐帧求解耗时</h2>
+    <table aria-label="轴向滑移和全空间独立碰撞每帧平均毫秒数">
+      <thead><tr><th>每边针数</th><th>4 股滑移</th><th>4 股空间</th><th>8 股滑移</th><th>8 股空间</th></tr></thead>
+      <tbody>{{SPATIAL_BENCHMARKS}}</tbody>
+    </table>
+    <p class="note">{{SPATIAL_DEVICE}}，均衡档，单位为毫秒。各组均启用双手抓握、逐指碰撞与高速扫掠。空间列开启全空间独立碰撞，每子步 3 轮。每组运行 {{SPATIAL_RUNS}} 次，取第 3–48 帧平均求解耗时的中位数，不含启动、采样、缓存输出和渲染。<a href="benchmarks_spatial.json">查看各次耗时与显存数据</a></p>
+    <!-- /SPATIAL_DEMO -->
+    <h2>1.3 版逐帧求解耗时</h2>
+    <table aria-label="均衡档高速扫掠与微纤维的开销，单位为毫秒">
+      <thead><tr><th>每边针数</th><th>仅点</th><th>点和线</th><th>加 4 股</th><th>加 8 股</th></tr></thead>
+      <tbody>{{FIBER_BENCHMARKS}}</tbody>
+    </table>
+    <p class="note">{{FIBER_DEVICE}}均衡档，单位为毫秒。各组都开逐指碰撞和双手抓握。「仅点」关掉了纱线段的高速扫掠。「点和线」开启扫掠，后两列再启用微纤维。统计第 3–48 帧的平均值，不计入启动、采样、写盘、分股几何或渲染。<a href="benchmarks_fibers.json">查看实测数据</a></p>
+    <details>
+      <summary>查看 1.2 版逐指碰撞的录制数据</summary>
     <table aria-label="手撕示例每帧求解耗时，单位为毫秒">
       <thead><tr><th>织物</th><th>初始顶点</th><th>抓握点</th><th>平均 / ms</th><th>95 分位 / ms</th></tr></thead>
       <tbody>{{STITCH_TIMINGS}}</tbody>
     </table>
     <p class="note">{{CONTACT_DETAIL}}</p>
     <p class="note">在 RTX 5070 Laptop 上分别烘焙逐针丝袜与渔网。抓握点是两手所选顶点的总数。取第 3–48 帧统计，约 95% 的帧耗时不超过末列数值。数据来自工程缓存内的 result.json，未计入进程启动、场景采样、写盘或渲染。</p>
+    </details>
     <details>
-      <summary>比较针数、质量和逐指碰撞的开销</summary>
+      <summary>查看 1.2 版针数和质量对照</summary>
       <table aria-label="每边针数和逐指开关的对照，单位为毫秒">
         <thead><tr><th>每边针数</th><th>预览</th><th>均衡</th><th>精细</th><th>均衡无指碰</th></tr></thead>
         <tbody>{{STITCH_BENCHMARKS}}</tbody>
@@ -302,6 +417,9 @@ footer a:first-of-type{margin-left:auto}
     <details><summary>提示未找到独立 NeDO 环境</summary>
       <p>如已登记环境，请把插件偏好设置中的 Python 路径留空。有现成虚拟环境也可直接选其 <code>Scripts/python.exe</code>。新电脑安装 64 位 Python 3.12–3.14 和支持 CUDA 13 的 NVIDIA 驱动后，在本目录的 PowerShell 中执行 <code>python .\setup_runtime.py</code>。首次安装需联网。<a href="setup_runtime.py" download>另存脚本</a></p>
     </details>
+    <details><summary>股间碰撞需要同时打开 DAT 吗</summary>
+      <p>开启「微纤维」和「全空间独立碰撞」就能求解各股接触。DAT 控制布料层自碰撞，按叠层需求另开。检查缓存时，留意面板中是否提示达到轮数上限。接触特别密集时，先减小子步时间，再尝试 4–6 轮。</p>
+    </details>
     <details><summary>怎样让自己的手部骨骼参与碰撞</summary>
       <p>给衣物开启「逐指碰撞」。把骨架放入专用集合，指定为「手指集合」。指骨可命名为「右手食指」或 <code>RightHandIndex1</code>。也能使用沿局部 Z 轴的空物体代理。集合中的空物体都会参与，请移除无关物体。<a href="README_zh.md">查看尺寸与指节编号</a></p>
     </details>
@@ -317,15 +435,60 @@ footer a:first-of-type{margin-left:auto}
   </div>
 </section>
 <footer>
-  <span>基于 <a href="https://github.com/zhojyu/nedo" target="_blank" rel="noopener">zhojyu/nedo</a> 的独立插件。动画预设未经实物标定。手指用分段胶囊近似。</span>
+  <span><a href="https://github.com/recode2025/Flexora" target="_blank" rel="noopener">Flexora GitHub ↗</a> · 基于 <a href="https://github.com/zhojyu/nedo" target="_blank" rel="noopener">zhojyu/nedo</a> 的独立插件。动画预设未经实物标定。手指用分段胶囊近似。</span>
   <a href="README_zh.md">完整说明</a><a href="compatibility.json">版本验证</a><a href="contact.json">膨胀模具测量</a><a href="fitted.json">贴身模具测量</a><a href="SHA256SUMS.txt">文件校验</a>
 </footer>
 </main>
 <script>
 const get = id => document.getElementById(id);
+// Orthographic diagram. Sort short segments by depth to show interleaving.
+function drawYarn() {
+  const n = Number(get('plies').value), rate = Number(get('twist').value);
+  const turns = rate * 0.04, ctx = get('yarn').getContext('2d');
+  get('ply-count').value = n+' 股';
+  get('twist-count').value = rate+' 捻/米';
+  get('turns').value = turns.toFixed(2);
+  if (!ctx) return;
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.clearRect(0, 0, 800, 160);
+  ctx.fillStyle = '#adcbc7';
+  ctx.fillRect(157, 24, 1, 112);
+  const circle = 2*Math.PI, phase = .39, sine = Math.sin(Math.PI/n);
+  const radius = 54/(1+sine), orbit = Math.min(radius, 180/(turns+1));
+  const width = 1.94*orbit*sine;
+  const steps = Math.max(300, Math.ceil(32*turns));
+  const parts = [];
+  for(let i=0; i<n; i++) {
+    const angle = phase+circle*i/n;
+    const color = i===0 ? 7 : 171 + 15*(i%3);
+    const y = 80+radius*Math.sin(angle), x = 79+radius*Math.cos(angle);
+    const shade = ctx.createRadialGradient(x-6, y-7, 0, x, y, radius*sine);
+    shade.addColorStop(0, 'hsl('+color+' 48% 67%)');
+    shade.addColorStop(1, 'hsl('+color+' 59% 28%)');
+    ctx.fillStyle = shade;
+    ctx.beginPath(); ctx.arc(x, y, radius*sine*.96, 0, circle); ctx.fill();
+    let py = 80+orbit*Math.sin(angle);
+    for(let j=0; j<steps; j++) {
+      const phi = angle+circle*turns*(j+1)/steps;
+      const ny = 80+orbit*Math.sin(phi);
+      parts.push([Math.cos(phi), color, j, py, ny]);
+      py = ny;
+    }
+  }
+  ctx.lineCap = 'round';
+  ctx.lineWidth = width;
+  for (const [z, hue, j, y0, y1] of parts.sort((a,b) => a[0]-b[0])) {
+    ctx.strokeStyle = 'hsl('+hue+' 53% '+(38+14*z)+'%)';
+    ctx.beginPath(); ctx.moveTo(203+547*j/steps,y0);
+    ctx.lineTo(203+547*(j+1)/steps,y1); ctx.stroke();
+  }
+}
+get('plies').oninput = get('twist').oninput = drawYarn;
+drawYarn();
 const video = get('film'), range = get('seek'), play = get('play');
 const films = {{FILMS}};
 const marker = {WOVEN:['衣料初裂','#7fe4cf'], STOCKING:['丝袜初裂','#ffa396'], FISHNET:['渔网初断','#adcbff'],
+                STOCKING_PLY:['丝袜断股','#f3acc3'], FISHNET_PLY:['渔网断股','#7fe4cf'],
                 grip:['夹紧','#d6e8e5'], release:['松手','#d6e8e5']};
 // MP4 files include ten intro frames, then two video frames per simulation step.
 const intro = 10, samples = 2, fps = 24;
@@ -348,6 +511,8 @@ function seek(frame) {
 }
 function selectFilm(index) {
   const clip = films[index];
+  video.parentElement.style.aspectRatio = clip.aspect || '1600 / 850';
+  get('recording').textContent = clip.version + ' 版 · 跳帧';
   video.pause();
   video.controls = false;
   get('issue').hidden = true;
@@ -401,6 +566,12 @@ get('expand').onclick = async () => {
 document.addEventListener('fullscreenchange',() => { video.controls=!!document.fullscreenElement; });
 range.oninput = () => seek(+range.value);
 document.querySelectorAll('[data-film]').forEach(b => b.onclick=() => selectFilm(+b.dataset.film));
+document.querySelectorAll('[data-layer-frame]').forEach(b => b.onclick=() => {
+  if (!get('open').href.endsWith(films[0].src)) selectFilm(0);
+  seek(Number(b.dataset.layerFrame));
+  range.focus({preventScroll:true});
+  video.closest('figure').scrollIntoView({block:'center'});
+});
 function choosePackage(){
   const legacy = get('version').value === 'legacy';
   const name = 'nedo_cloth-{{VERSION}}'+(legacy?'-legacy':'')+'.zip';

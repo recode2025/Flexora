@@ -17,9 +17,10 @@ def cli():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--gpu", action="store_true")
     parser.add_argument("--precision", action="store_true")
+    parser.add_argument("--joint", action="store_true")
     parser.add_argument("--demo", type=Path, action="append", default=[])
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    args.gpu = args.gpu or args.precision
+    args.gpu = args.gpu or args.precision or args.joint
     return args
 
 
@@ -213,7 +214,7 @@ def verify_demo(filename):
     assert not hasattr(bpy.types.Object, "nedo_cloth")
     results = [obj for obj in bpy.data.objects if obj.get("nedo_source")]
     assert len(results) == (3 if filename.stem == "NeDO_Study" else 2)
-    precision = filename.stem == "NeDO_Stitches"
+    precision = filename.stem in ("NeDO_Stitches", "Flexora_Fibers", "Flexora_Spatial", "Flexora_Layers")
     if precision:
         assert {obj["nedo_fabric"] for obj in results} == {"STOCKING", "FISHNET"}
     for obj in results:
@@ -225,6 +226,18 @@ def verify_demo(filename):
             assert not len(obj.data.polygons) and not any(child.get("nedo_rungs") for child in obj.children)
             report = json.loads((path.parent / "result.json").read_text(encoding="utf-8"))
             precision_report(report, obj["nedo_fabric"] == "STOCKING")
+            if filename.stem == "Flexora_Layers":
+                stats = report["fiber_collision"]
+                assert stats["objects"] == 2 and stats["cross_object_contacts"] > 0
+                assert len({item["nedo_group"] for item in results}) == 1
+                assert stats["broken_plies"] == obj["nedo_plies_broken"] > 0
+            if filename.stem in {"Flexora_Spatial", "Flexora_Layers"}:
+                assert report["fiber_collision"]["particles"] == len(obj.data.vertices)
+                assert obj["nedo_fiber_particles"] == len(obj.data.vertices)
+            if filename.stem in {"Flexora_Fibers", "Flexora_Spatial", "Flexora_Layers"}:
+                assert path.name == "fibers.pc2" and (path.parent / "cloth.pc2").is_file()
+                assert report["fibers"]["geometry"] and report["fibers"]["count"] == 4
+                assert report["fingers"]["swept_edges"] and report["fibers"]["max_slip_mm"] > 0.
         elif obj["nedo_fabric"] == "STOCKING":
             child = next(o for o in obj.children if o.get("nedo_rungs"))
             assert Path(bpy.path.abspath(child.modifiers[0].filepath)).is_file()
@@ -285,15 +298,19 @@ def main():
             view.use_translate_new_dataname = True
             hand_locale = view.language
         if stitch:
-            status = bpy.ops.nedo_cloth.stitch_example(columns=36, rows=48, gloves=True, fingers=True)
+            status = bpy.ops.nedo_cloth.stitch_example(columns=36, rows=48, gloves=True, fingers=True,
+                                                       microfibers=True, fiber_collision=True)
         elif handheld:
-            status = bpy.ops.nedo_cloth.hand_example(fabric=kind, fingers=fingers)
+            status = bpy.ops.nedo_cloth.hand_example(fabric=kind, fingers=fingers, microfibers=fingers,
+                                                      fiber_collision=fingers)
         else:
             status = bpy.ops.nedo_cloth.example(fabric=kind)
         assert status == {"FINISHED"}
         source = context.active_object
         obj = source.nedo_cloth
         assert obj.stitch == stitch and obj.finger_collision == fingers
+        assert obj.microfibers == fingers and obj.fiber_collision == fingers
+        obj.fiber_geometry = fingers and kind == "FISHNET"
         if handheld:
             assert obj.grip and obj.grip_left and obj.grip_right and source.data.shape_keys is None
             for ctrl in (obj.grip_left, obj.grip_right):
@@ -346,6 +363,25 @@ def main():
             assert not (path.parent / "fingers.npy").exists()
             if fingers:
                 details = precision_report(report, stitch)
+                assert report["fingers"]["swept_edges"]
+                fs = report["fibers"]
+                assert fs["count"] == 4 and fs["sliding_segments"] > 0
+                assert fs["max_slip_mm"] > 0 and fs["friction_work_j"] > 0
+                assert fs["geometry"] == obj.fiber_geometry
+                assert result["nedo_fiber_count"] == 4 and result["nedo_slip_mm"] > 0
+                assert (path.name == "fibers.pc2") == obj.fiber_geometry
+                assert (path.parent / "cloth.pc2").is_file()
+                assert (path.parent / "fibers.pc2").is_file() == obj.fiber_geometry
+                details["fibers"] = fs
+                spatial = report["fiber_collision"]
+                assert spatial["particles"] == result["nedo_fiber_particles"]
+                assert spatial["cross_segment"] and spatial["same_segment"] and spatial["swept"]
+                assert spatial["finger_contacts"] and spatial["pairs_tested"] >= spatial["contacts"]
+                assert spatial["independent_breaks"]
+                assert spatial["broken_plies"] == result["nedo_plies_broken"] >= 4*report["cuts"]
+                details["fiber_collision"] = spatial
+            else:
+                assert report["fibers"] is None and report["fiber_collision"] is None
             if handheld:
                 assert not (path.parent / "hands.npy").exists()
                 assert report["grip"]["vertices"] > 0
@@ -362,12 +398,23 @@ def main():
         assert context.active_object == result and not result.hide_get() and source.hide_render
         assert all(not c.hide_get() and not c.hide_render for c in result.children)
     bpy.ops.wm.save_as_mainfile(filepath=str(project))
+    joint = None
+    if args.joint:
+        import runpy
+        helper = runpy.run_path(str(Path(__file__).with_name("blender_joint.py")))
+        directory = args.work/"joint"
+        directory.mkdir()
+        context.scene.nedo_bake.self_collision = False
+        joint = helper["test"](context, directory, module)
+        joint_file = bpy.data.filepath
     for _ in range(2):
         addon_utils.disable(module, default_set=True)
         assert not hasattr(bpy.types.Object, "nedo_cloth")
         assert bpy.ops.preferences.addon_enable(module=module) == {"FINISHED"}
         assert hasattr(bpy.types.Object, "nedo_cloth")
     addon_utils.disable(module, default_set=True)
+    if joint:
+        helper["verify_reopen"](joint_file)
     bpy.ops.wm.open_mainfile(filepath=str(project))
     assert not hasattr(bpy.types.Object, "nedo_cloth")
     for name, start, end, wire in cases:
@@ -377,6 +424,8 @@ def main():
                "python": sys.version.split()[0], "numpy": np.__version__, "gpu": args.gpu,
                "armature_sampling_verified": True, "hand_locale": hand_locale, "precision_only": args.precision,
                "cases": results, "samples": demos}
+    if joint:
+        summary["joint_rebake"] = joint
     if args.gpu:
         summary.update(gpu_device=report["gpu"], engine=report["engine"], revision=report["revision"])
     if "npr" in Path(bpy.app.binary_path).parent.name.lower().split("-"):

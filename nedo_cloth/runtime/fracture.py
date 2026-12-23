@@ -306,10 +306,19 @@ class Net(Damage):
     """A link is a real mesh edge, including loose edges. It has no face diagonal."""
 
     def __init__(self, mesh, settings):
-        super().__init__(mesh, settings, mesh.edges, 1.0)
+        bonds = mesh.edges
+        if settings.net and settings.fiber_collision:
+            from .yarn_paths import trace_paths
+            bonds, self.strand_rings = trace_paths(mesh.rest, mesh.edges)
+        super().__init__(mesh, settings, bonds, 1.0)
+        self.edges = bonds.copy()
         self.pitch = lengths(self.rest[self.edges[:, 1]] - self.rest[self.edges[:, 0]])
         self.spacing = float(np.median(self.pitch))
         self.twins = []
+        # Material samples must exist at potential tip positions before a cut.
+        # Draw once, keeping the previous sampling order in the lightweight path.
+        if settings.fiber_collision:
+            self.cut_fraction = self.rng.uniform(.42, .58, len(self.edges)).astype(np.float32)
         self.braces = np.empty((0, 2), np.int32)
         if settings.knot_shear and not settings.stitch:
             self._angles()
@@ -360,7 +369,7 @@ class Net(Damage):
         births, tails = [], []
         for idx in chosen:
             a, b = map(int, self.bonds[idx])
-            mix = float(self.rng.uniform(0.42, 0.58))
+            mix = float(self.cut_fraction[idx] if self.cfg.fiber_collision else self.rng.uniform(.42, .58))
             tip = len(self.rest) + len(births)
             births.extend([(a, b, mix), (a, b, mix)])
             self.edges[idx] = (a, tip)

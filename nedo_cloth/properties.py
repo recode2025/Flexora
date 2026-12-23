@@ -32,7 +32,7 @@ class NEDO_Preferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
     python_path: StringProperty(
-        name="NeDO 的 Python", subtype="FILE_PATH",
+        name="NeDO 引擎 Python", subtype="FILE_PATH",
         description="独立环境的 python.exe 或 python。留空时使用已登记的本机环境")
 
     def draw(self, context):
@@ -58,6 +58,24 @@ class NEDO_PG_cloth(bpy.types.PropertyGroup):
                                description="相邻线圈的咬合强度")
     stitch_bend: FloatProperty(name="纱线抗弯", min=0, max=1, default=.12,
                                description="弯折线圈时的阻力")
+    microfibers: BoolProperty(name="微纤维", default=False,
+                              description="对逐针丝袜和渔网袜中的纱线启用多股纤维模拟")
+    fiber_count: IntProperty(name="每束股数", min=2, max=8, default=4,
+                             description="一束纱线中的纤维股数")
+    fiber_friction: FloatProperty(name="纤维间摩擦", min=0, max=2, default=.35,
+                                   description="纤维之间相对滑动时的摩擦")
+    fiber_twist: FloatProperty(name="捻度 (捻/米)", min=0, max=500, default=24.,
+                               description="纱线每米的加捻圈数，设为 0 时不加捻")
+    fiber_collision: BoolProperty(name="全空间独立碰撞", default=False,
+                                  description="连续检测同束、跨束与断头接触。多选后可联合烘焙物体间碰撞")
+    fiber_iterations: IntProperty(name="纤维碰撞轮数", min=1, max=16, default=3,
+                                  description="每子步重新搜索接触的轮数。预览可用 1–2 轮，密集交叠建议 4–6 轮")
+    fiber_breaks: BoolProperty(name="逐股独立断裂", default=True,
+                               description="按各股实际伸长、摩擦和疲劳分别断裂，余股继续受力，最后一股断开后释放整束")
+    fiber_variation: FloatProperty(name="股间强度差异", min=0., max=.6, default=.16, subtype="FACTOR",
+                                   description="按随机种子分配各股强度浮动范围。设为 0 时仍按各股受力分别断裂")
+    fiber_geometry: BoolProperty(name="近景分股几何", default=False,
+                                 description="单独显示各股纤维。仅在微纤维模式下生效，近景使用时会增加几何量")
     pin_group: StringProperty(name="固定组", description="权重至少为 0.5 的顶点跟随动画")
     pin_driver: PointerProperty(name="固定目标", type=bpy.types.Object, poll=_mesh,
                                 description="可选。同拓扑动画网格，留空则读取衣物自身的动画")
@@ -66,6 +84,8 @@ class NEDO_PG_cloth(bpy.types.PropertyGroup):
                               description="可带骨骼和形态键的网格物体，模拟期间需保持拓扑一致")
     finger_collision: BoolProperty(name="逐指碰撞", default=False,
                                    description="用随指节运动的胶囊体计算接触，可独立于局部抓握启用")
+    swept_contact: BoolProperty(name="高速扫掠", default=True,
+                                description="额外检查指节与整段纱线的相对运动，减少高速穿插。关闭后仍保留逐点扫掠")
     finger_collection: PointerProperty(name="手指集合", type=bpy.types.Collection,
                                        description="含手指骨架或指节空物体的集合。留空时读取手撕样布自带的手套")
     finger_margin_mm: FloatProperty(name="指面间距 (毫米)", min=0, max=10, default=.4, precision=3,
@@ -195,12 +215,19 @@ def read_settings(scene, obj):
     props = {k: getattr(o, k) for k in (
         "fabric", "net_source", "knot_shear", "density", "stretch", "area", "bending", "friction", "tearing",
         "tear_ratio", "fatigue", "anisotropy", "propagation", "scatter", "ladders",
-        "seed", "limit", "protect_pins", "grain", "refine", "ladder_span", "grip", "finger_collision")}
+        "seed", "limit", "protect_pins", "grain", "refine", "ladder_span", "grip", "finger_collision",
+        "swept_contact")}
     if o.finger_collision:
         props.update(finger_margin=o.finger_margin_mm * .001, finger_friction=o.finger_friction)
     if o.fabric == "STOCKING" and o.stitch:
         props.update(stitch=True, stitch_detail=o.stitch_detail, stitch_lock=o.stitch_lock,
                      stitch_bend=o.stitch_bend, ladders=0., refine=0)
+    if o.microfibers and (o.fabric == "FISHNET" or props.get("stitch")):
+        props.update(microfibers=True, fiber_count=o.fiber_count, fiber_friction=o.fiber_friction,
+                     fiber_twist=o.fiber_twist, fiber_geometry=o.fiber_geometry,
+                     fiber_collision=o.fiber_collision, fiber_iterations=o.fiber_iterations)
+        if o.fiber_collision and o.tearing:
+            props.update(fiber_breaks=o.fiber_breaks, fiber_variation=o.fiber_variation)
     if o.grip:
         for name in ("grip_strength", "grip_friction", "grip_start", "grip_close", "grip_release", "grip_end"):
             props[name] = getattr(o, name)

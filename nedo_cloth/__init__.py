@@ -1,13 +1,16 @@
 """Blender front end. The solver runs in a separate Python process."""
 bl_info = {
-    "name": "NeDO Cloth | 布料撕裂",
-    "author": "NeDO Cloth contributors",
-    "version": (1, 2, 0),
+    "name": "Flexora",
+    "author": "Flexora contributors",
+    "version": (1, 5, 0),
     "blender": (3, 6, 0),
-    "location": "View3D > Sidebar > NeDO",
-    "description": "Simulate garment tearing, stocking runs and individual fishnet strands",
+    "location": "View3D > Sidebar > Flexora",
+    "description": "Simulate garment tears, knit loops and fishnet strands with the NeDO engine",
+    "doc_url": "https://github.com/recode2025/Flexora",
     "category": "Physics",
 }
+
+PROJECT_URL = "https://github.com/recode2025/Flexora"
 
 
 def register():

@@ -1,0 +1,45 @@
+{
+  "blender": "4.5.12 LTS",
+  "project": "Flexora_Fibers.blend",
+  "samples": [
+    {
+      "take": "take_zlfpmfyx",
+      "fabric": "STOCKING",
+      "stitch": true,
+      "capsules": 46,
+      "frames": 48,
+      "node_frames": 996132,
+      "inside": 0,
+      "over_0_1mm": 0,
+      "affected_frames": 0,
+      "max_mm": 0.0,
+      "worst_frame": null,
+      "vertex": null,
+      "finger": null,
+      "edge_frames": 993426,
+      "edge_inside": 0,
+      "edge_over_0_1mm": 0,
+      "edge_max_mm": 0.0
+    },
+    {
+      "take": "take_uqsloe4r",
+      "fabric": "FISHNET",
+      "stitch": false,
+      "capsules": 46,
+      "frames": 48,
+      "node_frames": 78970,
+      "inside": 0,
+      "over_0_1mm": 0,
+      "affected_frames": 0,
+      "max_mm": 0.0,
+      "worst_frame": null,
+      "vertex": null,
+      "finger": null,
+      "edge_frames": 148709,
+      "edge_inside": 0,
+      "edge_over_0_1mm": 0,
+      "edge_max_mm": 0.0
+    }
+  ],
+  "metric": "Active node centres and physical yarn centreline segments against finger capsules at whole frames. Excludes fiber radius, surface geometry, extra clearance and subframes."
+}

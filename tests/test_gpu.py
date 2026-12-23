@@ -237,11 +237,11 @@ def test_same_two_second_pull_is_consistent_across_frame_rates(kind, network):
     print("ONSET_SECONDS", kind, onsets)
 
 
-@pytest.mark.parametrize("kind", ["STOCKING", "WOVEN"])
-def test_dense_surface_fracture_begins_in_weak_zone_not_at_the_clamp(kind, network):
+@pytest.mark.parametrize("kind,nx", [("STOCKING", 144), ("WOVEN", 120), ("WOVEN", 144), ("WOVEN", 168)])
+def test_dense_surface_fracture_begins_in_weak_zone_not_at_the_clamp(kind, nx, network):
     from nedo_cloth.runtime.engine import Simulation
     cfg = Settings.preset(kind)
-    mesh = surface_sample(cfg, 144, 192)
+    mesh = surface_sample(cfg, nx, 4*nx//3)
     sim = Simulation(mesh, cfg, network)
     for i in range(1, 30):
         sim.frame(i)
@@ -298,6 +298,46 @@ def test_collision_and_rebuild_paths(net, dat, graph, network, tmp_path):
     assert report["cuts"] and report["rebuilds"] > 1
     x = np.fromfile(tmp_path / "cloth.pc2", dtype="<f4", offset=32)
     assert np.isfinite(x).all() and np.abs(x).max() < 1
+
+
+@pytest.mark.parametrize("kind,dat,graph", [
+    ("STOCKING", False, True), ("WOVEN", True, True), ("FISHNET", True, False)])
+def test_repeated_bake_produces_same_cracks_and_trajectories(kind, dat, graph, network, tmp_path):
+    from nedo_cloth.runtime.engine import run
+    cfg = Settings.preset(kind, self_collision=dat, graph=graph, frames=16,
+                          gravity=1, substeps=4, iterations=7, checks=2,
+                          limit=4, tear_ratio=1.08)
+
+    def bake():
+        mesh = surface_sample(cfg, 12, 16, body=True)
+        mesh.body = np.repeat(mesh.body, cfg.frames, axis=0)
+        mesh.body[:, :, 2] += np.linspace(0, .025, cfg.frames)[:, None]
+        report = run(mesh, cfg, network, tmp_path, lambda *_: None)
+        assert report["cuts"]
+        with np.load(tmp_path/"topology.npz") as topology:
+            values = {k: topology[k].tobytes() for k in topology.files}
+        return (report["events"], values,
+                {f.name: f.read_bytes() for f in tmp_path.glob("*.pc2")})
+
+    assert bake() == bake()
+
+
+def test_stable_elasticity_preserves_official_gradient(network):
+    import torch
+    from nedo.energy import Energy
+    from nedo_cloth.runtime.engine import Simulation
+    cfg = Settings.preset("WOVEN", graph=False, tearing=False)
+    sim = Simulation(surface_sample(cfg, 8, 10), cfg, network)
+    x = sim.state.positions.clone()
+    x[:, 0] *= 1.03
+    x[:, 2] += .01*torch.sin(27*x[:, 1])
+    stable = sim.solver.energy
+    original = Energy(sim.solver.model, sim.options)
+    expected = original.gradient(x, x, x, cloth_pairs=None)
+    actual = stable.gradient(x, x, x, cloth_pairs=None)
+    assert not stable.fixed_forces.any()
+    torch.testing.assert_close(actual, expected, rtol=5e-5, atol=1e-6)
+    assert torch.equal(actual, stable.gradient(x, x, x, cloth_pairs=None))
 
 
 @pytest.mark.parametrize("fabric", ["STOCKING", "FISHNET"])

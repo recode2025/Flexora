@@ -1,0 +1,53 @@
+{
+  "blender": "3.6.23",
+  "project": "Flexora_Layers.blend",
+  "samples": [
+    {
+      "take": "object_0000",
+      "fabric": "STOCKING",
+      "stitch": true,
+      "capsules": 46,
+      "frames": 48,
+      "node_frames": 999198,
+      "inside": 0,
+      "over_0_1mm": 0,
+      "affected_frames": 0,
+      "max_mm": 0.0,
+      "worst_frame": null,
+      "vertex": null,
+      "finger": null,
+      "edge_frames": 994959,
+      "edge_inside": 0,
+      "edge_over_0_1mm": 0,
+      "edge_max_mm": 0.0,
+      "fiber_segment_frames": 7944192,
+      "fiber_inside": 0,
+      "fiber_over_0_1mm": 0,
+      "fiber_max_mm": 0.0
+    },
+    {
+      "take": "object_0001",
+      "fabric": "FISHNET",
+      "stitch": false,
+      "capsules": 46,
+      "frames": 48,
+      "node_frames": 44812,
+      "inside": 0,
+      "over_0_1mm": 0,
+      "affected_frames": 0,
+      "max_mm": 0.0,
+      "worst_frame": null,
+      "vertex": null,
+      "finger": null,
+      "edge_frames": 83582,
+      "edge_inside": 0,
+      "edge_over_0_1mm": 0,
+      "edge_max_mm": 0.0,
+      "fiber_segment_frames": 1327104,
+      "fiber_inside": 0,
+      "fiber_over_0_1mm": 0,
+      "fiber_max_mm": 0.0
+    }
+  ],
+  "metric": "Active node centres and physical yarn centreline segments against finger capsules at whole frames. Excludes fiber radius, surface geometry, extra clearance and subframes. Also measured 3D filament segments including the physical strand radius against the unpadded finger capsules."
+}

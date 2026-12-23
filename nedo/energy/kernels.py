@@ -1,3 +1,5 @@
+from typing import Any
+
 import warp as wp
 
 from ..collision.body import triangle_closest_point
@@ -331,12 +333,48 @@ def vertex_gradient(
     gradient[i] = total
 
 
+# Optional deterministic inference path used by the Flexora worker.
+# Atomic floating point additions can change the first crack after many
+# NeDO steps.  Scale each force (in N) by 2**35, keeping the fourth lane
+# as a conservative bound on each component of the sum. An out-of-range
+# contribution must never wrap silently into a plausible simulation.
+_FORCE_SCALE = wp.constant(34359738368.0)
+_FORCE_LIMIT = wp.constant(268435456.0)
+
+
+@wp.func
+def add_force(gradient: wp.array[wp.vec3], i: int, value: wp.vec3):
+    wp.atomic_add(gradient, i, value)
+
+
+@wp.func
+def add_force(gradient: wp.array[wp.vec4l], i: int, value: wp.vec3):  # noqa: F811 - Warp overload
+    peak = wp.max(wp.abs(value[0]), wp.max(wp.abs(value[1]), wp.abs(value[2])))
+    if wp.isfinite(value) and peak < _FORCE_LIMIT:
+        v = value * _FORCE_SCALE
+        wp.atomic_add(gradient, i, wp.vec4l(wp.int64(wp.round(v[0])), wp.int64(wp.round(v[1])),
+                                           wp.int64(wp.round(v[2])), wp.int64(wp.ceil(peak))))
+    else:
+        wp.atomic_add(gradient, i, wp.vec4l(wp.int64(0), wp.int64(0), wp.int64(0), wp.int64(_FORCE_LIMIT)))
+
+
+@wp.kernel(module="unique", module_options={"enable_backward": False})
+def merge_forces(total: wp.array[wp.vec3], fixed: wp.array[wp.vec4l]):
+    i = wp.tid()
+    d = fixed[i]
+    if d[3] >= wp.int64(_FORCE_LIMIT):
+        total[i] = wp.vec3(wp.NAN)
+    else:
+        total[i] += wp.vec3(float(d[0]), float(d[1]), float(d[2])) / _FORCE_SCALE
+    fixed[i] = wp.vec4l()
+
+
 @wp.kernel(module="unique", module_options={"enable_backward": False})
 def elasticity_gradient(
     x: wp.array[wp.vec3], faces: wp.array2d[wp.int32], dm: wp.array3d[float], area: wp.array[float],
     hinges: wp.array2d[wp.int32], bending_weight: wp.array[float],
     mu: float, bulk: float, slope: float,
-    gradient: wp.array[wp.vec3],
+    gradient: wp.array[Any],
 ):
     idx = wp.tid()
     if idx < faces.shape[0]:
@@ -344,16 +382,16 @@ def elasticity_gradient(
         _, g1, g2 = stretching(x[j] - x[i], x[k] - x[i],
             dm[idx, 0, 0], dm[idx, 1, 0], dm[idx, 0, 1], dm[idx, 1, 1],
             area[idx], mu, bulk, slope, False, True)
-        wp.atomic_add(gradient, i, -g1 - g2)
-        wp.atomic_add(gradient, j, g1)
-        wp.atomic_add(gradient, k, g2)
+        add_force(gradient, i, -g1 - g2)
+        add_force(gradient, j, g1)
+        add_force(gradient, k, g2)
     if idx < hinges.shape[0]:
         h0, h1, h2, h3 = hinges[idx, 0], hinges[idx, 1], hinges[idx, 2], hinges[idx, 3]
         _, gi, gj, gk, gl = bending(x[h0], x[h1], x[h2], x[h3], bending_weight[idx], False, True)
-        wp.atomic_add(gradient, h0, gi)
-        wp.atomic_add(gradient, h1, gj)
-        wp.atomic_add(gradient, h2, gk)
-        wp.atomic_add(gradient, h3, gl)
+        add_force(gradient, h0, gi)
+        add_force(gradient, h1, gj)
+        add_force(gradient, h2, gk)
+        add_force(gradient, h3, gl)
 
 
 @wp.func_native(r"""
@@ -554,14 +592,14 @@ def _scatter_contact_gradient(
     separation: wp.vec3, ids: wp.vec4i, weights: wp.vec4,
     x: wp.array[wp.vec3], current: wp.array[wp.vec3],
     radius: float, stiffness: float, friction: float, epsilon: float,
-    gradient: wp.array[wp.vec3],
+    gradient: wp.array[Any],
 ):
     active, _, _, contact_force, slip_gradient = _cloth_contact_terms(
         separation, ids, weights, x, current, radius, stiffness, friction, epsilon)
     if active:
         force = contact_force + slip_gradient
         for corner in range(4):
-            wp.atomic_add(gradient, ids[corner], weights[corner] * force)
+            add_force(gradient, ids[corner], weights[corner] * force)
 
 
 @wp.kernel(grid_stride=False, module="unique", module_options={"enable_backward": False})
@@ -573,7 +611,7 @@ def cloth_vt_gradient(
     radius: float, stiffness: float, friction: float, epsilon: float,
     pair_counts: wp.array[int], drift_stats: wp.array[wp.int32],
     bucket_ends: wp.array[wp.int32], bucket_radius: float,
-    stride: int, gradient: wp.array[wp.vec3],
+    stride: int, gradient: wp.array[Any],
 ):
     vertex_count = vertices.shape[0]
     if pair_counts.shape[0] > 0:
@@ -603,7 +641,7 @@ def cloth_ee_gradient(
     radius: float, stiffness: float, friction: float, epsilon: float, edge_epsilon: float,
     pair_counts: wp.array[int], drift_stats: wp.array[wp.int32],
     bucket_ends: wp.array[wp.int32], bucket_radius: float,
-    stride: int, gradient: wp.array[wp.vec3],
+    stride: int, gradient: wp.array[Any],
 ):
     edge_count = first_edges.shape[0]
     if pair_counts.shape[0] > 0:

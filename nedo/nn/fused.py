@@ -226,6 +226,8 @@ class FusedOptimizer:
         self.live_count = None  # Optional device int32[1]. Inactive rows must be pinned.
         self.block = block
         self.warps = warps
+        self.encode_warps = warps
+        self.update_stages = 1
         padded = triton.cdiv(vertices, block) * block
 
         encoder = network.input_encoder
@@ -297,11 +299,11 @@ class FusedOptimizer:
         fused_encode[(triton.cdiv(n, self.block),)](
             raw, history.last_gradient, history.last_update, history.log_scale, pinned_u8, self.stat,
             self.w1, self.b1, self.w2, self.b2, self.gamma, self.beta, self.h0, self.v, n, self.parts,
-            self.parts_padded, self.block, self.eps, num_warps=self.warps, num_stages=1)
+            self.parts_padded, self.block, self.eps, num_warps=self.encode_warps, num_stages=1)
         fused_update[(triton.cdiv(n, self.block),)](
             self.v, self.neighbors, self.block_degree, self.inverse_degree, self.h0, self.p, self.bp,
             self.w3, self.b3, self.w4, self.b4, self.d1, self.bd1, self.d2, self.bd2, self.pool, self.direction, n,
-            self.padded, self.block, self.eps, self.live_count, num_warps=self.warps, num_stages=1)
+            self.padded, self.block, self.eps, self.live_count, num_warps=self.warps, num_stages=self.update_stages)
         fused_finish[(triton.cdiv(n, 512),)](
             self.pool, self.direction, history.log_scale, self.s1, self.bs1, self.s2, self.bs2,
             update, log_scale, n, 512, self.live_count, num_warps=4)

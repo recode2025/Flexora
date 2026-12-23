@@ -1,0 +1,151 @@
+{
+  "project": "Flexora_Layers.blend",
+  "version": "1.5.0",
+  "method": "Extract the distribution bundle to a new path, then unpack a fresh copy of the supplied layered project and the matching add-on for each factory-startup Blender. Return to both source objects. Bake all 48 frames with the named object active. Compare the output with the cache shipped in the bundle on the same workstation. Each PC2 array holds two SHA-256 hashes in order, distributed file then newly baked file. Topology comparison includes the names, types, shapes and bytes of all arrays. Timings are excluded from equality checks.",
+  "verified": true,
+  "archives_sha256": {
+    "Flexora-1.5.0-Bundle.zip": "64866a2785df89b28299aef10ad61f1cb86e77b9f6e36fa699baa81cbbfcb6f6",
+    "Flexora-Layers-1.5.0.zip": "89c7ba71f7fd562f59c46b8bb0933c7235f5b31341e78f59bfc0b4ba80087234",
+    "nedo_cloth-1.5.0-legacy.zip": "72d39b8739dddf0eb54c955990894a7b94dfb2575f455f865854636247f0ee6c",
+    "nedo_cloth-1.5.0.zip": "1f9aab8102d8985798515fe5b64f48dd12c95d5693a7bbab8feba8523126a040"
+  },
+  "solver": {
+    "engine": "zhojyu/nedo",
+    "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "torch": "2.14.1+cu130",
+    "warp": "1.18.0",
+    "graph": true
+  },
+  "reference": {
+    "objects": [
+      "01 · 针织内层",
+      "02 · 网眼外层"
+    ],
+    "frames": 48,
+    "cuts": 104,
+    "broken_plies": 844,
+    "cross_object_contacts": 4354306,
+    "mean_ms": 68.84820434915245
+  },
+  "materials": [
+    {
+      "fabric": "STOCKING",
+      "cuts": 83,
+      "segments": 165504,
+      "broken_plies": 759,
+      "partially_torn": 264,
+      "first_ply_break": 15
+    },
+    {
+      "fabric": "FISHNET",
+      "cuts": 21,
+      "segments": 27648,
+      "broken_plies": 85,
+      "partially_torn": 1,
+      "first_ply_break": 16
+    }
+  ],
+  "runs": [
+    {
+      "build": "3.6.23",
+      "active": "01 · 针织内层",
+      "package": "72d39b8739dddf0eb54c955990894a7b94dfb2575f455f865854636247f0ee6c",
+      "match": true,
+      "observed": {
+        "objects": [
+          "01 · 针织内层",
+          "02 · 网眼外层"
+        ],
+        "frames": 48,
+        "cuts": 104,
+        "broken_plies": 844,
+        "cross_object_contacts": 4354306,
+        "mean_ms": 69.31651521818307
+      },
+      "samples": [
+        {
+          "settings": true,
+          "changes": {},
+          "cloth.pc2": [
+            "4d971489fce54d3ef1261fd01f975180ef9dbbf7b01a23b5ea5e22a7fc6aadba",
+            "4d971489fce54d3ef1261fd01f975180ef9dbbf7b01a23b5ea5e22a7fc6aadba"
+          ],
+          "fibers.pc2": [
+            "48facbff96886d485e2e89efc7b749d8ae7547ba8a88109c3b52720211a24832",
+            "48facbff96886d485e2e89efc7b749d8ae7547ba8a88109c3b52720211a24832"
+          ],
+          "topology": true,
+          "same_timeline": true,
+          "same_contacts_damage": true
+        },
+        {
+          "settings": true,
+          "changes": {},
+          "cloth.pc2": [
+            "1780759fdecb96da40878c26e7a94bd8dceb9d5aa26368bbd8afbb1d35480d32",
+            "1780759fdecb96da40878c26e7a94bd8dceb9d5aa26368bbd8afbb1d35480d32"
+          ],
+          "fibers.pc2": [
+            "d9865077191e90c4e93712944294cc6daec248226b56e7753398d8a8bfb41e70",
+            "d9865077191e90c4e93712944294cc6daec248226b56e7753398d8a8bfb41e70"
+          ],
+          "topology": true,
+          "same_timeline": true,
+          "same_contacts_damage": true
+        }
+      ],
+      "package_name": "nedo_cloth-1.5.0-legacy.zip"
+    },
+    {
+      "build": "5.3.1",
+      "active": "02 · 网眼外层",
+      "package": "1f9aab8102d8985798515fe5b64f48dd12c95d5693a7bbab8feba8523126a040",
+      "match": true,
+      "observed": {
+        "objects": [
+          "01 · 针织内层",
+          "02 · 网眼外层"
+        ],
+        "frames": 48,
+        "cuts": 104,
+        "broken_plies": 844,
+        "cross_object_contacts": 4354306,
+        "mean_ms": 69.70133695817229
+      },
+      "samples": [
+        {
+          "settings": true,
+          "changes": {},
+          "cloth.pc2": [
+            "4d971489fce54d3ef1261fd01f975180ef9dbbf7b01a23b5ea5e22a7fc6aadba",
+            "4d971489fce54d3ef1261fd01f975180ef9dbbf7b01a23b5ea5e22a7fc6aadba"
+          ],
+          "fibers.pc2": [
+            "48facbff96886d485e2e89efc7b749d8ae7547ba8a88109c3b52720211a24832",
+            "48facbff96886d485e2e89efc7b749d8ae7547ba8a88109c3b52720211a24832"
+          ],
+          "topology": true,
+          "same_timeline": true,
+          "same_contacts_damage": true
+        },
+        {
+          "settings": true,
+          "changes": {},
+          "cloth.pc2": [
+            "1780759fdecb96da40878c26e7a94bd8dceb9d5aa26368bbd8afbb1d35480d32",
+            "1780759fdecb96da40878c26e7a94bd8dceb9d5aa26368bbd8afbb1d35480d32"
+          ],
+          "fibers.pc2": [
+            "d9865077191e90c4e93712944294cc6daec248226b56e7753398d8a8bfb41e70",
+            "d9865077191e90c4e93712944294cc6daec248226b56e7753398d8a8bfb41e70"
+          ],
+          "topology": true,
+          "same_timeline": true,
+          "same_contacts_damage": true
+        }
+      ],
+      "package_name": "nedo_cloth-1.5.0.zip"
+    }
+  ]
+}

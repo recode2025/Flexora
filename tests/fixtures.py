@@ -7,7 +7,8 @@ from nedo_cloth.runtime.grip_motion import weights, pose, net_weakness
 
 
 def grip_sample(cfg, nx=48, ny=64):
-    mesh = surface_sample(replace(cfg, grip=False, refine=0, stitch=False), nx, ny)
+    mesh = surface_sample(replace(cfg, grip=False, refine=0, stitch=False, microfibers=False,
+                                  fiber_breaks=False, fiber_collision=False), nx, ny)
     mesh.pin = mesh.rest[:, 1] >= .19999
     mesh.pins = mesh.rest[None, mesh.pin]
     mesh.grip = weights(mesh.rest)

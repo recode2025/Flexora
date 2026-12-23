@@ -17,7 +17,9 @@ def options():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", nargs="?", type=Path,
                         default=Path(__file__).resolve().parents[1] / "dist" / "NeDO_Stitches")
-    parser.add_argument("--render", action="store_true", help="Render the cover and two yarn close-ups")
+    parser.add_argument("--fibers", action="store_true", help="Bake a separate four-strand close-up sample")
+    parser.add_argument("--spatial", action="store_true", help="Bake independently colliding 3-D strands")
+    parser.add_argument("--render", action="store_true", help="Render the cover and yarn close-ups")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 
@@ -81,14 +83,20 @@ def bake(folder, source):
     (cache.parent / "worker.log").unlink(missing_ok=True)
 
 
-def render_details(scene, folder):
+def render_details(scene, folder, fibers=False, spatial=False):
     """Orthographic close-ups from the same cache, without changing the project."""
     camera = scene.camera
-    for name, frame, x, z, width in (
-        ("Loops", 1, -.277, .006, .073),
-        ("Rupture", 18, -.202, .012, .145),
-    ):
-        target = folder / f"NeDO_{name}.png"
+    shots = (("Flexora_Knit", 1, -.277, .006, .027),
+             ("Flexora_Net", 1, .277, .006, .032)) if fibers else (
+        ("NeDO_Loops", 1, -.277, .006, .073),
+        ("NeDO_Rupture", 18, -.202, .012, .145),
+    )
+    if spatial:
+        shots += (("Flexora_Tips", 22, -.218, .015, .026),
+                  ("Flexora_Crossing", 17, .235, -.009, .025),
+                  ("Flexora_Release", 33, .277, .003, .205))
+    for name, frame, x, z, width in shots:
+        target = folder / f"{name}.png"
         if target.exists():
             raise FileExistsError(target)
         camera.location.x, camera.location.z = x, z
@@ -104,7 +112,11 @@ def main():
         raise RuntimeError("Use --background --factory-startup")
     args = options()
     folder = args.directory.resolve()
-    project = folder / "NeDO_Stitches.blend"
+    args.fibers = args.fibers or args.spatial
+    stem = "Flexora_Spatial" if args.spatial else "Flexora_Fibers" if args.fibers else "NeDO_Stitches"
+    if args.fibers and folder.name == "NeDO_Stitches":
+        folder = folder.with_name(stem)
+    project = folder / (stem + ".blend")
     cover = project.with_suffix(".png")
     if project.exists() or (folder / "NeDO_Cache").exists() or (args.render and cover.exists()):
         raise FileExistsError("Use a fresh sample directory")
@@ -117,9 +129,20 @@ def main():
         context.preferences.view.use_translate_new_dataname = False
         scene = context.scene
         plane = setup(scene)
+        if args.fibers:
+            for obj in scene.objects:
+                if obj.type == "FONT" and obj.data.body.endswith("FINGER CONTACT"):
+                    obj.data.body = "FLEXORA    /    3D CONTACT" if args.spatial else "FLEXORA    /    FOUR STRANDS"
+            scene.render.filepath = "//Flexora_"
         bpy.ops.wm.save_as_mainfile(filepath=str(project))
         for side in (-1, 1):
-            bake(folder, add_sample(scene, plane, side))
+            sample = add_sample(scene, plane, side)
+            if args.fibers:
+                sample.nedo_cloth.microfibers = True
+                sample.nedo_cloth.fiber_geometry = True
+                sample.nedo_cloth.fiber_collision = args.spatial
+                sample.nedo_cloth.fiber_twist = 44. if side < 0 else 36.
+            bake(folder, sample)
         scene.cursor.location = (0, 0, 0)
         scene.frame_set(21)
         for area in context.screen.areas:
@@ -136,7 +159,7 @@ def main():
             scene.render.filepath = str(cover)
             if bpy.ops.render.render(write_still=True) != {"FINISHED"}:
                 raise RuntimeError("Cover render cancelled")
-            render_details(scene, folder)
+            render_details(scene, folder, args.fibers, args.spatial)
     finally:
         nedo_cloth.unregister()
 

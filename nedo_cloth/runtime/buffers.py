@@ -52,10 +52,9 @@ class Buffers:
             rows = max(valence, len(fused.neighbors))
             fused.neighbors = torch.nn.functional.pad(
                 fused.neighbors, (0, 0, 0, rows - len(fused.neighbors)), value=fused.padded)
-            self.third_mass = model.face_area.cpu().numpy().repeat(3) * (top.cfg.density / 3.0)
+            self.third_mass = model.face_area.cpu().numpy().astype(np.float64).repeat(3) * (top.cfg.density / 3.0)
             if self.size >= 4096:
                 self.corner_ids = torch.as_tensor(top.hinge_corners, dtype=torch.int32, device=device)
-                self.face_mass = model.face_area * (top.cfg.density / 3.0)
         if top.cfg.yarn or (top.cfg.knit and top.cfg.ladders > 0):
             extra = self.size - len(top.mesh.rest)
             yarn_capacity = len(top.bonds) + len(top.braces) + extra // 2 if top.cfg.yarn else extra
@@ -138,13 +137,8 @@ class Buffers:
             edges = top.edges
             solver.energy.refresh(top.yarns())
         else:
-            if self.corner_ids is not None:
-                model.vertex_mass.zero_()
-                for corner in model.faces.T:
-                    model.vertex_mass.index_add_(0, corner, self.face_mass)
-            else:
-                mass = np.bincount(top.faces.ravel(), weights=self.third_mass, minlength=n).astype(np.float32)
-                model.vertex_mass[:n].copy_(torch.from_numpy(mass))
+            mass = np.bincount(top.faces.ravel(), weights=self.third_mass, minlength=n).astype(np.float32)
+            model.vertex_mass[:n].copy_(torch.from_numpy(mass))
             edges = top.graph_edges()
         # No contact kernel is active in this path. The edge tensor is used
         # for diagnostics and the graph, not as a captured collision pointer.

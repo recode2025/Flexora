@@ -81,11 +81,24 @@ def main():
             job = json.loads((folder / "job.json").read_text(encoding="utf-8"))
             if job["protocol"] != PROTOCOL:
                 raise ValueError("Blender and worker versions differ")
-            settings = Settings(**job["settings"])
+            objects = job.get("objects")
+            if objects is not None:
+                if not isinstance(objects, list) or len(objects) < 2 or not all(isinstance(o, str) for o in objects):
+                    raise ValueError("Invalid joint bake manifest")
+                inputs = []
+                for i in range(len(objects)):
+                    directory = folder / f"object_{i:04d}"
+                    request = json.loads((directory / "job.json").read_text(encoding="utf-8"))
+                    if request["protocol"] != PROTOCOL:
+                        raise ValueError("Blender and worker versions differ")
+                    inputs.append((Settings(**request["settings"]), directory))
+                settings = inputs[0][0]
+            else:
+                settings = Settings(**job["settings"])
         import torch
         import triton
         import warp
-        from runtime.engine import load_network, run
+        from runtime.engine import load_network, run, run_group
         from runtime.mesh import Mesh
         network = load_network(ENGINE)
         print(f"NeDO / {torch.cuda.get_device_name()} / torch {torch.__version__} / "
@@ -93,7 +106,6 @@ def main():
         if options.probe:
             print("NEDO_READY", flush=True)
             return 0
-        mesh = Mesh.load(folder, settings)
         last_report = 0.0
 
         def progress(frame, cuts, count):
@@ -106,7 +118,17 @@ def main():
                                                         cuts=cuts, vertices=count))
                 last_report = now
 
-        result = run(mesh, settings, network, folder, progress)
+        if objects is None:
+            result = run(Mesh.load(folder, settings), settings, network, folder, progress)
+        else:
+            reports = run_group([(Mesh.load(d, cfg), cfg, d) for cfg, d in inputs], network, progress)
+            for i, (report, (_, directory)) in enumerate(zip(reports, inputs)):
+                report["joint_bake"] = dict(index=i, objects=objects, time_scope="group")
+                publish(directory / "result.json", report)
+            result = dict(objects=objects, frames=settings.frames, cuts=sum(r["cuts"] for r in reports),
+                          broken_plies=sum(r["fiber_collision"]["broken_plies"] for r in reports),
+                          cross_object_contacts=reports[0]["fiber_collision"]["cross_object_contacts"],
+                          mean_ms=reports[0]["mean_ms"])
         publish(folder / "result.json", result)
         print(f"NEDO_COMPLETE {result['frames']} frames / {result['cuts']} cuts", flush=True)
         return 0

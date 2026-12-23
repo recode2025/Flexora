@@ -92,13 +92,31 @@ def capture(blender, directory):
     return json.loads((directory / "blender.json").read_text(encoding="utf-8")), inputs
 
 
-def cases(inputs, dense):
+def cases(inputs, dense, fibers=False, spatial=False, breaks=False):
     from nedo_cloth.runtime.settings import QUALITY
 
     sources = list(inputs.values())
-    if dense:
+    if dense or fibers or spatial or breaks:
         sources.append(replace(inputs["STOCKING"], stitch_detail=2))
     for source in sources:
+        if spatial or breaks:
+            steps, iterations, checks = QUALITY["BALANCED"]
+            for count in (4, 8):
+                for enabled in (False, True):
+                    yield "BALANCED", replace(
+                        source, substeps=steps, iterations=iterations, checks=checks,
+                        finger_collision=True, swept_contact=True, microfibers=True,
+                        fiber_count=count, fiber_geometry=False, fiber_collision=enabled or breaks,
+                        fiber_breaks=breaks and enabled)
+            continue
+        if fibers:
+            steps, iterations, checks = QUALITY["BALANCED"]
+            for sweep, strands in ((False, 0), (True, 0), (True, 4), (True, 8)):
+                yield "BALANCED", replace(
+                    source, substeps=steps, iterations=iterations, checks=checks,
+                    finger_collision=True, swept_contact=sweep, microfibers=bool(strands),
+                    fiber_count=strands or source.fiber_count, fiber_geometry=False)
+            continue
         for quality, (steps, iterations, checks) in QUALITY.items():
             for enabled in (False, True):
                 yield quality, replace(source, substeps=steps, iterations=iterations,
@@ -119,13 +137,13 @@ def load_mesh(directory, cfg):
     return mesh
 
 
-def verify_capture(directory, inputs, dense):
+def verify_capture(directory, inputs, dense, fibers=False, spatial=False, breaks=False):
     """Check the converted yarn graph and motion streams without loading CUDA."""
     import numpy as np
     from nedo_cloth.runtime.fracture import Net
     from nedo_cloth.runtime.stitches import Stitches
 
-    for quality, cfg in cases(inputs, dense):
+    for quality, cfg in cases(inputs, dense, fibers, spatial, breaks):
         if quality != "BALANCED":
             continue
         mesh = load_mesh(directory, cfg)
@@ -140,7 +158,8 @@ def verify_capture(directory, inputs, dense):
         if cfg.stitch and topology.loops != 36 * 48 * cfg.stitch_detail**2:
             raise ValueError("Unexpected number of stitches")
         print("CAPTURE", cfg.fabric, "vertices", len(mesh.rest), "segments", len(mesh.edges),
-              "capsules", count, "held", np.count_nonzero(mesh.grip), flush=True)
+              "capsules", count, "held", np.count_nonzero(mesh.grip),
+              "sweep", cfg.swept_contact, "fibers", cfg.fiber_count if cfg.microfibers else 0, flush=True)
 
 
 def measure(directory, network, quality, cfg):
@@ -173,6 +192,11 @@ def measure(directory, network, quality, cfg):
     return dict(
         fabric=cfg.fabric, quality=quality, stitch=cfg.stitch, stitch_detail=cfg.stitch_detail,
         grip=cfg.grip, finger_collision=cfg.finger_collision, graph=cfg.graph,
+        swept_contact=cfg.swept_contact, microfibers=cfg.microfibers, fiber_count=cfg.fiber_count,
+        spatial=cfg.fiber_collision, fiber_iterations=cfg.fiber_iterations,
+        fiber_breaks=cfg.fiber_breaks, fiber_variation=cfg.fiber_variation,
+        fiber_collision=simulation.spatial.report() if simulation.spatial is not None else None,
+        fibers=simulation.fibers.report() if simulation.fibers is not None else None,
         substeps=cfg.substeps, iterations=cfg.iterations, checks=cfg.checks,
         predictor=simulation.options.initialization, solver_builds=simulation.rebuilds,
         strand_sweeps=getattr(simulation.solver.energy, "sweeps", 0),
@@ -202,20 +226,23 @@ def benchmark(args, directory, blender, inputs):
         engine="zhojyu/nedo", revision=ENGINE_REVISION, blender=blender, platform=platform.platform(),
         python=platform.python_version(), gpu=torch.cuda.get_device_name(device),
         torch=str(torch.__version__), warp=wp.__version__, triton=triton.__version__, numpy=np.__version__,
-        fps=24, frames=48, first_measured_frame=3, repeats=args.repeat, dense=args.dense,
+        fps=24, frames=48, first_measured_frame=3, repeats=args.repeat,
+        dense=args.dense or args.fibers or args.spatial or args.breaks, fiber_comparison=args.fibers,
+        spatial_comparison=args.spatial, independent_comparison=args.breaks,
         capture_settings={key: asdict(value) for key, value in inputs.items()},
         notes="46 synchronized simulation steps per run. Excludes Blender sampling, network loading, "
               "solver setup, the first step, writing caches and rendering. Contacts count distinct "
               "digits, released counts interlocks. Peak PyTorch allocation excludes external and "
               "reserved GPU memory.", samples=[])
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    for quality, cfg in cases(inputs, args.dense):
+    for quality, cfg in cases(inputs, args.dense, args.fibers, args.spatial, args.breaks):
         for repeat in range(1, args.repeat + 1):
             data = measure(directory, network, quality, cfg)
             data["run"] = repeat
             report["samples"].append(data)
             print(cfg.fabric, quality, f"detail={cfg.stitch_detail}", f"fingers={cfg.finger_collision}",
-                  f"run={repeat}", *(f"{key}={data[key]}" for key in (
+                  f"sweep={cfg.swept_contact}", f"fibers={cfg.fiber_count if cfg.microfibers else 0}",
+                  f"spatial={cfg.fiber_collision}", f"per_ply={cfg.fiber_breaks}", f"run={repeat}", *(f"{key}={data[key]}" for key in (
                       "initial_vertices", "mean_ms", "p95_ms", "cuts", "first_cut", "released",
                       "contacts", "pytorch_peak_mib")), flush=True)
             partial = args.output.with_suffix(args.output.suffix + ".part")
@@ -223,15 +250,75 @@ def benchmark(args, directory, blender, inputs):
             partial.replace(args.output)
 
 
+def stress(directory, blender, inputs, output, breaks=False):
+    """Export and independently audit the densest eight-ply trajectories."""
+    import numpy as np
+    import torch
+    from nedo_cloth.runtime.engine import load_network, run
+    from scripts.check_spatial import check
+
+    network = load_network(ROOT)
+    samples = []
+    variants = [("FISHNET", False), ("STOCKING", False)]
+    if breaks:
+        variants.append(("FISHNET", True))
+    for name, hanging in variants:
+        cfg = replace(inputs[name], stitch_detail=2 if name == "STOCKING" else 1, microfibers=True,
+                      fiber_count=8, fiber_collision=True, fiber_geometry=True, fiber_iterations=3,
+                      fiber_breaks=breaks)
+        mesh = load_mesh(directory, cfg)
+        if hanging:
+            # Removing the bottom support and reducing damping lets the net
+            # fold back onto itself as the hands release it.
+            cfg = replace(cfg, damping=float(np.float32(1.4)))
+            top = mesh.rest[:, 1] > .19
+            keep = top[mesh.pin]
+            if not keep.any() or keep.all():
+                raise ValueError("Expected separately pinned top and bottom edges")
+            mesh.pins = mesh.pins[:, keep].copy()
+            mesh.pin = mesh.pin & top
+        take = directory / "stress" / (name+"_HANGING" if hanging else name)
+        take.mkdir(parents=True)
+        (take / "job.json").write_text(json.dumps({"settings": asdict(cfg)}), encoding="utf-8")
+        report = run(mesh, cfg, network, take, lambda *_: None)
+        (take / "result.json").write_text(json.dumps(report), encoding="utf-8")
+        cache = check(take)
+        samples.append(dict(settings=asdict(cfg), stats=report["fiber_collision"], cuts=report["cuts"],
+                            support="top" if hanging else "top_bottom", pins=int(mesh.pin.sum()),
+                            mean_ms=report["mean_ms"], p95_ms=report["p95_ms"],
+                            cache=cache, vertices=report["initial_vertices"], revision=report["revision"]))
+        print(take.name, cache["segments"], "segments", cache["frames"], "frames", cache["max_mm"], "mm", flush=True)
+        gc.collect()
+    data = dict(device=torch.cuda.get_device_name(), blender=blender, samples=samples)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(data, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    if any(row["cache"]["segment_frames_overlapping"] for row in samples):
+        raise SystemExit("Overlapping eight-ply segments. Inspect the stress report.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blender", required=True, help="Executable or installation directory")
-    parser.add_argument("--output", type=Path, default=ROOT / "dist" / "benchmarks_stitches.json")
+    parser.add_argument("--output", type=Path, help="Output JSON path (default under dist)")
     parser.add_argument("--dense", action="store_true", help="Also measure two stitches per quad side")
+    parser.add_argument("--fibers", action="store_true",
+                        help="Compare sweep off/on and four/eight fibers on all three meshes at BALANCED")
+    parser.add_argument("--spatial", action="store_true", help="Compare axial and full 3D filament contact at 4 and 8 lanes")
+    parser.add_argument("--breaks", action="store_true", help="Compare whole-yarn and independent failures in 3D, or enable independent failures with --stress")
+    parser.add_argument("--stress", action="store_true", help="Audit eight-ply fishnet and dense hosiery caches")
     parser.add_argument("--repeat", type=int, default=1, help="Run each configuration N times")
     parser.add_argument("--capture-only", action="store_true",
                         help="Validate Blender samples and topology only. No GPU access or output file")
     args = parser.parse_args()
+    if args.output is None:
+        test = "breaks" if args.breaks else "spatial" if args.spatial else "fibers" if args.fibers else "stitches"
+        stress_name = "breaks_stress.json" if args.breaks else "spatial_stress.json"
+        filename = stress_name if args.stress else f"benchmarks_{test}.json"
+        args.output = ROOT / "dist" / filename
+    if sum((args.fibers, args.spatial, args.breaks)) > 1:
+        parser.error("Choose one comparison: --fibers, --spatial, or --breaks")
+    if args.stress and (args.capture_only or args.fibers or args.spatial or args.dense or args.repeat != 1):
+        parser.error("--stress is a separate cache test. Use --blender, --output and optionally --breaks")
     if args.repeat < 1:
         parser.error("--repeat must be at least 1")
     os.environ.setdefault("TRITON_DEFAULT_FP_FUSION", "1")
@@ -239,8 +326,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="nedo_stitch_bench_") as tmp:
         directory = Path(tmp)
         blender, inputs = capture(args.blender, directory)
-        if args.capture_only:
-            verify_capture(directory, inputs, args.dense)
+        if args.stress:
+            stress(directory, blender, inputs, args.output, args.breaks)
+        elif args.capture_only:
+            verify_capture(directory, inputs, args.dense, args.fibers, args.spatial, args.breaks)
             print("NEDO_BENCH_CAPTURE_PASS", blender["version"])
         else:
             benchmark(args, directory, blender, inputs)

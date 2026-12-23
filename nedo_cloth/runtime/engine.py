@@ -14,6 +14,7 @@ from nedo.config import SolverConfig, inference_weights, load_checkpoint, resolv
 
 from .buffers import Buffers, capacity, reserve_model
 from .cache import FrameSpool
+from .fibers import FiberBundle
 from .fingers import Fingers
 from .fracture import Net, Surface, interpolate_new
 from .grasp import Grasp, GripNetSolver, GripSurfaceSolver
@@ -51,7 +52,7 @@ def initial_guess(top, cfg):
 
 
 class Simulation:
-    def __init__(self, mesh, cfg, network):
+    def __init__(self, mesh, cfg, network, *, coupled=False):
         self.cfg = cfg
         self.mesh = mesh
         self.device = next(network.parameters()).device
@@ -62,7 +63,7 @@ class Simulation:
                       if cfg.grip and cfg.grip_strength and cfg.grip_friction else None)
         self.digits = Fingers(mesh, cfg, self.device) if cfg.finger_collision else None
         self.strain = None
-        if cfg.tearing and len(self.topology.bonds) >= (4096 if cfg.yarn else 1536):
+        if not cfg.microfibers and cfg.tearing and len(self.topology.bonds) >= (4096 if cfg.yarn else 1536):
             self.strain = Strain(self.topology, self.device)
         self.body_faces = self.tensor(mesh.body_faces, torch.long)
         self.physics = PhysicsConfig(
@@ -85,12 +86,22 @@ class Simulation:
         self.changes = []
         self.timers = dict(solve=0.0, fracture=0.0, rebuild=0.0)
         self._build()
+        self.fibers = FiberBundle(self.topology, self.solver.energy) if cfg.microfibers else None
         rest = self.solver.model.rest.clone()
         self.previous_body = self.sample(mesh.body, 0)
         self.previous_pins = self.sample(mesh.pins, 0)
         if self.solver.has_pins:
             rest[self.solver.pin_indices] = self.previous_pins
         self.state = State(rest, torch.zeros_like(rest))
+        self.spatial = None
+        if cfg.fiber_collision:
+            from .spatial_fibers import SpatialFibers
+            self.spatial = SpatialFibers(self.fibers, rest, self.digits if cfg.swept_contact else None,
+                                         coupled=coupled)
+        self.damage = None
+        if cfg.fiber_breaks:
+            from .ply_damage import PlyDamage
+            self.damage = PlyDamage(self.spatial)
         self.alpha = torch.arange(1, cfg.substeps + 1, device=self.device,
                                   dtype=torch.float32)[:, None, None] / cfg.substeps
         self.thread_samples = None
@@ -172,6 +183,12 @@ class Simulation:
             cut = np.isin(a.astype(np.int64) * n + b, u.astype(np.int64) * n + v)
             model.bending_weight[self.tensor(cut, torch.bool)] = 0
 
+        if not cfg.yarn:
+            # Sum triangle masses in a fixed order just like later tears.
+            thirds = model.face_area.cpu().numpy().astype(np.float64) * (cfg.density / 3.)
+            masses = np.bincount(top.faces.ravel(), weights=thirds.repeat(3), minlength=len(rest))
+            model.vertex_mass.copy_(torch.from_numpy(masses.astype(np.float32)))
+
         body_query = self.solver.body_query if self.solver is not None else None
         solver_cls = NetSolver if cfg.yarn else Solver
         if self.grasp is not None or self.digits is not None:
@@ -183,12 +200,22 @@ class Simulation:
             model = reserve_model(model, top, capacity(top))
         self.solver = solver_cls(model, self.network, self.body_faces, config=self.options,
                                  body_query=body_query, pin_indices=real_pins)
+        # Use a fixed launch plan, never timing-dependent selection
+        # during a bake. Keep upstream defaults on unmeasured devices.
+        fused = self.solver.inference_network()
+        if getattr(fused, "block", 0) == 64 and torch.cuda.get_device_capability(self.device) == (12, 0):
+            if fused.vertices >= 65536:
+                fused.encode_warps = 2
+            fused.update_stages = 3
+        if len(model.faces) or cfg.self_collision:
+            self.solver.energy.fixed_forces = torch.zeros(
+                (len(model.rest), 4), device=self.device, dtype=torch.int64)
         if self.grasp is not None or self.digits is not None:
             self.solver.fingers = (self.grasp.ids_gpu if self.grasp is not None
                                    else torch.empty(0, device=self.device, dtype=torch.int32))
             self.solver.digits = self.digits
             if self.digits is not None:
-                self.digits.reserve(len(model.rest))
+                self.digits.reserve(len(model.rest), top.edges if cfg.yarn else None)
         # Limit the step controller on the non-DAT path as well. The initial
         # update uses the official learned scale. The cap prevents feedback
         # blow-up when a high-strain region suddenly loses its neighbours.
@@ -202,7 +229,12 @@ class Simulation:
                 # the step smoothly in this regime without extra iterations.
                 relative = cfg.bending / (cfg.stretch * pitch**2)
                 if relative > 1.:
-                    limit = pitch * max(.025, .5 / (2.*relative - 1.))
+                    # The hinge gradient itself grows as the mesh is
+                    # refined. In the bending-dominated regime taper the
+                    # displacement cap again, keeping the usual limit on
+                    # coarse panels. This does not affect the yarn solver.
+                    taper = min(1., 5. / relative)
+                    limit = pitch * max(.008, .5 * taper / (2.*relative - 1.))
             self.solver.max_log_scale = math.log(limit)
         if reusable:
             self.buffers = Buffers(self.solver, top)
@@ -221,10 +253,24 @@ class Simulation:
         state.body_contact = None
         n = len(self.topology.rest)
         old = n - len(born)
-        if self.buffers is not None and n <= self.buffers.size:
+        reuse = self.buffers is not None and n <= self.buffers.size
+        graph = self.solver.iteration_graph
+        resident = (reuse and self.spatial is not None and graph is not None
+                    and graph.no_cloth_contact and graph.is_resident(state, (None, None))
+                    and state.positions is graph.state.positions)
+        if reuse:
             self.buffers.refresh(self.solver, self.topology, added=bool(born))
+            if self.digits is not None and self.cfg.yarn:
+                self.digits.update_edges(self.topology.edges)
         else:
+            if self.spatial is not None:
+                self.solver.detach_fibers(state)
+                self.spatial.stages.clear()
             self._build()
+        if self.fibers is not None:
+            self.fibers.bind(self.solver.energy)
+            if self.spatial is not None:
+                self.spatial.split()
         capacity_now = len(self.solver.model.rest)
         if not born:
             return
@@ -246,14 +292,17 @@ class Simulation:
 
         state.positions = extend(state.positions)
         state.velocity = extend(state.velocity)
-        state.previous_velocity = extend(state.previous_velocity)
+        if state.previous_velocity is not None:
+            state.previous_velocity = extend(state.previous_velocity)
         if state.history is not None:
             state.history.last_gradient = extend(state.history.last_gradient[0])[None]
             state.history.last_update = extend(state.history.last_update[0])[None]
+        if resident:
+            # No pointer changed. The new rows already live inside the
+            # captured graph, including their velocity and learned history.
+            graph.mark_resident(state)
 
-    @torch.no_grad()
-    def frame(self, index):
-        cfg, top = self.cfg, self.topology
+    def _begin_frame(self, index):
         pins = self.sample(self.mesh.pins, index) if len(self.mesh.pins) > 1 else self.previous_pins
         body = self.sample(self.mesh.body, index) if len(self.mesh.body) > 1 else self.previous_body
         p = torch.lerp(self.previous_pins[None], pins[None], self.alpha)
@@ -264,83 +313,176 @@ class Simulation:
         if contact is not None and self.pin_ids is None:
             p = torch.cat((p, contact), dim=1)
         b = torch.lerp(self.previous_body[None], body[None], self.alpha)
-        budget = cfg.limit
-        checks = min(cfg.substeps, cfg.checks) if cfg.tearing else 1
-        start = 0
-        for i in range(1, checks + 1):
-            stop = i * cfg.substeps // checks
+        self.next_pins, self.next_body = pins, body
+        self.contact, self.targets = contact, p
+        self.packets = fingers if self.digits is not None else None
+        self.body_steps = b
+        self.budget = self.cfg.limit
+
+    def _control(self, j):
+        targets = None
+        if self.solver.has_pins or self.contact is not None:
+            targets = self.targets[j] if self.pin_ids is None else self.targets[j, self.pin_ids]
+            if self.pin_ids is not None and self.contact is not None:
+                targets = torch.cat((targets, self.contact[j]))
+        body = self.body_steps
+        return Control(self.previous_body if j == 0 else body[j-1], body[j], targets)
+
+    def _carrier(self, j):
+        self.solver.step_fibers(self.state, self._control(j))
+        self.fibers.advance(self.state.positions, read=False)
+        packet = self.packets[j] if self.digits is not None else None
+        return self.state, self.solver, packet
+
+    def _damage(self, index, start, stop, last):
+        cfg, top = self.cfg, self.topology
+        t0 = perf_counter()
+        # GPU strain does not need a second full position transfer for
+        # intermediate damage samples. Live knit links still use x for
+        # their arc lengths. Always validate the output cache frame.
+        strain = None
+        if self.spatial is not None:
+            if cfg.tearing and self.damage is None:
+                self.spatial.measure()
+                strain = self.fibers.host.copy_(self.fibers.strain[:len(top.bonds)]).numpy()
+        elif self.fibers is not None:
+            strain = self.fibers.advance(self.state.positions)
+        x = None
+        runs = cfg.stitch and top.updated.any()
+        if (last or (self.strain is None and strain is None and cfg.tearing and self.damage is None)
+                or runs or len(getattr(top, "live_rungs", ()))):
+            x = self.state.positions[:len(top.rest)].cpu().numpy()
+            if not np.isfinite(x).all():
+                raise FloatingPointError(f"Unstable solve at frame {cfg.start + index}. Increase substeps.")
+        self.timers["solve"] += perf_counter() - t0
+        if cfg.tearing:
             t0 = perf_counter()
-            controls = []
-            for j in range(start, stop):
-                targets = None
-                if self.solver.has_pins or contact is not None:
-                    targets = p[j] if self.pin_ids is None else p[j, self.pin_ids]
-                    if self.pin_ids is not None and contact is not None:
-                        targets = torch.cat((targets, contact[j]))
-                controls.append(Control(self.previous_body if j == 0 else b[j - 1], b[j], targets))
-            self.solver.step_many(self.state, controls, compute_last_energy=False)
-            # GPU strain does not need a second full position transfer for
-            # intermediate damage samples. Live knit links still use x for
-            # their arc lengths. Always validate the output cache frame.
-            x = None
-            runs = cfg.stitch and top.updated.any()
-            if i == checks or self.strain is None or runs or len(getattr(top, "live_rungs", ())):
-                x = self.state.positions[:len(top.rest)].cpu().numpy()
-                if not np.isfinite(x).all():
-                    raise FloatingPointError(f"Unstable solve at frame {cfg.start + index}. Increase substeps.")
-            self.timers["solve"] += perf_counter() - t0
-            if cfg.tearing:
+            initial = len(top.births)
+            if self.strain is not None:
+                strain = self.strain.measure(self.state.positions, self.solver.model.faces)
+            paths = self._route_threads(self.body_steps[stop - 1])
+            args = ((stop - start) * cfg.dt, self.budget, cfg.start + index, strain)
+            if self.damage is not None:
+                n, changed, spent = self.damage.advance(x, *args[:3], stop)
+                self.budget -= spent
+            elif paths is not None:
+                n, changed = top.advance(x, *args, paths=paths)
+                if not changed:
+                    self.solver.energy.refresh(top.yarns())
+            else:
+                n, changed = top.advance(x, *args)
+            if self.damage is None:
+                self.budget -= n
+            self.timers["fracture"] += perf_counter() - t0
+            if changed:
+                born = top.births[initial:]
+                self.changes.append(dict(frame=cfg.start + index, substep=stop,
+                                         cuts=n, new_vertices=len(born)))
                 t0 = perf_counter()
-                initial = len(top.births)
-                strain = self.strain.measure(self.state.positions, self.solver.model.faces) if self.strain else None
-                paths = self._route_threads(b[stop - 1])
-                args = ((stop - start) * cfg.dt, budget, cfg.start + index, strain)
-                if paths is not None:
-                    n, changed = top.advance(x, *args, paths=paths)
-                    if not changed:
-                        self.solver.energy.refresh(top.yarns())
+                if cfg.stitch and not born:
+                    self.solver.energy.release(np.repeat(~top.live, top.links.shape[1]))
                 else:
-                    n, changed = top.advance(x, *args)
-                budget -= n
-                self.timers["fracture"] += perf_counter() - t0
-                if changed:
-                    born = top.births[initial:]
-                    self.changes.append(dict(frame=cfg.start + index, substep=stop,
-                                             cuts=n, new_vertices=len(born)))
-                    t0 = perf_counter()
-                    if cfg.stitch and not born:
-                        self.solver.energy.release(np.repeat(~top.live, top.links.shape[1]))
-                    else:
-                        self._transfer(born)
-                    if born and x is not None:
-                        x = interpolate_new(x, born)
-                    self.timers["rebuild"] += perf_counter() - t0
-            start = stop
-        self.previous_pins = pins
-        self.previous_body = body
-        if self.grasp is not None:
-            self.grasp.feedback(index, x)
+                    self._transfer(born)
+                if born and x is not None:
+                    x = interpolate_new(x, born)
+                self.timers["rebuild"] += perf_counter() - t0
         return x
+
+    def frame(self, index):
+        return advance_frame([self], index)[0]
+
+
+@torch.no_grad()
+def advance_frame(simulations, index):
+    """Predict every object, resolve contacts simultaneously, then feed
+    the impulses to all carriers before advancing any of them again.
+    """
+    first = simulations[0]
+    cfg = first.cfg
+    scene = first.spatial.scene if first.spatial is not None else None
+    if scene is not None and len(scene.members) != len(simulations):
+        raise ValueError("A coupled scene must advance all of its objects together")
+    for sim in simulations:
+        sim._begin_frame(index)
+    checks = min(cfg.substeps, cfg.checks) if cfg.tearing or cfg.microfibers else 1
+    start = 0
+    for i in range(1, checks+1):
+        stop = i*cfg.substeps//checks
+        t0 = perf_counter()
+        if scene is None:
+            controls = [first._control(j) for j in range(start, stop)]
+            first.solver.step_many(first.state, controls, compute_last_energy=False)
+        else:
+            for j in range(start, stop):
+                scene.step([sim._carrier(j) for sim in simulations])
+        elapsed = perf_counter()-t0
+        results = []
+        for sim in simulations:
+            sim.timers["solve"] += elapsed
+            results.append(sim._damage(index, start, stop, i == checks))
+        start = stop
+    if scene is not None:
+        t0 = perf_counter()
+        scene.finish()
+        elapsed = perf_counter()-t0
+        for sim in simulations:
+            sim.timers["solve"] += elapsed
+    for sim, x in zip(simulations, results):
+        sim.previous_pins, sim.previous_body = sim.next_pins, sim.next_body
+        if sim.grasp is not None:
+            sim.grasp.feedback(index, x)
+    return results
+
+
+def make_scene(inputs, network):
+    coupled = len(inputs) > 1
+    if coupled:
+        from .fiber_scene import FiberScene
+        times = {(cfg.unit, cfg.start, cfg.frames, cfg.fps, cfg.substeps, cfg.checks)
+                 for _, cfg, _ in inputs}
+        if len(times) != 1 or any(not cfg.fiber_collision for _, cfg, _ in inputs):
+            raise ValueError("联合烘焙需要所有物体启用全空间独立碰撞，并共用时间范围、子步、检测频率和单位")
+    simulations = [Simulation(mesh, cfg, network, coupled=coupled) for mesh, cfg, _ in inputs]
+    if coupled:
+        FiberScene([s.spatial for s in simulations])
+    return simulations
 
 
 def run(mesh, settings, network, directory, progress):
+    return run_group([(mesh, settings, directory)], network, progress)[0]
+
+
+def run_group(inputs, network, progress):
+    from contextlib import ExitStack
     started = perf_counter()
-    simulation = Simulation(mesh, settings, network)
-    topology = simulation.topology
-    spool = FrameSpool(directory)
+    simulations = make_scene(inputs, network)
     timings = []
-    try:
-        spool.append(simulation.state.positions[:len(mesh.rest)].cpu().numpy())
-        progress(1, 0, len(mesh.rest))
-        for i in range(1, settings.frames):
+    with ExitStack() as stack:
+        spools = []
+        for sim, (mesh, cfg, directory) in zip(simulations, inputs):
+            spool = FrameSpool(directory, sim.fibers if cfg.fiber_geometry else None, sim.spatial)
+            stack.callback(spool.close)
+            spool.append(sim.state.positions[:len(mesh.rest)].cpu().numpy())
+            spools.append(spool)
+        progress(1, 0, sum(len(sim.mesh.rest) for sim in simulations))
+        for i in range(1, simulations[0].cfg.frames):
             frame_start = perf_counter()
-            x = simulation.frame(i)
-            timings.append(1000.0 * (perf_counter() - frame_start))
-            spool.append(x, getattr(topology, "routes", None))
-            progress(i + 1, int(topology.broken.sum()), len(x))
-        spool.publish(topology, settings.unit)
-    finally:
-        spool.close()
+            frames = advance_frame(simulations, i)
+            # Include all GPU work for the frame, including the last
+            # clearance pass when the user has disabled detail geometry.
+            if simulations[0].spatial is not None:
+                torch.cuda.current_stream(simulations[0].device).synchronize()
+            timings.append(1000.0*(perf_counter()-frame_start))
+            for spool, sim, x in zip(spools, simulations, frames):
+                spool.append(x, getattr(sim.topology, "routes", None))
+            progress(i+1, sum(int(s.topology.broken.sum()) for s in simulations), sum(map(len, frames)))
+        for spool, sim in zip(spools, simulations):
+            spool.publish(sim.topology, sim.cfg.unit)
+    return [_report(sim, timings, started) for sim in simulations]
+
+
+def _report(simulation, timings, started):
+    topology, settings, mesh = simulation.topology, simulation.cfg, simulation.mesh
     steady = timings[1:] or timings
     return dict(
         engine="zhojyu/nedo", revision=ENGINE_REVISION, gpu=torch.cuda.get_device_name(simulation.device),
@@ -352,6 +494,8 @@ def run(mesh, settings, network, directory, progress):
         cuts=int(topology.broken.sum()), ladder_count=len(getattr(topology, "rungs", [])),
         grip=simulation.grasp.report() if simulation.grasp is not None else None,
         fingers=simulation.digits.report() if simulation.digits is not None else None,
+        fiber_collision=simulation.spatial.report() if simulation.spatial is not None else None,
+        fibers=simulation.fibers.report() if simulation.fibers is not None else None,
         stitches=topology.report() if settings.stitch else None,
         peak_strain=topology.peak, rebuilds=simulation.rebuilds, events=simulation.changes,
         first_frame_ms=timings[0], mean_ms=float(np.mean(steady)), p95_ms=float(np.percentile(steady, 95)),

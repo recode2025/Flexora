@@ -10,6 +10,7 @@ from .kernels import (
     cloth_ee_gradient,
     cloth_vt_gradient,
     elasticity_gradient,
+    merge_forces,
     physical_energy,
     physical_values,
     vertex_gradient,
@@ -92,6 +93,7 @@ class Energy:
         if sm_count == 0:  # the CPU reports 0 SMs, which made the contact gradient launch empty
             self.contact_launch_size = 1 << 30
         self.has_cloth_elasticity = model.tets is None
+        self.fixed_forces = None  # Opt in before the first gradient/graph capture.
 
         dev = model.rest.device
         self._empty_grad_table = model.rest.new_empty((0, 0, 3))
@@ -217,6 +219,7 @@ class Energy:
         inertia = (inertial, wp.vec3)
         previous = (current, wp.vec3)
         grad_arg = (gradient, wp.vec3)
+        shared = grad_arg if self.fixed_forces is None else (self.fixed_forces, wp.vec4l)
         if body_contact is None:
             body = [self._empty_planes, self._empty_planes, self._empty_planes]
         else:
@@ -243,7 +246,7 @@ class Energy:
                 self.launcher.launch(
                     elasticity_gradient,
                     elastic_count,
-                    inputs=[x, faces, dm, area, hinges, bending_weight, material.tri_ke, bulk, slope, grad_arg],
+                    inputs=[x, faces, dm, area, hinges, bending_weight, material.tri_ke, bulk, slope, shared],
                 )
             if cloth_pairs is not None and cloth_k != 0.0:
                 counts = self._empty_counts if pair_counts is None else pair_counts
@@ -289,7 +292,7 @@ class Energy:
                             x, previous, faces, vhx_wp, vhyz_wp, fhx_wp, fhyz_wp,
                             cloth_pairs.vertex_ids, cloth_pairs.face_ids,
                             config.cloth_contact_radius, cloth_k, cloth_friction, epsilon,
-                            counts, self._drift_stats_wp, b_ends, b_rad, stride, grad_arg,
+                            counts, self._drift_stats_wp, b_ends, b_rad, stride, shared,
                         ],
                     )
                 if ee_cap:
@@ -302,7 +305,9 @@ class Energy:
                             cloth_pairs.edge_a, cloth_pairs.edge_b,
                             config.cloth_contact_radius, cloth_k, cloth_friction, epsilon,
                             self.solver_config.edge_eps, counts, self._drift_stats_wp, b_ends, b_rad,
-                            stride, grad_arg,
+                            stride, shared,
                         ],
                     )
+            if self.fixed_forces is not None:
+                self.launcher.launch(merge_forces, len(candidate), inputs=[grad_arg, shared])
         return gradient

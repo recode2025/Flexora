@@ -35,7 +35,7 @@ def call(cmd, env, timeout=300, hidden=False):
     return text
 
 
-def test(executable, folder, gpu, demos, ui=False, precision=False):
+def test(executable, folder, gpu, demos, ui=False, precision=False, joint=False):
     env = os.environ.copy()
     for key, part in (("BLENDER_USER_CONFIG", "config"), ("BLENDER_USER_SCRIPTS", "scripts"),
                       ("BLENDER_USER_EXTENSIONS", "extensions"), ("BLENDER_USER_DATAFILES", "datafiles"),
@@ -65,6 +65,8 @@ def test(executable, folder, gpu, demos, ui=False, precision=False):
         args.append("--gpu")
     if precision:
         args.append("--precision")
+    if joint:
+        args.append("--joint")
     result = call(base + args, env, timeout=1200)
     for line in result.splitlines():
         if line.startswith("NEDO_MATRIX_PASS "):
@@ -101,6 +103,39 @@ def installed_blenders():
     return list(dict.fromkeys(paths))
 
 
+def combine(paths):
+    """Combine batches from the same packages, retaining per-build evidence."""
+    rows, seen = [], set()
+    packages = {}
+    for path in paths:
+        batch = json.loads(path.read_text(encoding="utf-8"))
+        if batch["build"] != VERSION or batch["errors"] or not batch["results"]:
+            raise ValueError(f"Incomplete or stale Blender validation: {path}")
+        for row in batch["results"]:
+            key = (row["version"], row["build"])
+            if key in seen:
+                raise ValueError(f"Duplicate Blender build {key}")
+            seen.add(key)
+            name = row["package"]
+            if name not in (f"nedo_cloth-{VERSION}.zip", f"nedo_cloth-{VERSION}-legacy.zip"):
+                raise ValueError(f"Unexpected package {name}")
+            if name not in packages:
+                packages[name] = sha256((ROOT/"dist"/name).read_bytes()).hexdigest()
+            if row["sha256"] != packages[name]:
+                raise ValueError(f"Recheck {key} with the current {name}")
+            rows.append(row)
+    rows.sort(key=lambda row: tuple(map(int, row["version"].split()[0].split("."))))
+    joint = [r["joint_rebake"] for r in rows if "joint_rebake" in r]
+    summary = dict(builds=len(rows), gpu_single=sum(len(r["cases"]) for r in rows if r["gpu"]),
+                   gpu_joint=2*len(joint), replayed_projects=sum(len(r["samples"]) for r in rows),
+                   cancel_and_rebake=sum(bool(r.get("ui_cancel_and_rebake")) for r in rows))
+    if len(joint) > 1:
+        summary["joint_caches_match_across_builds"] = all(r["hashes"] == joint[0]["hashes"] for r in joint)
+        summary["joint_counts_match_across_builds"] = all(
+            (r["breaks"], r["contacts"]) == (joint[0]["breaks"], joint[0]["contacts"]) for r in joint)
+    return dict(build=VERSION, summary=summary, results=rows, errors=[])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("blenders", nargs="*", help="Blender executables. Default: all detected installations")
@@ -112,10 +147,22 @@ def main():
     parser.add_argument("--gpu", action="store_true", help="Real CUDA bakes instead of fixture playback")
     parser.add_argument("--precision", action="store_true",
                         help="Bake only the two finger-contact cases (stitched hosiery and fishnet). Implies --gpu")
+    parser.add_argument("--joint", action="store_true",
+                        help="Bake a pair twice with the active garment swapped and compare all PC2 bytes")
     parser.add_argument("--ui", action="store_true",
                         help="Also test interactive cancel and rebake (requires CUDA and a display)")
     parser.add_argument("--report", type=Path, default=ROOT / "dist" / "matrix.json")
+    parser.add_argument("--merge", type=Path, nargs="+",
+                        help="Combine completed batches for the current ZIPs and compare joint cache hashes")
     args = parser.parse_args()
+    if args.merge:
+        if any((args.blenders, args.portable, args.gpu, args.samples, args.joint, args.precision, args.ui)):
+            parser.error("--merge only needs the input reports and --report")
+        data = combine(args.merge)
+        args.report.parent.mkdir(exist_ok=True, parents=True)
+        args.report.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+        print(json.dumps(data["summary"]))
+        return
     results, errors = [], []
     binaries = args.blenders if args.portable else (args.blenders or installed_blenders())
     portable = args.portable or []
@@ -127,13 +174,17 @@ def main():
     demos = [ROOT / "dist" / name / (name + ".blend")
              for name in ("NeDO_Study", "NeDO_Sleeves", "NeDO_Grip", "NeDO_Fitted",
                           "NeDO_Stitches")] if args.samples else []
+    for stem in ("Flexora_Fibers", "Flexora_Spatial", "Flexora_Layers"):
+        fibers = ROOT / "dist" / stem / (stem + ".blend")
+        if args.samples and fibers.is_file():
+            demos.append(fibers)
     for exe, release in cases:
         print("Testing", exe or release, flush=True)
         try:
             with tempfile.TemporaryDirectory(prefix="nedo_matrix_") as folder:
                 if release:
                     exe = portable_blender.extract(release, Path(folder), args.archive_dir)
-                report = test(exe, Path(folder), args.gpu, demos, args.ui, args.precision)
+                report = test(exe, Path(folder), args.gpu, demos, args.ui, args.precision, args.joint)
             results.append(report)
             print("PASS", report["version"], report["cases"], flush=True)
         except Exception as exc:

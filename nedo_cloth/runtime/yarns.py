@@ -5,6 +5,7 @@ import torch
 import warp as wp
 
 from nedo import Solver
+from nedo.energy.kernels import add_force, merge_forces
 from nedo.warp_utils import KernelLauncher, warp_stream
 
 
@@ -67,6 +68,42 @@ def _safeguard(x: wp.array[wp.vec3], gradient: wp.array[wp.vec3], bound: wp.arra
 class NetSolver(Solver):
     """Run the official optimizer and constrain its step for a 1D yarn network."""
 
+    def step_fibers(self, state, control):
+        """Keep NeDO's carrier and the filaments on the same CUDA stream.
+
+        With DAT disabled there is no variable-sized NeDO pair list to
+        overflow. Only this case can skip the per-step status read and
+        hand the graph's buffers directly to the constitutive update.
+        """
+        graph = self.iteration_graph
+        if graph is None or not graph.no_cloth_contact or not graph.is_resident(state, (None, None)):
+            self.step(state, control, compute_energy=False)
+            return
+        from nedo.solver.graph import _reset_step_status
+        graph.load_controls(control)
+        with wp.ScopedStream(warp_stream(state.positions.device), sync_enter=False, sync_exit=False):
+            self._launcher.launch(_reset_step_status, 1, [
+                graph.status_wp, graph.prepare_pending_wp, graph.finish_flag_wp, graph.condition_wp,
+                self.config.iterations, 1, 1])
+        graph.graph.replay()
+        current = graph.state
+        state.positions, state.velocity = current.positions, current.velocity
+        state.previous_velocity, state.history = current.previous_velocity, current.history
+        state.collision_snapshot = None
+        state.frame += 1
+        graph.mark_resident(state)
+
+    def detach_fibers(self, state):
+        # A topology rebuild or ordinary solver.prepare() is allowed to
+        # replace and extend tensors. Do not let it alias the graph's
+        # previous-state storage during a subsequent velocity update.
+        graph = self.iteration_graph
+        if graph is not None and state.positions is graph.state.positions:
+            state.positions = state.positions.clone()
+            state.velocity = state.velocity.clone()
+            state.previous_velocity = state.previous_velocity.clone()
+            state.history = state.history.clone()
+
     def predict(self, state, control, *, inertial_out=None, target_out=None):
         inertia, target = super().predict(state, control, inertial_out=inertial_out, target_out=target_out)
         if target is inertia:
@@ -96,20 +133,55 @@ class NetSolver(Solver):
 
 
 @wp.kernel(enable_backward=False)
+def _diagonal(incidence: wp.array2d[int], inertia: wp.array[float], k: wp.array[float],
+              bound: wp.array[float]):
+    # The neighbour order is stable, even after a split. A scatter here
+    # changes the step size by a few ULPs, enough to redirect a later tear.
+    i = wp.tid()
+    h = inertia[i]
+    for slot in range(incidence.shape[0]):
+        e = incidence[slot, i]
+        if e < 0:
+            break
+        h += 2.0*k[e]
+    bound[i] = h
+
+
+@wp.kernel(enable_backward=False)
+def _gather(x: wp.array[wp.vec3], pairs: wp.array[wp.vec2i], slack: wp.array[float],
+            k: wp.array[float], gradient: wp.array[wp.vec3], bilateral: bool,
+            incidence: wp.array2d[int]):
+    # Reuse the warm start table. One writer per vertex, with no floating
+    # point atomics or sort in the learned optimizer's inner loop.
+    i = wp.tid()
+    p = x[i]
+    g = gradient[i]
+    for slot in range(incidence.shape[0]):
+        e = incidence[slot, i]
+        if e < 0:
+            break
+        d = p - x[pairs[e][0] + pairs[e][1] - i]
+        length = wp.length(d)
+        if (bilateral or length > slack[e]) and length > 1.0e-10:
+            g += k[e] * ((length - slack[e]) / length) * d
+    gradient[i] = g
+
+
+@wp.kernel(enable_backward=False)
 def _tension(x: wp.array[wp.vec3], pairs: wp.array[wp.vec2i], slack: wp.array[float],
-             k: wp.array[float], gradient: wp.array[wp.vec3], bilateral: bool):
+             k: wp.array[float], gradient: wp.array[wp.vec4l], bilateral: bool):
     i = wp.tid()
     a, b = pairs[i][0], pairs[i][1]
     d = x[a] - x[b]
     length = wp.length(d)
     if (bilateral or length > slack[i]) and length > 1.0e-10:
         g = k[i] * ((length - slack[i]) / length) * d
-        wp.atomic_add(gradient, a, g)
-        wp.atomic_add(gradient, b, -g)
+        add_force(gradient, a, g)
+        add_force(gradient, b, -g)
 
 
 class YarnEnergy:
-    """Adds a single Warp launch to each NeDO iteration, including CUDA graphs.
+    """Adds strand forces to each NeDO iteration, including CUDA graphs.
 
     Loose strands buckle freely. Explicit stitches also resist compression
     to maintain their length through bends and crossings. k is in N/m.
@@ -159,9 +231,6 @@ class YarnEnergy:
                 dest[:n].copy_(torch.as_tensor(values))
         if not len(self.model.faces):
             self.inertia.copy_(self.model.vertex_mass / self.model.config.dt**2)
-            self.bound.copy_(self.inertia)
-            for ids in self.pairs.T:
-                self.bound.index_add_(0, ids.long(), self.k, alpha=2.0)
             if self.bilateral and n >= 4096:
                 # Use the resident endpoints. Sorting a large knit and
                 # copying the entire incident-edge table after every cut
@@ -174,14 +243,17 @@ class YarnEnergy:
                 slots = ends[rows] - 1 - torch.arange(len(rows), device=rows.device)
                 self.incidence.fill_(-1)
                 self.incidence[slots, rows] = (order // 2).int()
-                return
-            flat = yarns[0].ravel()
-            order = np.argsort(flat, kind="stable")
-            row = flat[order]
-            start = np.cumsum(np.bincount(row, minlength=len(self.bound)))
-            table = np.full(tuple(self.incidence.shape), -1, np.int32)
-            table[start[row]-1-np.arange(len(row)), row] = order//2
-            self.incidence.copy_(torch.from_numpy(table))
+            else:
+                flat = yarns[0].ravel()
+                order = np.argsort(flat, kind="stable")
+                row = flat[order]
+                start = np.cumsum(np.bincount(row, minlength=len(self.bound)))
+                table = np.full(tuple(self.incidence.shape), -1, np.int32)
+                table[start[row]-1-np.arange(len(row)), row] = order//2
+                self.incidence.copy_(torch.from_numpy(table))
+            with wp.ScopedStream(warp_stream(self.k.device), sync_enter=False, sync_exit=False):
+                self.launcher.launch(_diagonal, len(self.bound), [
+                    self.incidence, self.inertia, self.k, self.bound])
 
     def release(self, released):
         # Only contact stiffness changed. The previous diagonal remains
@@ -209,9 +281,13 @@ class YarnEnergy:
     def gradient(self, x, *args, **kwargs):
         result = self.base.gradient(x, *args, **kwargs)
         with wp.ScopedStream(warp_stream(x.device), sync_enter=False, sync_exit=False):
-            self.launcher.launch(_tension, len(self.pairs), [
-                (x, wp.vec3), (self.pairs, wp.vec2i), self.slack, self.k, (result, wp.vec3), self.bilateral,
-            ])
+            params = [(x, wp.vec3), (self.pairs, wp.vec2i), self.slack, self.k, (result, wp.vec3), self.bilateral]
+            if not len(self.model.faces):
+                self.launcher.launch(_gather, len(x), [*params, self.incidence])
+            else:
+                fixed = (self.base.fixed_forces, wp.vec4l)
+                self.launcher.launch(_tension, len(self.pairs), [*params[:4], fixed, self.bilateral])
+                self.launcher.launch(merge_forces, len(x), [(result, wp.vec3), fixed])
         if not len(self.model.faces):
             self.last = (x, result, args[2] if len(args) > 2 else kwargs.get("body_contact"))
         return result

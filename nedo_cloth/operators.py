@@ -43,8 +43,15 @@ def stop_job(_):
 
 class NEDO_OT_bake(bpy.types.Operator):
     bl_idname = "nedo_cloth.bake"
-    bl_label = "烘焙 NeDO 布料"
+    bl_label = "烘焙 Flexora 布料"
     bl_description = "读取起始帧的可见网格，在独立进程中求解，生成带 PC2 缓存的结果副本"
+    coupled: bpy.props.BoolProperty(name="联合烘焙", default=False, options={"SKIP_SAVE"})
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.coupled:
+            return "将所选衣物放在同一时间步计算跨物体微纤维碰撞，分别生成缓存，使用最高碰撞轮数"
+        return cls.bl_description
 
     @classmethod
     def poll(cls, context):
@@ -56,7 +63,7 @@ class NEDO_OT_bake(bpy.types.Operator):
         global active_job, last_message
         last_message = ""
         try:
-            self.job = active_job = BakeJob(context)
+            self.job = active_job = BakeJob(context, coupled=self.coupled)
             if not bpy.app.background:
                 self.job.timer = context.window_manager.event_timer_add(.04, window=context.window)
                 context.window_manager.modal_handler_add(self)
@@ -99,7 +106,11 @@ class NEDO_OT_bake(bpy.types.Operator):
             self.report({"WARNING"} if isinstance(error, InterruptedError) else {"ERROR"}, last_message)
             return {"CANCELLED"}
         obj, result = job.result
-        last_message = f"{result['frames']} 帧 · {result['cuts']} 处断裂"
+        if job.coupled:
+            last_message = (f"{len(result['objects'])} 件 · {result['frames']} 帧 · "
+                            f"跨物体接触 {result['cross_object_contacts']:,} 次")
+        else:
+            last_message = f"{result['frames']} 帧 · {result['cuts']} 处断裂"
         self.report({"INFO"}, f"{obj.name}　{last_message}")
         return {"FINISHED"}
 
@@ -179,6 +190,10 @@ class _HandSample:
                                    description="添加随控制器开合的手套，关闭时不启用样布的逐指碰撞")
     fingers: bpy.props.BoolProperty(name="逐指碰撞", default=True,
                                     description="为手套的每根手指生成随指节运动的碰撞代理")
+    microfibers: bpy.props.BoolProperty(name="微纤维", default=False,
+                                        description="为逐针丝袜或渔网袜样布启用多股纱线")
+    fiber_collision: bpy.props.BoolProperty(name="全空间独立碰撞", default=False,
+                                           description="计算各股之间的连续碰撞并缓存分股轨迹")
 
     @classmethod
     def poll(cls, context):
@@ -194,11 +209,18 @@ class _HandSample:
         row = layout.row()
         row.enabled = self.gloves
         row.prop(self, "fingers")
+        if not hasattr(self, "fabric") or self.fabric == "FISHNET":
+            layout.prop(self, "microfibers")
+            if self.microfibers:
+                layout.prop(self, "fiber_collision")
 
     def create(self, context, fabric, stitch=False):
         _sample(context, fabric, self.columns, self.rows, handheld=True, stitch=stitch)
         o = context.active_object.nedo_cloth
         o.finger_collision = self.gloves and self.fingers
+        o.microfibers = self.microfibers and (stitch or fabric == "FISHNET")
+        o.fiber_collision = o.microfibers and self.fiber_collision
+        o.fiber_geometry = o.fiber_collision
         if self.gloves:
             from .grip_hands import build_hand
             scene = context.scene

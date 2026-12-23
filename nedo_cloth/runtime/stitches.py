@@ -221,6 +221,9 @@ class Stitches(Net):
         ranked = self.choose(self.strain(x) if strain is None else strain, seconds, budget*4)
         unique = np.unique(self.cells[ranked], return_index=True)[1]
         chosen = ranked[np.sort(unique)[:budget]]
+        return self.advance_selected(x, frame, chosen)
+
+    def advance_selected(self, x, frame, chosen):
         cuts, changed = self._snap(chosen)
         if cuts:
             self.cut_loop[self.cells[chosen]] = True

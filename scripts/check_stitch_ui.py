@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import nedo_cloth  # noqa: E402
 from nedo_cloth.capture import Capture  # noqa: E402
 from nedo_cloth.properties import read_settings  # noqa: E402
+from nedo_cloth.ui import NEDO_PT_cloth, _fiber_minimum  # noqa: E402
 
 
 def sample(obj):
@@ -62,6 +63,7 @@ def check_knit():
     o.refine, o.ladders = 2, .93
     cfg, arrays = sample(obj)
     assert cfg.stitch and cfg.grip and cfg.finger_collision and not cfg.net
+    assert cfg.swept_contact and not cfg.microfibers and not cfg.fiber_geometry
     assert cfg.fabric == "STOCKING" and not cfg.refine and cfg.ladders == 0
     assert cfg.frames == 48 and cfg.start == 1 and cfg.stitch_detail == 1
     assert np.isclose(cfg.radius, .00030) and np.isclose(cfg.finger_margin, .0004)
@@ -82,10 +84,10 @@ def check_knit():
     assert (ids == fingers[:, :, 2, 1]).all()
     assert np.abs(fingers[17, :, :2] - fingers[0, :, :2]).max() > .04
     # Disable hand pressure independently of animated collision geometry.
-    o.grip, o.stitch_detail = False, 3
+    o.grip, o.stitch_detail, o.swept_contact = False, 3, False
     obj.scale.x = -1
     cfg, changed = sample(obj)
-    assert cfg.stitch_detail == 3 and not cfg.grip
+    assert cfg.stitch_detail == 3 and not cfg.grip and not cfg.swept_contact
     np.testing.assert_array_equal(changed["quads"], quads[:, ::-1])
     np.testing.assert_array_equal(changed["quad_uv"], uv[:, ::-1])
     np.testing.assert_allclose(changed["fingers"], fingers, atol=1e-6)
@@ -140,6 +142,42 @@ def check_custom():
     assert bpy.ops.nedo_cloth.hand_example(fabric="FISHNET") == {"FINISHED"}
     cfg, arrays = sample(bpy.context.object)
     assert cfg.net and cfg.grip and cfg.finger_collision and not cfg.stitch
+    assert cfg.swept_contact and not cfg.microfibers
+
+
+def check_fibers():
+    scene = bpy.context.scene
+    for stitch in (True, False):
+        if stitch:
+            status = bpy.ops.nedo_cloth.stitch_example(gloves=False, microfibers=True)
+        else:
+            status = bpy.ops.nedo_cloth.hand_example(fabric="FISHNET", gloves=False, microfibers=True)
+        assert status == {"FINISHED"}
+        obj = bpy.context.object
+        o = obj.nedo_cloth
+        cfg = read_settings(scene, obj)
+        assert cfg.stitch == stitch and cfg.yarn and cfg.microfibers
+        assert cfg.fiber_count == 4 and not cfg.fiber_geometry
+        assert not cfg.fiber_collision and cfg.fiber_iterations == 3
+        assert np.isclose(cfg.fiber_friction, .35) and cfg.fiber_twist == 24.
+        o.fiber_count, o.fiber_friction = 8, 1.5
+        o.fiber_twist, o.fiber_geometry = 500., True
+        o.fiber_collision, o.fiber_iterations = True, 5
+        cfg, _ = sample(obj)
+        assert cfg.fiber_count == 8 and cfg.fiber_friction == 1.5
+        assert cfg.fiber_twist == 500. and cfg.fiber_geometry
+        assert cfg.fiber_collision and cfg.fiber_iterations == 5
+        links = 11*len(obj.data.polygons) if stitch else len(obj.data.loops if cfg.diamond else obj.data.edges)
+        assert _fiber_minimum(obj.data, cfg) == 16*links > 0
+        o.microfibers = False
+        cfg = read_settings(scene, obj)
+        assert not cfg.microfibers and not cfg.fiber_geometry and not cfg.fiber_collision
+        o.microfibers = True
+        o.fabric, o.stitch = "STOCKING", False
+        cfg = read_settings(scene, obj)
+        assert not cfg.yarn and not cfg.microfibers and not cfg.fiber_geometry and not cfg.fiber_collision
+    assert bpy.ops.nedo_cloth.hand_example(fabric="WOVEN", gloves=False, microfibers=True) == {"FINISHED"}
+    assert not bpy.context.object.nedo_cloth.microfibers
 
 
 def check_loose():
@@ -157,8 +195,12 @@ def check_loose():
 if __name__ == "__main__":
     nedo_cloth.register()
     try:
+        assert NEDO_PT_cloth.bl_category == NEDO_PT_cloth.bl_label == nedo_cloth.bl_info["name"] == "Flexora"
+        assert nedo_cloth.PROJECT_URL == nedo_cloth.bl_info["doc_url"] == "https://github.com/recode2025/Flexora"
+        assert "url" in bpy.ops.wm.url_open.get_rna_type().properties
         check_knit()
         check_custom()
+        check_fibers()
         check_loose()
         print("NEDO_STITCH_CAPTURE_PASS", bpy.app.version_string)
     finally:

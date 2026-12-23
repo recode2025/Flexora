@@ -1,4 +1,4 @@
-# NeDO Cloth
+# Flexora
 
 Independent Blender integration. The add-on UI, data bridge, fracture models,
 GPU buffer management and playback code are licensed under GPL-3.0-or-later.
@@ -12,11 +12,15 @@ inference checkpoint. The original Apache License 2.0 is in engine/LICENSE.
 The runtime retains the copyright notices for Newton collision code
 (Copyright (c) 2025-2026 The Newton Developers).
 
-The only integration change within the upstream engine is in
-nedo/nn/fused.py. It supports an active prefix for pooling and a dynamic
-padded vertex stride to avoid repeated Triton compilation on mesh changes.
+Local changes to nedo/nn/fused.py support an active prefix for pooling,
+a dynamic padded vertex stride and fixed device-specific Triton launch
+settings. Changes to nedo/energy/kernels.py and nedo/energy/physical.py
+provide optional order-independent force accumulation for inference.
 The original network weights are unchanged.
 
-This integration adds heuristic material parameters and breakable yarns.
+This integration adds heuristic material parameters and breakable yarns,
+axial filament friction, optional independent 3D strand dynamics with
+continuous contact and friction, independent ply failure, simultaneous
+contact between garments, and finger contact.
 It has no affiliation with or endorsement by the upstream project.
 Third-party Python runtime packages are installed separately.

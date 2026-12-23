@@ -74,6 +74,16 @@ class Settings:
     finger_collision: bool = False
     finger_margin: float = 0.0004
     finger_friction: float = 0.45
+    swept_contact: bool = True
+    microfibers: bool = False
+    fiber_count: int = 4
+    fiber_friction: float = 0.35
+    fiber_twist: float = 24.0
+    fiber_geometry: bool = False
+    fiber_collision: bool = False
+    fiber_iterations: int = 3
+    fiber_breaks: bool = False
+    fiber_variation: float = 0.16
     stitch: bool = False
     stitch_detail: int = 1
     stitch_lock: float = 0.65
@@ -89,7 +99,7 @@ class Settings:
                 raise ValueError(f"Non-finite setting: {name}")
         for name, lo, hi in (
             ("frames", 2, 100000), ("substeps", 1, 120), ("iterations", 1, 100),
-            ("stitch_detail", 1, 3),
+            ("stitch_detail", 1, 3), ("fiber_count", 2, 8), ("fiber_iterations", 1, 16),
             ("checks", 1, 120), ("limit", 1, 4096), ("refine", 0, 2), ("seed", 0, 2**31 - 1),
         ):
             v = getattr(self, name)
@@ -112,6 +122,16 @@ class Settings:
             raise ValueError("Invalid stitch parameters")
         if self.finger_margin < 0 or not 0 <= self.finger_friction <= 2:
             raise ValueError("Invalid finger contact parameters")
+        if self.fiber_breaks and not (self.tearing and self.fiber_collision):
+            raise ValueError("逐股断裂需要同时启用撕裂和全空间独立碰撞")
+        if not 0 <= self.fiber_variation <= .6:
+            raise ValueError("Invalid microfiber strength variation")
+        if self.fiber_collision and not self.microfibers:
+            raise ValueError("三维分股碰撞需要启用微纤维")
+        if self.microfibers and not self.yarn:
+            raise ValueError("多股微纤维需要逐针编织或渔网纱线")
+        if not (0 <= self.fiber_friction <= 2 and 0 <= self.fiber_twist <= 500):
+            raise ValueError("Invalid microfiber parameters")
         if self.grip:
             if not (0 <= self.grip_friction <= 2 and 0 <= self.grip_strength <= 2):
                 raise ValueError("抓力和摩擦必须在 0 到 2 之间")

@@ -1,8 +1,8 @@
-"""NeDO side panel."""
+"""Flexora's cloth and yarn controls."""
 import bpy
 
-from . import operators
-from .jobs import interpreter
+from . import PROJECT_URL, operators
+from .jobs import interpreter, joint_objects
 from .properties import read_settings
 
 
@@ -18,8 +18,43 @@ def _fingers(layout, o):
         box.prop(o, "finger_collection")
         if not o.finger_collection:
             box.label(text="留空时读取样布手套", icon="INFO")
+        if o.fabric == "FISHNET" or (o.fabric == "STOCKING" and o.stitch):
+            box.prop(o, "swept_contact")
         box.prop(o, "finger_margin_mm")
         box.prop(o, "finger_friction", slider=True)
+
+
+def _fiber_minimum(mesh, cfg):
+    """Constant time, before modifiers. Two intervals per strand and
+    physical link, excluding course joins and adaptive subdivisions.
+    """
+    if cfg.stitch:
+        links = 11 * len(mesh.polygons) * cfg.stitch_detail ** 2
+    else:
+        links = len(mesh.loops) if cfg.diamond else len(mesh.edges)
+    return 2 * cfg.fiber_count * links
+
+
+def _fibers(layout, o):
+    box = layout.box()
+    box.prop(o, "microfibers")
+    if o.microfibers:
+        box.prop(o, "fiber_count")
+        box.prop(o, "fiber_friction", slider=True)
+        box.prop(o, "fiber_twist")
+        box.prop(o, "fiber_collision")
+        if o.fiber_collision:
+            box.prop(o, "fiber_iterations")
+            if o.tearing:
+                box.prop(o, "fiber_breaks")
+                if o.fiber_breaks:
+                    box.prop(o, "fiber_variation", slider=True)
+        box.prop(o, "fiber_geometry")
+        if o.fiber_geometry:
+            box.label(text="分股会增加显示与渲染开销", icon="INFO")
+        elif o.fiber_collision:
+            box.label(text="显示单股断头需开启分股几何" if o.tearing and o.fiber_breaks
+                      else "各股独立计算，仅显示整束", icon="INFO")
 
 
 def _stitches(box, obj, o):
@@ -69,13 +104,16 @@ def _grip(layout, obj, o):
 
 class NEDO_PT_cloth(bpy.types.Panel):
     bl_idname = "NEDO_PT_cloth"
-    bl_label = "NeDO  布料撕裂"
+    bl_label = "Flexora"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "NeDO"
+    bl_category = "Flexora"
 
     def draw(self, context):
         layout = self.layout
+        header = layout.row(align=True)
+        header.label(text="NeDO 引擎")
+        header.operator("wm.url_open", text="Flexora GitHub", icon="URL").url = PROJECT_URL
         s = context.scene.nedo_bake
         job = operators.active_job
         if job:
@@ -95,10 +133,26 @@ class NEDO_PT_cloth(bpy.types.Panel):
             box.label(text=f"{obj['nedo_cuts']} 处断裂 · {obj['nedo_mean_ms']:.1f} ms/帧")
             if obj.get("nedo_loops"):
                 box.label(text=f"{obj['nedo_loops']:,} 针 · {obj['nedo_released']} 处脱圈")
+            if obj.get("nedo_fiber_count"):
+                box.label(text=f"{obj['nedo_fiber_count']} 股 · 最大滑移 {obj['nedo_slip_mm']:.4f} mm")
+            if obj.get("nedo_fiber_particles"):
+                box.label(text=f"全空间碰撞 · {obj['nedo_fiber_particles']:,} 粒子")
+                if "nedo_plies_broken" in obj:
+                    box.label(text=f"断股 {obj['nedo_plies_broken']:,} 根 · 部分断开 {obj['nedo_partial']:,} 束")
+                    if obj.get("nedo_staggered"):
+                        box.label(text=f"分次断股 {obj['nedo_staggered']:,} 束")
+                if obj.get("nedo_objects"):
+                    box.label(text=f"联合烘焙 {obj['nedo_objects']} 件 · 耗时为整组")
+                    box.label(text=f"跨物体接触 {obj['nedo_between']} 次")
+                box.label(text=f"连续碰撞命中 {obj['nedo_fiber_swept']} 次")
+                if obj.get("nedo_fiber_budget"):
+                    box.label(text="密集接触达到轮数上限", icon="INFO")
+                    box.label(text="检查交叠处，必要时增加碰撞轮数")
             if obj.get("nedo_digits"):
                 box.label(text=f"手指接触   {obj['nedo_contacts']} / {obj['nedo_digits']}")
             box.label(text="播放时间轴查看，缓存随工程保留")
-            box.operator("nedo_cloth.source", icon="LOOP_BACK")
+            box.operator("nedo_cloth.source", text="切回整组源网格" if obj.get("nedo_group") else "切回源网格",
+                         icon="LOOP_BACK")
             return
 
         if not interpreter(context):
@@ -156,6 +210,8 @@ class NEDO_PT_cloth(bpy.types.Panel):
             box.prop(o, "radius_mm")
         if net:
             box.prop(o, "knot_shear")
+        if net or stitch:
+            _fibers(layout, o)
 
         _grip(layout, obj, o)
         _fingers(layout, o)
@@ -189,13 +245,36 @@ class NEDO_PT_cloth(bpy.types.Panel):
         try:
             cfg = read_settings(context.scene, obj)
             layout.label(text=f"{cfg.frames} 帧 · {cfg.substeps} 子步 × {cfg.iterations} 次迭代")
+            if cfg.fiber_collision:
+                segments = _fiber_minimum(obj.data, cfg)
+                layout.label(text=f"原网格至少 {segments:,} 条分股线段")
+                if cfg.fiber_geometry:
+                    mib = (32 + 12 * segments * cfg.frames) / (1024 * 1024)
+                    layout.label(text=f"分股缓存估算下限 {mib:.1f} MiB")
         except ValueError as error:
             layout.label(text=str(error), icon="ERROR")
             return
         row = layout.row()
         row.scale_y = 1.45
         row.enabled = bool(interpreter(context))
-        row.operator("nedo_cloth.bake", text="烘焙到新物体", icon="REC")
+        row.operator("nedo_cloth.bake", text="烘焙到新物体", icon="REC").coupled = False
+        if cfg.fiber_collision:
+            count = sum(o.type == "MESH" for o in context.selected_objects)
+            if count > 1:
+                box = layout.box()
+                box.label(text="跨物体微纤维碰撞")
+                try:
+                    items = joint_objects(context)
+                    rounds = max(c.fiber_iterations for _, c in items)
+                    box.label(text=f"{rounds} 轮碰撞 · 分别保存每件衣物")
+                    row = box.row()
+                    row.enabled = bool(interpreter(context))
+                    row.operator("nedo_cloth.bake", text=f"联合烘焙所选 {count} 件衣物",
+                                 icon="REC").coupled = True
+                except ValueError as error:
+                    box.label(text=str(error), icon="ERROR")
+            else:
+                layout.label(text="多选衣物可联合烘焙跨物体碰撞", icon="INFO")
         if operators.last_message:
             layout.label(text=operators.last_message[:65], icon="INFO")
 
