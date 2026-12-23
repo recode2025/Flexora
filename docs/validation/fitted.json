@@ -1,0 +1,556 @@
+{
+  "blender": "4.5.12 LTS",
+  "sample": "NeDO_Fitted.blend",
+  "method": "Signed nearest-triangle distance in mm, including visible yarn radius. Every frame: knots, triangle centroids, quarter points on net strands, ends and midpoints of live knit segments. Discrete samples only.",
+  "results": {
+    "STOCKING": {
+      "minimum_mm_and_frame": {
+        "face_centers_mm": [
+          1.370982,
+          18
+        ],
+        "knots_mm": [
+          1.494825,
+          31
+        ],
+        "thread_surface_mm": [
+          1.253394,
+          34
+        ]
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "knots_mm": 2.888486,
+          "face_centers_mm": 2.843785
+        },
+        {
+          "frame": 2,
+          "knots_mm": 1.577699,
+          "face_centers_mm": 1.536255
+        },
+        {
+          "frame": 3,
+          "knots_mm": 1.585457,
+          "face_centers_mm": 1.507502
+        },
+        {
+          "frame": 4,
+          "knots_mm": 1.581645,
+          "face_centers_mm": 1.475112
+        },
+        {
+          "frame": 5,
+          "knots_mm": 1.579452,
+          "face_centers_mm": 1.452362
+        },
+        {
+          "frame": 6,
+          "knots_mm": 1.572763,
+          "face_centers_mm": 1.445332
+        },
+        {
+          "frame": 7,
+          "knots_mm": 1.571303,
+          "face_centers_mm": 1.433268
+        },
+        {
+          "frame": 8,
+          "knots_mm": 1.565117,
+          "face_centers_mm": 1.423771
+        },
+        {
+          "frame": 9,
+          "knots_mm": 1.559655,
+          "face_centers_mm": 1.417715
+        },
+        {
+          "frame": 10,
+          "knots_mm": 1.555577,
+          "face_centers_mm": 1.412887
+        },
+        {
+          "frame": 11,
+          "knots_mm": 1.557028,
+          "face_centers_mm": 1.414964
+        },
+        {
+          "frame": 12,
+          "knots_mm": 1.558532,
+          "face_centers_mm": 1.415866,
+          "thread_surface_mm": 20.724349
+        },
+        {
+          "frame": 13,
+          "knots_mm": 1.560068,
+          "face_centers_mm": 1.416672,
+          "thread_surface_mm": 18.812715
+        },
+        {
+          "frame": 14,
+          "knots_mm": 1.558331,
+          "face_centers_mm": 1.411163,
+          "thread_surface_mm": 19.130147
+        },
+        {
+          "frame": 15,
+          "knots_mm": 1.550476,
+          "face_centers_mm": 1.400658,
+          "thread_surface_mm": 22.461707
+        },
+        {
+          "frame": 16,
+          "knots_mm": 1.53947,
+          "face_centers_mm": 1.387333,
+          "thread_surface_mm": 25.765928
+        },
+        {
+          "frame": 17,
+          "knots_mm": 1.529743,
+          "face_centers_mm": 1.377216,
+          "thread_surface_mm": 28.630645
+        },
+        {
+          "frame": 18,
+          "knots_mm": 1.531282,
+          "face_centers_mm": 1.370982,
+          "thread_surface_mm": 28.431615
+        },
+        {
+          "frame": 19,
+          "knots_mm": 1.534947,
+          "face_centers_mm": 1.380567,
+          "thread_surface_mm": 26.305391
+        },
+        {
+          "frame": 20,
+          "knots_mm": 1.538246,
+          "face_centers_mm": 1.385209,
+          "thread_surface_mm": 22.272824
+        },
+        {
+          "frame": 21,
+          "knots_mm": 1.539365,
+          "face_centers_mm": 1.386263,
+          "thread_surface_mm": 18.577807
+        },
+        {
+          "frame": 22,
+          "knots_mm": 1.54069,
+          "face_centers_mm": 1.389238,
+          "thread_surface_mm": 17.465784
+        },
+        {
+          "frame": 23,
+          "knots_mm": 1.543329,
+          "face_centers_mm": 1.395752,
+          "thread_surface_mm": 15.021229
+        },
+        {
+          "frame": 24,
+          "knots_mm": 1.544973,
+          "face_centers_mm": 1.396165,
+          "thread_surface_mm": 13.543398
+        },
+        {
+          "frame": 25,
+          "knots_mm": 1.544438,
+          "face_centers_mm": 1.396898,
+          "thread_surface_mm": 11.473079
+        },
+        {
+          "frame": 26,
+          "knots_mm": 1.544875,
+          "face_centers_mm": 1.393881,
+          "thread_surface_mm": 10.231486
+        },
+        {
+          "frame": 27,
+          "knots_mm": 1.545803,
+          "face_centers_mm": 1.391278,
+          "thread_surface_mm": 10.398605
+        },
+        {
+          "frame": 28,
+          "knots_mm": 1.544882,
+          "face_centers_mm": 1.38814,
+          "thread_surface_mm": 10.528972
+        },
+        {
+          "frame": 29,
+          "knots_mm": 1.541944,
+          "face_centers_mm": 1.388998,
+          "thread_surface_mm": 10.730561
+        },
+        {
+          "frame": 30,
+          "knots_mm": 1.541693,
+          "face_centers_mm": 1.391616,
+          "thread_surface_mm": 11.305794
+        },
+        {
+          "frame": 31,
+          "knots_mm": 1.494825,
+          "face_centers_mm": 1.404886,
+          "thread_surface_mm": 10.641875
+        },
+        {
+          "frame": 32,
+          "knots_mm": 1.506214,
+          "face_centers_mm": 1.402901,
+          "thread_surface_mm": 2.587441
+        },
+        {
+          "frame": 33,
+          "knots_mm": 1.543487,
+          "face_centers_mm": 1.437751,
+          "thread_surface_mm": 1.271091
+        },
+        {
+          "frame": 34,
+          "knots_mm": 1.568618,
+          "face_centers_mm": 1.448282,
+          "thread_surface_mm": 1.253394
+        },
+        {
+          "frame": 35,
+          "knots_mm": 1.585587,
+          "face_centers_mm": 1.475298,
+          "thread_surface_mm": 1.273623
+        },
+        {
+          "frame": 36,
+          "knots_mm": 1.590549,
+          "face_centers_mm": 1.492477,
+          "thread_surface_mm": 1.602401
+        },
+        {
+          "frame": 37,
+          "knots_mm": 1.594436,
+          "face_centers_mm": 1.490788,
+          "thread_surface_mm": 1.801618
+        },
+        {
+          "frame": 38,
+          "knots_mm": 1.590804,
+          "face_centers_mm": 1.497661,
+          "thread_surface_mm": 1.364843
+        },
+        {
+          "frame": 39,
+          "knots_mm": 1.591598,
+          "face_centers_mm": 1.500867,
+          "thread_surface_mm": 1.606572
+        },
+        {
+          "frame": 40,
+          "knots_mm": 1.592714,
+          "face_centers_mm": 1.513965,
+          "thread_surface_mm": 1.410736
+        },
+        {
+          "frame": 41,
+          "knots_mm": 1.596436,
+          "face_centers_mm": 1.528038,
+          "thread_surface_mm": 1.51034
+        },
+        {
+          "frame": 42,
+          "knots_mm": 1.593936,
+          "face_centers_mm": 1.513176,
+          "thread_surface_mm": 2.275121
+        },
+        {
+          "frame": 43,
+          "knots_mm": 1.618057,
+          "face_centers_mm": 1.649014,
+          "thread_surface_mm": 2.157639
+        },
+        {
+          "frame": 44,
+          "knots_mm": 1.737578,
+          "face_centers_mm": 1.702145,
+          "thread_surface_mm": 2.297024
+        },
+        {
+          "frame": 45,
+          "knots_mm": 1.866323,
+          "face_centers_mm": 1.858721,
+          "thread_surface_mm": 2.671632
+        },
+        {
+          "frame": 46,
+          "knots_mm": 2.41599,
+          "face_centers_mm": 2.396169,
+          "thread_surface_mm": 2.959288
+        },
+        {
+          "frame": 47,
+          "knots_mm": 2.669468,
+          "face_centers_mm": 2.585135,
+          "thread_surface_mm": 2.928876
+        },
+        {
+          "frame": 48,
+          "knots_mm": 2.435701,
+          "face_centers_mm": 2.418008,
+          "thread_surface_mm": 2.115701
+        }
+      ]
+    },
+    "FISHNET": {
+      "minimum_mm_and_frame": {
+        "knots_mm": [
+          1.499498,
+          31
+        ],
+        "yarn_surface_mm": [
+          0.677221,
+          19
+        ]
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "knots_mm": 2.743348,
+          "yarn_surface_mm": 2.043348
+        },
+        {
+          "frame": 2,
+          "knots_mm": 2.017968,
+          "yarn_surface_mm": 1.284576
+        },
+        {
+          "frame": 3,
+          "knots_mm": 1.53392,
+          "yarn_surface_mm": 0.729173
+        },
+        {
+          "frame": 4,
+          "knots_mm": 1.540968,
+          "yarn_surface_mm": 0.714185
+        },
+        {
+          "frame": 5,
+          "knots_mm": 1.541493,
+          "yarn_surface_mm": 0.709441
+        },
+        {
+          "frame": 6,
+          "knots_mm": 1.542664,
+          "yarn_surface_mm": 0.708258
+        },
+        {
+          "frame": 7,
+          "knots_mm": 1.539944,
+          "yarn_surface_mm": 0.707408
+        },
+        {
+          "frame": 8,
+          "knots_mm": 1.539523,
+          "yarn_surface_mm": 0.700233
+        },
+        {
+          "frame": 9,
+          "knots_mm": 1.539907,
+          "yarn_surface_mm": 0.70503
+        },
+        {
+          "frame": 10,
+          "knots_mm": 1.535591,
+          "yarn_surface_mm": 0.707692
+        },
+        {
+          "frame": 11,
+          "knots_mm": 1.539349,
+          "yarn_surface_mm": 0.707397
+        },
+        {
+          "frame": 12,
+          "knots_mm": 1.539704,
+          "yarn_surface_mm": 0.704582
+        },
+        {
+          "frame": 13,
+          "knots_mm": 1.539919,
+          "yarn_surface_mm": 0.702571
+        },
+        {
+          "frame": 14,
+          "knots_mm": 1.539348,
+          "yarn_surface_mm": 0.696003
+        },
+        {
+          "frame": 15,
+          "knots_mm": 1.538551,
+          "yarn_surface_mm": 0.700002
+        },
+        {
+          "frame": 16,
+          "knots_mm": 1.530792,
+          "yarn_surface_mm": 0.699442
+        },
+        {
+          "frame": 17,
+          "knots_mm": 1.529172,
+          "yarn_surface_mm": 0.677312
+        },
+        {
+          "frame": 18,
+          "knots_mm": 1.524277,
+          "yarn_surface_mm": 0.680487
+        },
+        {
+          "frame": 19,
+          "knots_mm": 1.522424,
+          "yarn_surface_mm": 0.677221
+        },
+        {
+          "frame": 20,
+          "knots_mm": 1.523708,
+          "yarn_surface_mm": 0.70181
+        },
+        {
+          "frame": 21,
+          "knots_mm": 1.525066,
+          "yarn_surface_mm": 0.684342
+        },
+        {
+          "frame": 22,
+          "knots_mm": 1.524447,
+          "yarn_surface_mm": 0.680018
+        },
+        {
+          "frame": 23,
+          "knots_mm": 1.518058,
+          "yarn_surface_mm": 0.68533
+        },
+        {
+          "frame": 24,
+          "knots_mm": 1.525881,
+          "yarn_surface_mm": 0.684848
+        },
+        {
+          "frame": 25,
+          "knots_mm": 1.517062,
+          "yarn_surface_mm": 0.692026
+        },
+        {
+          "frame": 26,
+          "knots_mm": 1.51783,
+          "yarn_surface_mm": 0.696567
+        },
+        {
+          "frame": 27,
+          "knots_mm": 1.518523,
+          "yarn_surface_mm": 0.696587
+        },
+        {
+          "frame": 28,
+          "knots_mm": 1.518884,
+          "yarn_surface_mm": 0.69468
+        },
+        {
+          "frame": 29,
+          "knots_mm": 1.520331,
+          "yarn_surface_mm": 0.69199
+        },
+        {
+          "frame": 30,
+          "knots_mm": 1.525359,
+          "yarn_surface_mm": 0.684259
+        },
+        {
+          "frame": 31,
+          "knots_mm": 1.499498,
+          "yarn_surface_mm": 0.697486
+        },
+        {
+          "frame": 32,
+          "knots_mm": 1.54126,
+          "yarn_surface_mm": 0.694135
+        },
+        {
+          "frame": 33,
+          "knots_mm": 1.537823,
+          "yarn_surface_mm": 0.692034
+        },
+        {
+          "frame": 34,
+          "knots_mm": 1.539283,
+          "yarn_surface_mm": 0.692249
+        },
+        {
+          "frame": 35,
+          "knots_mm": 1.539143,
+          "yarn_surface_mm": 0.710609
+        },
+        {
+          "frame": 36,
+          "knots_mm": 1.538263,
+          "yarn_surface_mm": 0.715317
+        },
+        {
+          "frame": 37,
+          "knots_mm": 1.538559,
+          "yarn_surface_mm": 0.71441
+        },
+        {
+          "frame": 38,
+          "knots_mm": 1.538513,
+          "yarn_surface_mm": 0.713774
+        },
+        {
+          "frame": 39,
+          "knots_mm": 1.538634,
+          "yarn_surface_mm": 0.71374
+        },
+        {
+          "frame": 40,
+          "knots_mm": 1.539086,
+          "yarn_surface_mm": 0.713973
+        },
+        {
+          "frame": 41,
+          "knots_mm": 1.539176,
+          "yarn_surface_mm": 0.714089
+        },
+        {
+          "frame": 42,
+          "knots_mm": 1.539146,
+          "yarn_surface_mm": 0.71415
+        },
+        {
+          "frame": 43,
+          "knots_mm": 1.53921,
+          "yarn_surface_mm": 0.714266
+        },
+        {
+          "frame": 44,
+          "knots_mm": 1.539303,
+          "yarn_surface_mm": 0.714526
+        },
+        {
+          "frame": 45,
+          "knots_mm": 1.539448,
+          "yarn_surface_mm": 0.71481
+        },
+        {
+          "frame": 46,
+          "knots_mm": 1.5395,
+          "yarn_surface_mm": 0.715157
+        },
+        {
+          "frame": 47,
+          "knots_mm": 1.539547,
+          "yarn_surface_mm": 0.715542
+        },
+        {
+          "frame": 48,
+          "knots_mm": 1.539608,
+          "yarn_surface_mm": 0.715939
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1230 @@
+{
+  "build": "1.2.0",
+  "results": [
+    {
+      "version": "3.6.23",
+      "build": "e467db79ca8c",
+      "python": "3.10.13",
+      "numpy": "1.23.5",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_CN",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 32,
+          "mean_ms": 6.160245651541197,
+          "wall_seconds": 6.655999999988126,
+          "vertices": 858
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 15,
+          "mean_ms": 6.578389129414142,
+          "wall_seconds": 5.75,
+          "vertices": 443
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 20,
+          "mean_ms": 6.016645652657051,
+          "wall_seconds": 6.344000000011874,
+          "vertices": 844
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 72,
+          "mean_ms": 9.362697824658623,
+          "wall_seconds": 6.655999999988126,
+          "vertices": 3257
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 40,
+          "mean_ms": 10.695356520717842,
+          "wall_seconds": 6.51600000000326,
+          "vertices": 1673
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 25.394182607946593,
+          "wall_seconds": 8.030999999988126,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 11.696465217898114,
+          "wall_seconds": 8.453000000008615,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0-legacy.zip",
+      "sha256": "fa4d11171a40ff60dac58a5311b47009d78bb1a36ae96381b0b32f39ad3c4c34",
+      "ui_cancel_and_rebake": true
+    },
+    {
+      "version": "4.0.2",
+      "build": "9be62e85b727",
+      "python": "3.10.13",
+      "numpy": "1.23.5",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 41.88243260938654,
+          "wall_seconds": 8.125,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 10.703926087286243,
+          "wall_seconds": 8.703000000008615,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0-legacy.zip",
+      "sha256": "fa4d11171a40ff60dac58a5311b47009d78bb1a36ae96381b0b32f39ad3c4c34"
+    },
+    {
+      "version": "4.1.1",
+      "build": "e1743a0317bc",
+      "python": "3.11.7",
+      "numpy": "1.24.3",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 52.21991521766936,
+          "wall_seconds": 8.76600000000326,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 18.083102173556615,
+          "wall_seconds": 7.452999999979511,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0-legacy.zip",
+      "sha256": "fa4d11171a40ff60dac58a5311b47009d78bb1a36ae96381b0b32f39ad3c4c34"
+    },
+    {
+      "version": "4.2.23 LTS",
+      "build": "d0cbe84903e8",
+      "python": "3.11.7",
+      "numpy": "1.24.3",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 25.138123913126513,
+          "wall_seconds": 7.5310000000172295,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 13.117754350431547,
+          "wall_seconds": 8.312000000005355,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "4.3.2",
+      "build": "32f5fdce0a0a",
+      "python": "3.11.9",
+      "numpy": "1.24.3",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 22.53861521413732,
+          "wall_seconds": 6.296999999991385,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 10.636723911612416,
+          "wall_seconds": 6.35999999998603,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "4.4.3",
+      "build": "802179c51ccc",
+      "python": "3.11.11",
+      "numpy": "1.26.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 26.836258695845533,
+          "wall_seconds": 7.23499999998603,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 11.269939128238628,
+          "wall_seconds": 8.01600000000326,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "4.5.12 LTS",
+      "build": "84afd5f785f7",
+      "python": "3.11.11",
+      "numpy": "1.26.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 32,
+          "mean_ms": 21.350132609570764,
+          "wall_seconds": 7.48499999998603,
+          "vertices": 858
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 15,
+          "mean_ms": 6.3529760860230615,
+          "wall_seconds": 6.219000000011874,
+          "vertices": 443
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 22,
+          "mean_ms": 6.199447827859093,
+          "wall_seconds": 6.5939999999827705,
+          "vertices": 846
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 66,
+          "mean_ms": 8.036206521944184,
+          "wall_seconds": 6.2189999999827705,
+          "vertices": 3251
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 40,
+          "mean_ms": 9.406223914044423,
+          "wall_seconds": 5.875,
+          "vertices": 1673
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 23.69191304593266,
+          "wall_seconds": 7.110000000015134,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 10.338984784143774,
+          "wall_seconds": 7.234000000025844,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d",
+      "ui_cancel_and_rebake": true
+    },
+    {
+      "version": "4.5.18 LTS",
+      "build": "4b433dc91dcc",
+      "python": "3.11.15",
+      "numpy": "1.26.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 41.68228261013333,
+          "wall_seconds": 8.10999999998603,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 12.184486956634235,
+          "wall_seconds": 8.10899999999674,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "5.0.1",
+      "build": "a3db93c5b259",
+      "python": "3.11.13",
+      "numpy": "1.26.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 53.270113044519626,
+          "wall_seconds": 8.905999999988126,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 16.386713043649923,
+          "wall_seconds": 7.187000000005355,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "5.1.2",
+      "build": "ec6e62d40fa9",
+      "python": "3.13.9",
+      "numpy": "2.3.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 32.47933260813031,
+          "wall_seconds": 7.932444000005489,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 12.98948912944584,
+          "wall_seconds": 8.022090600017691,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "5.2.0 LTS",
+      "build": "fbe6228777e7",
+      "python": "3.13.13",
+      "numpy": "2.3.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 32,
+          "mean_ms": 6.479345653686956,
+          "wall_seconds": 5.9534969000087585,
+          "vertices": 858
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 15,
+          "mean_ms": 6.474113044374541,
+          "wall_seconds": 6.165781899995636,
+          "vertices": 443
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 20,
+          "mean_ms": 6.063810869185861,
+          "wall_seconds": 6.41394830000354,
+          "vertices": 844
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 66,
+          "mean_ms": 9.607652173777435,
+          "wall_seconds": 6.921586599986767,
+          "vertices": 3251
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 40,
+          "mean_ms": 10.884395648684839,
+          "wall_seconds": 8.044004600000335,
+          "vertices": 1673
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 24.474754348731317,
+          "wall_seconds": 8.356386800005566,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 11.679769563868277,
+          "wall_seconds": 7.874969299999066,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d",
+      "ui_cancel_and_rebake": true
+    },
+    {
+      "version": "5.2.2 LTS",
+      "build": "47732b164c81",
+      "python": "3.13.13",
+      "numpy": "2.3.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 32,
+          "mean_ms": 6.765760867932366,
+          "wall_seconds": 6.527458299999125,
+          "vertices": 858
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 15,
+          "mean_ms": 7.8727521758992225,
+          "wall_seconds": 6.224185099999886,
+          "vertices": 443
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 20,
+          "mean_ms": 6.136530436418505,
+          "wall_seconds": 6.525170599983539,
+          "vertices": 844
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 66,
+          "mean_ms": 8.122815218445359,
+          "wall_seconds": 5.888322300015716,
+          "vertices": 3249
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 40,
+          "mean_ms": 10.363447825986203,
+          "wall_seconds": 6.498974199988879,
+          "vertices": 1673
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 23.854236954281554,
+          "wall_seconds": 7.194099499989534,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 24.765702172020532,
+          "wall_seconds": 8.172494099999312,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "variant": "NPR",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d",
+      "ui_cancel_and_rebake": true
+    },
+    {
+      "version": "5.2.6 LTS",
+      "build": "7ff2de0bb2c1",
+      "python": "3.13.13",
+      "numpy": "2.3.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 23.483654349389404,
+          "wall_seconds": 6.330707200017059,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 10.13881738965764,
+          "wall_seconds": 6.252411299996311,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    },
+    {
+      "version": "5.3.1",
+      "build": "6dba84d904e6",
+      "python": "3.13.13",
+      "numpy": "2.3.4",
+      "gpu": true,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": true,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": true,
+          "cuts": 8,
+          "mean_ms": 24.797158694760267,
+          "wall_seconds": 8.180957899981877,
+          "vertices": 20752,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ]
+          },
+          "stitches": {
+            "loops": 1728,
+            "segments": 20688,
+            "interlocks": 1692,
+            "released": 30
+          }
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": true,
+          "stitch": false,
+          "cuts": 44,
+          "mean_ms": 9.905852177484041,
+          "wall_seconds": 6.767772299994249,
+          "vertices": 1681,
+          "fingers": {
+            "capsules": 46,
+            "digits": 10,
+            "contact_ids": [
+              0,
+              1,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "samples": [
+        "NeDO_Study.blend",
+        "NeDO_Sleeves.blend",
+        "NeDO_Grip.blend",
+        "NeDO_Fitted.blend",
+        "NeDO_Stitches.blend"
+      ],
+      "gpu_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "engine": "zhojyu/nedo",
+      "revision": "7fdfb8c074c44d8257089f992e37cb431ed58933",
+      "package": "nedo_cloth-1.2.0.zip",
+      "sha256": "4b340920d880116aca7dd43be984b1585773bf29799c5f89cdfe842d587fc07d"
+    }
+  ],
+  "errors": []
+}

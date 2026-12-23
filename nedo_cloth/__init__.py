@@ -1,0 +1,32 @@
+"""Blender front end. The solver runs in a separate Python process."""
+bl_info = {
+    "name": "NeDO Cloth | 布料撕裂",
+    "author": "NeDO Cloth contributors",
+    "version": (1, 2, 0),
+    "blender": (3, 6, 0),
+    "location": "View3D > Sidebar > NeDO",
+    "description": "Simulate garment tearing, stocking runs and individual fishnet strands",
+    "category": "Physics",
+}
+
+
+def register():
+    import bpy
+    from . import properties, operators, ui
+    for cls in (*properties.CLASSES, *operators.CLASSES, *ui.CLASSES):
+        bpy.utils.register_class(cls)
+    bpy.types.Object.nedo_cloth = bpy.props.PointerProperty(type=properties.NEDO_PG_cloth)
+    bpy.types.Scene.nedo_bake = bpy.props.PointerProperty(type=properties.NEDO_PG_scene)
+    bpy.app.handlers.load_pre.append(operators.stop_job)
+
+
+def unregister():
+    import bpy
+    from . import properties, operators, ui
+    operators.stop_job(None)
+    if operators.stop_job in bpy.app.handlers.load_pre:
+        bpy.app.handlers.load_pre.remove(operators.stop_job)
+    del bpy.types.Object.nedo_cloth
+    del bpy.types.Scene.nedo_bake
+    for cls in reversed((*properties.CLASSES, *operators.CLASSES, *ui.CLASSES)):
+        bpy.utils.unregister_class(cls)

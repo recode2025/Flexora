@@ -1,0 +1,388 @@
+"""Run inside an isolated Blender profile. See scripts/blender_matrix.py."""
+import argparse
+import importlib
+import json
+from pathlib import Path
+import sys
+import time
+
+import addon_utils
+import bpy
+import numpy as np
+
+
+def cli():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--package", type=Path, required=True)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--gpu", action="store_true")
+    parser.add_argument("--precision", action="store_true")
+    parser.add_argument("--demo", type=Path, action="append", default=[])
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.gpu = args.gpu or args.precision
+    return args
+
+
+def coords(mesh):
+    x = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    if x.size:
+        mesh.vertices.foreach_get("co", x)
+    return x.reshape(-1, 3)
+
+
+def playback(obj, first, last, wire):
+    mod = obj.modifiers[0]
+    assert mod.type == "MESH_CACHE"
+    path = Path(bpy.path.abspath(mod.filepath))
+    x = np.fromfile(path, dtype="<f4", offset=32).reshape(last - first + 1, -1, 3)
+    assert np.isfinite(x).all() and np.max(np.abs(x)) < 15, "Diverged"
+    assert np.max(np.abs(x[-1] - x[0])) > 1e-4
+    for m in list(obj.modifiers)[1:]:
+        m.show_viewport = False
+    try:
+        for i in (last, first + 1, (first + last) // 2, first):
+            bpy.context.scene.frame_set(i)
+            evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            np.testing.assert_allclose(coords(evaluated.data), x[i-first], atol=2e-6,
+                                       err_msg=f"PC2 mismatch at frame {i}")
+    finally:
+        for m in list(obj.modifiers)[1:]:
+            m.show_viewport = True
+    bpy.context.scene.frame_set(first)
+    mesh = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    if wire:
+        assert len(mesh.polygons) > 0 and len(mesh.vertices) > len(obj.data.vertices)
+    else:
+        assert len(mesh.polygons) == len(obj.data.polygons)
+        assert len(mesh.vertices) < len(obj.data.vertices), "Pre-tear seam is open"
+    assert all(m is None or not m.is_evaluated for m in obj.data.materials)
+    return path
+
+
+def cpu_fixture(module, source, context, folder):
+    """Run the packaged I/O and fracture paths without requiring a GPU in CI."""
+    capture = importlib.import_module(module + ".capture")
+    fracture = importlib.import_module(module + ".runtime.fracture")
+    cache = importlib.import_module(module + ".runtime.cache")
+    bridge = importlib.import_module(module + ".playback")
+    model = importlib.import_module(module + ".runtime.mesh")
+    props = importlib.import_module(module + ".properties")
+    cfg = props.read_settings(context.scene, source)
+    folder.mkdir()
+    cap = capture.Capture(context.scene, source, cfg, folder)
+    while not cap.advance(context):
+        pass
+    mesh = model.Mesh.load(folder, cfg)
+    top = (fracture.Net if cfg.net else fracture.Surface)(mesh, cfg)
+    spool = cache.FrameSpool(folder)
+    try:
+        for i in range(cfg.frames):
+            pos = top.rest.copy()
+            pos[:, 0] *= 1 + i / cfg.frames
+            if i == cfg.frames // 2:
+                top.advance(pos, 1 / cfg.fps, 16, cfg.start + i)
+                pos = fracture.interpolate_new(pos, top.births)
+            if i > cfg.frames // 2:
+                pos[len(mesh.rest):, 2] += .003
+            spool.append(pos)
+        spool.publish(top, cfg.unit)
+    finally:
+        spool.close()
+    report = {"frames": cfg.frames, "cuts": int(top.broken.sum()), "mean_ms": 0}
+    (folder / "result.json").write_text(json.dumps(report))
+    return bridge.publish(context, cap, True)[0]
+
+
+def reject_topology_changes(module, context, folder):
+    capture = importlib.import_module(module + ".capture")
+    props = importlib.import_module(module + ".properties")
+    assert bpy.ops.nedo_cloth.example(fabric="WOVEN") == {"FINISHED"}
+    source = context.active_object
+    mod = source.modifiers.new("Topology test", "SUBSURF")
+    cfg = props.read_settings(context.scene, source)
+    mod.show_viewport = False
+    mod.keyframe_insert(data_path="show_viewport", frame=cfg.start)
+    mod.show_viewport = True
+    mod.keyframe_insert(data_path="show_viewport", frame=cfg.start + 1)
+    folder.mkdir()
+    context.scene.frame_set(cfg.start + 4, subframe=.5)
+    cap = capture.Capture(context.scene, source, cfg, folder)
+    try:
+        assert not cap.advance(context)
+        try:
+            cap.advance(context)
+        except ValueError as exc:
+            assert "拓扑" in str(exc), exc
+        else:
+            raise AssertionError("Animated topology change was not rejected")
+    finally:
+        cap.close()
+    assert context.scene.frame_current == cfg.start + 4 and context.scene.frame_subframe == .5
+    bpy.data.objects.remove(source, do_unlink=True)
+
+
+def diamond_input(module, context, folder):
+    capture = importlib.import_module(module + ".capture")
+    model = importlib.import_module(module + ".runtime.mesh")
+    props = importlib.import_module(module + ".properties")
+    scene = context.scene
+    scene.unit_settings.scale_length = .01
+    assert bpy.ops.nedo_cloth.example(fabric="WOVEN", columns=10, rows=12) == {"FINISHED"}
+    source = context.active_object
+    source.nedo_cloth.fabric = "FISHNET"
+    source.nedo_cloth.net_source = "DIAMOND"
+    cfg = props.read_settings(scene, source)
+    folder.mkdir()
+    cap = capture.Capture(scene, source, cfg, folder)
+    while not cap.advance(context):
+        pass
+    mesh = model.Mesh.load(folder, cfg)
+    assert len(mesh.rest) == 10*13 + 11*12 and len(mesh.edges) == 10*12*4
+    assert mesh.pin.sum() == 24 and mesh.weak.max() > .25
+    np.testing.assert_allclose(mesh.pins[0], mesh.rest[mesh.pin], atol=1e-6)
+    assert np.isclose(np.abs(mesh.rest[:, 0]).max(), .15, atol=1e-6)
+    assert np.abs(mesh.pins[-1, :, 0]).max() > .17
+    scene.unit_settings.scale_length = 1.
+    bpy.data.objects.remove(source, do_unlink=True)
+
+
+def armature_input(module, context, folder):
+    """Independent, rigged pin driver and animated body must use evaluated data."""
+    capture = importlib.import_module(module + ".capture")
+    model = importlib.import_module(module + ".runtime.mesh")
+    props = importlib.import_module(module + ".properties")
+    scene = context.scene
+    scene.frame_set(scene.frame_start)
+    bpy.ops.object.armature_add(location=(0, 0, 0), enter_editmode=False)
+    rig = context.active_object
+    pose = rig.pose.bones[0]
+    for i, travel in ((0, 0.), (3, .02)):
+        pose.location.x = travel
+        pose.keyframe_insert(data_path="location", frame=scene.frame_start + i)
+    data = bpy.data.meshes.new("Sleeve patch")
+    data.from_pydata([(-.1, 0., 0.), (.1, 0., 0.), (.1, 0., .2), (-.1, 0., .2)], [],
+                     [(0, 1, 2, 3)])
+    data.update()
+    source = bpy.data.objects.new("Garment", data)
+    scene.collection.objects.link(source)
+    pins = source.vertex_groups.new(name="Cuff")
+    pins.add([2, 3], .5, "REPLACE")
+    pins.add([0, 1], .49, "REPLACE")
+    driver = bpy.data.objects.new("Rigged driver", data.copy())
+    scene.collection.objects.link(driver)
+    driver.vertex_groups.new(name=pose.name).add([0, 1, 2, 3], 1., "REPLACE")
+    driver.modifiers.new("Pose", "ARMATURE").object = rig
+    body = driver.copy()
+    scene.collection.objects.link(body)
+    body.location.y = .05
+    source.nedo_cloth.pin_group = pins.name
+    source.nedo_cloth.pin_driver = driver
+    source.nedo_cloth.collider = body
+    scene.nedo_bake.scene_range = False
+    scene.nedo_bake.start = scene.frame_start
+    scene.nedo_bake.end = scene.frame_start + 3
+    cfg = props.read_settings(scene, source)
+    folder.mkdir()
+    cap = capture.Capture(scene, source, cfg, folder)
+    while not cap.advance(context):
+        pass
+    mesh = model.Mesh.load(folder, cfg)
+    assert mesh.pins.shape == (4, 2, 3) and mesh.body.shape == (4, 4, 3)
+    np.testing.assert_allclose(mesh.pins[0], mesh.rest[[2, 3]], atol=1e-6)
+    np.testing.assert_allclose(mesh.pins[-1], mesh.pins[0] + [.02, 0, 0], atol=1e-6)
+    np.testing.assert_allclose(mesh.body[-1], mesh.rest + [.02, 0, -.05], atol=1e-6)
+    for item in (source, body, driver, rig):
+        bpy.data.objects.remove(item, do_unlink=True)
+
+
+def precision_report(report, stitch):
+    fingers = report["fingers"]
+    assert fingers["capsules"] >= 10 and fingers["digits"] == 10, fingers
+    assert fingers["contact_ids"] and set(fingers["contact_ids"]) <= set(range(10)), fingers
+    extra = {"fingers": fingers}
+    if stitch:
+        knit = report["stitches"]
+        assert knit["segments"] > knit["loops"] > 0, knit
+        assert knit["interlocks"] > 0 and 0 < knit["released"] <= knit["interlocks"], knit
+        extra["stitches"] = knit
+    return extra
+
+
+def verify_demo(filename):
+    assert bpy.ops.wm.open_mainfile(filepath=str(filename)) == {"FINISHED"}
+    assert not hasattr(bpy.types.Object, "nedo_cloth")
+    results = [obj for obj in bpy.data.objects if obj.get("nedo_source")]
+    assert len(results) == (3 if filename.stem == "NeDO_Study" else 2)
+    precision = filename.stem == "NeDO_Stitches"
+    if precision:
+        assert {obj["nedo_fabric"] for obj in results} == {"STOCKING", "FISHNET"}
+    for obj in results:
+        assert obj["nedo_cuts"] > 0
+        assert obj.modifiers[0].filepath.startswith("//")
+        assert Path(bpy.path.abspath(obj.modifiers[0].filepath)).is_file()
+        path = playback(obj, 1, 48, precision or obj["nedo_fabric"] == "FISHNET")
+        if precision:
+            assert not len(obj.data.polygons) and not any(child.get("nedo_rungs") for child in obj.children)
+            report = json.loads((path.parent / "result.json").read_text(encoding="utf-8"))
+            precision_report(report, obj["nedo_fabric"] == "STOCKING")
+        elif obj["nedo_fabric"] == "STOCKING":
+            child = next(o for o in obj.children if o.get("nedo_rungs"))
+            assert Path(bpy.path.abspath(child.modifiers[0].filepath)).is_file()
+            bpy.context.scene.frame_set(31)
+            geo = child.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+            assert len(geo.polygons) > 0 and np.isfinite(coords(geo)).all()
+    return filename.name
+
+
+def main():
+    args = cli()
+    context = bpy.context
+    scene = context.scene
+    if bpy.app.version < (4, 2, 0):
+        assert bpy.ops.preferences.addon_install(filepath=str(args.package)) == {"FINISHED"}
+        module = "nedo_cloth"
+    else:
+        module = "bl_ext.user_default.nedo_cloth"
+    assert bpy.ops.preferences.addon_enable(module=module) == {"FINISHED"}
+    addon = importlib.import_module(module)
+    assert Path(addon.__file__).resolve().is_relative_to(args.work.resolve()), addon.__file__
+    assert "torch" not in sys.modules and "warp" not in sys.modules
+    assert hasattr(bpy.types.Object, "nedo_cloth")
+    scene.frame_start = 7
+    scene.frame_end = 64
+    scene.render.fps = 24
+    scene.render.fps_base = 1
+    scene.nedo_bake.cache_directory = str(args.work / "caches")
+    scene.nedo_bake.quality = "BALANCED"
+    # Force project-relative cache paths and test reopening without the add-on.
+    project = args.work / "roundtrip.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(project))
+    reject_topology_changes(module, context, args.work / "invalid")
+    diamond_input(module, context, args.work / "diamond")
+    armature_input(module, context, args.work / "armature")
+    cases, results = [], []
+    # Keep five historical cases unchanged. Exercise the two new contact
+    # presets with real solver output, never the synthetic CPU fixture.
+    plans = [] if args.precision else [
+        ("STOCKING", "stretch"), ("FISHNET", "stretch"), ("WOVEN", "stretch"),
+        ("STOCKING", "grip"), ("FISHNET", "grip")]
+    if args.gpu:
+        plans.extend((("STOCKING", "contact"), ("FISHNET", "contact")))
+    hand_locale = None
+    for i, (kind, motion) in enumerate(plans):
+        handheld, fingers = motion != "stretch", motion == "contact"
+        stitch = fingers and kind == "STOCKING"
+        wire = stitch or kind == "FISHNET"
+        if handheld and hand_locale is None:
+            # Localized node names must not break the procedural gloves.
+            view = context.preferences.view
+            for language in ("zh_HANS", "zh_CN"):
+                try:
+                    view.language = language
+                    break
+                except TypeError:
+                    continue
+            view.use_translate_new_dataname = True
+            hand_locale = view.language
+        if stitch:
+            status = bpy.ops.nedo_cloth.stitch_example(columns=36, rows=48, gloves=True, fingers=True)
+        elif handheld:
+            status = bpy.ops.nedo_cloth.hand_example(fabric=kind, fingers=fingers)
+        else:
+            status = bpy.ops.nedo_cloth.example(fabric=kind)
+        assert status == {"FINISHED"}
+        source = context.active_object
+        obj = source.nedo_cloth
+        assert obj.stitch == stitch and obj.finger_collision == fingers
+        if handheld:
+            assert obj.grip and obj.grip_left and obj.grip_right and source.data.shape_keys is None
+            for ctrl in (obj.grip_left, obj.grip_right):
+                assert len(ctrl.children) == 1 and ctrl.children[0].data.shape_keys
+        if not wire:
+            color = source.data.color_attributes.new("Swatch", "FLOAT_COLOR", "POINT")
+            color.data.foreach_set("color", np.full(len(color.data) * 4, .7, np.float32))
+            source.data.uv_layers.new(name="SecondUV")
+            source.data.uv_layers[0].active = True
+        before = coords(source.data)
+        original_material = source.data.materials[0]
+        start, end = scene.nedo_bake.start, scene.nedo_bake.end
+        scene.frame_set(start + 4, subframe=.25)
+        start_time = time.monotonic()
+        if args.gpu:
+            assert bpy.ops.nedo_cloth.bake() == {"FINISHED"}
+            result = context.active_object
+        else:
+            result = cpu_fixture(module, source, context, args.work / (kind + str(i)))
+        elapsed = time.monotonic() - start_time
+        assert scene.frame_current == start + 4 and abs(scene.frame_subframe - .25) < 1e-6
+        assert source.hide_get() and source.hide_render and result != source
+        assert result.get("nedo_source") == source and result["nedo_cuts"] > 0
+        assert result.data.materials[0] == original_material
+        np.testing.assert_array_equal(coords(source.data), before)
+        if not wire:
+            assert len(result.data.polygons) == len(source.data.polygons) * 2
+            assert len(result.data.uv_layers) == 2 and result.data.uv_layers.active.name == "UVMap"
+            assert len(result.data.color_attributes["Swatch"].data) == len(result.data.loops)
+            assert np.isclose(result.data.color_attributes["Swatch"].data[0].color[0], .7, atol=.004)
+        if wire:
+            assert not len(result.data.polygons) and not any(c.get("nedo_rungs") for c in result.children)
+        elif kind == "STOCKING":
+            assert len(result.children) == 1
+            child = result.children[0]
+            birth = min(v.value for v in child.data.attributes["nedo_birth"].data)
+            scene.frame_set(start)
+            assert not len(child.evaluated_get(context.evaluated_depsgraph_get()).data.polygons)
+            scene.frame_set(birth)
+            # Rungs can be coincident on the exact birth frame. Verify lifetime data too.
+            assert all(a.value <= b.value for a, b in zip(child.data.attributes["nedo_birth"].data,
+                                                           child.data.attributes["nedo_break"].data))
+        assert result.modifiers[0].filepath.startswith("//")
+        path = playback(result, start, end, wire)
+        details = {}
+        if args.gpu:
+            report = json.loads((path.parent / "result.json").read_text(encoding="utf-8"))
+            assert report["engine"] == "zhojyu/nedo" and report["cuts"] == result["nedo_cuts"]
+            assert not (path.parent / "body.npy").exists()
+            assert not (path.parent / "fingers.npy").exists()
+            if fingers:
+                details = precision_report(report, stitch)
+            if handheld:
+                assert not (path.parent / "hands.npy").exists()
+                assert report["grip"]["vertices"] > 0
+                onset = next(e["frame"] for e in report["events"] if e["cuts"])
+                assert obj.grip_close < onset < obj.grip_release
+        cases.append((result.name, start, end, wire))
+        results.append(dict(fabric=kind, grip=handheld, finger_collision=fingers, stitch=stitch,
+                            cuts=result["nedo_cuts"], mean_ms=result["nedo_mean_ms"],
+                            wall_seconds=elapsed, vertices=len(result.data.vertices), **details))
+        print("CASE", results[-1], flush=True)
+        assert bpy.ops.nedo_cloth.source() == {"FINISHED"}
+        assert context.active_object == source and not source.hide_get() and not source.hide_render
+        assert bpy.ops.nedo_cloth.result() == {"FINISHED"}
+        assert context.active_object == result and not result.hide_get() and source.hide_render
+        assert all(not c.hide_get() and not c.hide_render for c in result.children)
+    bpy.ops.wm.save_as_mainfile(filepath=str(project))
+    for _ in range(2):
+        addon_utils.disable(module, default_set=True)
+        assert not hasattr(bpy.types.Object, "nedo_cloth")
+        assert bpy.ops.preferences.addon_enable(module=module) == {"FINISHED"}
+        assert hasattr(bpy.types.Object, "nedo_cloth")
+    addon_utils.disable(module, default_set=True)
+    bpy.ops.wm.open_mainfile(filepath=str(project))
+    assert not hasattr(bpy.types.Object, "nedo_cloth")
+    for name, start, end, wire in cases:
+        playback(bpy.data.objects[name], start, end, wire)
+    demos = [verify_demo(filename) for filename in args.demo]
+    summary = {"version": bpy.app.version_string, "build": bpy.app.build_hash.decode(),
+               "python": sys.version.split()[0], "numpy": np.__version__, "gpu": args.gpu,
+               "armature_sampling_verified": True, "hand_locale": hand_locale, "precision_only": args.precision,
+               "cases": results, "samples": demos}
+    if args.gpu:
+        summary.update(gpu_device=report["gpu"], engine=report["engine"], revision=report["revision"])
+    if "npr" in Path(bpy.app.binary_path).parent.name.lower().split("-"):
+        summary["variant"] = "NPR"
+    print("NEDO_MATRIX_PASS " + json.dumps(summary), flush=True)
+
+
+if __name__ == "__main__":
+    main()

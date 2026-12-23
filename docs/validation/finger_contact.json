@@ -1,0 +1,37 @@
+{
+  "blender": "4.5.12 LTS",
+  "project": "NeDO_Stitches.blend",
+  "samples": [
+    {
+      "take": "take_8zr6lo1p",
+      "fabric": "STOCKING",
+      "stitch": true,
+      "capsules": 46,
+      "frames": 48,
+      "node_frames": 995994,
+      "inside": 0,
+      "over_0_1mm": 0,
+      "affected_frames": 0,
+      "max_mm": 0.0,
+      "worst_frame": null,
+      "vertex": null,
+      "finger": null
+    },
+    {
+      "take": "take_6akjhlc7",
+      "fabric": "FISHNET",
+      "stitch": false,
+      "capsules": 46,
+      "frames": 48,
+      "node_frames": 79720,
+      "inside": 0,
+      "over_0_1mm": 0,
+      "affected_frames": 0,
+      "max_mm": 0.0,
+      "worst_frame": null,
+      "vertex": null,
+      "finger": null
+    }
+  ],
+  "metric": "Active node centres against finger capsules at whole frames. Excludes yarn radius, extra clearance, edges and subframes."
+}
