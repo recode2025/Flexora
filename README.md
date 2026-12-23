@@ -2,15 +2,36 @@
 
 **Cloth tearing for Blender** · [中文安装与使用指南](README_zh.md) · [Download v1.2.0](https://github.com/recode2025/Flexora/releases/tag/v1.2.0) · [Watch the demo ↗](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4)
 
-Animate a pair of hands pulling fabric apart. Flexora uses [NeDO](https://github.com/zhojyu/nedo) to simulate the motion, then bakes it to Blender mesh caches. You can scrub, reverse and render the result on a machine without the add-on or CUDA.
+Paint where a tear should start, animate a grip and pull the fabric apart. Flexora simulates the motion with [NeDO](https://github.com/zhojyu/nedo) and bakes the result into your Blender scene. You can scrub, reverse and render the animation without the add-on or CUDA.
 
 [![Gloved hands pulling apart knitted loops on the left and diamond mesh on the right](assets/NeDO_Stitches/NeDO_Stitches.png)](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4)
 
 *Frame 21 of 48. On the left, loops come apart as the yarn breaks. On the right, individual strands snap and recoil.*
 
+## Features
+
+Flexora uses the solver and original `2026-12-05.pt` weights from [NeDO at `7fdfb8c`](https://github.com/zhojyu/nedo/tree/7fdfb8c074c44d8257089f992e37cb431ed58933). As NeDO moves the fabric, Flexora uses local strain and material settings to decide where it breaks and updates the mesh as the tear spreads.
+
+| Task | NeDO already provides | Flexora adds |
+| --- | --- | --- |
+| Work in Blender | Run a scene from a configuration file and [export the simulation to Blender](render_blender.py). | Select an animated mesh, set up grips and colliders, then bake to a new object. Keep the source mesh for another take. |
+| Tear woven fabric | Triangles stretch and bend under load. | Paint a weak region and tune the stretch threshold, fatigue and grain direction. [Cracks split shared edges](nedo_cloth/runtime/fracture.py) and preserve the faces on both sides. |
+| Unravel knitwear | [Seam constraints](nedo/energy/stitch.py) join garment panels. | Turn a regular quad mesh into [interlocking yarn loops](nedo_cloth/runtime/stitches.py). A yarn can break and neighboring loops can slip free. A lighter surface mode leaves cross threads across a run. |
+| Break a net | Mesh edges connect the triangles of a cloth surface. | Use an edge-only mesh or generate a diamond net from quads. Each [strand](nedo_cloth/runtime/yarns.py) can snap into two free ends that move independently. |
+| Animate hands | Pins, moving attachment targets, friction and collision handling. | [One or two grips](nedo_cloth/runtime/grasp.py) can tighten, slip and release. [Finger capsules](nedo_cloth/runtime/fingers.py) follow bones or animated objects and work independently of the grips. |
+| Replay a tear | The Blender exporter writes fixed-size PC2 point caches. | The [cache writer](nedo_cloth/runtime/cache.py) fills in earlier positions for vertices created by a tear. Scrub backward through a split or render between frames. |
+
 ## Try the baked scenes
 
 Download the [five sample projects](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Samples.zip) and extract the whole archive. Open `NeDO_Stitches/NeDO_Stitches.blend` and play frames 1–48. Keep each `NeDO_Cache` folder beside its `.blend` file.
+
+| Frame 1 · Interlocked loops | Frame 18 · Broken yarn near the fingertips |
+| --- | --- |
+| ![Intact rows of knitted loops](assets/NeDO_Stitches/NeDO_Loops.png) | ![Loose yarn ends and stretched loops beside the glove](assets/NeDO_Stitches/NeDO_Rupture.png) |
+
+In this bake, the first yarn breaks on **frame 15** and the first fishnet strand snaps on **frame 16**. The knit has 11 yarn breaks and 27 released interlocks over the full clip. A single break can release several interlocks, and neighboring loops can come loose while their yarn stays intact.
+
+Compare [three fabrics under tension](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Preview.mp4) with a [two-handed pull](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Grip.mp4).
 
 The [full bundle](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Bundle.zip) also includes both installers, the runtime setup script, five videos and a Chinese offline guide. Extract the bundle and open `Flexora.html` to step through the first break in each clip.
 
@@ -30,15 +51,13 @@ Flexora 1.2 ships the **NeDO Cloth** add-on. Its controls are in Chinese. Look f
 
 See the [Windows compatibility results](docs/validation/compatibility.json) for tested builds and cases. The first bake can take longer while GPU kernels compile.
 
-## What you can control
+## How the solver handles a tear
 
-| Material | What breaks | Example |
-| --- | --- | --- |
-| Woven cloth | Paint a weak region to guide a tear along mesh edges. | [Three fabrics under tension](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Preview.mp4) |
-| Knitwear | Simulate yarn loops and their interlocks, or use a lighter surface model with cross threads. | [Intact loops](assets/NeDO_Stitches/NeDO_Loops.png) · [Broken yarn](assets/NeDO_Stitches/NeDO_Rupture.png) |
-| Fishnet | Stretch and break individual strands in an edge network or a diamond mesh generated from quads. | [Two-handed pull](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Grip.mp4) |
+When a break creates vertices, [Flexora transfers](nedo_cloth/runtime/engine.py) their positions, velocities and optimizer history from the original mesh. The only change inside the upstream `nedo/` library is in [`nn/fused.py`](nedo/nn/fused.py). It accepts a variable buffer stride and excludes unused vertex slots from the network's pooling step.
 
-Use vertex groups for pinned regions and grips. Animate one or two controllers to pinch, pull and release. Finger contacts use moving capsules derived from the sample gloves, armatures or empties. Fast motion and sparse meshes can still cause intersections. The material presets are intended for animation and have no physical calibration.
+With CUDA Graphs and pin protection enabled and self-collision off, Flexora can [reuse GPU buffers](nedo_cloth/runtime/buffers.py) until their capacity runs out. Each of the [18 recorded knit and fishnet runs](docs/validation/benchmarks_stitches.json) needed just one solver build over 48 frames. The benchmarks cover Flexora alone, so relative speed versus NeDO remains unmeasured.
+
+**Limits.** The presets are for animation and have no physical calibration. Finger capsules approximate the hand. Fast motion and sparse meshes can still cause intersections. The [contact check](docs/validation/finger_contact.json) samples node centers at whole frames and excludes yarn thickness, edges and subframes.
 
 ## Build and verify
 
