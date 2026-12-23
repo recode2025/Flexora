@@ -4,17 +4,17 @@ Cloth tearing for Blender. Pin a hem, animate a grip and bake the tear to a mesh
 
 [Download 1.5.0](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [Wiki (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
-[![A run opens in the fitted MIZI stocking. The knit texture follows the leg and strands stretch across the opening.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
+[![Fingers pinch the fitted MIZI stocking, lift the knit and pull it open. Fine strands span the run after release.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
 
-**WhiteStocking_MIZI** · [Pause at frame 22](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=22) · [Full-resolution PNG](docs/media/mizi-detail.png) · [MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Reproduce the shot](examples/mizi/)
+**WhiteStocking_MIZI** · [Watch the MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Full-resolution final frame](docs/media/mizi-detail.png) · [Reproduce the shot](examples/mizi/) · [中文教程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-Look just to the left of the run. You can follow the same rows of stitches across all three renders of frame 22. The left image shows the original stocking, the middle shows the opening, and the right brings back the surviving threads.
+[Frame 16](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=16) shows the pinch just before the first break. By [frame 28](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28) the fingers have pulled the fabric apart. At [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48) the knit lies against the calf again, with fine threads still crossing the run.
 
-![Frame 22. Original material, opening only, opening with cross threads.](docs/media/mizi-comparison.jpg)
+![Frames 16, 28 and 48. Lift, tear and release.](docs/media/mizi-comparison.jpg)
 
-The stocking in this scene is part of the leg material. Flexora simulates a separate sheet fitted to the calf. The [example scripts](examples/mizi/) map the opening and surviving strands back onto a copy of `StockingWhite`. The leg keeps its rig, UVs, vertex colors and original weave. A local shading adjustment suggests contact under the threads. The visible leg mesh stays intact.
+The leg and stocking share one surface in this file. Flexora simulates the tear on a separate sheet. The [shot scripts](examples/mizi/) animate the fingertips and the lifted patch, then map the opening back onto a copy of `StockingWhite`. The original leg keeps its rig, UVs, vertex colors and knit texture.
 
-The first five edges break at frame 14. Over 48 frames the proxy records **94 broken edges and 87 cross threads**. The middle and right views use the same bake. [Bake data and material checks](docs/validation/mizi.json) · [Walkthrough (中文)](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+To keep the threads stretched, the scripts let the patch settle against the leg while limiting how far the edges pull back together. [Compare the same bake at frame 48](docs/media/mizi-recoil.jpg). With the adjustment off, the opening averages 13.3% of its peak projected area over the last six frames. With it on, the opening retains **76.7%**. These figures come from the render masks. [Bake and material checks](docs/validation/mizi.json)
 
 ## What Flexora adds to NeDO
 

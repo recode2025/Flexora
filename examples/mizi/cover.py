@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from fit import YARN_DIAMETERS_MM, take
+
 W, H = 960, 1200
 A = 2
 
@@ -20,29 +22,14 @@ def project(points):
     return np.column_stack([u * W * A, v * H * A])
 
 
-def pc2(file):
-    data = np.fromfile(file, "<f4", offset=32).reshape(48, -1, 3)
-    if not np.isfinite(data).all() or np.abs(data).max() > 1:
-        raise ValueError("Expected a stable 48-frame MIZI cache in metres.")
-    return data
-
-
 def bake(folder, output):
     if output.exists():
         raise FileExistsError(output)
     if output.suffix.lower() != ".png":
         raise ValueError("Use a new .png file to store the coverage data.")
-    if not (folder / "topology.npz").exists():
-        takes = list((folder / "NeDO_Cache").glob("take_*/topology.npz"))
-        if len(takes) != 1:
-            raise ValueError(
-                "Pass one NeDO_Cache/take_* directory with its topology and PC2 files."
-            )
-        folder = takes[0].parent
-    data = np.load(folder / "topology.npz", allow_pickle=False)
+    data, cloth, lines = take(folder)
     triangles = data["faces"]
-    cloth = pc2(folder / "cloth.pc2")
-    lines = pc2(folder / "rungs.pc2")
+    areas = np.zeros(48)
     atlas = Image.new("RGB", (W * 8, H * 6))
     for i in range(48):
         xy = project(cloth[i])
@@ -65,10 +52,12 @@ def bake(folder, output):
         if not box:
             continue
         plain = gap.resize((W, H), Image.Resampling.BOX)
+        areas[i] = np.asarray(plain).sum() / 255.0
         alive = (data["born"] <= i + 1) & (i + 1 < data["died"])
         active = project(lines[i])[data["rung_edges"][alive]]
-        for segment in active.reshape(-1, 4).tolist():
-            raster.line(segment, fill=0, width=round(0.00032 * H * A / 0.13))
+        for idx, segment in zip(np.flatnonzero(alive), active.reshape(-1, 4).tolist()):
+            width = 0.001 * YARN_DIAMETERS_MM[idx // 12 % len(YARN_DIAMETERS_MM)]
+            raster.line(segment, fill=0, width=round(width * H * A / 0.13))
         opening = gap.resize((W, H), Image.Resampling.BOX)
         area = np.asarray(opening)
         # Use the second channel to pick out the unraveled yarn and its narrow rim.
@@ -88,6 +77,11 @@ def bake(folder, output):
             flush=True,
         )
     atlas.save(output, compress_level=3)
+    if areas.max():
+        retained = areas[-6:].mean() / areas.max()
+        print(
+            f"Projected opening peak at frame {areas.argmax() + 1}, last six frames retain {retained:.1%}."
+        )
 
 
 if __name__ == "__main__":

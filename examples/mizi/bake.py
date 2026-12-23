@@ -75,7 +75,7 @@ def run(folder):
     scene.frame_set(1)
     bake = scene.nedo_bake
     bake.scene_range, bake.quality = True, "FINE"
-    bake.gravity, bake.damping, bake.clearance_mm = 2.4, 3.0, 1.2
+    bake.gravity, bake.damping, bake.clearance_mm = 1.8, 18.0, 1.2
     # This collider never enters the visible scene.
     mould = shape("MIZI.Form", points, faces, (0.18, 0.18, 0.18))
     xyz = points + normals * 0.0024
@@ -91,11 +91,11 @@ def run(folder):
     o = cloth.nedo_cloth
     o.fabric = "STOCKING"
     o.stitch, o.tearing, o.grip, o.finger_collision = False, True, True, False
-    o.refine, o.tear_ratio, o.limit = 0, 1.56, 5
+    o.refine, o.tear_ratio, o.limit = 0, 1.68, 4
     o.grain, o.ladders, o.ladder_span, o.radius_mm = (
         "Z",
-        0.95,
-        17,
+        1.0,
+        28,
         0.19,
     )
     o.collider = mould
@@ -117,10 +117,10 @@ def run(folder):
         return label
 
     o.pin_group = group("Cuffs", (z < 0.095) | (z > 0.311))
-    weak = np.exp(-((x / 0.009) ** 2 + ((z - 0.224) / 0.047) ** 2)) * front
+    weak = np.exp(-((x / 0.006) ** 2 + ((z - 0.224) / 0.039) ** 2)) * front
     o.weak_group = group("Run", np.where(weak > 0.04, weak * 0.9, 0.0))
     for side, prop in ((-1, "grip_left_group"), (1, "grip_right_group")):
-        d = np.hypot((x - side * 0.022) / 0.009, (z - 0.224) / 0.012)
+        d = np.hypot((x - side * 0.016) / 0.007, (z - 0.224) / 0.009)
         setattr(
             o,
             prop,
@@ -131,20 +131,51 @@ def run(folder):
     scene.frame_set(1)
     if bpy.ops.nedo_cloth.grip_controllers() != {"FINISHED"}:
         raise RuntimeError("Controller creation failed.")
+    o.grip_start, o.grip_close, o.grip_release, o.grip_end = 2, 9, 31, 36
+    o.grip_strength, o.grip_friction = 1.18, 1.45
+    o.friction = 1.1
+
+    def ease(f, start, end):
+        t = max(0.0, min(1.0, (f - start) / (end - start)))
+        return t * t * (3 - 2 * t)
+
     for side, hand in ((-1, o.grip_left), (1, o.grip_right)):
         base = hand.location.copy()
-        keys = []
+        hand.animation_data_clear()
         for frame in range(1, 49):
-            scene.frame_set(frame)
-            delta = hand.location - base
-            delta.x *= 0.48
-            delta.y *= 0.45
-            delta.z *= 0.56
-            keys.append(base + delta)
-        for frame, loc in enumerate(keys, 1):
-            hand.location = loc
-            hand.keyframe_insert(data_path="location", frame=frame)
-        scene.frame_set(1)
+            squeeze = ease(frame, 3, 9)
+            raise_pad = ease(frame, 7, 16)
+            spread = ease(frame, 15 + 0.5 * side, 26 + side)
+            finish = ease(frame, 25, 31)
+            release = ease(frame, 31, 36)
+            back = ease(frame, 36, 45)
+            hand.location = base.copy()
+            hand.location.x -= side * (
+                -0.001 * squeeze
+                + 0.0015 * raise_pad
+                + 0.020 * spread
+                + 0.002 * finish
+                + 0.042 * back
+            )
+            hand.location.y += (
+                0.0015 * squeeze
+                + 0.011 * raise_pad
+                + 0.004 * spread
+                - 0.002 * finish
+                + 0.019 * back
+            )
+            hand.location.z += 0.001 * raise_pad + side * (
+                0.003 * spread + 0.002 * finish - 0.006 * back
+            )
+            hand.scale = (
+                1 - 0.09 * (squeeze - release),
+                1,
+                1 - 0.43 * (squeeze - release),
+            )
+            hand.rotation_euler = (0, 0.05 * spread, 0)
+            for prop in ("location", "rotation_euler", "scale"):
+                hand.keyframe_insert(prop, frame=frame)
+    scene.frame_set(1)
     file = folder / "MIZI-Take.blend"
     if file.exists():
         raise FileExistsError(file)
@@ -170,7 +201,7 @@ def run(folder):
         list(result.data.color_attributes.keys()),
         list(result.data.uv_layers.keys()),
     )
-    scene.frame_set(21)
+    scene.frame_set(28)
     bpy.ops.wm.save_as_mainfile(filepath=str(file), compress=True)
     nedo_cloth.unregister()
 

@@ -18,13 +18,14 @@
 <nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html" aria-current="page">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
-<li><a href="#section">WhiteStocking_MIZI 实作，保留贴腿的白丝袜纹理</a><ul>
+<li><a href="#section">WhiteStocking_MIZI 实作，捏起袜面再撕开</a><ul>
 <li><a href="#section_1">1. 先分清腿、丝袜和模拟用的布</a></li>
 <li><a href="#section_2">2. 取出小腿曲面，做两层计算网格</a></li>
 <li><a href="#section_3">3. 在代理布上画四个顶点组</a></li>
-<li><a href="#section_4">4. 给控制器安排夹紧、拉开和松手</a></li>
+<li><a href="#section_4">4. 夹紧、提起、拉开，再松手</a></li>
 <li><a href="#section_5">5. 烘焙一次，检查这几帧</a></li>
-<li><a href="#section_6">6. 把裂口放回原腿面，检查织纹</a></li>
+<li><a href="#section_6">6. 让袜面落回去，留下裂口和长丝</a></li>
+<li><a href="#section_7">7. 同一帧检查织纹和横丝</a></li>
 </ul>
 </li>
 </ul>
@@ -32,13 +33,13 @@
 </details>
 </aside>
 <main>
-<article><h1 id="section">WhiteStocking_MIZI 实作，保留贴腿的白丝袜纹理</h1>
-<p>把<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=22">演示停在第 22 帧</a>，先看裂口两边。<a href="https://recode2025.github.io/Flexora/media/mizi-detail.png">打开这帧的无损原图</a>，放大到 100%。沿着小腿弧度还能看到原来的细织纹。再看中间，袜面已经裂开，几排细丝还连着两侧。</p>
-<p><img alt="同机位的第 22 帧，从左到右是原作材质、显示裂口、显示裂口和横丝" src="../media/mizi-comparison.jpg" /></p>
-<p>三张图共用同一个机位和原场景灯光。左图保留原作外观，中图只显示裂口，右图加上横丝。后两张图共用一次 Flexora 烘焙，切换材质节点就能对照。</p>
+<article><h1 id="section">WhiteStocking_MIZI 实作，捏起袜面再撕开</h1>
+<p>先把演示停在<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=16">第 16 帧</a>。两边的指尖已经捏住袜面，只有手边一小片织物离开了小腿。再播放两帧，抓点之间才开始裂。再看<a href="https://recode2025.github.io/Flexora/media/mizi-detail.png">第 48 帧的无损原图</a>，放大到 100%，沿着裂口边缘能看到原来的织纹，还有连着两侧的细丝。</p>
+<p><img alt="从左到右是第 16 帧捏起袜面、第 28 帧拉开裂口、第 48 帧松手后留下的细丝" src="../media/mizi-comparison.jpg" /></p>
+<p>这个镜头分两步做。先在 Flexora 里定好抓点、提起的距离和起裂时间。再用案例脚本让袜面贴回腿上，同时保留一部分拉开的宽度。已经有模拟工程的读者可以从第 4 节调动作，只想改松手后的效果可以直接看第 6 节。</p>
 <h2 id="section_1">1. 先分清腿、丝袜和模拟用的布</h2>
 <p>在 Blender 5.2 里打开顶点色修正版 <code>WhiteStocking_MIZI.blend</code>，先另存副本。到第 <strong>996</strong> 帧，在大纲视图选中 <code>body_base</code>。在「着色」工作区能看到材质 <code>StockingWhite</code>。它在同一片曲面上混合皮肤和袜料，原来的 UV、<code>StockingMask</code> 和 <code>SkinMask</code> 参与决定织纹、肤色和透光的变化。<code>toe_stocking</code> 只负责脚部。</p>
-<p>要保住这种贴合感，我们单独复制一段小腿曲面给 Flexora 计算。这份只用于计算的网格下文叫<strong>代理布</strong>。它可以被拉起、撕开。最终画面仍渲染原角色，只有裂口的位置和留下的横丝由模拟决定。腿的轮廓、骨架和脚部都保留。</p>
+<p>如果直接撕开 <code>body_base</code>，腿和丝袜会一起裂。我们复制一段小腿曲面给 Flexora 计算，下面称为<strong>代理布</strong>。抓起时，用一小片带原织纹的动画网格表现布料的高度。松手后，裂口和横丝留在原材质的副本上。腿的轮廓、骨架和脚部都保留。</p>
 <p>原模型没有随插件分发。如果手里有同版工程，可以直接按<a href="https://github.com/recode2025/Flexora/tree/main/examples/mizi">脚本说明</a>操作。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -56,27 +57,28 @@
 </tr>
 <tr>
 <td><code>cover.py</code></td>
-<td>读取同一次烘焙的布面、横丝和拓扑，按帧记录袜面哪里有开口</td>
-<td>选用新缓存或改投影范围</td>
+<td>读取同一份缓存，按帧记录裂口和细丝，输出一张遮罩图</td>
+<td>选用新缓存或改动 <code>fit.py</code> 中的回缩幅度和丝线弧度</td>
 </tr>
 <tr>
 <td><code>render.py</code></td>
-<td>重新打开原工程，把裂口和横丝接到原材质的副本上，另存带特写相机的工程</td>
-<td>换遮罩或重新生成镜头</td>
+<td>读取原工程、同一份缓存和遮罩图，生成手指和局部布片，另存带特写相机的工程</td>
+<td>更换缓存、遮罩、手势或相机</td>
 </tr>
 </tbody>
 </table></div>
-<p>已有渲染工程，想自己切换上面三种效果，可以直接看第 6 节。接下来的面板操作都在模拟工程里做。不要在角色的 <code>body_base</code> 上删点、应用骨架或执行「烘焙到新物体」。</p>
+<p>第 2–5 节的面板操作都在模拟工程里做。不要在角色的 <code>body_base</code> 上删点、应用骨架或执行「烘焙到新物体」。</p>
 <h2 id="section_2">2. 取出小腿曲面，做两层计算网格</h2>
 <p>手动练习时，在原工程的工作副本里准备好下面两层网格，再把它们复制到空场景。</p>
 <ol>
 <li>在第 <strong>996</strong> 帧，物体模式选 <code>body_base</code>，按 <code>Shift+D</code>，立即右键取消移动。只对复制出来的物体执行「物体 → 转换 → 网格」，定下这一帧的姿势和表面细分。检查位置与原腿重合。</li>
 <li>在复制出的网格上用 <code>Ctrl+A</code> 应用全部变换。按 <code>Tab</code> 进编辑模式，主键盘 <code>1</code> 选点，<code>Alt+Z</code> 开透显。保留世界 Z 高度 <strong>75–329 mm</strong> 的整圈小腿，删掉其余顶点和孤立点。上下口保持敞开。</li>
 <li>全选，<code>Shift+N</code> 重新计算法线。在「叠加层 → 面朝向」检查外侧朝外。回物体模式，命名为 <code>MIZI.Form</code>，作为静止的腿部碰撞体。</li>
-<li>再按 <code>Shift+D</code>、右键，命名为 <code>MIZI.White</code>。在编辑模式全选，按 <code>Alt+S</code>，输入 <code>0.0024</code> 并回车。单位比例为 1 时，这相当于沿法线向外推 <strong>2.4 mm</strong>。这点间距只给代理布预留碰撞空间，渲染时原袜面仍贴着腿。</li>
+<li>再按 <code>Shift+D</code>、右键，命名为 <code>MIZI.White</code>。在编辑模式全选，按 <code>Alt+S</code>，输入 <code>0.0024</code> 并回车。单位比例为 1 时，这相当于沿法线向外推 <strong>2.4 mm</strong>。这点间距给代理布预留碰撞空间，渲染时只有捏起的局部离开腿面。</li>
 <li>在单独的模拟场景里只保留这两个物体，设单位比例 <strong>1</strong>、帧率 <strong>24 fps</strong>，起止帧 <strong>1–48</strong>。到第 1 帧，<code>Ctrl+S</code> 保存。</li>
 </ol>
-<p>脚本按坐标精确裁出 7,104 个顶点、6,998 个四边形。手动框选边缘时，点数可能略有不同。没有原模型也能用开口的圆柱或单层袖套练习模拟。使用自己的材质时，第 6 节的投影中心、范围和节点连接要随模型调整。</p>
+<p>脚本按坐标精确裁出 7,104 个顶点、6,998 个四边形。手动框选时，边缘点数和顶点顺序可能不同。<strong>要接着渲染这个镜头，请从 <code>bake.py</code> 生成的工程开始调动作</strong>。<code>pinch.py</code> 需要按原顶点顺序找回织纹，保持「局部细分」为 0。</p>
+<p>没有原模型也能用开口的圆柱或单层袖套练习前五节的模拟。要换成自己的模型，需要重新匹配抓点、投影中心、曲面范围和材质节点。</p>
 <h2 id="section_3">3. 在代理布上画四个顶点组</h2>
 <p><a href="../media/mizi-panel.png" aria-label="查看面板原图"><img alt="MIZI.White 分区和 Flexora 面板。蓝色为固定区，橙色为抓点，红色为易撕区" src="../media/mizi-panel.png" /></a></p>
 <p>图中颜色只用来标示分区。Flexora 读取顶点组，原角色的两个顶点色层不用重画。</p>
@@ -101,23 +103,23 @@
 </tr>
 <tr>
 <td><code>Pull.L</code></td>
-<td>画面左侧，中心约 (117, 258, 223)</td>
-<td style="text-align: right;">43</td>
+<td>画面左侧，中心约 (111, 261, 224)</td>
+<td style="text-align: right;">21</td>
 </tr>
 <tr>
 <td><code>Pull.R</code></td>
-<td>画面右侧，中心约 (73, 260, 224)</td>
-<td style="text-align: right;">40</td>
+<td>画面右侧，中心约 (79, 263, 224)</td>
+<td style="text-align: right;">21</td>
 </tr>
 <tr>
 <td><code>Run</code></td>
 <td>两抓点中间，中心约 X 95、Z 224，沿小腿刷一条竖带</td>
-<td style="text-align: right;">483</td>
+<td style="text-align: right;">263</td>
 </tr>
 </tbody>
 </table></div>
-<p>两个抓点各画成半宽 <strong>9 mm</strong>、半高 <strong>12 mm</strong> 的椭圆，中心权重 1，往边缘逐渐降到 0。抓点之间留一段自由的布，别碰到固定区。<code>Run</code> 中线权重约 0.9，往左右两圈可依次给 0.5 和 0.2，上下过渡留长一点。</p>
-<h2 id="section_4">4. 给控制器安排夹紧、拉开和松手</h2>
+<p>两个抓点各画成半宽 <strong>7 mm</strong>、半高 <strong>9 mm</strong> 的椭圆。中心到半径一半给权重 1，剩下的一半逐渐降到 0。两边抓点中心相距约 32 mm，中间留一段自由的布。<code>Run</code> 中线权重最高 0.9，往左右过渡到 0。脚本里从中心横移 6 mm，或沿着略倾斜的中线上移 39 mm，权重就降到约 0.33。</p>
+<h2 id="section_4">4. 夹紧、提起、拉开，再松手</h2>
 <p>回到物体模式，第 1 帧选中 <code>MIZI.White</code>。鼠标移进 3D 视图，按 <code>N</code> → <strong>Flexora</strong>，从物体名下的下拉框选预设。顶部「手撕」一行会生成新样布，已有网格时跳过。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -141,15 +143,15 @@
 </tr>
 <tr>
 <td>局部细分、断裂拉伸比</td>
-<td>0、1.56</td>
+<td>0、1.68</td>
 </tr>
 <tr>
-<td>材质与断裂参数 → 每帧断裂上限</td>
-<td>5</td>
+<td>材质与断裂参数 → 每帧断裂上限、摩擦</td>
+<td>4、1.10</td>
 </tr>
 <tr>
 <td>残留横丝比例、横丝断裂跨度、线半径</td>
-<td>0.95、17、0.19 mm</td>
+<td>1.00、28、0.19 mm</td>
 </tr>
 <tr>
 <td>手撕 · 局部抓握</td>
@@ -157,11 +159,11 @@
 </tr>
 <tr>
 <td>夹持力、指腹摩擦</td>
-<td>1.00、0.80</td>
+<td>1.18、1.45</td>
 </tr>
 <tr>
 <td>抓握、夹紧、松手、放开</td>
-<td>第 1、7、27、31 帧</td>
+<td>第 2、9、31、36 帧</td>
 </tr>
 <tr>
 <td>质量、范围</td>
@@ -169,7 +171,7 @@
 </tr>
 <tr>
 <td>求解与缓存设置</td>
-<td>向下重力 2.4、空气阻尼 3.0、碰撞间距 1.2 mm</td>
+<td>向下重力 1.8、空气阻尼 18、碰撞间距 1.2 mm</td>
 </tr>
 <tr>
 <td>自碰撞、逐指碰撞</td>
@@ -177,50 +179,69 @@
 </tr>
 </tbody>
 </table></div>
-<p>先把左右控制器留空，点 <strong>生成猛拉控制器</strong>。拖时间轴，两个带动画的空物体会先夹紧再拉开。上面的表决定何时使力，空物体的位置曲线决定拉多远。</p>
-<p>生成的动作对小腿来说幅度偏大。脚本以第 1 帧的位置为起点，把每帧相对起点的 X、Y、Z 位移分别乘以 <strong>0.48、0.45、0.56</strong>，保持原来的旋转和缩放。手调时在曲线编辑器中单选一个位置通道，将 2D 游标的 Y 设成这个通道的首帧值，枢轴选「2D 游标」。选中该通道的所有关键帧，<code>S</code> → <code>Y</code>，输入对应倍数。左右手的三个位置通道都要做一遍。</p>
-<p>在 3D 视图选中控制器，<code>N</code> →「项目」核对位置。下表从烘焙工程读回，顺序为 X、Y、Z，单位 <strong>mm</strong>。若界面显示米，表中数字除以 1,000。</p>
+<p><strong>先建抓点控制器。</strong> 左右控制器留空，点 <strong>生成猛拉控制器</strong>。在大纲视图找到 <code>NeDO · 左手</code>、<code>NeDO · 右手</code> 两个空物体。它们通过抓握组带动布面。渲染时看到的手指跟随抓取区域，手指本身不参与碰撞求解。</p>
+<p><strong>再把默认猛拉改成捏起。</strong> 用脚本复现时，<code>bake.py</code> 已经替换了默认动作，可以直接看下面的表。手动练习时，先另存副本，记下两个空物体的起点。逐个选中空物体，在动画摄影表里只显示所选物体的通道，选中该控制器的默认变换关键帧，按 <code>X</code> 删除。回到 3D 视图，按 <code>N</code> →「项目」，按表填写位置、旋转、缩放。鼠标悬停在各字段上按 <code>I</code> 插入关键帧。每到表中一帧，两边都要插，保持不动的位置也要插。</p>
+<p>表中左右按后视图区分。位置按 X、Y、Z 排列，单位 <strong>mm</strong>。界面显示米时，表中数字除以 1,000。以下是从模拟工程读回的数值，手动只插这几帧可近似动作，脚本则逐帧计算缓入缓出。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
 <th style="text-align: right;">模拟帧</th>
-<th>左手</th>
-<th>右手</th>
+<th>左手位置</th>
+<th>右手位置</th>
+<th>两手缩放 X、Y、Z</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: right;">1</td>
-<td>117.27, 257.83, 223.79</td>
-<td>72.78, 260.11, 223.80</td>
+<td>111.10, 261.11, 223.85</td>
+<td>78.89, 262.89, 223.84</td>
+<td>1, 1, 1</td>
 </tr>
 <tr>
-<td style="text-align: right;">7</td>
-<td>117.12, 262.09, 224.03</td>
-<td>73.40, 264.33, 224.05</td>
+<td style="text-align: right;">9</td>
+<td>110.29, 264.00, 223.97</td>
+<td>79.70, 265.78, 223.97</td>
+<td>0.91, 1, 0.57</td>
 </tr>
 <tr>
-<td style="text-align: right;">14</td>
-<td>120.05, 266.25, 220.50</td>
-<td>67.67, 270.82, 225.91</td>
+<td style="text-align: right;">16</td>
+<td>112.71, 273.83, 224.68</td>
+<td>78.27, 275.41, 224.86</td>
+<td>0.91, 1, 0.57</td>
 </tr>
 <tr>
 <td style="text-align: right;">22</td>
-<td>141.07, 268.65, 215.34</td>
-<td>47.99, 281.76, 229.58</td>
+<td>127.63, 276.82, 222.44</td>
+<td>66.44, 277.78, 226.64</td>
+<td>0.91, 1, 0.57</td>
 </tr>
 <tr>
-<td style="text-align: right;">27</td>
-<td>145.32, 268.41, 215.37</td>
-<td>43.20, 281.99, 229.58</td>
+<td style="text-align: right;">28</td>
+<td>132.60, 276.61, 220.85</td>
+<td>57.39, 278.39, 228.84</td>
+<td>0.91, 1, 0.57</td>
 </tr>
 <tr>
-<td style="text-align: right;">31</td>
-<td>146.44, 271.84, 214.51</td>
-<td>42.45, 285.53, 229.23</td>
+<td style="text-align: right;">31、36</td>
+<td>133.60, 275.61, 219.85</td>
+<td>56.39, 277.39, 229.84</td>
+<td>第 31 帧保持上行缩放，第 36 帧恢复 1, 1, 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">45</td>
+<td>175.60, 294.61, 225.85</td>
+<td>14.39, 296.39, 223.84</td>
+<td>1, 1, 1</td>
 </tr>
 </tbody>
 </table></div>
+<ul>
+<li><strong>第 9 帧先捏住。</strong> 缩小控制器的 Z 轴，把抓点附近的布往指腹之间收。两手暂时别大幅分开。</li>
+<li><strong>第 16 帧看高度。</strong> 在这个姿势下，沿世界 +Y 移动才是把布提离腿面。从第 9 帧到这里，两手各沿 +Y 提了约 10 mm。</li>
+<li><strong>第 16–28 帧向两侧拉。</strong> 左手往 +X、右手往 −X，左边略向下，右边略向上。两手的 Y 轴旋转从接近 0° 转到约 2.86°，其余轴保持 0°。第 22 帧左手约 2.30°，右手约 1.71°。</li>
+<li><strong>第 31–36 帧松手。</strong> 位置先不动，只恢复缩放，让抓握力降到零，再把控制器移开。镜头里两指分开的动作由渲染脚本补上。</li>
+</ul>
 <h2 id="section_5">5. 烘焙一次，检查这几帧</h2>
 <p>重新选中 <code>MIZI.White</code>，点 <strong>烘焙到新物体</strong>。看到「缓存就绪」后按 <code>Ctrl+S</code>。在模拟工程里按 <code>←</code>、<code>→</code> 逐帧查看。演示和模拟使用第 1–48 帧，渲染工程沿用原时间轴的第 949–996 帧。<strong>渲染帧号 = 演示帧号 + 948</strong>。</p>
 <div class="table" tabindex="0"><table>
@@ -233,42 +254,62 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=7">7 · 夹紧</a></td>
-<td style="text-align: right;">955</td>
-<td>代理布已经被抓住，原袜面的织纹仍连续</td>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=9">9 · 夹紧</a></td>
+<td style="text-align: right;">957</td>
+<td>指尖合拢，两块抓区收窄</td>
 </tr>
 <tr>
-<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=14">14 · 初裂</a></td>
-<td style="text-align: right;">962</td>
-<td>第一次断了 5 条边，中间开始出现小裂口</td>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=16">16 · 提起</a></td>
+<td style="text-align: right;">964</td>
+<td>两侧布片抬高，中间仍然连着</td>
 </tr>
 <tr>
-<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=22">22 · 横丝</a></td>
-<td style="text-align: right;">970</td>
-<td>放大看横丝，两边仍能看到原来的细织纹</td>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=18">18 · 初裂</a></td>
+<td style="text-align: right;">966</td>
+<td>第一次断了 4 条边，抓点之间出现小裂口</td>
 </tr>
 <tr>
-<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=27">27 · 松手</a></td>
-<td style="text-align: right;">975</td>
-<td>夹持力开始减小，裂口仍张开</td>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=28">28 · 拉开</a></td>
+<td style="text-align: right;">976</td>
+<td>最后 3 条边断开，横丝跨过裂口</td>
 </tr>
 <tr>
-<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=31">31 · 放开</a></td>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=31">31 · 松手</a></td>
 <td style="text-align: right;">979</td>
-<td>两侧完全放开，裂口收窄。再走一帧，出现最后 4 条断边</td>
+<td>夹持力开始减小</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=36">36 · 放开</a></td>
+<td style="text-align: right;">984</td>
+<td>两侧都脱手，布面落回腿上</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">48 · 留丝</a></td>
+<td style="text-align: right;">996</td>
+<td>看裂口边缘的织纹和横丝松下来的弧度</td>
 </tr>
 </tbody>
 </table></div>
-<p>这次在 RTX 5070 Laptop 上烘焙，求解顶点从 7,104 增至 7,193，累计断边 <strong>94</strong> 条，生成 <strong>87</strong> 条横丝记录。断边统计的是代理布上的边。横丝会陆续生成和断开，单帧里只能看到其中一部分。第 2–48 帧的求解均值是 <strong>50.91 ms/帧</strong>，不含投影和渲染。<a href="https://github.com/recode2025/Flexora/blob/main/docs/validation/mizi.json">查看烘焙记录</a></p>
-<p>如果整个袜筒跟着手跑，先检查 <code>Cuffs</code> 权重。拉不开时先看抓点是否滑脱，再试着降低断裂拉伸比。想少留几根线，降低「残留横丝比例」。想让横丝早点断，减小「横丝断裂跨度」。点 <strong>切回源网格</strong> 后每次只改一项，重新烘焙。</p>
-<h2 id="section_6">6. 把裂口放回原腿面，检查织纹</h2>
-<p><strong>从烘焙结果到贴腿效果还需要两个脚本。</strong> Flexora 面板负责生成布面和横丝缓存。这个案例另外做了投影，具体命令见<a href="https://github.com/recode2025/Flexora/tree/main/examples/mizi">复现步骤</a>。</p>
+<p>这次在 RTX 5070 Laptop 上烘焙，求解顶点从 7,104 增至 7,146，累计断边 <strong>43 条</strong>，生成 <strong>42 条横丝记录</strong>。两组抓点共 42 个，其中 3 个滑脱。第 2–48 帧的求解均值是 <strong>52.79 ms/帧</strong>，不含投影和渲染。<a href="https://github.com/recode2025/Flexora/blob/main/docs/validation/mizi.json">查看烘焙记录</a></p>
+<ul>
+<li>整个袜筒跟着手跑，先检查 <code>Cuffs</code> 权重和固定组选择。</li>
+<li>抓点滑走，核对「夹紧」是否早于大幅横拉，再试着提高「指腹摩擦」。抓住了仍拉不开，可适当降低「断裂拉伸比」。</li>
+<li>想少留几根丝，降低「残留横丝比例」。想让丝早点断，减小「横丝断裂跨度」。这里的 28 以裂口附近的原始边长为单位。每次点 <strong>切回源网格</strong>，只改一项再烘焙。</li>
+</ul>
+<h2 id="section_6">6. 让袜面落回去，留下裂口和长丝</h2>
+<p><strong>先分清两个动作。</strong> 手松开后，布要沿小腿半径落回去，裂口两边却不必完全合拢。只增加横丝数量，布边依然会把丝带回去。这个镜头在读取缓存时分别控制这两个方向。下面是案例脚本的做法，具体命令见<a href="https://github.com/recode2025/Flexora/tree/main/examples/mizi">复现步骤</a>。</p>
 <ol>
-<li>把同一份 <code>NeDO_Cache/take_…</code> 中的 <code>cloth.pc2</code>、<code>rungs.pc2</code> 和 <code>topology.npz</code> 留在一起。<code>cover.py</code> 按绕腿的角度和高度展开布面，逐帧找出裂口，记录当时还连着的横丝。它把 48 帧排进一张遮罩图。这张图只记录模拟结果，原来的丝袜纹理仍在原工程里。</li>
-<li><code>render.py</code> 读取原工程和遮罩图，在 <code>body_base</code> 的网格副本上写入 <code>FlexoraBind</code> 参考位置。材质用这个属性找到裂口，原来的 <code>UVMap</code> 继续定位织纹。脚本保留了原来的骨架、顶点色、织纹凹凸和场景灯光，另加一台 85 mm 的特写相机。</li>
-<li>打开生成的 <code>WhiteStocking_MIZI-Flexora.blend</code>，时间轴输入 <strong>970</strong>。切到「着色」工作区，选中 <code>body_base</code>，在着色器编辑器里找到 <code>StockingWhite · Flexora</code> 材质中的 <strong>Flexora · 贴合抽丝</strong> 节点组。看不到节点时把鼠标放到节点区，按 <code>Home</code> 框显全部。</li>
-<li>保持同一帧、同一台相机，依次试下表的设置，按 <code>F12</code> 渲染。保持「原织纹」输入连线和「帧」动画不变。只切换材质里的两个数值，无需重新烘焙。</li>
+<li>把同一份 <code>NeDO_Cache/take_…</code> 中的 <code>cloth.pc2</code>、<code>rungs.pc2</code> 和 <code>topology.npz</code> 留在一起。<code>fit.py</code> 从第 31 帧起，在绕腿角度和沿腿高度上保留该帧的部分拉伸，径向距离继续跟随缓存。每根存活横丝的两端仍连着布边，中间逐渐松出一点弧度。</li>
+<li><code>cover.py</code> 把 48 帧排进一张遮罩图。红色通道记录有细丝时的开口，蓝色通道记录去掉细丝的开口，绿色通道用于边缘和接触阴影。这张图不包含原丝袜的颜色或织纹。</li>
+<li><code>render.py</code> 读取原工程、同一次烘焙和遮罩图，给 <code>body_base</code> 的网格副本写入 <code>FlexoraBind</code> 参考位置。材质用它找到裂口，原 UV 继续定位织纹。<code>pinch.py</code> 给捏起的局部生成带形态键的布片和横丝，布片沿用原 UV、顶点色和材质。第 8 到 31 帧，脚本分别检测指腹到布片和腿面的距离，沿 Y 轴修正手指位置。这一步只移动手指。原角色骨架和场景灯光保留。</li>
 </ol>
+<p><strong>想少回弹一点</strong>，可以在 <code>fit.py</code> 把 <code>SET</code> 从 0.70 试着调到 0.80。想多回弹，试 0.50。设成 0 可以查看原缓存的布边回缩。改完用新的输出路径重跑 <code>cover.py</code> 和 <code>render.py</code>，无需重做求解。改变松手时间时，除了重烘焙，还要同步调整 <code>fit.py</code> 的 <code>HOLD_FRAME</code>、<code>pinch.py</code> 中指腹接触和布片动画的时段，以及 <code>render.py</code> 中遮罩的过渡时间。</p>
+<p><code>SET</code> 控制裂口两侧的位置，和面积不成正比。下图用同一次烘焙、同一台相机渲染第 48 帧。左边设为 0，右边设为 0.70。对照时可以沿着裂口最宽的地方看，右图的长丝能跨过更宽的空隙，周围的织纹仍贴在原来的位置。</p>
+<p><img alt="第 48 帧同机位对照，左侧正常收拢，右侧保留部分拉伸" src="../media/mizi-recoil.jpg" /></p>
+<p>把每帧遮罩蓝通道的值加起来，用最后六帧的平均值除以全片峰值，左图这组得到 <strong>13.3%</strong>，右图这组为 <strong>76.7%</strong>。上一版使用了不同的抓取动作，测得 <strong>12.1%</strong>。<code>cover.py</code> 运行结束时会打印峰值帧和保留比例。这个数描述的是经过画面调整的投影面积，用来比较镜头里裂口收了多少。脚本仅读取 PC2 文件，原求解结果保持不变。</p>
+<h2 id="section_7">7. 同一帧检查织纹和横丝</h2>
+<p>打开生成的 <code>WhiteStocking_MIZI-Flexora.blend</code>，时间轴输入 <strong>996</strong>。切到「着色」工作区，选中 <code>body_base</code>，在着色器编辑器里找到 <code>StockingWhite · Flexora</code> 材质中的 <strong>Flexora · 贴合抽丝</strong> 节点组。看不到节点时把鼠标放到节点区，按 <code>Home</code> 框显全部。</p>
+<p>保持这一帧和同一台相机，依次试下表的设置，按 <code>F12</code> 渲染。保留「原织纹」输入连线和「帧」动画。手指还捏着布时，另有局部立体布片参与渲染，所以选松手后的最后一帧做材质对照。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -283,30 +324,30 @@
 <td>原作材质</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
-<td><code>i22</code></td>
+<td><code>i48</code></td>
 </tr>
 <tr>
 <td>裂口形状</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
-<td><code>p22</code></td>
+<td><code>p48</code></td>
 </tr>
 <tr>
 <td>裂口和残留横丝</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
-<td><code>22</code></td>
+<td><code>48</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>打开「横丝」时，材质还会借同一张遮罩在裂口内部加一点接触阴影。阴影的明暗是近似值，横丝没有实际悬在腿面上。</p>
+<p>打开「横丝」时，材质还会借同一张遮罩在裂口内部加一点近似的接触阴影。</p>
 <p><strong>怎样检查贴合和纹理？</strong> 先看小腿轮廓，再放大裂口旁边的织纹。切换三种状态时，轮廓应该保持一致，完整区域的织纹也应停在原位。</p>
 <ul>
 <li>织纹变平或颜色改变，先检查材质里的 <code>StockingStretchMask</code>、<code>StockingDarkArea</code>、<code>StockingTearMask</code> 和凹凸节点是否仍按原样连着。别把模拟遮罩接到原贴图的颜色输入上。</li>
-<li>看到单独飘起来的布，检查打开的是渲染工程还是 <code>MIZI-Take.blend</code>。</li>
-<li>换了一次烘焙却还在显示旧裂口，需要重新生成遮罩，并把新结果接回材质。</li>
+<li>只看到代理布和碰撞体，检查是不是打开了模拟工程 <code>MIZI-Take.blend</code>。手指和局部布片在渲染工程中查看。</li>
+<li>换了一次烘焙却还在显示旧裂口，确认遮罩和渲染用的是同一份新缓存。新烘焙后要重跑第 6 节的两个脚本。</li>
 </ul>
-<p>这套做法适合贴腿的抽丝特写。原角色的腿部网格没有切开，裂口里显示的是原材质中的皮肤。要从侧面拍布料离开皮肤的距离，请直接渲染独立布面。要近看一根纱如何脱圈，可以从<a href="First-bake.html">逐针编织练习</a>开始。</p>
+<p>这套做法适合贴腿的抽丝特写。原角色的腿部网格没有切开，裂口里显示的是原材质中的皮肤。要查看未经画面调整的原始布面运动，可以打开模拟工程逐帧看。要近看一根纱如何脱圈，可以从<a href="First-bake.html">逐针编织练习</a>开始。</p>
 <p><a href="Recipes.html">其他织物的做法</a> · <a href="Troubleshooting.html">排查缓存和穿模问题</a></p></article>
 <footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/WhiteStocking-MIZI.md">查看 Markdown</a>
 <a href="Troubleshooting.html">常见问题 →</a></footer>

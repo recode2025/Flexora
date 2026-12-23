@@ -41,7 +41,7 @@
 <li><strong>正在烘焙</strong>，面板显示进度和 <strong>取消烘焙</strong>。可以用 <code>Esc</code> 停止本次计算。</li>
 </ul>
 <p><a href="../media/mizi-panel.png" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png" /></a></p>
-<p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。为了看清顶点组，我们给代理布加了分区颜色。蓝色是固定组，橙色是左右手组，红色是易撕区。若要切换渲染画面里的裂口和横丝，请到渲染工程里选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
+<p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。为了看清顶点组，我们给代理布加了分区颜色。蓝色是固定组，橙色是左右手组，红色是易撕区。这个案例用两个控制器抓布，渲染时的手指由脚本生成。要对照松手后的裂口和横丝，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
 <h2 id="section_1">快捷键速查</h2>
 <p>Flexora 没有为烘焙注册全局快捷键。以下是操作插件时常用的 Blender 键位，行业兼容键位和自定义键位可能不同。</p>
 <div class="table" tabindex="0"><table>
@@ -177,7 +177,7 @@
 </table></div>
 <h2 id="section_5">让布跟着控制器走</h2>
 <p>勾选 <strong>手撕 · 局部抓握</strong>，把 <code>Grip_L</code>、<code>Grip_R</code> 填入 <strong>左手组</strong>、<strong>右手组</strong>。一只手时把另一边的组和控制器一起留空。两组里任意大于 0 的权重都算抓点，左右不能重叠，抓点也不能落在有效固定点上。</p>
-<p><strong>先填时间。</strong> 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的练习。</p>
+<p><strong>先填时间。</strong> 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的平面样布练习。<a href="WhiteStocking-MIZI.html">MIZI 捏起袜面的案例</a>另用第 2、9、31、36 帧。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>

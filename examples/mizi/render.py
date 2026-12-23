@@ -3,10 +3,14 @@
 
 import sys
 from pathlib import Path
-from math import sin, cos, pi
+from math import sin, cos
 import bpy
 import numpy as np
 from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pinch import insert  # noqa: E402
+from fit import ease  # noqa: E402
 
 scene = bpy.context.scene
 FIRST = 949
@@ -151,15 +155,33 @@ def effect(o, atlas):
     shadow = math("MULTIPLY", edge, opening, 17, -2)
     shadow = math("MULTIPLY", shadow, thread, 18, -2)
     shadow = math("MULTIPLY", shadow, strength, 19, -2)
-    shadow = math("MULTIPLY", shadow, 0.94, 20, -2)
-    light = math("SUBTRACT", 1, shadow, 21, -2, True)
+    shadow = math("MULTIPLY", shadow, 1.55, 20, -2)
     diff = math("SUBTRACT", 1, base, 14, 0, True)
     white = math("MULTIPLY", rim, diff, 16, 1)
     removed = math("MULTIPLY", opening, base, 17, 3)
     delta = math("SUBTRACT", white, removed, 18, 2)
     delta = math("MULTIPLY", delta, strength, 19, 2)
     result = math("ADD", base, delta, 20, 2)
-    out = node("NodeGroupOutput", 21, 2)
+    # Remove the second copy of the knit directly under the lifted panel.
+    # Once the two meet, the fitted material carries both weave and run.
+    lift = math("SUBTRACT", frame, 6, 13, -5)
+    lift = math("DIVIDE", lift, 6, 14, -5, True)
+    drop = math("SUBTRACT", 35, frame, 13, -6)
+    drop = math("DIVIDE", drop, 4, 14, -6, True)
+    airborne = math("MULTIPLY", lift, drop, 15, -5)
+    across = math("ABSOLUTE", theta, None, 15, -7)
+    along = math("SUBTRACT", z, 0.224, 15, -8)
+    along = math("ABSOLUTE", along, None, 16, -8)
+    along = math("MULTIPLY", along, 16, 17, -8)
+    dist = math("MAXIMUM", across, along, 18, -7)
+    fade = math("SUBTRACT", 0.62, dist, 19, -7)
+    fade = math("MULTIPLY", fade, 4.5, 20, -7, True)
+    coverage = math("MULTIPLY", fade, airborne, 21, -5)
+    coverage = math("SUBTRACT", 1, coverage, 22, -5)
+    result = math("MULTIPLY", result, coverage, 23, 2)
+    shade = math("MULTIPLY", shadow, coverage, 23, -2)
+    light = math("SUBTRACT", 1, shade, 24, -2, True)
+    out = node("NodeGroupOutput", 25, 2)
     wire(result, out.inputs[0])
     wire(light, out.inputs[1])
     run = tree.nodes.new("ShaderNodeGroup")
@@ -198,17 +220,15 @@ def camera():
     data.lens = 85
     data.clip_start = 0.004
     for i in range(48):
-        t = i / 47
-        q = min(1, i / 22)
-        q = 0.5 - 0.5 * cos(pi * q)
-        drift = 0.5 - 0.5 * cos(pi * t)
-        target = Vector((0.094 - 0.01 * (1 - q), 0.257, 0.222 + 0.064 * (1 - q)))
-        radius = 0.94 - 0.607 * q + 0.131 * drift
-        theta = 0.18 - 0.08 * drift
-        direction = Vector((sin(theta), cos(theta), 0.21 - 0.12 * drift)).normalized()
-        shot.location = target + radius * direction
+        turn = ease(i, 13, 31)
+        push = ease(i, 26, 47)
+        target = Vector((0.095, 0.266 + 0.009 * (1 - turn), 0.224))
+        radius = 0.421 - 0.097 * ease(i, 0, 12) + 0.11 * turn - 0.079 * push
+        theta = 0.003 + 0.037 * turn + 0.095 * push
+        direction = Vector((sin(theta), cos(theta), -0.382 + 0.442 * turn)).normalized()
+        shot.location = target + float(radius) * direction
         shot.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
-        shot.rotation_euler.rotate_axis("Z", -0.16 - 0.18 * drift)
+        shot.rotation_euler.rotate_axis("Z", -0.135 - 0.095 * push)
         shot.keyframe_insert("location", frame=FIRST + i)
         shot.keyframe_insert("rotation_euler", frame=FIRST + i)
     return shot
@@ -220,15 +240,18 @@ def main():
             "Use Blender in background mode with a copy of WhiteStocking_MIZI.blend"
         )
     args = sys.argv[sys.argv.index("--") + 1 :]
-    if len(args) < 2:
-        raise ValueError("Expected -- MASK.png NEW_DIRECTORY [all|FRAME ...]")
-    atlas = Path(args[0]).resolve()
-    folder = Path(args[1]).resolve()
+    if len(args) < 3:
+        raise ValueError("Expected -- TAKE MASK.png NEW_DIRECTORY [all|FRAME ...]")
+    atlas = Path(args[1]).resolve()
+    folder = Path(args[2]).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     o = bpy.data.objects["body_base"]
+    insert(Path(args[0]).resolve(), FIRST)
     bind(o)
     run = effect(o, atlas)
     camera()
+    scene.render.fps = 12
+    scene.render.fps_base = 1
     scene.use_preview_range = True
     scene.frame_preview_start = FIRST
     scene.frame_preview_end = LAST
@@ -241,7 +264,7 @@ def main():
     scene.render.use_border = False
     # The original scene's 512 EEVEE samples, color management and lights stay intact.
     scene.render.use_file_extension = True
-    scene.frame_set(FIRST + 21)
+    scene.frame_set(FIRST + 27)
     scene.render.filepath = "//frames/"
     for area in bpy.context.screen.areas:
         if area.type == "VIEW_3D":
@@ -256,9 +279,9 @@ def main():
     bpy.ops.wm.save_as_mainfile(
         filepath=str(folder / "WhiteStocking_MIZI-Flexora.blend"), compress=True
     )
-    requested = args[2:] or ["22"]
+    requested = args[3:] or ["28"]
     items = (
-        ([f"{i:03d}" for i in range(1, 49)] + ["i22", "p22"])
+        ([f"{i:03d}" for i in range(1, 49)] + ["i48", "p48"])
         if requested == ["all"]
         else requested
     )
@@ -266,7 +289,7 @@ def main():
         frame = int(item.lstrip("ip"))
         if not 1 <= frame <= 48:
             raise ValueError(
-                "Use frame numbers 1–48, i22 for intact, p22 without threads."
+                "Use frame numbers 1–48, i48 for intact, p48 without threads."
             )
         scene.frame_set(FIRST + frame - 1)
         run.inputs["撕裂"].default_value = float(not item.startswith("i"))

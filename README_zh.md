@@ -4,17 +4,17 @@
 
 [下载 1.5.0](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [使用 Wiki](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
-[![MIZI 白丝袜贴着小腿，裂口逐渐张开。横丝连在两侧，松手后裂口收窄。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
+[![手指捏起 MIZI 白丝袜，向两侧拉开。松手后袜面重新贴腿，几排细丝还连在裂口两侧。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
 
-**WhiteStocking_MIZI** · [停在第 22 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=22) · [第 22 帧无损原图](docs/media/mizi-detail.png) · [高清 MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [跟着做这个镜头](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**WhiteStocking_MIZI** · [高清 MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [最后一帧无损原图](docs/media/mizi-detail.png) · [跟着做这个镜头](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-留意裂口左边的细织纹。下面三张图都在第 22 帧，相机和灯光完全一样。从左到右，先看原作的白丝袜，再看裂口的形状，最后加上还连着两侧的横丝。
+[第 16 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16)，手指捏起一小片袜面，织纹还连着。[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，双手把裂口拉开。到[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)，袜面已经贴回小腿，几排细丝仍连着两边。
 
-![第 22 帧同机位对照。原作材质、只显示裂口、显示裂口和横丝。](docs/media/mizi-comparison.jpg)
+![第 16、28、48 帧依次展示提起、撕开和松手后的织纹与拉丝。](docs/media/mizi-comparison.jpg)
 
-原工程把白丝袜和皮肤画在同一片腿部曲面上。为了保住这种贴合感，Flexora 在单独的小腿代理布上计算撕裂。[案例脚本](examples/mizi/)将裂口和横丝映射回 `StockingWhite` 的副本，只在裂口内补了近似的接触阴影。腿部网格仍然完整，骨架、UV、顶点色和原来的织纹都保留下来。
+这份工程里，丝袜和皮肤共用一片曲面。Flexora 在单独的布面上计算撕裂。[案例脚本](examples/mizi/)让手指和被提起的局部布片跟着抓点走，再把裂口映射回 `StockingWhite` 的副本。原腿的骨架、UV、顶点色和织纹都保留下来。
 
-第 14 帧第一次断了 5 条边。整段 48 帧里，代理布累计断边 **94 条**，生成 **87 条横丝记录**。中图和右图用的是同一次烘焙，横丝会陆续出现和断开。[查看烘焙与材质核对记录](docs/validation/mizi.json)
+为了让细丝在松手后仍有长度，脚本让袜面贴回去，同时限制裂口两侧往回收的幅度。[同一次烘焙，比较松手后的两种效果](docs/media/mizi-recoil.jpg)。按遮罩的投影面积计算，关闭这项调整时，最后六帧的裂口面积平均只剩峰值的 13.3%，开启后保留 **76.7%**。[查看烘焙与材质核对记录](docs/validation/mizi.json)
 
 ## 在 NeDO 的基础上加了什么
 
