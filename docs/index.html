@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flexora — Open-source cloth tearing for Blender</title>
+<meta name="description" content="Watch knitwear unravel, woven fabric rip and fishnet strands snap. Explore five Blender simulations frame by frame and download the free Flexora add-on and sample scenes.">
+<link rel="canonical" href="https://recode2025.github.io/Flexora/">
+<meta property="og:title" content="Flexora — Cloth tearing in Blender">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://recode2025.github.io/Flexora/">
+<meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Flexora for Blender and a close-up of the simulated yarn loops">
+<meta property="og:description" content="What breaks first, the knit or the net? Scrub through five cloth simulations and try the open-source Blender add-on.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230071ec'/%3E%3Cpath fill='white' d='M6 32L13 8H35L33 14H18L13 32ZM17 32L21 18H32L30 24H25L23 32Z'/%3E%3C/svg%3E">
+<style>
+/* Semantic color tokens adapted from apple-design. See media/credits.txt. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-2: #f2f2f7;
+  --bg-grouped: #f2f2f7;
+  --bg-cell: #ffffff;
+  --bg-elevated: #f2f2f7;
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.3);
+  --label-4: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.76);
+  --separator: rgba(60, 60, 67, 0.29);
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --switch-off: #e9e9eb;
+  --segment-selected: #ffffff;
+  --segment-track: rgba(118, 118, 128, 0.12);
+  --accent: #007aff;
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --red: #ff3b30;
+  --red-fill: #de332a;
+  --green: #34c759;
+  --orange: #ff9500;
+  --gray: #8e8e93;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "New York", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-large-title: 2.125rem;
+  --text-title-1: 1.75rem;
+  --text-title-2: 1.375rem;
+  --text-title-3: 1.25rem;
+  --text-headline: 1.0625rem;
+  --text-body: 1.0625rem;
+  --text-callout: 1rem;
+  --text-subhead: 0.9375rem;
+  --text-footnote: 0.8125rem;
+  --text-caption-1: 0.75rem;
+  --text-caption-2: 0.6875rem;
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-base: 0.35s;
+  --dur-fast: 0.15s;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --bg-2: #1c1c1e;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --label-4: rgba(235, 235, 245, 0.16);
+    --placeholder: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --switch-off: #39393d;
+    --segment-selected: #636366;
+    --segment-track: rgba(118, 118, 128, 0.24);
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --red: #ff453a;
+    --red-fill: #d83b31;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --gray: #8e8e93;
+    --glass-bg: rgba(30, 30, 32, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+  }
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {scroll-behavior:smooth;scroll-padding-top:5rem}
+body {margin:0;color:var(--label);background:var(--bg);font:var(--text-body)/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,select,input {font:inherit;color:inherit;border:none;cursor:pointer;padding:0;background:transparent;margin:0}
+a,button,select {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;min-width:44px;gap:7px;padding:0 6px;transition:transform .15s,background-color .15s}
+a {color:var(--accent-text)}
+button:hover, select:hover {background:var(--fill-2)}
+button,select {border-radius:12px}
+a:hover {text-decoration:underline}
+a:active,button:active {transform:scale(.97);opacity:.85}
+:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+svg {width:1.15rem;height:1.15rem;flex-shrink:0}
+.wrap {width:min(100%,74rem);margin:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+header {position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--fill);padding-top:env(safe-area-inset-top)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  header {background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px)}
+}
+nav {display:flex;align-items:center;gap:clamp(8px,1.6vw,25px);min-height:62px;flex-wrap:wrap;padding-block:6px;font-size:var(--text-subhead);font-weight:500}
+nav a {color:inherit}
+.brand {margin-right:auto;font-size:1.5rem;font-weight:700;letter-spacing:-.05em;gap:8px;padding:0}
+.brand svg {width:1.85rem;height:1.85rem}
+.pill {padding:0}
+.pill span {background:var(--accent-fill);border-radius:99px;padding:8px 19px;color:#fff;font-size:.9375rem;line-height:1.25rem;font-weight:600}
+.brand:hover,.pill:hover,.downloads a:hover {text-decoration:none}
+.pill:hover span {filter:brightness(.92)}
+.intro {text-align:center;margin:clamp(32px,5vh,64px) auto clamp(30px,4vh,52px);max-width:62rem;text-wrap:balance}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(2.65rem,5vw,4.75rem);letter-spacing:-.061em;line-height:1.08;font-weight:700}
+.intro p {color:var(--label-2);font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.4;letter-spacing:-.018em;margin-top:14px;font-weight:500}
+:lang(zh) h1 {letter-spacing:-.04em;line-height:1.2}
+.viewer {display:grid;grid-template-columns:clamp(230px,22vw,278px) minmax(0,1fr);gap:clamp(20px,2.6vw,40px);align-items:start}
+#scenes {display:grid;gap:6px}
+.scene {display:flex;text-align:left;justify-content:flex-start;align-items:center;padding:11px 12px;gap:14px;border-radius:16px;position:relative}
+.scene img {width:37%;aspect-ratio:1.36;object-fit:cover;border-radius:9px}
+.scene span {font-size:1rem;font-weight:600;letter-spacing:-.02em;line-height:1.28}
+.scene small {display:block;color:var(--label-2);font-size:var(--text-footnote);font-weight:400;margin-top:5px;letter-spacing:0}
+.scene[aria-pressed=true] {background:var(--bg-2)}
+.scene[aria-pressed=true] img {outline:2px solid var(--accent);outline-offset:2px}
+.scene[aria-pressed=true] span {color:var(--accent-text);font-weight:700}
+.scene[aria-pressed=true] small {color:var(--label)}
+#player {min-width:0;position:relative}
+.screen {display:grid;place-content:stretch;background:#20262a;border-radius:var(--radius-lg);overflow:hidden;position:relative}
+video {display:block;aspect-ratio:1600/850;object-fit:contain;width:100%;height:auto;min-width:0;cursor:pointer}
+#fallback {position:absolute;inset:0;display:grid;place-content:center;background:var(--bg-2)}
+.controls,.actions,#moments {display:flex;align-items:center;gap:6px}
+.controls {padding-top:7px}
+.controls button {border-radius:50%}
+.controls button svg {width:1.25rem;height:1.25rem}
+#play svg {fill:currentColor}
+#play.playing .play,#play:not(.playing) .pause {display:none}
+.counter {font-size:var(--text-footnote);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#scrub {display:block;flex:1;min-width:46px;height:44px;margin:0 10px;accent-color:var(--accent-text);background:transparent}
+#speed {font-weight:600;font-size:var(--text-subhead);padding:0 5px;color:var(--label);text-align:center}
+#speed option {background:var(--bg)}
+.actions {justify-content:space-between;border-top:1px solid var(--fill);flex-wrap:wrap}
+.actions button {font-size:.875rem;font-weight:500;color:var(--accent-text);gap:7px}
+.actions button b {font-weight:650;font-variant-numeric:tabular-nums}
+#moments {flex-wrap:wrap;gap:3px}
+#moments button + button:before {content:"";border-left:1px solid var(--separator);height:.85em;margin-right:6px}
+#share svg {width:1rem}
+#message {text-align:right;color:var(--label);font-size:var(--text-subhead)}
+#manual {width:100%;padding:10px;background:var(--bg-2)}
+.samples {margin:28px auto 52px;text-align:center}
+.samples a {font-weight:600;letter-spacing:-.015em}
+.samples>span {display:block;color:var(--label-2);font-size:var(--text-subhead)}
+#download {background:var(--bg-grouped);padding-block:clamp(44px,7vw,90px)}
+.install {display:grid;grid-template-columns:1fr 1.05fr;gap:10%;align-items:start;max-width:67rem}
+.install>* {min-width:0}
+h2 {font-size:clamp(2.125rem,4vw,3.25rem);letter-spacing:-.05em;line-height:1.1;font-weight:700}
+.install p {margin-top:16px;color:var(--label-2)}
+.install .guide {margin-top:10px;padding-left:0}
+.downloads {border-radius:var(--radius-lg);background:var(--bg-cell);padding:0 20px}
+.downloads a {width:100%;color:var(--label);justify-content:space-between;padding:17px 0;overflow-wrap:anywhere}
+.downloads strong {font-weight:600}
+.downloads svg {color:var(--accent-text);width:1.375rem;height:1.375rem}
+.downloads a+a {border-top:1px solid var(--fill)}
+.downloads a:hover strong {text-decoration:underline}
+.downloads small {display:block;font-size:var(--text-subhead);color:var(--label-2);margin-top:3px}
+.requirements {font-size:var(--text-subhead)}
+footer {padding-block:20px max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:0 18px;flex-wrap:wrap;font-size:var(--text-footnote);color:var(--label-2)}
+footer span:first-child {margin-right:auto}
+footer a {padding:0}
+@media(max-width:56.24rem) {
+  .viewer {display:flex;flex-direction:column;gap:14px}
+  #player {order:-1;width:100%}
+  #scenes {width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .scene {flex-direction:column;justify-content:flex-start;padding:6px;gap:9px;text-align:center}
+  .scene img {width:100%;aspect-ratio:1.6}
+  .scene span {font-size:.875rem;letter-spacing:-.01em}
+  .scene small {display:none}
+  .scene[aria-pressed=true] {background:none}
+  .install {grid-template-columns:1fr;gap:24px;max-width:38rem}
+  #moments button {font-size:var(--text-footnote)}
+  .intro {margin-block:36px 30px}
+}
+@media(max-width:40rem) {
+  nav {gap:7px;min-height:56px;font-size:.875rem}
+  .brand {font-size:1.25rem;gap:4px}
+  .brand svg {width:1.55rem;height:1.55rem}
+  .pill span {font-size:.875rem;padding:7px 14px}
+  .intro {margin:28px auto 24px}
+  .intro p {margin-top:10px;font-size:1.0625rem}
+  .screen {border-radius:16px}
+  h1 {font-size:clamp(2.125rem,9vw,3rem)}
+  .controls {gap:0;padding-top:4px}
+  #scrub {margin-inline:6px}
+  #share span {display:none}
+  .actions {gap:0;flex-wrap:nowrap}
+  #moments button {gap:4px;flex-wrap:wrap;padding:5px 4px;line-height:1.15}
+  #moments button+button:before {display:none}
+  #moments {flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
+  #moments button b {display:block;width:100%}
+  #scenes {gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(3.4rem,100%),1fr))}
+  .scene {padding:4px;gap:7px}
+  .scene img {aspect-ratio:1.08;max-width:6rem}
+  .scene span {font-size:.8125rem;overflow-wrap:anywhere}
+  .samples {margin-block:23px 36px}
+  .samples>span {font-size:.875rem}
+  footer {line-height:1.45}
+  footer>span {flex-basis:100%}
+}
+@media(max-width:24rem) {
+  .wrap {padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  nav {gap:2px}
+  .star svg {display:none}
+  .brand svg {width:1.25rem}
+  .counter {font-size:.75rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  * {transition:none!important;animation:none!important}
+  button:active,a:active {transform:none}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  header {background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(prefers-contrast:more) {
+  :root {--label-2:var(--label);--separator:var(--label);--fill:var(--separator)}
+}
+@media(forced-colors:active) {
+  .scene[aria-pressed=true] {border:2px solid Highlight}
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="display:none" aria-hidden="true">
+<symbol id="ico-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </symbol>
+<symbol id="ico-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /> </symbol>
+<symbol id="ico-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /> </symbol>
+<symbol id="ico-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /> </symbol>
+<symbol id="ico-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /> </symbol>
+<symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </symbol>
+<symbol id="ico-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </symbol>
+</svg>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top" aria-label="Flexora"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 35 10 5H39L36.8 12.5H16L9.3 35ZM14 35 19.5 17H35.5L33.1 24.5H25.6L22.5 35Z"/></svg>Flexora</a>
+    <button id="language" lang="zh-CN">中文</button>
+    <a class="star" href="https://github.com/recode2025/Flexora"><svg class="star" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-star"/></svg><span>GitHub</span></a>
+    <a href="#download" class="pill"><span data-zh="下载">Download</span></a>
+  </nav>
+</header>
+<main id="top">
+  <section class="wrap" aria-labelledby="title">
+    <div class="intro">
+      <h1 id="title" data-zh="在 Blender 里撕开布料。">Cloth tearing in Blender.</h1>
+      <p data-zh="针织物和渔网，哪边先断？逐帧看清五组布料模拟。">What breaks first, the knit or the net? Explore five simulations frame by frame.</p>
+    </div>
+    <div class="viewer">
+      <div id="scenes" role="group" aria-label="Scenes" data-label="示例场景"></div>
+      <div id="player">
+        <div class="screen">
+          <video id="film" width="1152" height="612" controls playsinline muted loop preload="metadata" poster="media/knit.jpg" aria-label="Knitted fabric and fishnet pulled apart by two gloved hands" src="media/knit.mp4"></video>
+          <div id="fallback" hidden><a href="media/knit.mp4" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
+        </div>
+        <div id="transport" hidden>
+          <div class="controls">
+            <button id="play" aria-label="Play" class="icon"><svg class="play" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-play"/></svg><svg class="pause" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-pause"/></svg></button>
+            <span class="counter"><span id="current">01</span> / 48</span>
+            <input id="scrub" type="range" aria-label="Frame" data-label="帧" min="1" max="48" value="1">
+            <select id="speed" aria-label="Playback speed" data-label="播放速度">
+              <option value="0.5">0.25×</option><option value="1" selected>0.5×</option><option value="2">1×</option>
+            </select>
+            <button id="expand" class="icon" aria-label="Full Screen" data-label="全屏"><svg class="maximize" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-maximize"/></svg></button>
+          </div>
+          <div class="actions">
+            <div id="moments" role="group" aria-label="Jump to a frame" data-label="跳转至指定帧"></div>
+            <button id="share" aria-label="Copy Frame Link" data-label="复制当前帧链接"><svg class="link" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-link"/></svg><span data-zh="复制帧链接">Copy Frame Link</span></button>
+          </div>
+          <div id="message" role="status"></div>
+          <input id="manual" hidden readonly aria-label="Frame URL" data-label="当前帧网址">
+        </div>
+      </div>
+    </div>
+    <p class="samples"><a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Samples.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载五个 Blender 示例工程">Get All Five Blender Scenes</span></a>
+      <span data-zh="约 40 MB · 回放无需插件或 CUDA">40 MB · Playback needs no add-on or CUDA</span></p>
+  </section>
+  <section id="download" aria-labelledby="get">
+    <div class="wrap install">
+      <div>
+        <h2 id="get" data-zh="下载 Flexora">Get Flexora</h2>
+        <p data-zh="画出易撕区，给抓握动作打上关键帧，再把结果烘焙到新物体。你可以随时回到原网格调整动作。">Paint a weak spot, animate a grip and bake the tear to a new object. Your original mesh stays editable.</p>
+        <a class="guide" href="https://github.com/recode2025/Flexora#bake-your-own-animation" data-en-url="https://github.com/recode2025/Flexora#bake-your-own-animation" data-zh-url="https://github.com/recode2025/Flexora/blob/main/README_zh.md#安装"><span data-zh="查看中文安装指南">Read the Setup Guide</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      </div>
+      <div>
+        <div class="downloads">
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/nedo_cloth-1.2.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.2.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/nedo_cloth-1.2.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.2.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.2.0/setup_runtime.py"><span><strong data-zh="下载计算环境安装脚本">Get the Runtime Installer</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+        </div>
+        <p class="requirements" data-zh="将对应的 ZIP 直接安装到 Blender，启用 NeDO Cloth。新烘焙已在 Windows 上测试，需要 64 位 Python 3.12–3.14 和支持 CUDA 13 的 NVIDIA 驱动。">Install the matching ZIP as NeDO Cloth. The add-on UI is in Chinese. New bakes were tested on Windows with 64-bit Python 3.12–3.14 and an NVIDIA driver compatible with CUDA 13.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span><span data-zh="独立开源插件，基于">An independent open-source add-on powered by</span> <a href="https://github.com/zhojyu/nedo">NeDO</a></span>
+  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.2.0">Flexora v1.2.0</a>
+  <a href="https://github.com/recode2025/Flexora/issues" data-zh="反馈问题">Report an Issue</a>
+</footer>
+<script src="player.js"></script>
+</body>
+</html>

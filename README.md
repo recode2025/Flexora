@@ -1,12 +1,12 @@
 # Flexora
 
-**Cloth tearing for Blender** · [中文安装与使用指南](README_zh.md) · [Download v1.2.0](https://github.com/recode2025/Flexora/releases/tag/v1.2.0) · [Watch the demo ↗](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4)
+**[Try the interactive demo](https://recode2025.github.io/Flexora/)** · [Download v1.2.0](https://github.com/recode2025/Flexora/releases/tag/v1.2.0) · [中文安装与使用指南](README_zh.md)
 
-Paint where a tear should start, animate a grip and pull the fabric apart. Flexora simulates the motion with [NeDO](https://github.com/zhojyu/nedo) and bakes the result into your Blender scene. You can scrub, reverse and render the animation without the add-on or CUDA.
+**Flexora is an open-source Blender add-on for cloth tearing.** Paint where a tear should start, animate a grip and pull the fabric apart. Flexora simulates the motion with [NeDO](https://github.com/zhojyu/nedo) and bakes the result into your scene. You can scrub, reverse and render the animation without the add-on or CUDA.
 
-[![Gloved hands pulling apart knitted loops on the left and diamond mesh on the right](assets/NeDO_Stitches/NeDO_Stitches.png)](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4)
+[![Gloved hands pulling apart knitted loops on the left and diamond mesh on the right](assets/flexora.gif)](https://recode2025.github.io/Flexora/)
 
-*Frame 21 of 48. On the left, loops come apart as the yarn breaks. On the right, individual strands snap and recoil.*
+*Which breaks first, the knit or the net? [Pause at frame 15](https://recode2025.github.io/Flexora/?scene=knit&lang=en&frame=15) and step forward one frame to compare. [Download the slow-motion clip](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4).*
 
 ## Features
 

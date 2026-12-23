@@ -2,9 +2,11 @@
 
 在 Blender 里画出易撕区，给手部控制器打上关键帧，就能模拟布料被捏起、拉开和松手后的回弹。Flexora 1.2 在 Blender 中的插件名为 **NeDO Cloth**，侧栏名为 **NeDO**。
 
-[完整工具包与离线指南](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Bundle.zip) · [逐针与逐指碰撞慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4) · [双手撕扯慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Grip.mp4) · [贴身袜筒手撕慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Fitted.mp4) · [三种样布慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Preview.mp4) · [曲面碰撞慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Sleeves.mp4) · [五个示例工程和缓存](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Samples.zip) · [安装包校验值](https://github.com/recode2025/Flexora/releases/download/v1.2.0/SHA256SUMS.txt)
+**[在线逐帧演示](https://recode2025.github.io/Flexora/?lang=zh)** · [完整工具包与离线指南](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Bundle.zip) · [五个示例工程和缓存](https://github.com/recode2025/Flexora/releases/download/v1.2.0/Flexora-1.2.0-Samples.zip)
 
-![左侧为逐针编织的丝袜，右侧为逐线断裂的渔网，两侧都启用逐指碰撞](assets/NeDO_Stitches/NeDO_Stitches.png)
+[![左侧为逐针编织的丝袜，右侧为逐线断裂的渔网，两侧都启用逐指碰撞](assets/NeDO_Stitches/NeDO_Stitches.png)](https://recode2025.github.io/Flexora/?lang=zh)
+
+针织物和渔网，哪边先断？[从第 15 帧看起](https://recode2025.github.io/Flexora/?scene=knit&lang=zh&frame=15)，向前播放一帧，对比左右两侧的变化。
 
 ## 功能对比
 
@@ -20,6 +22,10 @@ Flexora 沿用 [NeDO 原版 `7fdfb8c`](https://github.com/zhojyu/nedo/tree/7fdfb
 | 回放断裂过程 | 导出点数固定的 PC2 网格缓存。 | 为断裂时新增的顶点补齐此前各帧的位置，让它们在断开前跟随原网格。可以倒放检查裂口，也能渲染子帧。 |
 
 ## 先看效果
+
+下载原始慢放视频
+
+[逐针与逐指碰撞慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Stitches.mp4) · [双手撕扯慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Grip.mp4) · [贴身袜筒手撕慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Fitted.mp4) · [三种样布慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Preview.mp4) · [曲面碰撞慢放](https://github.com/recode2025/Flexora/releases/download/v1.2.0/NeDO_Sleeves.mp4)
 
 如果拿到的是 `Flexora-1.2.0-Bundle.zip`，请先解压整个工具包，再双击里面的 `Flexora.html`。其中两个以 `nedo_cloth-` 开头的 ZIP 可直接供 Blender 安装。完整工具包内含示例、视频和环境安装脚本，Python 依赖需另行安装一次。
 
@@ -42,6 +48,8 @@ Flexora 沿用 [NeDO 原版 `7fdfb8c`](https://github.com/zhojyu/nedo/tree/7fdfb
 | `NeDO_Sleeves/NeDO_Sleeves.blend` | 中间鼓起的模具撑开筒状织物。左侧丝袜第 21 帧初裂，右侧渔网第 25 帧初断。转到侧面看横丝贴合与断头回弹。 |
 
 ## 安装
+
+[安装包校验值](https://github.com/recode2025/Flexora/releases/download/v1.2.0/SHA256SUMS.txt)
 
 选择与你的 Blender 对应的一个 ZIP，保留压缩格式。同一份 NeDO 计算环境可以给多个 Blender 版本共用。完整工具包和 GitHub 自动生成的源码压缩包不能直接安装到 Blender。
 
