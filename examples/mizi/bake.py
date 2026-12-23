@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Bake the calf section of a user-supplied WhiteStocking_MIZI scene.
+"""Bake a hidden simulation proxy. Use render.py on the original scene for the shot.
 
 Run in background Blender 5.2 with a local copy of this repository.
 Pass a new output directory after --. The input project is never saved over.
@@ -63,7 +63,7 @@ def shape(name, vertices, faces, color):
     return obj
 
 
-def run(folder, tearing=True, threads=True):
+def run(folder):
     points, normals, faces, uv, colors = extract()
     folder.mkdir(parents=True, exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -74,9 +74,10 @@ def run(folder, tearing=True, threads=True):
     scene.frame_start, scene.frame_end, scene.render.fps = 1, 48, 24
     scene.frame_set(1)
     bake = scene.nedo_bake
-    bake.scene_range, bake.quality = True, "BALANCED"
+    bake.scene_range, bake.quality = True, "FINE"
     bake.gravity, bake.damping, bake.clearance_mm = 2.4, 3.0, 1.2
-    mould = shape("MIZI.Form", points, faces, (0.024, 0.145, 0.145))
+    # This collider never enters the visible scene.
+    mould = shape("MIZI.Form", points, faces, (0.18, 0.18, 0.18))
     xyz = points + normals * 0.0024
     cloth = shape("MIZI.White", xyz, faces, (0.84, 0.82, 0.77))
     cloth.data.uv_layers.new(name="UVMap").data.foreach_set(
@@ -89,18 +90,18 @@ def run(folder, tearing=True, threads=True):
     c.view_layer.objects.active = cloth
     o = cloth.nedo_cloth
     o.fabric = "STOCKING"
-    o.stitch, o.tearing, o.grip, o.finger_collision = False, tearing, True, False
-    o.refine, o.tear_ratio, o.limit = 1, 1.68, 6
+    o.stitch, o.tearing, o.grip, o.finger_collision = False, True, True, False
+    o.refine, o.tear_ratio, o.limit = 0, 1.56, 5
     o.grain, o.ladders, o.ladder_span, o.radius_mm = (
         "Z",
-        0.95 if threads else 0.0,
+        0.95,
         17,
         0.19,
     )
     o.collider = mould
     x, y, z = xyz.T
-    x = x - 0.094 + 0.09 * (z - 0.224)
-    front = (y < 0.224 - 0.21 * (z - 0.224)).astype(float)
+    x = 0.095 - x - 0.09 * (z - 0.224)
+    front = (y > 0.233 - 0.11 * (z - 0.224)).astype(float)
 
     def group(label, weights):
         g = cloth.vertex_groups.new(name=label)
@@ -136,9 +137,9 @@ def run(folder, tearing=True, threads=True):
         for frame in range(1, 49):
             scene.frame_set(frame)
             delta = hand.location - base
-            delta.x *= 0.61
-            delta.y *= 0.73
-            delta.z *= 0.75
+            delta.x *= 0.48
+            delta.y *= 0.45
+            delta.z *= 0.56
             keys.append(base + delta)
         for frame, loc in enumerate(keys, 1):
             hand.location = loc
@@ -178,6 +179,6 @@ if __name__ == "__main__":
     if not bpy.app.background:
         raise RuntimeError("Run this script in background mode on a saved input file.")
     args = sys.argv[sys.argv.index("--") + 1 :]
-    if not args or set(args[1:]) - {"--intact", "--no-threads"}:
-        raise ValueError("Expected: -- NEW_FOLDER [--intact | --no-threads]")
-    run(Path(args[0]).resolve(), "--intact" not in args, "--no-threads" not in args)
+    if len(args) != 1:
+        raise ValueError("Expected: -- NEW_FOLDER")
+    run(Path(args[0]).resolve())

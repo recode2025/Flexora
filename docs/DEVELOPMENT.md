@@ -187,4 +187,4 @@ $b = "C:\Blender\blender.exe"
 
 [Wiki 首页](../wiki/Home.md)及其余五篇教程保存在 `wiki/`。使用 Python 3.12 或更高版本，在文档环境安装 `python -m pip install Markdown==3.10.2`，从仓库根目录运行 `python scripts/build_wiki.py`。同时提交 Markdown 与生成的 `docs/wiki/*.html`。样式在 `docs/wiki/wiki.css`。本地运行 `python -m http.server 8000 --directory docs` 可预览演示站和 Wiki。
 
-MIZI 案例的输入、对照组和渲染命令见 [examples/mizi](../examples/mizi/)。公开仓库仅保存复现脚本、统计、截图和渲染媒体。原始模型和两套 PC2 缓存保留在本机。
+MIZI 案例的输入、对照组和渲染命令见 [examples/mizi](../examples/mizi/)。公开仓库仅保存复现脚本、统计、截图和渲染媒体。原始模型、贴腿渲染工程、遮罩图集和模拟缓存保留在本机。

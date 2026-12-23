@@ -1,237 +1,280 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Light the baked MIZI study in a clean studio, then render selected frames."""
+"""Project a Flexora run onto the original animated stocking in Blender 5.2."""
 
-from pathlib import Path
-from mathutils import Vector
 import sys
+from pathlib import Path
+from math import sin, cos, pi
 import bpy
+import numpy as np
+from mathutils import Vector
 
-s = bpy.context.scene
-args = sys.argv[sys.argv.index("--") + 1 :]
-if not bpy.app.background or Path(bpy.data.filepath).name != "MIZI-Take.blend":
-    raise RuntimeError("Use background Blender with a fresh MIZI-Take.blend.")
-if len(args) < 4:
-    raise ValueError("Expected: -- NEW_FOLDER SAMPLES PERCENT all|FRAME [FRAME ...]")
-studio = Path(bpy.data.filepath).with_name("MIZI-Studio.blend")
-if studio.exists():
-    raise FileExistsError(studio)
-frames = range(1, 49) if args[3:] == ["all"] else list(map(int, args[3:]))
-if not all(1 <= n <= 48 for n in frames):
-    raise ValueError("Frame numbers must be in 1–48.")
-dest = Path(args[0]).resolve()
-dest.mkdir(exist_ok=False, parents=True)
-s.render.engine = "CYCLES"
-pref = bpy.context.preferences.addons["cycles"].preferences
-s.cycles.device = "CPU"
-try:
-    pref.compute_device_type = "OPTIX"
-except TypeError:
-    print("OptiX unavailable, using CPU for rendering.")
-else:
-    pref.get_devices()
-    for d in pref.devices:
-        d.use = d.type == "OPTIX"
-        if d.use:
-            s.cycles.device = "GPU"
-s.cycles.samples = int(args[1])
-s.cycles.max_bounces = 4
-s.cycles.diffuse_bounces = 2
-s.cycles.use_denoising = True
-s.render.use_persistent_data = True
-s.render.resolution_x = 1536
-s.render.resolution_y = 816
-s.render.resolution_percentage = int(args[2])
-s.render.image_settings.file_format = "PNG"
-s.view_settings.view_transform = "AgX"
-s.view_settings.look = "AgX - Medium High Contrast"
-s.world = bpy.data.worlds.new("Gallery")
-s.world.color = (0.115, 0.14, 0.16)
-focus = Vector((0.095, 0.186, 0.222))
+scene = bpy.context.scene
+FIRST = 949
+LAST = 996
+ATTR = "FlexoraBind"
 
 
-def aim(obj, shift, look=focus):
-    obj.location = look + Vector(shift)
-    obj.rotation_euler = (-Vector(shift)).to_track_quat("-Z", "Y").to_euler()
-    s.collection.objects.link(obj)
-    return obj
+def world(ob):
+    xyz = np.empty(len(ob.data.vertices) * 3, "f")
+    ob.data.vertices.foreach_get("co", xyz)
+    mat = np.array(ob.matrix_world)
+    return (xyz.reshape(-1, 3) @ mat[:3, :3].T + mat[:3, 3]).astype("f")
 
 
-def lamp(name, pos, size, power, rgb):
-    light = bpy.data.lights.new(name, "AREA")
-    light.energy, light.size, light.color = power, size, rgb
-    aim(bpy.data.objects.new(name, light), pos)
+def evaluated(o):
+    return o.evaluated_get(bpy.context.evaluated_depsgraph_get())
 
 
-cam = bpy.data.cameras.new("Closeup")
-s.camera = aim(bpy.data.objects.new("Camera", cam), (0.048, -0.49, 0.106))
-cam.lens = 74
-cam.clip_start = 0.002
-lamp("Silk", (-0.22, -0.22, 0.29), 0.245, 3.2, (1.0, 0.91, 0.78))
-lamp("Edge", (0.16, 0.155, 0.128), 0.13, 4.8, (0.62, 0.82, 1.0))
-lamp("Fill", (0.27, -0.17, -0.025), 0.17, 1.75, (0.75, 0.88, 1.0))
-lamp("Warm rim", (-0.24, 0.11, -0.065), 0.16, 1.6, (1.0, 0.55, 0.32))
+def bind(o):
+    # Bind before the final Subdivision Surface. The original UV and both
+    # point color attributes are never written, and the rig still drives the mesh.
+    scene.frame_set(LAST)
+    subsurf = o.modifiers[-1]
+    assert subsurf.type == "SUBSURF" and subsurf.show_viewport
+    before = world(evaluated(o))
+    subsurf.show_viewport = False
+    try:
+        position = world(evaluated(o))
+    finally:
+        subsurf.show_viewport = True
+    assert len(position) == len(o.data.vertices)
+    o.data = o.data.copy()
+    attribute = o.data.attributes.new(ATTR, "FLOAT_VECTOR", "POINT")
+    attribute.data.foreach_set("vector", position.ravel())
+    o.data.update()
+    bpy.context.view_layer.update()
+    ev = evaluated(o)
+    rest = np.empty_like(before)
+    ev.data.attributes[ATTR].data.foreach_get("vector", rest.ravel())
+    print(
+        "BIND",
+        len(position),
+        "max vertex motion",
+        abs(world(ev) - before).max(),
+        "max bind error",
+        np.max(np.abs(rest - before)),
+        flush=True,
+    )
+    assert np.allclose(before, world(ev), atol=1e-6)
 
 
-def shader(m, col, rough=0.5):
-    if bpy.app.version < (5, 0, 0):
-        m.use_nodes = True
-    ps = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    ps.inputs["Base Color"].default_value = (*col, 1.0)
-    ps.inputs["Roughness"].default_value = rough
-    return ps
-
-
-def texture(m, ps, cloth):
-    tree = m.node_tree
-    v = tree.nodes.new("ShaderNodeTexCoord")
-    noise = tree.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 1220 if cloth else 390
-    noise.inputs["Detail"].default_value = 2
-    tree.links.new(v.outputs["UV" if cloth else "Generated"], noise.inputs["Vector"])
-    bump = tree.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.25 if cloth else 0.23
-    bump.inputs["Distance"].default_value = 0.00013
-    if cloth:
-        warp = tree.nodes.new("ShaderNodeTexWave")
-        warp.bands_direction = "X"
-        warp.inputs["Scale"].default_value = 520
-        warp.inputs["Distortion"].default_value = 0.4
-        tree.links.new(v.outputs["UV"], warp.inputs["Vector"])
-        weft = tree.nodes.new("ShaderNodeTexWave")
-        weft.bands_direction = "Y"
-        weft.inputs["Scale"].default_value = 345
-        tree.links.new(v.outputs["UV"], weft.inputs["Vector"])
-        combine = tree.nodes.new("ShaderNodeMath")
-        combine.operation = "MULTIPLY"
-        tree.links.new(warp.outputs["Fac"], combine.inputs[0])
-        tree.links.new(weft.outputs["Fac"], combine.inputs[1])
-        ramp = tree.nodes.new("ShaderNodeValToRGB")
-        ramp.color_ramp.elements[0].color = (0.93, 0.90, 0.84, 1)
-        ramp.color_ramp.elements[1].color = (0.36, 0.37, 0.36, 1)
-        tree.links.new(combine.outputs[0], ramp.inputs[0])
-        tree.links.new(ramp.outputs[0], ps.inputs["Base Color"])
-        tree.links.new(combine.outputs[0], bump.inputs["Height"])
-        bump.inputs["Distance"].default_value = 0.00028
-    else:
-        tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
-    tree.links.new(bump.outputs[0], ps.inputs["Normal"])
-
-
-mat = bpy.data.materials["MIZI.White"]
-bs = shader(mat, (0.78, 0.765, 0.72), 0.52)
-bs.inputs["Sheen Weight"].default_value = 0.26
-texture(mat, bs, True)
-shader(bpy.data.materials["MIZI.Form"], (0.028, 0.19, 0.195), 0.31)
-for m in bpy.data.materials:
-    if m.name.startswith("NeDO"):
-        bs = shader(m, tuple(a * 0.52 for a in m.diffuse_color[:3]), 0.55)
-        texture(m, bs, False)
-bpy.ops.mesh.primitive_plane_add(
-    size=3.0, location=(0.09, 0.53, 0.225), rotation=(1.571, 0, 0)
-)
-plane = bpy.context.object
-plane.name = "Backdrop"
-ground = bpy.data.materials.new("Ink")
-shader(ground, (0.012, 0.024, 0.054), 0.78)
-plane.data.materials.append(ground)
-
-
-# The two fixtures only illustrate the transforms of the two grip controls.
-def finish(name, rgb, metal=0, rough=0.28):
-    m = bpy.data.materials.new(name)
-    m.diffuse_color = (*rgb, 1)
-    p = shader(m, rgb, rough)
-    p.inputs["Metallic"].default_value = metal
-    return m
-
-
-def component(parent, material, pos, dims, bevel=0.55, tube=0):
-    if tube:
-        bpy.ops.mesh.primitive_cylinder_add(
-            vertices=tube, radius=dims[0] * 0.001, depth=dims[1] * 0.001
+def effect(o, atlas):
+    original = o.material_slots[0].material
+    assert original.name == "StockingWhite"
+    mat = original.copy()
+    mat.name = "StockingWhite · Flexora"
+    o.material_slots[0].material = mat
+    tree = mat.node_tree
+    mix = tree.nodes["Mix Shader"]
+    factor = mix.inputs[0]
+    original_factor = factor.links[0].from_socket
+    g = bpy.data.node_groups.new("Flexora · 贴合抽丝", "ShaderNodeTree")
+    for name, default, maximum in [
+        ("原织纹", 1, 1),
+        ("撕裂", 1, 1),
+        ("横丝", 1, 1),
+        ("帧", 0, 47),
+    ]:
+        p = g.interface.new_socket(
+            name=name, in_out="INPUT", socket_type="NodeSocketFloat"
         )
-    else:
-        bpy.ops.mesh.primitive_cube_add(size=1)
-    obj = bpy.context.object
-    obj.name = material.name
-    if not tube:
-        obj.dimensions = Vector(dims) * 0.001
-        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    else:
-        obj.rotation_euler[0] = 1.5708
-    obj.parent = parent
-    obj.location = Vector(pos) * 0.001
-    obj.data.materials.append(material)
-    edge = obj.modifiers.new("Fillet", "BEVEL")
-    edge.width = bevel * 0.001
-    edge.segments = 4
-    obj.modifiers.new("Normals", "WEIGHTED_NORMAL")
+        p.min_value, p.max_value, p.default_value = 0, maximum, default
+    g.interface.new_socket(name="混合", in_out="OUTPUT", socket_type="NodeSocketFloat")
+    g.interface.new_socket(name="透光", in_out="OUTPUT", socket_type="NodeSocketFloat")
+
+    def node(kind, x, y):
+        n = g.nodes.new(kind)
+        n.location = (x * 220, y * 205)
+        return n
+
+    def wire(a, b):
+        if isinstance(a, (int, float)):
+            b.default_value = a
+        else:
+            g.links.new(a, b)
+
+    def math(op, a, b, x, y, clamp=False):
+        n = node("ShaderNodeMath", x, y)
+        n.operation = op
+        n.use_clamp = clamp
+        wire(a, n.inputs[0])
+        if b is not None:
+            wire(b, n.inputs[1])
+        return n.outputs[0]
+
+    attr = node("ShaderNodeAttribute", 0, 2)
+    attr.attribute_name = ATTR
+    coords = node("ShaderNodeSeparateXYZ", 1, 2)
+    wire(attr.outputs["Vector"], coords.inputs[0])
+    x, y, z = coords.outputs
+    cols = node("NodeGroupInput", 3, -2)
+    frame = math("ROUND", cols.outputs["帧"], None, 4, -2)
+    dx = math("SUBTRACT", 0.095, x, 2, 3)
+    dy = math("SUBTRACT", y, 0.228, 2, 2)
+    theta = math("ARCTAN2", dx, dy, 3, 3)
+    u = math("MULTIPLY", theta, 0.4, 4, 3)
+    u = math("ADD", u, 0.5, 5, 3, True)
+    v = math("SUBTRACT", z, 0.16, 3, 1)
+    v = math("DIVIDE", v, 0.13, 4, 1, True)
+    # Sample inside the empty borders to avoid bleeding from adjacent frames.
+    u = math("ADD", math("MULTIPLY", u, 0.998, 6, 3), 0.001, 7, 3)
+    v = math("ADD", math("MULTIPLY", v, 0.998, 6, 1), 0.001, 7, 1)
+    col = math("MODULO", frame, 8, 6, -1)
+    row = math("DIVIDE", frame, 8, 5, -2)
+    row = math("FLOOR", row, None, 6, -2)
+    row = math("SUBTRACT", 5, row, 7, -2)
+    u = math("DIVIDE", math("ADD", u, col, 8, 3), 8, 9, 3)
+    v = math("DIVIDE", math("ADD", v, row, 8, 1), 6, 9, 1)
+    vec = node("ShaderNodeCombineXYZ", 10, 2)
+    wire(u, vec.inputs[0])
+    wire(v, vec.inputs[1])
+    mask = node("ShaderNodeTexImage", 11, 2)
+    mask.image = bpy.data.images.load(str(atlas), check_existing=False)
+    mask.image.colorspace_settings.name = "Non-Color"
+    mask.image.pack()
+    mask.image.name = "Flexora · Run 01–48"
+    mask.extension = "CLIP"
+    mask.interpolation = "Linear"
+    wire(vec.outputs[0], mask.inputs[0])
+    split = node("ShaderNodeSeparateColor", 13, 2)
+    wire(mask.outputs["Color"], split.inputs[0])
+    open_with_threads, edge, open_plain = split.outputs
+    ins = node("NodeGroupInput", 13, 0)
+    base, strength, thread = ins.outputs[:3]
+    raw = math("SUBTRACT", open_plain, open_with_threads, 14, 3)
+    raw = math("MULTIPLY", raw, thread, 15, 3)
+    opening = math("SUBTRACT", open_plain, raw, 16, 3)
+    rim = math("MULTIPLY", edge, thread, 14, 1)
+    keep = math("SUBTRACT", 1, opening, 17, 0, True)
+    rim = math("MULTIPLY", rim, 0.88, 15, 1)
+    rim = math("MULTIPLY", rim, keep, 18, 0)
+    shadow = math("MULTIPLY", edge, opening, 17, -2)
+    shadow = math("MULTIPLY", shadow, thread, 18, -2)
+    shadow = math("MULTIPLY", shadow, strength, 19, -2)
+    shadow = math("MULTIPLY", shadow, 0.94, 20, -2)
+    light = math("SUBTRACT", 1, shadow, 21, -2, True)
+    diff = math("SUBTRACT", 1, base, 14, 0, True)
+    white = math("MULTIPLY", rim, diff, 16, 1)
+    removed = math("MULTIPLY", opening, base, 17, 3)
+    delta = math("SUBTRACT", white, removed, 18, 2)
+    delta = math("MULTIPLY", delta, strength, 19, 2)
+    result = math("ADD", base, delta, 20, 2)
+    out = node("NodeGroupOutput", 21, 2)
+    wire(result, out.inputs[0])
+    wire(light, out.inputs[1])
+    run = tree.nodes.new("ShaderNodeGroup")
+    run.node_tree = g
+    run.width = 225
+    run.name = "Flexora"
+    run.label = "Flexora · 贴合抽丝"
+    top = max(n.location.y for n in tree.nodes)
+    run.location = Vector((mix.location.x - 360, top + 420))
+    run.use_custom_color = True
+    run.color = (0.12, 0.40, 0.36)
+    tree.links.new(original_factor, run.inputs[0])
+    tree.links.new(run.outputs[0], factor)
+    skin = tree.nodes["Principled BSDF.001"].inputs["Base Color"]
+    shadow_node = tree.nodes.new("ShaderNodeVectorMath")
+    shadow_node.operation = "SCALE"
+    shadow_node.label = "Flexora · 裂口内接触阴影"
+    shadow_node.location = run.location + Vector((300, 0))
+    tree.links.new(skin.links[0].from_socket, shadow_node.inputs[0])
+    tree.links.new(run.outputs[1], shadow_node.inputs["Scale"])
+    tree.links.new(shadow_node.outputs[0], skin)
+    for node in tree.nodes:
+        node.select = node == run
+    tree.nodes.active = run
+    for i in range(48):
+        run.inputs["帧"].default_value = i
+        run.inputs["帧"].keyframe_insert("default_value", frame=FIRST + i)
+    return run
 
 
-black = finish("Oxide", (0.024, 0.035, 0.053), 0.68, 0.29)
-steel = finish("Rail", (0.37, 0.415, 0.47), 0.90, 0.265)
-titanium = finish("Titanium", (0.108, 0.137, 0.163), 0.77, 0.32)
-orange = finish("Enamel", (1.0, 0.19, 0.032), 0.29, 0.27)
-rubber = finish("Rubber", (0.014, 0.016, 0.018), 0.04, 0.59)
-for side, name in ((-1, "左手"), (1, "右手")):
-    target = bpy.data.objects["NeDO · " + name]
-    mount = bpy.data.objects.new("Mount", None)
-    s.collection.objects.link(mount)
-    mount.parent = target
-    mount.rotation_euler.z = -0.27 * side
-    unscale = mount.constraints.new("COPY_SCALE")
-    unscale.target = target
-    unscale.owner_space = unscale.target_space = "LOCAL"
-    unscale.power = -1.0
-    unscale.use_offset = True
-    for n, y in [(1, -0.014), (7, -0.001), (12, 0.0), (27, 0.0), (33, -0.01)]:
-        mount.location = (0, y, 0)
-        mount.keyframe_insert(data_path="location", frame=n)
-    component(mount, steel, (side * 114, -10, 0), (142, 13, 14), 1)
-    component(mount, black, (side * 56, -10, 0), (30, 21, 31), 2)
-    component(mount, orange, (side * 67, -10, 0), (2, 21.2, 31.25), 0.42)
-    for h in (-1, 1):
-        jaw = bpy.data.objects.new("Clamp", None)
-        s.collection.objects.link(jaw)
-        jaw.parent = mount
-        for n, opening in [(1, 5.5), (7, 0), (27, 0), (31, 5.5)]:
-            jaw.location.z = h * opening * 0.001
-            jaw.keyframe_insert(data_path="location", frame=n)
-        component(jaw, titanium, (side * 33, -8, h * 5.5), (43, 15, 8), 1.2)
-        component(jaw, black, (side * 14, -7, h * 4.45), (24, 11, 6.6), 0.8)
-        component(jaw, orange, (side * 3, -6, h * 4), (12, 10, 6.5), 1.15)
-        component(jaw, rubber, (side * 3, -5, h * 0.85), (11, 10, 1.45), 0.3)
-        for x in (19, 33):
-            component(jaw, black, (side * x, -15.7, h * 5.5), (2.37, 1.0), 0.19, 40)
-            component(jaw, steel, (side * x, -16.1, h * 5.5), (1.87, 1.0), 0.18, 40)
-            component(jaw, black, (side * x, -16.6, h * 5.5), (0.98, 0.27), 0.04, 6)
-        for i in range(5):
-            component(
-                jaw,
-                black,
-                (side * (23 + i * 1.42), -15.52, h * 5.5),
-                (0.53, 0.25, 4.1),
-                0.1,
+def camera():
+    data = bpy.data.cameras.new("Flexora · Detail")
+    shot = bpy.data.objects.new(data.name, data)
+    scene.collection.objects.link(shot)
+    scene.camera = shot
+    data.lens = 85
+    data.clip_start = 0.004
+    for i in range(48):
+        t = i / 47
+        q = min(1, i / 22)
+        q = 0.5 - 0.5 * cos(pi * q)
+        drift = 0.5 - 0.5 * cos(pi * t)
+        target = Vector((0.094 - 0.01 * (1 - q), 0.257, 0.222 + 0.064 * (1 - q)))
+        radius = 0.94 - 0.607 * q + 0.131 * drift
+        theta = 0.18 - 0.08 * drift
+        direction = Vector((sin(theta), cos(theta), 0.21 - 0.12 * drift)).normalized()
+        shot.location = target + radius * direction
+        shot.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
+        shot.rotation_euler.rotate_axis("Z", -0.16 - 0.18 * drift)
+        shot.keyframe_insert("location", frame=FIRST + i)
+        shot.keyframe_insert("rotation_euler", frame=FIRST + i)
+    return shot
+
+
+def main():
+    if not bpy.app.background:
+        raise RuntimeError(
+            "Use Blender in background mode with a copy of WhiteStocking_MIZI.blend"
+        )
+    args = sys.argv[sys.argv.index("--") + 1 :]
+    if len(args) < 2:
+        raise ValueError("Expected -- MASK.png NEW_DIRECTORY [all|FRAME ...]")
+    atlas = Path(args[0]).resolve()
+    folder = Path(args[1]).resolve()
+    folder.mkdir(parents=True, exist_ok=False)
+    o = bpy.data.objects["body_base"]
+    bind(o)
+    run = effect(o, atlas)
+    camera()
+    scene.use_preview_range = True
+    scene.frame_preview_start = FIRST
+    scene.frame_preview_end = LAST
+    scene.render.resolution_x = 1536
+    scene.render.resolution_y = 816
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+    scene.render.image_settings.color_depth = "8"
+    scene.render.use_border = False
+    # The original scene's 512 EEVEE samples, color management and lights stay intact.
+    scene.render.use_file_extension = True
+    scene.frame_set(FIRST + 21)
+    scene.render.filepath = "//frames/"
+    for area in bpy.context.screen.areas:
+        if area.type == "VIEW_3D":
+            view = area.spaces.active
+            view.region_3d.view_perspective = "CAMERA"
+            view.region_3d.view_camera_zoom = 0
+            view.region_3d.view_camera_offset = (0, 0)
+            view.overlay.show_overlays = False
+            view.shading.type = "MATERIAL"
+            view.shading.use_scene_world = True
+            view.shading.use_scene_lights = True
+    bpy.ops.wm.save_as_mainfile(
+        filepath=str(folder / "WhiteStocking_MIZI-Flexora.blend"), compress=True
+    )
+    requested = args[2:] or ["22"]
+    items = (
+        ([f"{i:03d}" for i in range(1, 49)] + ["i22", "p22"])
+        if requested == ["all"]
+        else requested
+    )
+    for item in items:
+        frame = int(item.lstrip("ip"))
+        if not 1 <= frame <= 48:
+            raise ValueError(
+                "Use frame numbers 1–48, i22 for intact, p22 without threads."
             )
-        component(mount, titanium, (side * 80, -10, h * 9), (18, 11, 3.5), 0.55)
-        component(mount, black, (side * 60, -20.6, h * 10), (2.85, 1.0), 0.18, 48)
-        component(mount, steel, (side * 60, -21, h * 10), (2.23, 1.0), 0.15, 48)
-        component(mount, black, (side * 60, -21.5, h * 10), (1.2, 0.3), 0.05, 6)
+        scene.frame_set(FIRST + frame - 1)
+        run.inputs["撕裂"].default_value = float(not item.startswith("i"))
+        run.inputs["横丝"].default_value = float(not item.startswith("p"))
+        prefix = item[0] if item.startswith(("i", "p")) else ""
+        scene.render.filepath = str(folder / (f"{prefix}{frame:03d}.png"))
+        bpy.ops.render.render(write_still=True)
 
-bpy.context.preferences.filepaths.save_version = 0
-s.frame_set(21)
-for area in bpy.context.screen.areas:
-    if area.type == "VIEW_3D":
-        area.spaces.active.region_3d.view_perspective = "CAMERA"
-        area.spaces.active.overlay.show_overlays = False
-        area.spaces.active.shading.color_type = "MATERIAL"
-bpy.ops.object.select_all(action="DESELECT")
-cloth = bpy.data.objects["MIZI.White · NeDO"]
-cloth.select_set(True)
-bpy.context.view_layer.objects.active = cloth
-s.render.filepath = "//frames/"
-bpy.ops.wm.save_as_mainfile(filepath=str(studio), compress=True)
-for n in frames:
-    s.frame_set(n)
-    s.render.filepath = str(dest / ("%03d.png" % n))
-    bpy.ops.render.render(write_still=True)
+
+if __name__ == "__main__":
+    main()

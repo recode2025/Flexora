@@ -2,8 +2,8 @@
 const scenes = [
   {
     id: 'mizi', name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
-    description: ['Two grips pull the MIZI stocking apart. Pause at frame 22 to see the threads bridging the tear.', '两只夹具向两侧拉开 MIZI 白丝袜。停在第 22 帧，看看裂口间留住的横丝。'],
-    moments: [[12, 'First tear', '初裂'], [22, 'Threads', '横丝'], [31, 'Released', '放开']]
+    description: ['Pause at frame 22. Fine threads bridge the run while the original MIZI knit follows the curve of the leg.', '停在第 22 帧。看 MIZI 白丝袜的织纹怎样贴着小腿弯曲，横丝又怎样跨过裂口。'],
+    moments: [[14, 'First tear', '初裂'], [22, 'Threads', '横丝'], [31, 'Released', '放开']]
   },
   {
     id: 'layers', name: ['Two layers', '双层手撕'], note: ['Knit under net', '内层针织，外层渔网'],

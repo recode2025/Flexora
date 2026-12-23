@@ -4,23 +4,17 @@
 
 [下载 1.5.0](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [使用 Wiki](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
-[![两只夹具拉开白丝袜，裂口间还连着几排横丝。松开后布料回缩。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
+[![MIZI 白丝袜贴着小腿，裂口逐渐张开。横丝连在两侧，松手后裂口收窄。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
 
-**WhiteStocking_MIZI** · [逐帧看动作](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=22) · [MP4 原片](https://recode2025.github.io/Flexora/media/mizi.mp4) · [跟着做这个镜头](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**WhiteStocking_MIZI** · [停在第 22 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=22) · [第 22 帧无损原图](docs/media/mizi-detail.png) · [高清 MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [跟着做这个镜头](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-第 12 帧，布面上有 3 条边断开。再走 10 帧，已经能透过裂口看到青色内模。下面是同一个机位、同一套夹具动作，分别烘焙三次后渲染的第 22 帧。
+留意裂口左边的细织纹。下面三张图都在第 22 帧，相机和灯光完全一样。从左到右，先看原作的白丝袜，再看裂口的形状，最后加上还连着两侧的横丝。
 
-![第 22 帧对照。从左到右依次为只拉伸、撕开不留横丝、撕开并保留横丝。](docs/media/mizi-comparison.jpg)
+![第 22 帧同机位对照。原作材质、只显示裂口、显示裂口和横丝。](docs/media/mizi-comparison.jpg)
 
-| 位置 | 设置 | 48 帧累计断边 | 生成横丝 |
-| --- | --- | ---: | ---: |
-| 左 | 只拉伸 | 0 | 0 |
-| 中 | 允许撕裂，残留横丝比例 0 | 219 | 0 |
-| 右 | 允许撕裂，残留横丝比例 0.95 | 219 | 218 |
+原工程把白丝袜和皮肤画在同一片腿部曲面上。为了保住这种贴合感，Flexora 在单独的小腿代理布上计算撕裂。[案例脚本](examples/mizi/)将裂口和横丝映射回 `StockingWhite` 的副本，只在裂口内补了近似的接触阴影。腿部网格仍然完整，骨架、UV、顶点色和原来的织纹都保留下来。
 
-中图和右图的断边数一样，差别在于裂口里留下了什么。表中统计的是整个镜头的累计值。横丝在拉伸中也会断，所以单帧能看到的数量少得多。[查看三次烘焙记录](docs/validation/mizi.json)
-
-这段动画取自原工程的小腿曲面。沿法线向外偏移 2.4 mm 得到独立袜筒，用 Flexora 求解布面和横丝。白色织纹来自材质，橙色夹具跟随抓握控制器运动。Cycles 渲染 48 帧，动图半速播放。仓库提供[复现脚本](examples/mizi/)，原模型未随项目分发。
+第 14 帧第一次断了 5 条边。整段 48 帧里，代理布累计断边 **94 条**，生成 **87 条横丝记录**。中图和右图用的是同一次烘焙，横丝会陆续出现和断开。[查看烘焙与材质核对记录](docs/validation/mizi.json)
 
 ## 在 NeDO 的基础上加了什么
 
