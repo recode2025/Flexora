@@ -86,9 +86,12 @@ def sample_archive(version):
         if len(takes) != expected:
             raise ValueError(f"Expected {expected} takes in {cache}. Use a clean sample export.")
         for clip in takes:
-            for filename in ("cloth.pc2", "job.json", "result.json", "topology.npz", "rungs.pc2"):
+            for filename in ("cloth.pc2", "job.json", "result.json", "topology.npz"):
                 path = clip.parent / filename
-                if filename != "rungs.pc2" or path.exists():
+                items[path.relative_to(DIST).as_posix()] = path.read_bytes()
+            for filename in ("rungs.pc2", "rung_fibers.pc2"):
+                path = clip.parent / filename
+                if path.is_file():
                     items[path.relative_to(DIST).as_posix()] = path.read_bytes()
     for path in DETAILS:
         items[path] = (DIST / path).read_bytes()
@@ -522,11 +525,16 @@ def package_text(path, *, crlf=False):
     return data.replace(b"\n", b"\r\n") if crlf else data
 
 
-def offline_readme(data, version):
+def offline_readme(data, version, *, samples=False):
     """Link to the extracted bundle's files, including legacy public download links."""
     downloads = f"https://github.com/recode2025/Flexora/releases/download/v{version}/".encode()
     for prefix in (downloads, b"assets/", b"docs/validation/", b"validation/", b"../dist/", b"dist/"):
         data = data.replace(b"](" + prefix, b"](")
+    if samples:
+        # The historical downloads in the source guide retain their release
+        # numbers. Only a rebuilt bundle gets new names for its local archives.
+        data = re.sub(rb"(Flexora-(?:(?:Samples|Layers|Fibers|Spatial)-)?)\d+\.\d+\.\d+(?=(?:-Bundle)?\.zip)",
+                      lambda m: m[1] + version.encode("ascii"), data)
     return data.replace(f"](Flexora-{version}-Bundle.zip".encode(), b"](Flexora.html")
 
 
@@ -610,7 +618,7 @@ def main():
         if src.exists():
             data = package_text(src, crlf=filename.endswith(".json"))
             if filename.endswith(".md"):
-                data = offline_readme(data, version)
+                data = offline_readme(data, version, samples=args.samples)
                 if args.samples and not layer_files:
                     data = data.replace(b"Flexora_Layers/Flexora_Layers.png", b"Flexora_Spatial/Flexora_Spatial.png")
                 if args.samples and DIST / SPATIAL_DEMO / (SPATIAL_DEMO + ".png") not in paths:

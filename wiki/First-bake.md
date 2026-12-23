@@ -2,7 +2,7 @@
 
 [Wiki 首页](Home.md) · [面板和按键](Panel.md) · [常见问题](Troubleshooting.md)
 
-这次练习用 Flexora 1.5.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
+这次练习用 Flexora 1.6.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
 
 **只想先看效果**，下载[带缓存的双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)。解压整个文件夹，保留 `NeDO_Cache`，打开 `Flexora_Layers/Flexora_Layers.blend`，播放第 1–48 帧。回放可以跳过下面的安装步骤。这份成品有两层布，下面的入门练习只做一层。
 
@@ -12,18 +12,18 @@
 
 | Blender 版本 | 下载安装包 | 在 Blender 里的操作 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.5.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.5.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
+| 4.2 起 | [nedo_cloth-1.6.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.6.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
 
 在文件选择器中选中 ZIP，安装后搜索 **Flexora** 并勾选。回到 3D 视图，把鼠标移到模型所在的区域，按 `N` 打开侧栏，右侧应有 **Flexora** 标签。
 
-安装包沿用了 `nedo_cloth` 文件名。拿到[完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)时，先解压外层，里面有上表的两个 ZIP 和离线指南 `Flexora.html`。GitHub 的 `Source code` 压缩包不适用于这个安装入口。
+安装包沿用了 `nedo_cloth` 文件名。拿到[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)时，先解压外层，里面的 ZIP 是 1.5.0 版。要用主破口和横丝分股，请安装上表的 1.6.0 版。GitHub 的 `Source code` 压缩包不适用于这个安装入口。
 
 ## 2. 配置烘焙环境
 
 以下步骤适用于 Windows。新烘焙需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。
 
-1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py)。记住保存的文件夹。
+1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py)。记住保存的文件夹。
 2. 用文件资源管理器打开该文件夹，在地址栏输入 `powershell` 并回车。这样终端就开在脚本所在位置。
 3. 运行下面的第一行。结果应包含上面列出的 Python 版本，末尾数字应为 `64`。确认后运行第二行。
 

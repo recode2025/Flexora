@@ -88,6 +88,8 @@ class Settings:
     stitch_detail: int = 1
     stitch_lock: float = 0.65
     stitch_bend: float = 0.12
+    rung_fibers: int = 1
+    run_opening: float = 0.0
 
     def __post_init__(self):
         if self.fabric not in FABRICS or self.grain not in ("U", "V", "X", "Y", "Z"):
@@ -98,6 +100,7 @@ class Settings:
             if isinstance(value, (float, int)) and not isfinite(value):
                 raise ValueError(f"Non-finite setting: {name}")
         for name, lo, hi in (
+            ("rung_fibers", 1, 6),
             ("frames", 2, 100000), ("substeps", 1, 120), ("iterations", 1, 100),
             ("stitch_detail", 1, 3), ("fiber_count", 2, 8), ("fiber_iterations", 1, 16),
             ("checks", 1, 120), ("limit", 1, 4096), ("refine", 0, 2), ("seed", 0, 2**31 - 1),
@@ -114,6 +117,8 @@ class Settings:
         for name in ("anisotropy", "propagation", "scatter", "ladders", "knot_shear"):
             if not 0 <= getattr(self, name) <= 1:
                 raise ValueError(f"Out of range: {name}")
+        if type(self.run_opening) not in (int, float) or not 0 <= self.run_opening <= 1:
+            raise ValueError("Out of range: run_opening")
         if self.propagation >= 1:
             raise ValueError("Propagation must leave positive residual strength")
         if self.stitch and not self.knit:

@@ -59,7 +59,7 @@ def build(key):
 <title>{PAGES[key]} · Flexora Wiki</title>
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.5.0 中文指南 · {PAGES[key]}。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.6.0 中文指南 · {PAGES[key]}。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">

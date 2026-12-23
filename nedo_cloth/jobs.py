@@ -177,7 +177,7 @@ class BakeJob:
         for folder in [*folders, self.folder]:
             for name in ("pins.npy", "body.npy", "hands.npy", "fingers.npy", "mesh.npz",
                          "progress.json", "progress.part", "cloth.pc2.part", "rungs.pc2.part",
-                         "fibers.pc2.part", "result.part", "error.part", "cancel"):
+                         "fibers.pc2.part", "rung_fibers.pc2.part", "result.part", "error.part", "cancel"):
                 try:
                     (folder / name).unlink(missing_ok=True)
                 except OSError:

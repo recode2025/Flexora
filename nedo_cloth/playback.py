@@ -152,9 +152,8 @@ def _weld_before_split(obj, data, cfg):
         mod.merge_threshold = 1.0e-7 / cfg.unit
 
 
-def _thread_lifetimes(mesh, data):
+def _thread_lifetimes(mesh, pairs, born, died):
     # from_pydata can reorder or reverse edges. Map by their endpoint pair.
-    pairs = data["rung_edges"]
     edges = np.empty((len(mesh.edges), 2), np.int32)
     mesh.edges.foreach_get("vertices", edges.ravel())
 
@@ -166,9 +165,9 @@ def _thread_lifetimes(mesh, data):
     indices = order[np.searchsorted(original[order], keys(edges))]
     if len(edges) != len(pairs) or not np.array_equal(original[indices], keys(edges)):
         raise ValueError("横丝边索引不一致")
-    for name, field in (("nedo_birth", "born"), ("nedo_break", "died")):
+    for name, values in (("nedo_birth", born), ("nedo_break", died)):
         attr = mesh.attributes.new(name, "INT", "EDGE")
-        attr.data.foreach_set("value", np.ascontiguousarray(data[field][indices], np.int32))
+        attr.data.foreach_set("value", np.ascontiguousarray(values[indices], np.int32))
 
 
 def _siblings(context, result):
@@ -252,11 +251,20 @@ def _build(context, capture, rollback):
                           rollback=rollback)
         children = []
         if "rung_vertices" in data:
-            child = _make_mesh("NeDO · 抽丝", data["rung_vertices"], data["rung_edges"],
+            # Cache metadata is authoritative, even if the artist has since
+            # changed the input settings or opens a legacy single-yarn take.
+            split = "rung_fiber_vertices" in data
+            prefix = "rung_fiber_" if split else "rung_"
+            life = "rung_fiber_" if split else ""
+            pairs = data[prefix + "edges"]
+            child = _make_mesh("NeDO · 抽丝", data[prefix + "vertices"], pairs,
                                np.empty((0, 3), np.int32), rollback)
-            _thread_lifetimes(child.data, data)
-            _cache(child, folder / "rungs.pc2", cfg)
-            _thread_nodes(child, material, cfg.radius / cfg.unit, True, rollback=rollback)
+            _thread_lifetimes(child.data, pairs, data[life + "born"], data[life + "died"])
+            _cache(child, folder / ("rung_fibers.pc2" if split else "rungs.pc2"), cfg)
+            radius = float(data["rung_fiber_radius"]) if split else cfg.radius / cfg.unit
+            _thread_nodes(child, material, radius, True, rollback=rollback)
+            if split:
+                child["nedo_rung_fibers"] = int(data["rung_fiber_count"])
             child["nedo_rungs"] = True
             child.parent = obj
             children.append(child)

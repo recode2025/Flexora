@@ -64,8 +64,18 @@ def sample_tree(tmp_path, monkeypatch):
     return tmp_path
 
 
+def test_historical_downloads_only_change_in_rebuilt_bundles():
+    doc = b"1.5.0 [demo](../dist/Flexora-Samples-1.5.0.zip) Flexora-1.5.0-Bundle.zip"
+    assert build_addon.offline_readme(doc, "1.6.0") == doc.replace(b"../dist/", b"")
+    assert build_addon.offline_readme(doc, "1.6.0", samples=True) == (
+        b"1.5.0 [demo](Flexora-Samples-1.6.0.zip) Flexora-1.6.0-Bundle.zip")
+
+
 def test_guide_uses_real_grip_timings_and_portable_cache_files(sample_tree):
     tmp_path = sample_tree
+    detail = tmp_path / "NeDO_Grip" / "NeDO_Cache" / "take_0" / "rung_fibers.pc2"
+    detail.write_bytes(b"filaments")
+    detail.with_suffix(".pc2.part").touch()
     with zipfile.ZipFile(build_addon.sample_archive("1.3.0")) as archive:
         names = archive.namelist()
         assert "NeDO_Stitches/NeDO_Stitches.blend" in names
@@ -75,7 +85,8 @@ def test_guide_uses_real_grip_timings_and_portable_cache_files(sample_tree):
         assert "NeDO_Grip/NeDO_Grip.blend" in names
         assert sum(n.endswith("/cloth.pc2") for n in names) == 11
         assert sum(n.endswith("/rungs.pc2") for n in names) == 4
-        assert not any(n.endswith((".npy", ".log")) for n in names)
+        assert archive.read(detail.relative_to(tmp_path).as_posix()) == b"filaments"
+        assert not any(n.endswith((".npy", ".log", ".part")) for n in names)
 
     html = build_addon.make_guide("1.3.0").read_text(encoding="utf-8")
     assert "{{" not in html and "https://github.com/recode2025/Flexora" in html
@@ -358,7 +369,7 @@ def test_repeatable_packages_contain_the_same_official_runtime(tmp_path, monkeyp
         grab = {"grip_hands.py", "grip_tools.py", "runtime/grip_motion.py", "runtime/grasp.py"}
         assert grab <= set(modern.namelist())
         assert {"finger_capture.py", "runtime/fingers.py", "runtime/stitches.py"} <= set(modern.namelist())
-        assert {"runtime/fibers.py", "runtime/fiber_cache.py", "runtime/yarn_paths.py",
+        assert {"runtime/fibers.py", "runtime/fiber_cache.py", "runtime/yarn_paths.py", "runtime/rung_detail.py",
                 "runtime/spatial_fibers.py", "runtime/filament_contact.py"} <= set(modern.namelist())
         assert not any("train/" in n or "__pycache__" in n for n in modern.namelist())
         assert sha256(modern.read("engine/checkpoints/" + CHECKPOINT)).hexdigest() == WEIGHT_SHA256

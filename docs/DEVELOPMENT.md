@@ -40,6 +40,21 @@ $b = "C:\Blender\blender.exe"
 
 `bpy.ops.nedo_cloth.hand_example(fabric="STOCKING")` 和 `bpy.ops.nedo_cloth.hand_example(fabric="FISHNET")` 创建可烘焙的源物体。`bpy.ops.nedo_cloth.grip_controllers()` 为当前衣物已指定组、未指定控制器的手创建关键帧。`grip_tools.py` 根据抓点中心和网格法线构造拉动方向，`runtime/grip_motion.py` 生成手势。手套网格和形态键由 `nedo_cloth/grip_hands.py` 提供，独立于求解器。调用 `bpy.ops.nedo_cloth.stitch_example()` 创建逐针丝袜样布。`hand_example(fabric="FISHNET", microfibers=True)` 和 `stitch_example(microfibers=True)` 创建 4 股的手撕样布。加上 `fiber_collision=True` 启用逐股三维接触。需要保存各股轨迹时，再对源物体设置 `obj.nedo_cloth.fiber_geometry = True`。两种操作默认启用逐指碰撞，传入 `fingers=False` 可关闭接触并保留演示手套，传入 `gloves=False` 可只创建样布与空物体控制器。
 
+## 1.6 丝袜横丝回归测试
+
+从仓库根目录执行。将第一行的路径换成要测试的 Blender。
+
+```powershell
+$blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+python scripts/build_addon.py
+python -m pytest -q tests/test_run_opening.py tests/test_rung_detail.py
+& $blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_rung_detail.py
+```
+
+默认参数为 `run_opening=0` 和 `rung_fibers=1`，回放读取原有的 `rungs.pc2`。主破口大小影响横丝在张力下的断裂长度。每根横丝设为 2–6 股后，烘焙会另写 `rung_fibers.pc2`，各股沿用对应横丝的出生帧和断裂帧。复制工程时请保留整个缓存目录。
+
+[1.6 安装与回放记录](validation/compatibility-1.6.json)覆盖 Blender 4.5.12 和 5.2.0 的扩展包及 CPU 用例。另见 [MIZI 实际烘焙与渲染记录](validation/mizi.json)。下文的 14 个构建验证记录对应 1.5 版。
+
 ## 跨 Blender 版本验证
 
 先构建 ZIP。默认测试本机安装的 Blender，也可以传入一个或多个可执行文件路径。Windows 下可用分号分隔的 `BLENDER_BINARIES` 补充本机自动检出的列表。

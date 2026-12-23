@@ -155,7 +155,7 @@ def effect(o, atlas):
     shadow = math("MULTIPLY", edge, opening, 17, -2)
     shadow = math("MULTIPLY", shadow, thread, 18, -2)
     shadow = math("MULTIPLY", shadow, strength, 19, -2)
-    shadow = math("MULTIPLY", shadow, 1.55, 20, -2)
+    shadow = math("MULTIPLY", shadow, 0.91, 20, -2)
     diff = math("SUBTRACT", 1, base, 14, 0, True)
     white = math("MULTIPLY", rim, diff, 16, 1)
     removed = math("MULTIPLY", opening, base, 17, 3)
@@ -172,16 +172,28 @@ def effect(o, atlas):
     across = math("ABSOLUTE", theta, None, 15, -7)
     along = math("SUBTRACT", z, 0.224, 15, -8)
     along = math("ABSOLUTE", along, None, 16, -8)
-    along = math("MULTIPLY", along, 16, 17, -8)
-    dist = math("MAXIMUM", across, along, 18, -7)
-    fade = math("SUBTRACT", 0.62, dist, 19, -7)
-    fade = math("MULTIPLY", fade, 4.5, 20, -7, True)
+    along = math("MULTIPLY", along, 23, 17, -8)
+    x2 = math("MULTIPLY", across, across, 16, -7)
+    y2 = math("MULTIPLY", along, along, 17, -9)
+    d2 = math("ADD", x2, y2, 17, -7)
+    dist = math("SQRT", d2, None, 18, -7)
+    fade = math("SUBTRACT", 0.9, dist, 19, -7)
+    fade = math("MULTIPLY", fade, 2.5, 20, -7, True)
     coverage = math("MULTIPLY", fade, airborne, 21, -5)
     coverage = math("SUBTRACT", 1, coverage, 22, -5)
     result = math("MULTIPLY", result, coverage, 23, 2)
     shade = math("MULTIPLY", shadow, coverage, 23, -2)
-    light = math("SUBTRACT", 1, shade, 24, -2, True)
-    out = node("NodeGroupOutput", 25, 2)
+    # Under the thin lifted mesh and through the opening the foundation
+    # receives less diffuse light than through intact white yarn.
+    attenuation = math("MULTIPLY", opening, strength, 22, -10)
+    attenuation = math(
+        "MAXIMUM", attenuation, math("SUBTRACT", 1, coverage, 22, -9), 23, -9
+    )
+    attenuation = math("MULTIPLY", attenuation, 0.24, 24, -9)
+    shade = math("ADD", shade, attenuation, 24, -2)
+    shade = math("MINIMUM", shade, 0.58, 25, -5)
+    light = math("SUBTRACT", 1, shade, 25, -2, True)
+    out = node("NodeGroupOutput", 26, 2)
     wire(result, out.inputs[0])
     wire(light, out.inputs[1])
     run = tree.nodes.new("ShaderNodeGroup")
@@ -222,13 +234,16 @@ def camera():
     for i in range(48):
         turn = ease(i, 13, 31)
         push = ease(i, 26, 47)
-        target = Vector((0.095, 0.266 + 0.009 * (1 - turn), 0.224))
-        radius = 0.421 - 0.097 * ease(i, 0, 12) + 0.11 * turn - 0.079 * push
+        lead = ease(i, 16, 27) * (1 - ease(i, 31, 42))
+        target = Vector((0.095 + 0.007 * lead, 0.266 + 0.009 * (1 - turn), 0.224))
+        radius = (
+            0.421 - 0.097 * ease(i, 0, 12) + 0.11 * turn + 0.045 * lead - 0.079 * push
+        )
         theta = 0.003 + 0.037 * turn + 0.095 * push
         direction = Vector((sin(theta), cos(theta), -0.382 + 0.442 * turn)).normalized()
         shot.location = target + float(radius) * direction
         shot.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
-        shot.rotation_euler.rotate_axis("Z", -0.135 - 0.095 * push)
+        shot.rotation_euler.rotate_axis("Z", -0.06 - 0.063 * push)
         shot.keyframe_insert("location", frame=FIRST + i)
         shot.keyframe_insert("rotation_euler", frame=FIRST + i)
     return shot

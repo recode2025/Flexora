@@ -2,19 +2,19 @@
 
 在 Blender 里给衣服做撕裂动画。固定袜口，画出手要抓的位置，拉开布料，再把结果烘焙成可以逐帧查看的网格。
 
-[下载 1.5.0](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [使用 Wiki](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
+[下载 1.6.0](https://github.com/recode2025/Flexora/releases/tag/v1.6.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [使用 Wiki](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
 [![手指捏起 MIZI 白丝袜，向两侧拉开。松手后袜面重新贴腿，几排细丝还连在裂口两侧。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
 
 **WhiteStocking_MIZI** · [高清 MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [最后一帧无损原图](docs/media/mizi-detail.png) · [跟着做这个镜头](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-[第 16 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16)，手指捏起一小片袜面，织纹还连着。[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，双手把裂口拉开。到[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)，袜面已经贴回小腿，几排细丝仍连着两边。
+[第 16 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16)，手指捏起一小片袜面，织纹还连着。[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，双手把裂口拉开。到[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)，袜面已经贴回小腿，主破口上下各留了一段抽丝。
 
 ![第 16、28、48 帧依次展示提起、撕开和松手后的织纹与拉丝。](docs/media/mizi-comparison.jpg)
 
-这份工程里，丝袜和皮肤共用一片曲面。Flexora 在单独的布面上计算撕裂。[案例脚本](examples/mizi/)让手指和被提起的局部布片跟着抓点走，再把裂口映射回 `StockingWhite` 的副本。原腿的骨架、UV、顶点色和织纹都保留下来。
+**在 1.6 里试试。** 选「丝袜 · 抽丝」，关闭「逐针编织」，开启「允许撕裂」。将「残留横丝比例」设为 1，**主破口大小**设为 0.52，**每根横丝股数**设为 4，重新烘焙。这个镜头共生成 21 根横丝，中间连续断了 7 根，剩余的 14 根在回放时各自展开成 4 股。
 
-为了让细丝在松手后仍有长度，脚本让袜面贴回去，同时限制裂口两侧往回收的幅度。[同一次烘焙，比较松手后的两种效果](docs/media/mizi-recoil.jpg)。按遮罩的投影面积计算，关闭这项调整时，最后六帧的裂口面积平均只剩峰值的 13.3%，开启后保留 **76.7%**。[查看烘焙与材质核对记录](docs/validation/mizi.json)
+MIZI 的丝袜和皮肤共用一片曲面。[案例脚本](examples/mizi/)保留原来的织纹，让指腹贴住提起的布片，再补上断头和细密的纱线。[同一次烘焙的松手对照](docs/media/mizi-recoil.jpg)中，关闭案例的回弹调整时，最后六帧的裂口投影面积平均只剩峰值的 3.4%，开启后保留 **77.9%**。[查看烘焙与材质核对记录](docs/validation/mizi.json)
 
 ## 在 NeDO 的基础上加了什么
 
@@ -34,11 +34,11 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 | Blender 版本 | 下载插件 | 编辑 → 偏好设置 → 插件 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.5.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0.zip) | 右上角菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.5.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0-legacy.zip) | 安装 |
+| 4.2 起 | [nedo_cloth-1.6.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0.zip) | 右上角菜单 → 从磁盘安装 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.6.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip) | 安装 |
 
 1. 保持 ZIP 格式，选中对应的安装包，安装后勾选 **Flexora**。文件名沿用了旧工程的 `nedo_cloth` 标识。
-2. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py)。在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。已登记可用的 NeDO 环境时可以跳过。
+2. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py)。在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。已登记可用的 NeDO 环境时可以跳过。
 3. 新建场景，删除默认立方体，帧率设为 24 fps，停在第 1 帧并保存。物体模式下把鼠标移进 3D 视图，按 **N → Flexora → 手撕丝袜 · 逐针编织**。
 4. 点 **烘焙到新物体**。看到「缓存就绪」后保存，拖动时间轴查看 1–48 帧。想改参数，点 **切回源网格** 再烘焙一次。
 
@@ -63,7 +63,7 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 ## 开发与反馈
 
-- [构建与测试](docs/DEVELOPMENT.md) · [14 个 Blender 版本的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.5.0/SHA256SUMS.txt)
+- [构建与测试](docs/DEVELOPMENT.md) · [1.6 在 4.5 和 5.2 的安装和回放测试](docs/validation/compatibility-1.6.json) · [1.5 在 14 个 Blender 版本上的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.6.0/SHA256SUMS.txt)
 - [NeDO 推理、训练与论文引用](docs/NeDO.md) · [Wiki 源文档](wiki/Home.md)
 - [反馈问题](https://github.com/recode2025/Flexora/issues)时，请附上 Blender 和插件版本、显卡、织物模式，以及最早出现异常的帧号。
 

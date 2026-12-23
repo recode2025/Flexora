@@ -1,10 +1,10 @@
 # Flexora 使用指南
 
-第一次用 **Flexora 1.5.0**，可以先在 Blender 里拉开一块样布。已经有角色和材质，想保留衣服上的织纹？先看下面的白丝袜案例。
+第一次用 **Flexora 1.6.0**，可以先在 Blender 里拉开一块样布。想让袜料中间破开、两头留丝？看下面的白丝袜案例。它用「主破口大小」调节先被拉断的横丝范围，用「每根横丝股数」控制剩余横丝的显示。
 
 [![MIZI 白丝袜抽丝特写，裂口两侧保留原织纹](../docs/media/mizi.jpg)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)
 
-[跟做 MIZI 案例](WhiteStocking-MIZI.md) · [逐帧看效果](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28) · [下载插件与示例工程](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
+[跟做 MIZI 案例](WhiteStocking-MIZI.md) · [逐帧看效果](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28) · [下载 1.6.0 插件](https://github.com/recode2025/Flexora/releases/tag/v1.6.0) · [1.5.0 示例与完整工具包](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
 
 ## 你现在做到哪一步了？
 
@@ -18,6 +18,8 @@
 
 ## 先看成品
 
-没有 NVIDIA 显卡也可以看烘焙结果。下载[双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)，解压整个目录，保留 `NeDO_Cache`，用 Blender 打开里面的 `.blend`。在时间轴输入 `16`，朝渔网断头处放大，按一次 `→` 比较下一帧。
+白丝袜演示可直接看[捏起](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16)、[撕开](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)和[松手后](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)三个阶段。项目只公开渲染、脚本和测量记录。要复现这段特写，请自备同版 MIZI 模型。
+
+没有 NVIDIA 显卡也可以看烘焙结果。下载[1.5.0 双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)，解压整个目录，保留 `NeDO_Cache`，用 Blender 打开里面的 `.blend`。在时间轴输入 `16`，朝渔网断头处放大，按一次 `→` 比较下一帧。
 
 如果要自己改动作或换模型，请按[首次烘焙](First-bake.md)配置求解环境。建议第一次只改一个参数，每次烘焙保留一个独立结果。这样切换前后两个物体，就能看出改动影响的是开裂时间、裂口走向，还是剩下的纱线。

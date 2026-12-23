@@ -6,7 +6,7 @@
 <title>安装与首次烘焙 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/First-bake.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.5.0 中文指南 · 安装与首次烘焙。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.6.0 中文指南 · 安装与首次烘焙。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -32,7 +32,7 @@
 </aside>
 <main>
 <article><h1 id="section">第一次烘焙，跟着手套拉开一块针织样布</h1>
-<p>这次练习用 Flexora 1.5.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。</p>
+<p>这次练习用 Flexora 1.6.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。</p>
 <p><strong>只想先看效果</strong>，下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">带缓存的双层工程</a>。解压整个文件夹，保留 <code>NeDO_Cache</code>，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>，播放第 1–48 帧。回放可以跳过下面的安装步骤。这份成品有两层布，下面的入门练习只做一层。</p>
 <h2 id="section_1">1. 把插件装进 Blender</h2>
 <p>在 Blender 启动画面右上角查看版本号。只下载匹配的一个插件 ZIP，<strong>保持 ZIP 格式</strong>。</p>
@@ -47,22 +47,22 @@
 <tbody>
 <tr>
 <td>4.2 起</td>
-<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0.zip">nedo_cloth-1.5.0.zip</a></td>
+<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0.zip">nedo_cloth-1.6.0.zip</a></td>
 <td>编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装</td>
 </tr>
 <tr>
 <td>3.6、4.0、4.1</td>
-<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0-legacy.zip">nedo_cloth-1.5.0-legacy.zip</a></td>
+<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip">nedo_cloth-1.6.0-legacy.zip</a></td>
 <td>编辑 → 偏好设置 → 插件 → 安装</td>
 </tr>
 </tbody>
 </table></div>
 <p>在文件选择器中选中 ZIP，安装后搜索 <strong>Flexora</strong> 并勾选。回到 3D 视图，把鼠标移到模型所在的区域，按 <code>N</code> 打开侧栏，右侧应有 <strong>Flexora</strong> 标签。</p>
-<p>安装包沿用了 <code>nedo_cloth</code> 文件名。拿到<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">完整工具包</a>时，先解压外层，里面有上表的两个 ZIP 和离线指南 <code>Flexora.html</code>。GitHub 的 <code>Source code</code> 压缩包不适用于这个安装入口。</p>
+<p>安装包沿用了 <code>nedo_cloth</code> 文件名。拿到<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">1.5.0 完整工具包</a>时，先解压外层，里面的 ZIP 是 1.5.0 版。要用主破口和横丝分股，请安装上表的 1.6.0 版。GitHub 的 <code>Source code</code> 压缩包不适用于这个安装入口。</p>
 <h2 id="section_2">2. 配置烘焙环境</h2>
 <p>以下步骤适用于 Windows。新烘焙需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。</p>
 <ol>
-<li>下载 <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py">setup_runtime.py</a>。记住保存的文件夹。</li>
+<li>下载 <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py">setup_runtime.py</a>。记住保存的文件夹。</li>
 <li>用文件资源管理器打开该文件夹，在地址栏输入 <code>powershell</code> 并回车。这样终端就开在脚本所在位置。</li>
 <li>运行下面的第一行。结果应包含上面列出的 Python 版本，末尾数字应为 <code>64</code>。确认后运行第二行。</li>
 </ol>

@@ -135,6 +135,10 @@ class NEDO_PG_cloth(bpy.types.PropertyGroup):
                            description="分离点之间保留细丝的概率，细丝会受力、回弹和断裂")
     ladder_span: FloatProperty(name="横丝断裂跨度", min=.1, max=40, default=6.0,
                                description="横丝完全拉断时的平均长度，以裂缝处的原始边长为单位")
+    run_opening: FloatProperty(name="主破口大小", min=0, max=1, default=0., subtype="FACTOR",
+                              description="增大后，起裂点附近更大范围的横丝在拉伸时优先断开。0 保留原断裂跨度")
+    rung_fibers: IntProperty(name="每根横丝股数", min=1, max=6, default=1,
+                             description="烘焙回放时将每根残留横丝展开为 1–6 股细丝。各股共用横丝的受力与断裂时间")
     radius_mm: FloatProperty(name="线半径 (毫米)", min=.01, max=10, default=.35, precision=3)
     knot_shear: FloatProperty(name="网结抗剪", min=0, max=1, soft_max=.10, default=0., precision=3,
                               description="网结角度张开的阻力，相对拉伸刚度。0 允许网眼自由收窄")
@@ -222,6 +226,8 @@ def read_settings(scene, obj):
     if o.fabric == "STOCKING" and o.stitch:
         props.update(stitch=True, stitch_detail=o.stitch_detail, stitch_lock=o.stitch_lock,
                      stitch_bend=o.stitch_bend, ladders=0., refine=0)
+    elif o.fabric == "STOCKING" and o.tearing and o.ladders:
+        props.update(run_opening=o.run_opening, rung_fibers=o.rung_fibers)
     if o.microfibers and (o.fabric == "FISHNET" or props.get("stitch")):
         props.update(microfibers=True, fiber_count=o.fiber_count, fiber_friction=o.fiber_friction,
                      fiber_twist=o.fiber_twist, fiber_geometry=o.fiber_geometry,

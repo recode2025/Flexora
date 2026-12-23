@@ -6,7 +6,7 @@
 <title>面板与按键 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Panel.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.5.0 中文指南 · 面板与按键。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.6.0 中文指南 · 面板与按键。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -22,9 +22,10 @@
 <li><a href="#section_1">快捷键速查</a></li>
 <li><a href="#section_2">顶部的样布按钮</a></li>
 <li><a href="#section_3">物体设置，从顶点组做起</a></li>
-<li><a href="#section_5">让布跟着控制器走</a></li>
-<li><a href="#section_8">材质与断裂参数</a></li>
-<li><a href="#section_9">场景设置和烘焙</a></li>
+<li><a href="#section_5">调整丝袜破口和横丝</a></li>
+<li><a href="#section_6">让布跟着控制器走</a></li>
+<li><a href="#section_9">材质与断裂参数</a></li>
+<li><a href="#section_10">场景设置和烘焙</a></li>
 </ul>
 </li>
 </ul>
@@ -33,7 +34,7 @@
 </aside>
 <main>
 <article><h1 id="section">读懂 Flexora 面板，给自己的网格做一次拉扯</h1>
-<p>以下按 Flexora 1.5.0 中文界面和 Blender 默认键位说明。先把鼠标放进 <strong>3D 视图</strong>，按 <code>N</code>，点右侧的 <strong>Flexora</strong>。面板随活动物体变化。</p>
+<p>以下按 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora 1.6.0</a> 中文界面和 Blender 默认键位说明。先把鼠标放进 <strong>3D 视图</strong>，按 <code>N</code>，点右侧的 <strong>Flexora</strong>。面板随活动物体变化。</p>
 <ul>
 <li><strong>选中衣物源网格</strong>，可改织物、顶点组、抓握和求解设置。多选时，最后选中的网格通常是活动物体，先核对面板显示的物体名。</li>
 <li><strong>选中烘焙结果</strong>，会看到「缓存就绪」、断裂数和毫秒数。点 <strong>切回源网格</strong> 才能修改参数。联合结果的按钮是 <strong>切回整组源网格</strong>。</li>
@@ -175,7 +176,46 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_5">让布跟着控制器走</h2>
+<h2 id="section_5">调整丝袜破口和横丝</h2>
+<p>在物体名下面选 <strong>丝袜 · 抽丝</strong>，关闭「逐针编织」，勾选「允许撕裂」。把「残留横丝比例」设为大于 0 的值，就能看到横丝的细节设置。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>控件</th>
+<th>影响什么</th>
+<th>怎么试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>残留横丝比例</td>
+<td>布边分离时生成横丝的概率</td>
+<td>先用 1，观察每个分离点的横丝如何受力</td>
+</tr>
+<tr>
+<td>横丝断裂跨度</td>
+<td>横丝拉到多长会断，以当地原始边长为单位</td>
+<td>默认 6。两端也断光了，先调大再试</td>
+</tr>
+<tr>
+<td>主破口大小</td>
+<td>第一条断边附近，有多大范围的横丝在拉伸时更早断开</td>
+<td>默认 0。先试 0.52，比较中心和两端。数值 0.52 不代表孔洞面积占 52%</td>
+</tr>
+<tr>
+<td>每根横丝股数</td>
+<td>每根承力横丝在回放中显示几股细丝</td>
+<td>默认 1，可设 1–6。近景试 4 股，股数越多，回放几何和缓存越大</td>
+</tr>
+<tr>
+<td>线半径</td>
+<td>单股显示时的基础粗细，单位毫米</td>
+<td>多股回放时每股会相应变细</td>
+</tr>
+</tbody>
+</table></div>
+<p>调整这些参数后重新烘焙。主破口会影响横丝何时失效，分股只改变回放形状。想让同一束里的各股先后断开，请转到<a href="Recipes.html">逐针编织或渔网的微纤维设置</a>。如果只想改变松手后裂口收回的幅度，参考 <a href="WhiteStocking-MIZI.html">MIZI 第 6 节</a>的镜头处理。</p>
+<h2 id="section_6">让布跟着控制器走</h2>
 <p>勾选 <strong>手撕 · 局部抓握</strong>，把 <code>Grip_L</code>、<code>Grip_R</code> 填入 <strong>左手组</strong>、<strong>右手组</strong>。一只手时把另一边的组和控制器一起留空。两组里任意大于 0 的权重都算抓点，左右不能重叠，抓点也不能落在有效固定点上。</p>
 <p><strong>先填时间。</strong> 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的平面样布练习。<a href="WhiteStocking-MIZI.html">MIZI 捏起袜面的案例</a>另用第 2、9、31、36 帧。</p>
 <div class="table" tabindex="0"><table>
@@ -197,10 +237,10 @@
 </tbody>
 </table></div>
 <p>镜头从 101 帧开始，可把四项改为 101、107、127、131，并把控制器关键帧一起平移 100 帧。要一直拉住，设「松手」为 0。「放开」一栏随之隐藏。</p>
-<h3 id="section_6">方法一，生成带动作的控制器</h3>
+<h3 id="section_7">方法一，生成带动作的控制器</h3>
 <p>有抓握组且缺少相应控制器时会出现 <strong>生成猛拉控制器</strong>。点一次，插件会在抓点附近创建带动画的空物体。双手沿两组中心的连线向两侧拉开。先拖动时间轴看动作，布的形变在烘焙后出现。</p>
 <p>它只填空栏。生成后改变四个帧号会改变夹持时段，已有动作曲线仍保留。重做时可直接编辑曲线，或先清空对应控制器栏再生成。旧空物体仍留在场景中，已有手套也仍跟随旧物体。</p>
-<h3 id="section_7">方法二，自己给两只手打关键帧</h3>
+<h3 id="section_8">方法二，自己给两只手打关键帧</h3>
 <ol>
 <li>回到第 1 帧，选布进编辑模式，只选 <code>Grip_L</code> 的点。按 <code>Shift+S</code> →「游标到所选」。回物体模式，按 <code>Shift+A</code> →「空物体」→「球形」，命名为 <code>Pull_L</code>。同样做出 <code>Pull_R</code>。控制器太大时可改空物体的显示尺寸。</li>
 <li>选中 <code>Pull_L</code>，在「物体属性 → 变换」里给 <strong>位置</strong> 插关键帧。第 7 帧保持原位再插一次，避免夹紧前就拉开。右手同样操作。</li>
@@ -209,7 +249,7 @@
 <li>重新选中布，把两个空物体分别填入 <strong>左手控制器</strong>、<strong>右手控制器</strong>。普通空物体只负责抓握，先关「逐指碰撞」。点「烘焙到新物体」，观察夹紧后抓点是否跟着走。</li>
 </ol>
 <p>旋转和缩放也会影响抓点。用它们扭转或收拢布料时，记得给对应字段打关键帧，缩放不能为 0。夹不住时，先检查顶点权重与时序，再试着提高 <strong>夹持力</strong>（默认 1.0）或 <strong>指腹摩擦</strong>（默认 0.8）。任意一项为 0 都会失去抓力。</p>
-<h2 id="section_8">材质与断裂参数</h2>
+<h2 id="section_9">材质与断裂参数</h2>
 <p>先盯住一个现象，只改一项。材质预设是动画起点，没有按实物断裂试验标定。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -249,7 +289,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_9">场景设置和烘焙</h2>
+<h2 id="section_10">场景设置和烘焙</h2>
 <p>「质量」以下的设置由场景共享。24 fps 下的预设如下，换帧率后插件会换算预设子步数。以烘焙按钮上方的实际值为准。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -295,7 +335,7 @@
 <ul>
 <li><strong>自碰撞 · DAT</strong> 用于衣料自身折叠接触。身体碰撞、手指碰撞、微纤维碰撞有各自的入口。</li>
 <li><strong>使用场景帧范围</strong> 关闭后可独立填「起」「止」。先覆盖抓握前到松手后的十几帧，确认后再烘焙长镜头。</li>
-<li><strong>求解与缓存设置</strong> 里能调碰撞间距、向下重力和空气阻尼。布悬空先核对间距和场景单位，松手后抖得太久可适当加阻尼。通常保留「复用 CUDA Graph」与「完成时隐藏源物体」。缓存目录留空时，已保存工程会在旁边生成 <code>NeDO_Cache</code>。</li>
+<li><strong>求解与缓存设置</strong> 里能调碰撞间距、向下重力和空气阻尼。布悬空先核对间距和场景单位，松手后抖得太久可适当加阻尼。通常保留「复用 CUDA Graph」与「完成时隐藏源物体」。缓存目录留空时，已保存工程会在旁边生成 <code>NeDO_Cache</code>。面片丝袜设多股回放时，保留同一目录里的 <code>rung_fibers.pc2</code> 和 <code>rungs.pc2</code>。</li>
 <li><strong>烘焙到新物体</strong> 计算活动衣物。需要两层纱线相互碰撞时，另用 <a href="Recipes.html">联合烘焙</a>。结果页的毫秒数是预热后的求解耗时，联合结果显示整组耗时。</li>
 </ul>
 <p>下一步看<a href="Recipes.html">如何烘焙线圈、网眼、断股和多层布料</a>，或<a href="Troubleshooting.html">处理报错、迁移缓存、输出动画</a>。</p></article>

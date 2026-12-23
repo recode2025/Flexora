@@ -20,7 +20,7 @@
 
 新烘焙需要支持 CUDA 13 的 NVIDIA 驱动，以及独立 64 位 Python 3.12–3.14。只有回放缓存时可以跳过这一节。
 
-1. 打开保存 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py) 的文件夹，在资源管理器地址栏输入 `powershell` 回车。
+1. 打开保存 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py) 的文件夹，在资源管理器地址栏输入 `powershell` 回车。
 2. 若脚本从未成功运行，执行 `python .\setup_runtime.py`。如果此前已经装好环境，下面的命令会检查发行版默认环境，并在成功后重新登记解释器，不会重新下载依赖。
 
 ```powershell

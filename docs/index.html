@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flexora — Open-source cloth tearing for Blender</title>
-<meta name="description" content="Follow the WhiteStocking MIZI walkthrough, step through a two-layer cloth simulation and download Flexora 1.5, an open-source Blender add-on powered by NeDO.">
+<meta name="description" content="Follow the WhiteStocking MIZI walkthrough, step through a two-layer cloth simulation and download Flexora 1.6, an open-source Blender add-on powered by NeDO.">
 <link rel="canonical" href="https://recode2025.github.io/Flexora/">
 <meta property="og:title" content="Flexora — Cloth tearing in Blender">
 <meta property="og:type" content="website">
@@ -281,7 +281,7 @@ footer a {padding:0}
   <section class="wrap" aria-labelledby="title">
     <div class="intro">
       <h1 id="title" data-zh="在 Blender 里撕开布料。">Cloth tearing in Blender.</h1>
-      <p id="caption" aria-live="polite">Follow the fingertips as they lift the MIZI knit. At frame 48 the fabric rests against the leg again, with loose strands still spanning the tear.</p>
+      <p id="caption" aria-live="polite">Watch the MIZI knit stretch into a sheer fan. Seven threads snap in the middle, leaving fine strands above and below the hole.</p>
     </div>
     <div class="viewer">
       <div id="scenes" role="group" aria-label="Scenes" data-label="示例场景"></div>
@@ -311,7 +311,7 @@ footer a {padding:0}
     </div>
     <p class="samples" data-resource="mizi">
       <a class="guide" href="wiki/WhiteStocking-MIZI.html"><span data-zh="查看 MIZI 白丝袜制作教程">Read the MIZI Walkthrough (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <span data-zh="设置抓点、捏起袜面，调节松手后裂口收回的幅度。示例包不含 MIZI 模型。">Place the grips, lift the knit and adjust how much the opening closes after release. Bring your own MIZI model.</span>
+      <span data-zh="设置主破口大小和横丝股数，再调节松手后裂口收回的幅度。示例包不含 MIZI 模型。">Adjust the opening, fan out the strands and control recoil in the shot. Bring your own MIZI model.</span>
     </p>
     <p class="samples" data-resource="layers" hidden>
       <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载双层工程与缓存">Download the Two-Layer Scene</span></a>
@@ -325,11 +325,11 @@ footer a {padding:0}
   <section id="download" aria-labelledby="get">
     <div class="wrap install">
       <div>
-        <h2 id="get" data-zh="安装 Flexora 1.5">Install Flexora 1.5</h2>
+        <h2 id="get" data-zh="安装 Flexora 1.6">Install Flexora 1.6</h2>
         <div class="downloads">
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.5.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/nedo_cloth-1.5.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.5.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/setup_runtime.py"><span><strong data-zh="计算环境安装脚本">Runtime Setup Script</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.6.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.6.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py"><span><strong data-zh="计算环境安装脚本">Runtime Setup Script</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
         </div>
         <p class="requirements" data-zh="在 Blender 偏好设置里直接安装对应的 ZIP。第一次烘焙前，按指南运行安装脚本。Windows 下需要 64 位 Python 3.12–3.14 和驱动支持 CUDA 13 的 NVIDIA 显卡。">Install the matching ZIP in Blender Preferences. The controls are in Chinese. For new bakes, run the setup script with 64-bit Python 3.12–3.14 and an NVIDIA driver that supports CUDA 13. Tested on Windows.</p>
         <a class="guide" href="wiki/First-bake.html"><span data-zh="安装与第一次烘焙">Follow the Setup Guide (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
@@ -339,9 +339,9 @@ footer a {padding:0}
         <div class="downloads">
           <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><span><strong data-zh="双层手撕 · 针织与渔网">Two-Layer Knit and Net</strong><small>Flexora-Layers-1.5.0.zip · 129 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
           <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Samples-1.5.0.zip"><span><strong data-zh="五个早期示例 · 1.0 至 1.2 版">Five Original Scenes</strong><small>Flexora-Samples-1.5.0.zip · 41 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip"><span><strong data-zh="完整工具包与离线指南">Full Kit and Offline Guide</strong><small>Flexora-1.5.0-Bundle.zip · 523 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip"><span><strong data-zh="1.5 工具包与离线指南">1.5 Kit and Offline Guide</strong><small>Flexora-1.5.0-Bundle.zip · 523 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
         </div>
-        <p class="requirements" data-zh="完整解压后打开 .blend，保留旁边的 NeDO_Cache 文件夹。回放无需插件或 CUDA。完整工具包含安装包、视频和示例，不含 MIZI 原模型。">Extract the whole archive and keep NeDO_Cache beside each .blend file. Playback works without the add-on or CUDA. The full kit includes installers, videos and samples, excluding the MIZI model.</p>
+        <p class="requirements" data-zh="完整解压后打开 .blend，保留旁边的 NeDO_Cache 文件夹。回放无需插件或 CUDA。完整工具包内含旧版插件。要调主破口和分股，请用上方 1.6 安装包。示例不含 MIZI 原模型。">Extract the whole archive and keep NeDO_Cache beside each .blend file. Playback works without the add-on or CUDA. Use the 1.6 installers above for opening and strand controls. The 1.5 kit contains older installers. MIZI is not included.</p>
         <a class="guide" href="wiki/Panel.html"><span data-zh="面板与操作按键">Explore the Controls (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       </div>
     </div>
@@ -349,7 +349,7 @@ footer a {padding:0}
 </main>
 <footer class="wrap">
   <span><span data-zh="独立开源插件，基于">An independent open-source add-on powered by</span> <a href="https://github.com/zhojyu/nedo">NeDO</a></span>
-  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">Flexora v1.5.0</a>
+  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora v1.6.0</a>
   <a href="https://github.com/recode2025/Flexora/releases/tag/v1.2.0" data-zh="旧版 v1.2.0">Version 1.2.0</a>
   <a href="https://github.com/recode2025/Flexora/issues" data-zh="反馈问题">Report an Issue</a>
 </footer>

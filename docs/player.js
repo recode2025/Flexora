@@ -2,7 +2,7 @@
 const scenes = [
   {
     id: 'mizi', name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
-    description: ['Follow the fingertips as they lift the MIZI knit. At frame 48 the fabric rests against the leg again, with loose strands still spanning the tear.', '跟着指尖看 MIZI 袜面怎样被捏起。第 48 帧，布面已经贴回腿上，松弛的细丝仍连着裂口两侧。'],
+    description: ['Watch the MIZI knit stretch into a sheer fan. Seven threads snap in the middle, leaving fine strands above and below the hole.', '看 MIZI 袜面在指间展开成薄纱。中间连续断了七根横丝，破口上下还牵着细丝。'],
     moments: [[16, 'Pinch', '捏起'], [28, 'Tear', '撕开'], [48, 'Loose strands', '残留细丝']]
   },
   {

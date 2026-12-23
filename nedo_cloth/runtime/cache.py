@@ -181,6 +181,7 @@ class FrameSpool:
                 [(f, s, e, mask) for f, s, e, _, mask in self.damage.births],
                 dtype=np.int32).reshape(-1, 4)
         rung_ids = None
+        fans = None
         if topology.cfg.stitch:
             meta.update(crossings=topology.links, released=topology.released,
                         above=mesh.loops.above, right=mesh.loops.right)
@@ -196,6 +197,9 @@ class FrameSpool:
             meta.update(rung_edges=edges,
                         born=np.repeat(np.asarray(topology.rung_birth, np.int32), segments),
                         died=np.repeat(np.asarray(topology.rung_death, np.int32), segments))
+            if topology.cfg.rung_fibers > 1:
+                from .rung_detail import RungFans
+                fans = RungFans(topology, meta, line, pairs, unit)
             yarn = np.empty((len(rung_ids) + extra, 3), np.float32)
             internal = yarn[len(rung_ids):].reshape(len(pairs), segments-1, 3)
             alpha = np.arange(1, segments, dtype=np.float32)[None, :, None] / segments
@@ -221,6 +225,9 @@ class FrameSpool:
             if rung_ids is not None:
                 threads = handles.enter_context((path / "rungs.pc2.part").open("wb"))
                 threads.write(pc2_header(len(yarn), len(self.widths)))
+                if fans is not None:
+                    lanes = handles.enter_context((path / "rung_fibers.pc2.part").open("wb"))
+                    lanes.write(pc2_header(fans.width, len(self.widths)))
             for i, width in enumerate(self.widths):
                 if self.stream.readinto(buf[:width]) != width * 12:
                     raise IOError("Truncated NeDO position samples")
@@ -254,11 +261,15 @@ class FrameSpool:
                             internal[ids] = paths
                     points = to_blender(yarn, unit)
                     threads.write(points)
+                    if fans is not None:
+                        fans.write(lanes, i, z, points)
                     if i == 0:
                         meta["rung_vertices"] = points
         os.replace(path / "cloth.pc2.part", path / "cloth.pc2")
         if rung_ids is not None:
             os.replace(path / "rungs.pc2.part", path / "rungs.pc2")
+        if fans is not None:
+            os.replace(path / "rung_fibers.pc2.part", path / "rung_fibers.pc2")
         if self.bundle is not None:
             os.replace(path / "fibers.pc2.part", path / "fibers.pc2")
         np.savez(path / "topology.npz", **meta)

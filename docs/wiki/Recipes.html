@@ -6,7 +6,7 @@
 <title>按效果选模拟方式 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Recipes.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.5.0 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.6.0 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -76,7 +76,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>以下设置适用于 Flexora 1.5.0。每次改变参数后都要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
+<p>以下设置适用于 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora 1.6.0</a>。每次改变参数后都要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
 <p><a href="https://recode2025.github.io/Flexora/?scene=fabrics&amp;lang=zh&amp;frame=27"><img alt="机织布、针织面片和菱形渔网在相同方向拉伸下的表现" src="../media/fabrics.jpg" /></a></p>
 <p><a href="https://recode2025.github.io/Flexora/?scene=fabrics&amp;lang=zh&amp;frame=27">逐帧比较三种样布</a>，留意斜向裂口、残余横丝与逐根断线的区别。</p>
 <h2 id="section_1">1. 普通衣料，把第一道裂口放在指定位置</h2>
@@ -129,6 +129,16 @@
 <td>单位是裂口附近的原始边长。想让横丝多撑一会儿，可试 8–10</td>
 </tr>
 <tr>
+<td>主破口大小</td>
+<td style="text-align: right;">0.52</td>
+<td>优先拉断起裂点附近的横丝。设为 0 可比较原来的均匀断裂跨度</td>
+</tr>
+<tr>
+<td>每根横丝股数</td>
+<td style="text-align: right;">4</td>
+<td>回放时每束显示 4 股。先用 1 股调动作，确认断点后再用多股烘焙</td>
+</tr>
+<tr>
 <td>线半径</td>
 <td style="text-align: right;">0.13 毫米</td>
 <td>影响横丝粗细。先确认衣物尺寸，再看渲染效果</td>
@@ -136,6 +146,8 @@
 </tbody>
 </table></div>
 <p>「手撕 → 丝袜」样布为了突出横丝，用的是比例 <strong>0.92</strong>、跨度 <strong>9</strong>。面片结果会保留材质槽、UV 和常用颜色属性，横丝由独立子物体显示。若横丝颜色不对，检查第一个非空材质是否依赖原表面 UV。</p>
+<p><strong>想要中间破开、上下两段还挂着细丝？</strong> 保持抓握动作不变，把残留横丝比例提到 1，先用单股、主破口大小 0 烘焙。切回源网格，主破口大小改为 0.52 再烘焙，看第一道裂口附近有多少横丝被拉断。如果整段都断光，增大「横丝断裂跨度」给两端多留一点长度。最后改成 4 股再烘焙，检查近景。</p>
+<p><a href="WhiteStocking-MIZI.html">MIZI 镜头</a>用 28 倍边长的跨度和 0.52 的主破口大小。生成的 21 根横丝中，中心 7 根拉断，余下 14 根分成 56 股显示。案例脚本另加了半透明细纤维、卷曲的断头和沿袜长的细纹。自己的模型要根据实际网格密度和拉开的距离调跨度。</p>
 <p><strong>松手后有细丝，裂口却快合上了？</strong> 先看最后一帧，区分横丝已经断掉和两侧布边靠拢。前者试着加大横丝断裂跨度。后者可参考 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>第 6 节，在显示时保留部分横向拉伸，让布面照常落回腿上。</p>
 <h2 id="section_3">3. 逐针编织，看一根纱线怎样脱圈</h2>
 <p>先用「手撕丝袜 · 逐针编织」做参照。自己的模型要用连续四边面，不能留三角面、孤点、松散边或三面共边。检查修改器求值后的网格，尤其是三角化。袜筒可以整圈闭合，脚尖和脚跟有很多极点时，建议单独做一块规则的近景区域。分开的面片不会自动缝合。</p>
@@ -187,7 +199,7 @@
 </ol>
 <p>读结果时把几个数分开。「断股」按单股累计。「部分断开」只数最后一帧还有其他股承力的束。「分次断股」数发生过至少两批断裂的束。最后一股失效，才计一次整束断开。</p>
 <h2 id="section_7">7. 两层联合烘焙，让网眼压在针织层上</h2>
-<p>可以先下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">双层成品和缓存</a>，完整解压，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>。如需自己搭建，下面按发行版双层样片的设置走一遍。</p>
+<p>可以先下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">1.5.0 双层成品和缓存</a>，完整解压，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>。如需自己搭建，下面按发行版双层样片的设置走一遍。</p>
 <ol>
 <li>在新的空场景中把 3D 游标放到世界原点，单位比例 1，时间轴 1–48 帧，24 fps。先保存工程。点「手撕丝袜 · 逐针编织」，保留手套、逐指碰撞和 36 × 48 格。把网格命名为 <code>01 · 针织内层</code>，物体位置 Y 设为 <strong>0.002 米</strong>。记下「左手控制器」「右手控制器」的物体名。</li>
 <li>游标仍在原点，点「手撕 → 渔网袜」，马上按 <code>F9</code>，改为 <strong>36 × 48</strong> 格，关闭「显示演示手套」。网格命名为 <code>02 · 网眼外层</code>，Y 设为 <strong>−0.002 米</strong>。外层默认只固定上沿，进入编辑模式另选最下面一排点，以权重 1 加入已有的「固定」组。</li>
@@ -228,7 +240,7 @@
 <p><strong>如何确认联合生效</strong>。选中任一结果，侧栏应有「联合烘焙 2 件」和「跨物体接触」。若两件在运动中相遇，后者应有计数。接触次数包含同一对线段在不同时刻的反复接触。每件的断裂统计单独显示，耗时按整组显示。不同衣物的碰撞轮数可以不同，联合计算取最高值。</p>
 <p><a href="https://recode2025.github.io/Flexora/?scene=layers&amp;lang=zh&amp;frame=16"><img alt="里层针织和外层渔网的联合烘焙" src="../media/layers.jpg" /></a></p>
 <p><a href="https://recode2025.github.io/Flexora/?scene=layers&amp;lang=zh&amp;frame=16">前往双层演示第 16 帧</a>，按一次右箭头看下一帧。</p>
-<p><strong>对照发行版缓存</strong>。在<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">完整工具包</a>解压后的 <code>Flexora.html</code> 中查看单束特写。第 16 帧外层第 913 号网线的第 4 股已经断开，另外三股仍连着。第 17 帧余下三股也断开了。这个帧号属于随包提供的烘焙，自己改动作、网格或环境后以自己的缓存为准。</p>
+<p><strong>对照发行版缓存</strong>。在<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">1.5.0 完整工具包</a>解压后的 <code>Flexora.html</code> 中查看单束特写。第 16 帧外层第 913 号网线的第 4 股已经断开，另外三股仍连着。第 17 帧余下三股也断开了。这个帧号属于随包提供的烘焙，自己改动作、网格或环境后以自己的缓存为准。</p>
 <p><a href="Troubleshooting.html">排查穿插和缓存问题，输出渲染动画</a> · <a href="index.html">返回 Wiki 首页</a></p></article>
 <footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Recipes.md">查看 Markdown</a>
 <a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作 →</a></footer>

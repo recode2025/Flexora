@@ -91,13 +91,14 @@ def run(folder):
     o = cloth.nedo_cloth
     o.fabric = "STOCKING"
     o.stitch, o.tearing, o.grip, o.finger_collision = False, True, True, False
-    o.refine, o.tear_ratio, o.limit = 0, 1.68, 4
+    o.refine, o.tear_ratio, o.limit = 0, 1.94, 3
     o.grain, o.ladders, o.ladder_span, o.radius_mm = (
         "Z",
         1.0,
         28,
-        0.19,
+        0.145,
     )
+    o.run_opening, o.rung_fibers = 0.52, 4
     o.collider = mould
     x, y, z = xyz.T
     x = 0.095 - x - 0.09 * (z - 0.224)
@@ -117,8 +118,8 @@ def run(folder):
         return label
 
     o.pin_group = group("Cuffs", (z < 0.095) | (z > 0.311))
-    weak = np.exp(-((x / 0.006) ** 2 + ((z - 0.224) / 0.039) ** 2)) * front
-    o.weak_group = group("Run", np.where(weak > 0.04, weak * 0.9, 0.0))
+    weak = np.exp(-(((x + 0.00095) / 0.0016) ** 2 + ((z - 0.224) / 0.032) ** 2)) * front
+    o.weak_group = group("Run", np.where(weak > 0.04, weak * 1.0, 0.0))
     for side, prop in ((-1, "grip_left_group"), (1, "grip_right_group")):
         d = np.hypot((x - side * 0.016) / 0.007, (z - 0.224) / 0.009)
         setattr(
@@ -132,8 +133,10 @@ def run(folder):
     if bpy.ops.nedo_cloth.grip_controllers() != {"FINISHED"}:
         raise RuntimeError("Controller creation failed.")
     o.grip_start, o.grip_close, o.grip_release, o.grip_end = 2, 9, 31, 36
-    o.grip_strength, o.grip_friction = 1.18, 1.45
+    o.grip_strength, o.grip_friction = 1.25, 1.68
     o.friction = 1.1
+    o.anisotropy = 0.96
+    o.propagation = 0.80
 
     def ease(f, start, end):
         t = max(0.0, min(1.0, (f - start) / (end - start)))
@@ -153,19 +156,19 @@ def run(folder):
             hand.location.x -= side * (
                 -0.001 * squeeze
                 + 0.0015 * raise_pad
-                + 0.020 * spread
+                + (0.020 - side * 0.0025) * spread
                 + 0.002 * finish
                 + 0.042 * back
             )
             hand.location.y += (
                 0.0015 * squeeze
                 + 0.011 * raise_pad
-                + 0.004 * spread
+                + (0.004 - side * 0.001) * spread
                 - 0.002 * finish
                 + 0.019 * back
             )
             hand.location.z += 0.001 * raise_pad + side * (
-                0.003 * spread + 0.002 * finish - 0.006 * back
+                0.004 * spread + 0.002 * finish - 0.006 * back
             )
             hand.scale = (
                 1 - 0.09 * (squeeze - release),

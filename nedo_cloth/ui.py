@@ -206,6 +206,8 @@ class NEDO_PT_cloth(bpy.types.Panel):
                 box.prop(o, "ladders", slider=True)
                 if o.ladders:
                     box.prop(o, "ladder_span")
+                    box.prop(o, "run_opening", slider=True)
+                    box.prop(o, "rung_fibers")
         if net or stitch or (knit and o.tearing and o.ladders):
             box.prop(o, "radius_mm")
         if net:

@@ -4,6 +4,8 @@ The evolving mesh uses stable vertex IDs. A crack removes adjacency between
 corners, never an entire triangle. New vertices carry a two-parent interpolation
 rule for both state transfer and reconstructing frames before the split.
 """
+from heapq import heappop, heappush
+
 import numpy as np
 
 from .mesh import unit_vectors
@@ -157,6 +159,7 @@ class Surface(Damage):
                 self.link[origin, slot] = np.arange(len(c), dtype=np.int32)
         self.rungs = []
         self.rung_limit = []
+        self.opening = None
         self.rung_birth = []
         self.rung_death = []
         self.live_rungs = np.empty(0, np.int32)
@@ -165,6 +168,39 @@ class Surface(Damage):
         self.route_scale = None
         self.routes = None
         self.tip_axis = np.zeros_like(mesh.rest)
+
+    def _opening(self, bond):
+        """Taper the draw limit around the first cut in rest-surface distance.
+
+        Walk only edges within nine local pitches. A fold or a second layer
+        close in world coordinates must not inherit the primary hole.
+        """
+        pitch = float(self.pitch[bond])
+        radius = self.cfg.run_opening * 9.0 * pitch
+        a, b = self.bonds[bond]
+        points = self.mesh.rest
+        center = .5 * (points[a] + points[b])
+        near = lengths(points - center) < radius
+        near[a] = near[b] = True
+        edges = self.mesh.faces.ravel()[self.primary]
+        edges = edges[near[edges].all(axis=1)]
+        distances = lengths(points[edges[:, 0]] - points[edges[:, 1]])
+        graph = {}
+        for (u, v), step in zip(edges.tolist(), distances.tolist()):
+            graph.setdefault(u, []).append((v, step))
+            graph.setdefault(v, []).append((u, step))
+        best = {}
+        queue = [(.5 * pitch, int(a)), (.5 * pitch, int(b))]
+        while queue:
+            distance, vertex = heappop(queue)
+            if vertex in best or distance >= radius:
+                continue
+            best[vertex] = distance
+            for neighbor, step in graph.get(vertex, ()):
+                if neighbor not in best and distance + step < radius:
+                    heappush(queue, (distance + step, neighbor))
+        fade = max(pitch, .3 * radius)
+        return {v: min(1., (radius - d) / fade) for v, d in best.items()}
 
     def graph_edges(self):
         flat = self.faces.ravel()
@@ -260,6 +296,9 @@ class Surface(Damage):
         if not len(chosen):
             return 0, snapped
 
+        if (self.opening is None and self.cfg.knit and self.cfg.ladders
+                and self.cfg.run_opening):
+            self.opening = self._opening(chosen[0])
         births, new_rungs = [], []
         for bond in chosen:
             self.broken[bond] = True
@@ -273,6 +312,11 @@ class Surface(Damage):
                     # Draw length in local stitch pitches, so coarse and dense
                     # zones can unravel at different widths on the same garment.
                     span = self.cfg.ladder_span * self.rng.uniform(0.52, 1.48)
+                    if self.opening:
+                        # The core still needs tension to fail. Keep the same
+                        # random draws and never lengthen a deliberately short rung.
+                        weight = self.opening.get(self.bonds[bond, end], 0.)
+                        span -= weight * max(0., span - 1.5)
                     self.rung_limit.append(float(self.pitch[bond] * span))
                     self.rung_birth.append(frame)
                     self.rung_death.append(2**30)
