@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flexora — Open-source cloth tearing for Blender</title>
-<meta name="description" content="Follow the WhiteStocking MIZI walkthrough, step through a two-layer cloth simulation and download Flexora 1.6, an open-source Blender add-on powered by NeDO.">
+<meta name="description" content="Watch a fingertip lift the edge of a torn knit in Blender. Step through the MIZI shot, try a ready-to-play scene and download Flexora 1.7.0, an open-source add-on powered by NeDO.">
 <link rel="canonical" href="https://recode2025.github.io/Flexora/">
 <meta property="og:title" content="Flexora — Cloth tearing in Blender">
 <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Fingertips stretching threads across a run in the MIZI stocking">
-<meta property="og:description" content="Explore seven Blender animations frame by frame, from a run in a white stocking to individual plies snapping in a two-layer knit and net.">
+<meta property="og:description" content="See a ladder form and a fingertip lift the edge of a torn stocking. Explore seven Blender animations frame by frame and try the controls on a knitted swatch.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230071ec'/%3E%3Cpath fill='white' d='M6 32L13 8H35L33 14H18L13 32ZM17 32L21 18H32L30 24H25L23 32Z'/%3E%3C/svg%3E">
 <style>
@@ -173,6 +173,13 @@ video {display:block;aspect-ratio:1600/850;object-fit:contain;width:100%;height:
 .samples {margin:20px auto 48px;text-align:center;text-wrap:balance}
 .samples a {font-weight:600;letter-spacing:-.015em}
 .samples>span {display:block;color:var(--label-2);font-size:var(--text-subhead)}
+.samples .guide {padding-inline:12px}
+.compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:67rem;margin:22px auto 0;text-align:left;text-wrap:pretty}
+.compare figure {margin:0}
+.compare a {display:block;padding:0;border-radius:var(--radius-md)}
+.compare img {display:block;width:100%;height:auto;border-radius:inherit;background:var(--bg-2)}
+.compare figcaption {font-size:var(--text-subhead);color:var(--label-2);margin-top:12px}
+.compare strong {display:block;font-size:var(--text-body);font-weight:600;color:var(--label);margin-bottom:4px}
 #download {background:var(--bg-grouped);padding-block:clamp(44px,7vw,90px)}
 .install {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start;max-width:67rem}
 .install>* {min-width:0}
@@ -226,6 +233,7 @@ footer a {padding:0}
   .scene span {font-size:.8125rem}
   .samples {margin-block:16px 36px}
   .samples>span {font-size:.875rem}
+  .compare {grid-template-columns:1fr;margin-top:16px}
   footer {line-height:1.45}
   footer>span {flex-basis:100%}
 }
@@ -281,7 +289,7 @@ footer a {padding:0}
   <section class="wrap" aria-labelledby="title">
     <div class="intro">
       <h1 id="title" data-zh="在 Blender 里撕开布料。">Cloth tearing in Blender.</h1>
-      <p id="caption" aria-live="polite">Watch the MIZI stocking settle as the fingers release. A narrow ladder with two thicker bars runs down from the left corner.</p>
+      <p id="caption" aria-live="polite">Watch a ladder form below the tear in the MIZI stocking. A fingertip slips under the upper left edge and lifts just that part of the knit.</p>
     </div>
     <div class="viewer">
       <div id="scenes" role="group" aria-label="Scenes" data-label="示例场景"></div>
@@ -293,10 +301,10 @@ footer a {padding:0}
         <div id="transport" hidden>
           <div class="controls">
             <button id="play" aria-label="Play" class="icon"><svg class="play" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-play"/></svg><svg class="pause" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-pause"/></svg></button>
-            <span class="counter"><span id="current">01</span> / 48</span>
-            <input id="scrub" type="range" aria-label="Frame" data-label="帧" min="1" max="48" value="1">
+            <span class="counter"><span id="current">01</span> / <span id="total">80</span></span>
+            <input id="scrub" type="range" aria-label="Frame" data-label="帧" min="1" max="80" value="1">
             <select id="speed" aria-label="Playback speed" data-label="播放速度">
-              <option value="0.5">0.25×</option><option value="1" selected>0.5×</option><option value="2">1×</option>
+              <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
             </select>
             <button id="expand" class="icon" aria-label="Full Screen" data-label="全屏"><svg class="maximize" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-maximize"/></svg></button>
           </div>
@@ -309,10 +317,20 @@ footer a {padding:0}
         </div>
       </div>
     </div>
-    <p class="samples" data-resource="mizi">
-      <a class="guide" href="wiki/WhiteStocking-MIZI.html"><span data-zh="查看 MIZI 白丝袜制作教程">Read the MIZI Walkthrough (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <span data-zh="设置主破口大小和横丝股数，再用案例脚本调拱高、梯纹和回弹。示例包不含 MIZI 模型。">Shape the arch, ladder and recoil with the MIZI scripts. Bring your own MIZI model.</span>
-    </p>
+    <div class="samples" data-resource="mizi">
+      <a class="guide" href="wiki/WhiteStocking-MIZI.html"><span data-zh="MIZI 白丝袜制作教程">MIZI Walkthrough (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="wiki/Arch-tear.html"><span data-zh="在自己的网格上做拱形破口">Tear Your Own Mesh (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <div class="compare">
+        <figure>
+          <a href="media/mizi-detail.png" aria-label="Open frame 48 at full size, showing the ladder after release" data-label="查看第 48 帧原图，松手后留下的梯纹"><img src="media/mizi-detail.png" alt="" width="1536" height="816" loading="lazy"></a>
+          <figcaption><strong data-zh="第 48 帧 · 松手留痕">Frame 48 · After Release</strong><span data-zh="下沿的细丝仍连着两侧，左下角留下两道较粗的横档。用插件的「按拉距展开梯纹」，两个抓点拉得越开，脱圈的行数越多。">Fine threads span the opening. Two thicker bars remain on the left. In Flexora, the farther you pull the two grips apart, the more rows unravel.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="media/mizi-lift.png" aria-label="Open frame 66 at full size, showing the fingertip under the rim" data-label="查看第 66 帧原图，指尖从破口内侧挑起上缘"><img src="media/mizi-lift.png" alt="" width="1536" height="816" loading="lazy"></a>
+          <figcaption><strong data-zh="第 66 帧 · 指尖挑起">Frame 66 · Fingertip Lift</strong><span data-zh="沿上缘移动「指尖接触点」，布边和纱线会跟着抬起。调大「指腹影响半径」能撑起更宽的一段，超过「松脱高度」后布边滑落。">Move the fingertip along the rim and the cloth and yarn follow. Increase the contact radius to lift a wider section. Above the release height, the rim slips free.</span></figcaption>
+        </figure>
+      </div>
+    </div>
     <p class="samples" data-resource="layers" hidden>
       <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载双层工程与缓存">Download the Two-Layer Scene</span></a>
       <span data-zh="129 MB · 解压后打开 Flexora_Layers.blend，逐帧查看两层织物。">129 MB · Extract the archive and open Flexora_Layers.blend to inspect both layers.</span>
@@ -325,23 +343,26 @@ footer a {padding:0}
   <section id="download" aria-labelledby="get">
     <div class="wrap install">
       <div>
-        <h2 id="get" data-zh="安装 Flexora 1.6">Install Flexora 1.6</h2>
+        <h2 id="get" data-zh="安装 Flexora 1.7.0">Install Flexora 1.7.0</h2>
         <div class="downloads">
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.6.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.6.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py"><span><strong data-zh="计算环境安装脚本">Runtime Setup Script</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.7.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.7.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/setup_runtime.py"><span><strong data-zh="计算环境安装脚本（可选）">Optional Runtime Setup Script</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
         </div>
-        <p class="requirements" data-zh="在 Blender 偏好设置里直接安装对应的 ZIP。第一次烘焙前，按指南运行安装脚本。Windows 下需要 64 位 Python 3.12–3.14 和驱动支持 CUDA 13 的 NVIDIA 显卡。">Install the matching ZIP in Blender Preferences. The controls are in Chinese. For new bakes, run the setup script with 64-bit Python 3.12–3.14 and an NVIDIA driver that supports CUDA 13. Tested on Windows.</p>
+        <p class="requirements" data-zh="在 Blender 偏好设置中安装对应的 ZIP。用「拱形破口与指尖挑起」可直接在当前姿势的副本上操作，无需 CUDA。">Install the matching ZIP in Blender Preferences. The arch and fingertip tools work on a copy of the current pose without CUDA. The controls are in Chinese.</p>
+        <p class="requirements" data-zh="首次烘焙 NeDO 模拟前，在插件设置中点「安装计算环境」。Windows 下需要 64 位 Python 3.12–3.14 和支持 CUDA 13 的 NVIDIA 驱动。">For NeDO bakes, choose “安装计算环境” in the add-on preferences. The Windows setup requires 64-bit Python 3.12–3.14 and an NVIDIA driver with CUDA 13 support.</p>
         <a class="guide" href="wiki/First-bake.html"><span data-zh="安装与第一次烘焙">Follow the Setup Guide (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       </div>
       <div>
         <h2 data-zh="示例工程">Blender Scenes</h2>
         <div class="downloads">
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/Flexora-Arch-1.7.0.blend"><span><strong data-zh="拱形破口样布 · Blender 4.5 及以上">Arch Tear Swatch · Blender 4.5+</strong><small>Flexora-Arch-1.7.0.blend · 2.5 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
           <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><span><strong data-zh="双层手撕 · 针织与渔网">Two-Layer Knit and Net</strong><small>Flexora-Layers-1.5.0.zip · 129 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
           <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Samples-1.5.0.zip"><span><strong data-zh="五个早期示例 · 1.0 至 1.2 版">Five Original Scenes</strong><small>Flexora-Samples-1.5.0.zip · 41 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
           <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip"><span><strong data-zh="1.5 工具包与离线指南">1.5 Kit and Offline Guide</strong><small>Flexora-1.5.0-Bundle.zip · 523 MB</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
         </div>
-        <p class="requirements" data-zh="完整解压后打开 .blend，保留旁边的 NeDO_Cache 文件夹。回放无需插件或 CUDA。完整工具包内含旧版插件。要调主破口和分股，请用上方 1.6 安装包。示例不含 MIZI 原模型。">Extract the whole archive and keep NeDO_Cache beside each .blend file. Playback works without the add-on or CUDA. Use the 1.6 installers above for opening and strand controls. The 1.5 kit contains older installers. MIZI is not included.</p>
+        <p class="requirements" data-zh="打开样布工程，按空格播放 96 帧动画。两个金色抓点拉开梯纹，绿色接触点挑起上缘后横移 8 毫米。回放无需插件或 CUDA。">Open the swatch and press Space to play 96 frames. Two gold grips open the ladder. The green contact point lifts the rim and slides 8 mm. Playback needs no add-on or CUDA.</p>
+        <p class="requirements" data-zh="旧版 ZIP 请完整解压，保留 .blend 旁的 NeDO_Cache 文件夹。1.5 工具包内含旧版插件。示例均不含 MIZI 原模型。">Extract older ZIPs in full and keep NeDO_Cache beside each .blend. The 1.5 kit includes older installers. The examples omit the original MIZI model.</p>
         <a class="guide" href="wiki/Panel.html"><span data-zh="面板与操作按键">Explore the Controls (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       </div>
     </div>
@@ -349,8 +370,9 @@ footer a {padding:0}
 </main>
 <footer class="wrap">
   <span><span data-zh="独立开源插件，基于">An independent open-source add-on powered by</span> <a href="https://github.com/zhojyu/nedo">NeDO</a></span>
-  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora v1.6.0</a>
-  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.2.0" data-zh="旧版 v1.2.0">Version 1.2.0</a>
+  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.7.0">Flexora v1.7.0</a>
+  <a href="validation/compatibility-1.7.json" data-zh="1.7 兼容性报告">1.7 Compatibility Report</a>
+  <a href="validation/mizi.json" data-zh="MIZI 验证报告">MIZI Test Results</a>
   <a href="https://github.com/recode2025/Flexora/issues" data-zh="反馈问题">Report an Issue</a>
 </footer>
 <script src="player.js"></script>

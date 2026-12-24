@@ -318,7 +318,7 @@ def gauze(mat, obj, rest):
         (
             warp,
             (z - 0.224) * 1000,
-            np.exp(-((warp / 43) ** 4) - ((z - 0.224) / 0.047) ** 4),
+            np.exp(-((warp / 43) ** 4) - ((z - 0.224) / 0.064) ** 4),
         )
     )
     attr = obj.data.attributes.new("FlexoraKnit", "FLOAT_VECTOR", "POINT")
@@ -464,11 +464,18 @@ def insert(path, first):
         # material mask alone carries the tear on the fitted surface.
         if thread:
             h -= 0.0015 * (1 - grip)
+            # The dropped curls lower down the calf stay attached. Blend
+            # them into the fitted coverage before the pulled region ends.
+            base = ease(z, 0.215, 0.223)
+            h = h * base - 0.001 * (1 - base)
         else:
             # As the fold loses height, settle the transparent backing first.
             # Otherwise its outer edge would occlude part of the attached run.
             # Come flush with the calf by the time the pads meet at frame 9.
             h -= 0.0038 * (1 - ease(f, 8, 9) + ease(f, 31, 36))
+            # The backing only rises under the pinched fold. Keep the
+            # lower, running courses visible on the original fitted knit.
+            h -= 0.006 * (1 - ease(z, 0.200, 0.211)) * ease(f, 17, 22)
         out = cartesian(theta, body + h, z)
         # The left grip leads the pull. Amplify the raised part into a tapered
         # veil beyond the silhouette. Both the jaws and yarn follow this map.
@@ -477,7 +484,7 @@ def insert(path, first):
         if thread:
             # Keep tension along the leading edge without splaying the ladder
             # as far as the loose outer fold between the fingers.
-            pull = 0.75 * ease(-theta, 0.0, 0.66) * load
+            pull = 0.75 * ease(-theta, 0.0, 0.66) * load * base
         pull *= np.exp(-(((z - 0.218) / 0.016) ** 2))
         out[:, :, 0] += 0.025 * pull
         out[:, :, 1] += 0.008 * pull

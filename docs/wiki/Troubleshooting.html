@@ -6,7 +6,7 @@
 <title>常见问题 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Troubleshooting.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.6.0 中文指南 · 常见问题。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.7.0 中文指南 · 常见问题。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -15,17 +15,18 @@
 </nav></header>
 <div class="layout">
 <aside>
-<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html" aria-current="page">常见问题</a></nav>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">拱形破口与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html" aria-current="page">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
 <li><a href="#section">烘焙排错、移动缓存和渲染动画</a><ul>
 <li><a href="#section_1">找不到 Flexora，或烘焙按钮按不了</a></li>
-<li><a href="#section_2">Windows 环境检查</a></li>
-<li><a href="#section_5">衣服掉了、穿模，或一直拉不断</a></li>
-<li><a href="#section_6">网格和材质问题</a></li>
-<li><a href="#section_7">缓存放在哪里，怎么移到另一台电脑</a></li>
-<li><a href="#section_8">把确认过的镜头渲染成视频</a></li>
-<li><a href="#section_9">找到具体错误</a></li>
+<li><a href="#section_2">拱形破口和指尖没有按预期移动</a></li>
+<li><a href="#section_3">Windows 环境检查</a></li>
+<li><a href="#section_6">衣服掉了、穿模，或一直拉不断</a></li>
+<li><a href="#section_7">网格和材质问题</a></li>
+<li><a href="#section_8">缓存放在哪里，怎么移到另一台电脑</a></li>
+<li><a href="#section_9">把确认过的镜头渲染成视频</a></li>
+<li><a href="#section_10">找到具体错误</a></li>
 </ul>
 </li>
 </ul>
@@ -74,19 +75,59 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_2">Windows 环境检查</h2>
+<h2 id="section_2">拱形破口和指尖没有按预期移动</h2>
+<p>先在<a href="Arch-tear.html">水平平面练习</a>里把指尖沿 Z 轴抬高 10 毫米。这个练习可以直接在 Blender 里完成，无需配置求解环境。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>看到什么</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到「生成拱形破口」</td>
+<td>确认安装的是 1.7.0。回到物体模式，选衣物源网格，在侧栏展开「拱形破口与指尖挑起」</td>
+</tr>
+<tr>
+<td>提示超出布面或局部重叠</td>
+<td>将游标移到平整、连续的外层，避开布边和褶皱。先减小破口宽度，再缩短梯纹</td>
+</tr>
+<tr>
+<td>透过破口直接看见背景</td>
+<td>检查袜子和腿是否共用同一张网格。先做独立袜面，保留完整腿部底层。也可参考 <a href="WhiteStocking-MIZI.html">MIZI 案例</a></td>
+</tr>
+<tr>
+<td>手指动了，布边不动</td>
+<td>查看「指尖接触点」对应的物体原点是否在上弧附近。让原点从贴着表面的位置沿外法线抬起。抬高超过松脱高度，或离弧边过远，影响会归零</td>
+</tr>
+<tr>
+<td>球形指尖在渲染里消失</td>
+<td>自动生成的是控制用空物体。按教程将接触点绑到真实手指上，由手指网格负责外观</td>
+</tr>
+<tr>
+<td>「按拉距展开梯纹」不可用或梯纹仍闭合</td>
+<td>选中破口网格，检查左右抓点是否是两个不同物体。以场景起帧为准，让两点间距增加一个破口宽并保持至少 8 帧，再按一次按钮</td>
+</tr>
+<tr>
+<td>角色走动，破口留在原位</td>
+<td>生成时复制的是当前姿势。要让它跟随角色，还需额外绑定。原有的动画、修改器与求解缓存仍保留在源物体上</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section_3">Windows 环境检查</h2>
 <p>新烘焙需要支持 CUDA 13 的 NVIDIA 驱动，以及独立 64 位 Python 3.12–3.14。只有回放缓存时可以跳过这一节。</p>
-<h3 id="section_3">在 Flexora 偏好设置中检查</h3>
+<h3 id="section_4">在 Flexora 偏好设置中检查</h3>
 <p>在「编辑 → 偏好设置 → 插件」展开 <strong>Flexora</strong>，等待后台检测。</p>
 <ul>
 <li><strong>安装计算环境</strong>按钮不可用时，先等烘焙结束，再到「偏好设置 → 系统」允许联网。找不到独立 Python 时，手动选择「安装用 Python」。</li>
 <li>已有环境检测失败时，点 <strong>查看日志</strong>。确认「NeDO 引擎 Python」指向现有环境的 <code>Scripts\python.exe</code>，修正后点 <strong>重新检测</strong>。</li>
 <li>点 <strong>卸载计算环境</strong> 前，先停止其他 Blender 中的烘焙。核对路径再确认，卸载共享环境会影响共用它的其他 Blender 版本。外部环境只解除关联，已烘焙的缓存会保留。取消勾选「仅使用插件管理的环境」可恢复自动查找外部环境。</li>
 </ul>
-<h3 id="section_4">使用独立脚本检查</h3>
-<p>若早先下载的 v1.6.0 没有环境管理按钮，可<a href="First-bake.html">重新下载并安装对应的 ZIP</a>，也可以用独立脚本核验或安装环境。</p>
+<h3 id="section_5">使用独立脚本检查</h3>
+<p>若旧版插件没有环境管理按钮，可<a href="First-bake.html">重新下载并安装对应的 ZIP</a>，也可以用独立脚本核验或安装环境。</p>
 <ol>
-<li>打开保存 <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py">setup_runtime.py</a> 的文件夹，在资源管理器地址栏输入 <code>powershell</code> 回车。</li>
+<li>打开保存 <a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/setup_runtime.py">setup_runtime.py</a> 的文件夹，在资源管理器地址栏输入 <code>powershell</code> 回车。</li>
 <li>若脚本从未成功运行，执行 <code>python .\setup_runtime.py</code>。如果此前已经装好环境，下面的命令会检查发行版默认环境，并在成功后重新登记解释器，不会重新下载依赖。</li>
 </ol>
 <pre><code class="language-powershell">python .\setup_runtime.py --verify-only
@@ -101,7 +142,7 @@
 </ol>
 <p><strong>如果命令提示找不到 Python</strong>，换用已安装的 64 位解释器完整路径。在 PowerShell 中可写成 <code>&amp; "D:\Python314\python.exe" .\setup_runtime.py</code>，先把示例路径换成自己的。不要把插件的计算库装进 Blender 自带的 Python。</p>
 <p><strong>如果停在首次编译</strong>，先查本次 <code>worker.log</code> 是否还在更新。首次用到某些网格和选项时会编译内核。若日志明确报 CUDA Graph 捕获错误，切回源网格，在「求解与缓存设置」里关闭「复用 CUDA Graph」再试。这个选项只控制复用，求解仍需要 CUDA。</p>
-<h2 id="section_5">衣服掉了、穿模，或一直拉不断</h2>
+<h2 id="section_6">衣服掉了、穿模，或一直拉不断</h2>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -156,12 +197,12 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_6">网格和材质问题</h2>
+<h2 id="section_7">网格和材质问题</h2>
 <p><strong>报「逐针编织仅支持四边面」或「针织方向不连续」</strong>。检查视图中启用的修改器。三角化、实体化和不规则极点都可能破坏排针。先在副本上关闭这些修改器。若只需要原来的贴图、轮廓和裂口横丝，改用「丝袜 · 抽丝」并关闭逐针。</p>
 <p><strong>报重叠三角形、零面积面、孤立顶点或非流形边</strong>。在副本上进编辑模式，检查重面、孤点和三面共边。带面衣服可用「网格 → 清理」处理松散几何，再检查 UV 接缝和固定组。纯边渔网要保留线段，不能把所有松散边一起删掉。若提示固定目标或碰撞体拓扑变化，关闭动态重网格和数量随时间变化的阵列，确保每帧顶点顺序稳定。</p>
 <p><strong>烘焙后图案或顶点色变了</strong>。面片结果会带上起始帧的材质槽、面材质、UV、平滑标记和常用颜色属性。点域与面角域颜色输出为面角属性，局部细分处按原三角形插值。顶点组驱动的着色、自定义法线或其他自定义属性需要单独核对。逐针、网线和残留横丝以第一个非空材质生成线条，原布面 UV 不会变成纱线 UV。可先试一个单色材质排除贴图依赖。</p>
 <p><strong>源物体和结果重叠</strong>。检查「完成时隐藏源物体」和大纲视图的眼睛、相机图标。结果是按世界空间新建的物体。原来的骨骼和形态键仍留在源物体上，给回放结果重复添加同一套变形会导致二次变形。</p>
-<h2 id="section_7">缓存放在哪里，怎么移到另一台电脑</h2>
+<h2 id="section_8">缓存放在哪里，怎么移到另一台电脑</h2>
 <p>先保存 <code>.blend</code> 再烘焙，缓存默认在工程旁的 <code>NeDO_Cache</code>。每次烘焙创建新的 <code>take_…</code> 目录。未保存时使用 Blender 本地数据目录。要指定位置，展开「求解与缓存设置 → 缓存目录」，选一个绝对路径，或在已保存工程中填 <code>//NeDO_Cache</code>。</p>
 <pre><code class="language-text">KnitTest/
   KnitTest.blend
@@ -186,7 +227,7 @@
 <li>核对修改器使用场景帧、开始帧等于烘焙起始帧、帧缩放 1。不要在缓存修改器之前加会增减顶点的修改器。保存修好的副本，再重新打开一次确认。</li>
 </ol>
 <p>磁盘不足时先缩短帧范围，关闭不需要的近景分股，逐针的每边针数从 1 开始。单份 PC2 大小约为 <strong>32 + 12 × 缓存顶点数 × 帧数</strong> 字节。临时采样文件还会占用额外空间。确认没有工程引用旧缓存并完成备份后，再考虑清理。</p>
-<h2 id="section_8">把确认过的镜头渲染成视频</h2>
+<h2 id="section_9">把确认过的镜头渲染成视频</h2>
 <ol>
 <li>打开最后确认的缓存，停在裂口最大的画面。检查场景相机，小键盘 <code>0</code> 进入相机视图。新建场景的相机往往离样布太远。在 3D 视图调好角度后，用「视图 → 对齐视图 → 活动相机对齐当前视图」调整相机。若没有相机，先在物体模式用 <code>Shift+A</code> 添加相机。</li>
 <li>确认衣物结果、手套和必要的灯光参与渲染。按 <code>F12</code> 试一张，重点看断头粗细、材质、灯光以及源网格是否也被渲出来。</li>
@@ -194,7 +235,7 @@
 <li>要输出 MP4，可另建视频编辑工程，帧率和分辨率与上一步一致。在序列编辑器选择「添加 → 图像/序列」，按文件名顺序加入整组 PNG。让片段从第 1 帧开始，把结束帧设为最后一张图的帧号。输出路径另选，文件格式选 FFmpeg 视频，封装选 MPEG-4，视频编码选 H.264，再渲染动画。</li>
 <li>看一遍最终视频。整帧正常但运动模糊处穿插时，先关运动模糊对照。PC2 在帧间线性插值，整帧检查无法覆盖全部子帧。需要更密的时间采样时，按新帧率同步调整动作关键帧和抓握时间，再烘焙。</li>
 </ol>
-<h2 id="section_9">找到具体错误</h2>
+<h2 id="section_10">找到具体错误</h2>
 <p>在最新一次 <code>take_…</code> 目录查 <code>worker.log</code>。求解进程报错时，<code>error.json</code> 常有较短的原因。若一开始就被面板拦下，可能还没有日志。<code>job.json</code> 记录烘焙参数，<code>result.json</code> 记录断裂事件和统计。联合烘焙在根目录给出整组记录，每件的详情在 <code>object_0000</code> 等子目录。</p>
 <ul>
 <li><code>grip.slipped_out</code> 记录滑脱的抓点数，<code>grip.vertices</code> 是参与抓握的点数。</li>

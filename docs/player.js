@@ -1,9 +1,9 @@
 // Each original MP4 has ten lead-in frames, then two samples per Blender frame at 24 fps.
 const scenes = [
   {
-    id: 'mizi', name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
-    description: ['Watch the MIZI stocking settle as the fingers release. A narrow ladder with two thicker bars runs down from the left corner.', '看 MIZI 白丝袜松手后的破口。几束细丝绷在下沿，左下方垂出一条窄梯纹，里面有两道较粗的横档。'],
-    moments: [[16, 'Pinch', '捏起'], [28, 'Tear', '撕开'], [48, 'Ladder', '梯状抽丝']]
+    id: 'mizi', frames: 80, fps: 12, name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
+    description: ['Watch a ladder form below the tear in the MIZI stocking. A fingertip slips under the upper left edge and lifts just that part of the knit.', 'MIZI 白丝袜拉开后，破口左下方留下一道梯纹。指尖从左上缘探入，沿着破口滑动，只有指尖附近的织物被撑起。'],
+    moments: [[28, 'Pull apart', '拉开'], [48, 'Ladder', '梯状抽丝'], [66, 'Lift rim', '挑起上缘']]
   },
   {
     id: 'layers', name: ['Two layers', '双层手撕'], note: ['Knit under net', '内层针织，外层渔网'],
@@ -47,7 +47,8 @@ let frame = 1;
 let messageTimer, animation;
 const tr = (en, cn) => zh ? cn : en;
 const text = pair => tr(...pair);
-const clamp = n => Math.max(1, Math.min(48, Math.round(n)));
+const frameCount = () => selected.frames ?? 48;
+const clamp = n => Math.max(1, Math.min(frameCount(), Math.round(n)));
 const timeAt = n => (10 + (clamp(n) - 1) * 2 + 0.1) / 24;
 
 function showFrame(n) {
@@ -58,7 +59,7 @@ function showFrame(n) {
   frame = clamp(n);
   scrub.value = frame;
   byId('current').textContent = String(frame).padStart(2, '0');
-  scrub.setAttribute('aria-valuetext', tr('Frame ' + frame + ' of 48', '第 ' + frame + ' 帧，共 48 帧'));
+  scrub.setAttribute('aria-valuetext', tr('Frame ' + frame + ' of ' + frameCount(), '第 ' + frame + ' 帧，共 ' + frameCount() + ' 帧'));
 }
 function seek(n) {
   film.pause();
@@ -70,7 +71,7 @@ function updatePlay() {
   play.setAttribute('aria-label', film.paused ? tr('Play', '播放') : tr('Pause', '暂停'));
 }
 function resume() {
-  if (film.currentTime >= timeAt(48)) film.currentTime = timeAt(1);
+  if (film.currentTime >= timeAt(frameCount())) film.currentTime = timeAt(1);
   film.play().catch(updatePlay);
 }
 function toggle() {
@@ -112,6 +113,12 @@ function renderScene() {
     caption.append(detail);
   });
   byId('caption').textContent = text(selected.description);
+  scrub.max = String(frameCount());
+  byId('total').textContent = String(frameCount());
+  // Each clip plays 12 Blender frames per second. Show speed relative to its own scene.
+  for (const option of byId('speed').children) {
+    option.textContent = Number(option.value) * 12 / (selected.fps ?? 24) + '×';
+  }
   const resource = ['mizi', 'layers'].includes(selected.id) ? selected.id : 'samples';
   for (const item of document.querySelectorAll('[data-resource]')) {
     item.hidden = item.dataset.resource !== resource;
@@ -242,4 +249,4 @@ byId('share').onclick = async () => {
 };
 translate();
 const initialFrame = Number(query.get('frame'));
-loadScene(Number.isInteger(initialFrame) && initialFrame >= 1 && initialFrame <= 48 ? initialFrame : 0);
+loadScene(Number.isInteger(initialFrame) && initialFrame >= 1 && initialFrame <= frameCount() ? initialFrame : 0);

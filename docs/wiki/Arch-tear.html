@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拱形破口与指尖挑起 · Flexora Wiki</title>
+<link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Arch-tear.html">
+<link rel="stylesheet" href="wiki.css">
+<meta name="description" content="Flexora 1.7.0 中文指南 · 拱形破口与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+</head>
+<body>
+<header><nav aria-label="项目">
+<a class="brand" href="index.html">Flexora <span>Wiki</span></a>
+<a href="../?lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+</nav></header>
+<div class="layout">
+<aside>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html" aria-current="page">拱形破口与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<details open><summary>本页目录</summary><div class="toc">
+<ul>
+<li><a href="#section">在袜面上开一个拱形破口，用指尖挑起上缘</a><ul>
+<li><a href="#section_1">1. 用平面试一次</a></li>
+<li><a href="#section_2">2. 从左侧挑起，再滑到右侧</a></li>
+<li><a href="#section_3">3. 换成自己的丝袜</a></li>
+<li><a href="#section_4">4. 把控制点放在真实手指上</a></li>
+<li><a href="#section_5">5. 可选，让双手拉出下方梯纹</a></li>
+<li><a href="#section_6">6. 保存与局限</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</aside>
+<main>
+<article><h1 id="section">在袜面上开一个拱形破口，用指尖挑起上缘</h1>
+<p>先看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">第 48 帧的破口</a>，再看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=66">第 66 帧的指尖</a>。留意破口左上方的两条纵纹。指尖往外抬时，它们和弧边一起升起，下沿的横丝和下面那条梯纹仍然贴着腿。</p>
+<p><a href="../media/mizi-lift.png"><img alt="指尖从拱形破口左上缘下方把袜面撑起" src="../media/mizi-lift.png" /></a></p>
+<p>安装 <a href="First-bake.html">Flexora 1.7.0</a> 后，直接用 Blender 自带的平面就能跟做。这个工具用当前姿势创建一个有真实开口的网格副本。指尖控制点通过几何节点带动布边和纱线，无需 CUDA、独立 Python 或 MIZI 模型。</p>
+<p><strong>先试成品</strong>　下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/Flexora-Arch-1.7.0.blend">独立样布工程</a>，用 Blender 4.5 或 5.2 打开，按空格播放 96 帧。金色抓点拉开时，梯纹从已有的破口向下展开。第 46 帧松开后，梯纹保留。第 66 帧薄荷色定位珠挑起 12 毫米，第 80 帧横移 8 毫米。想自己拖动，在大纲中选中 <code>Tip · 指尖接触点</code>，按 <code>G</code> <code>X</code> 试试。</p>
+<h2 id="section_1">1. 用平面试一次</h2>
+<ol>
+<li>在新场景里选中默认立方体，按 <code>X</code> 确认删除。保持默认单位比例 <strong>1</strong>。按 <code>Shift+S</code> → <strong>游标到世界原点</strong>。</li>
+<li>在物体模式按 <code>Shift+A</code> → <strong>网格 → 平面</strong>。平面默认边长 2 米，立即按 <code>S</code>、输入 <code>0.1</code>、回车，得到边长 <strong>200 毫米</strong> 的布面。保持平面水平，法线朝世界 +Z。</li>
+<li>按小键盘 <code>7</code> 从上面看，按小键盘 <code>.</code> 框显平面。鼠标留在 3D 视图里，按 <code>N</code> → <strong>Flexora</strong>，展开 <strong>拱形破口与指尖挑起</strong>。即使下面显示「计算环境未就绪」，这一栏仍可用。</li>
+<li>保留默认值，让「指尖接触点」留空，点 <strong>生成拱形破口</strong>。源平面会隐藏。放大游标附近，应看到一个横向破口、左下方带两道粗横档的梯纹和右侧几条短纵纹。</li>
+<li>在大纲视图展开名称带「拱形破口」的结果，找到 <strong>Flexora · 指尖</strong>。这个球形空物体位于左上弧边。它表示指腹与袜面接触的那个点，渲染画面里看不到球。</li>
+</ol>
+<p>如果从上方分不清高度，按住鼠标中键旋转到斜上方。不要选中整片布移动，下一步只移动「指尖」。</p>
+<h2 id="section_2">2. 从左侧挑起，再滑到右侧</h2>
+<p>下面的方向只适用于第 1 步的水平平面。使用默认的全局变换坐标系。每次按 <code>G</code> 后接轴名、输入数值，再按回车。数值是相对上一步的位移，单位为米。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>你应该看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选中 <strong>Flexora · 指尖</strong>，按 <code>G</code> <code>Z</code> <code>0.010</code></td>
+<td>指尖向外抬 10 毫米，左上缘和旁边的几股线一起升起</td>
+</tr>
+<tr>
+<td>按 <code>G</code> <code>X</code> <code>0.020</code></td>
+<td>指尖往右滑 20 毫米，最高点移到右上缘，左侧落回</td>
+</tr>
+<tr>
+<td>按 <code>G</code> <code>Z</code> <code>-0.010</code></td>
+<td>接触点降回布面，拱形破口和梯纹仍在</td>
+</tr>
+<tr>
+<td>按 <code>G</code> <code>X</code> <code>-0.020</code></td>
+<td>指尖回到初始位置</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>要让它动起来</strong>，先停在第 1 帧，把鼠标悬停在指尖的「位置」字段，按 <code>I</code> 给位置插入关键帧。依次转到第 9、17、25 帧，各执行表中前三步之一，每次移动后再给位置插帧。回到第 1 帧按空格播放，或用左右方向键逐帧看。选中破口网格时，也可以在 <strong>拱形破口 · 实时挑起</strong> 下调整同一接触点的位置。</p>
+<p><strong>试一下滑脱</strong>，从贴着布面的位置沿 +Z 抬起 30 毫米。按默认松脱高度，抬到约 20 毫米之后影响开始减弱，到 28 毫米时布边回落。把控制点移回边缘附近就会再次接触。这一步依赖当前位置，支持拖动时间轴和倒放。</p>
+<h2 id="section_3">3. 换成自己的丝袜</h2>
+<p><strong>先检查袜面是不是独立的。</strong> 在大纲视图暂时隐藏丝袜。如果腿也消失，先检查网格和材质。工具会在选中的布面副本上真正开洞。袜子和皮肤共用一片曲面时，请先准备独立的袜面和完整的腿部底层，或参考 <a href="WhiteStocking-MIZI.html">MIZI 的材质与布片做法</a>。</p>
+<ol>
+<li>暂停在要使用的姿势。选中有面的外层袜子，按 <code>Tab</code> 进入编辑模式，用主键盘 <code>3</code> 切到面选择，按 <code>Alt+A</code> 取消全选，只选一个朝向镜头的面。按 <code>Shift+S</code> → <strong>游标到所选</strong>，再按 <code>Tab</code> 返回物体模式。游标落点对应破口左右两角连线的中点。带变形修改器的网格要核对游标与当前可见袜面的距离。</li>
+<li>检查模型的实际尺寸。插件按「场景属性 → 单位 → 单位比例」换算毫米。贴身衣物较窄时，先试 20 毫米的破口，留出向上和向下跑线的空间。避免游标正好落在袜口、接缝、急折或前后布层交叠处。</li>
+<li>检查外侧法线。打开视图叠加层中的「面朝向」，外面应为蓝色。竖直的袜筒默认沿世界 Z 轴投影确定上方，水平平面沿世界 Y 轴。若袜筒倾斜，用「绕法线旋转」对齐织纹。</li>
+<li>调好下表参数，再点 <strong>生成拱形破口</strong>。检查结果时切到材质预览，沿不同方向移动指尖。曲面上请沿当地外法线抬起，用斜侧视图检查接触点，世界 Z 轴可能只是袜筒的长度方向。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>面板项</th>
+<th>默认值</th>
+<th>怎么调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>破口宽 (毫米)</td>
+<td>36</td>
+<td>两角间的宽度。超出衣物时先缩小它</td>
+</tr>
+<tr>
+<td>拱高 / 宽</td>
+<td>0.351</td>
+<td>36 毫米宽时上缘约高 12.6 毫米。调到 0.30 可压平上缘</td>
+</tr>
+<tr>
+<td>梯纹左右偏移</td>
+<td>−0.265</td>
+<td>以破口宽为单位。负值向左，正值向右，0 靠近中央</td>
+</tr>
+<tr>
+<td>梯纹长 / 宽</td>
+<td>1.425</td>
+<td>默认长约 51.3 毫米。调小可缩短，过短时看不到第二道横档</td>
+</tr>
+<tr>
+<td>绕法线旋转</td>
+<td>0°</td>
+<td>将整组破口和跑线绕布面法线转动</td>
+</tr>
+<tr>
+<td>指尖接触点</td>
+<td>留空</td>
+<td>自动生成空物体，也能指定已有物体的原点</td>
+</tr>
+<tr>
+<td>指腹影响半径 (毫米)</td>
+<td>14</td>
+<td>增大后有更宽的布面一起升起。留意附近的纵纹</td>
+</tr>
+<tr>
+<td>松脱高度 (毫米)</td>
+<td>28</td>
+<td>控制指尖抬高到何处滑脱。取值应大于预计的挑起高度</td>
+</tr>
+</tbody>
+</table></div>
+<p>要改破口位置、形状或作用范围，请选中结果，点 <strong>切回源网格</strong>，再移动游标或改参数，重新生成。<strong>显示上次结果</strong> 可回到最近一次生成的副本。</p>
+<h2 id="section_4">4. 把控制点放在真实手指上</h2>
+<p>手模型的物体原点常在手腕或身体中央。插件读取接触点的<strong>世界位置</strong>。把一个空物体放在指腹表面，可以精确控制哪一点把布托起。</p>
+<ol>
+<li>在指腹贴近破口上缘的姿势，放大指尖。在物体模式用 <code>Shift+右键</code> 将游标放到指腹表面，转动视图核对深度。按 <code>Shift+A</code> → <strong>空物体 → 球体</strong>，命名为 <code>Index.Contact</code>，适当减小显示尺寸。</li>
+<li>让空物体跟随手指。手指是独立网格时，先选空物体，再按住 <code>Shift</code> 选手指，按 <code>Ctrl+P</code> → <strong>物体（保持变换）</strong>。手指由骨架驱动时，给空物体添加 <strong>子级（Child Of）</strong> 约束，目标选骨架，骨骼选食指末节，点 <strong>设置反向</strong> 并核对指腹处的位置。</li>
+<li>重新把 3D 游标放在袜面破口中心。选袜面，在「指尖接触点」中指定 <code>Index.Contact</code>，再生成。移动手或指骨，让指腹从破口内侧贴近上弧，再向外抬。动画中若接触点飘到指甲外面，先修正空物体相对指骨的位置。</li>
+</ol>
+<p>接触是单向的。几何节点沿破口外法线抬起附近顶点，手指姿势由你控制，布不会把手指推开。空物体的显示尺寸也不会改变影响半径。需要整根手指和多层布之间的碰撞、摩擦或纱线受力时，请看<a href="Recipes.html">逐指碰撞与物理烘焙</a>。</p>
+<h2 id="section_5">5. 可选，让双手拉出下方梯纹</h2>
+<p>单独生成时梯纹已经展开。想让它从破口下方逐行出现，可以另建两个抓点。这个动作只控制下方的梯纹，主破口始终存在。指尖挑起仍然可以独立调整。</p>
+<p>用前面的水平平面练习，把<strong>场景时间轴</strong>起止设为 1–32。在物体模式添加两个空物体，分别命名为 <code>Pull.L</code> 和 <code>Pull.R</code>。在「物体属性 → 变换」里设置下列<strong>绝对位置</strong>，Y 和 Z 均为 0，每次设置后给两个物体的位置都插入关键帧。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>帧</th>
+<th>左手抓点 X</th>
+<th>右手抓点 X</th>
+<th>两点间距</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>−0.010 m</td>
+<td>0.010 m</td>
+<td>20 毫米</td>
+</tr>
+<tr>
+<td>12</td>
+<td>−0.028 m</td>
+<td>0.028 m</td>
+<td>56 毫米</td>
+</tr>
+<tr>
+<td>22</td>
+<td>−0.028 m</td>
+<td>0.028 m</td>
+<td>56 毫米</td>
+</tr>
+<tr>
+<td>32</td>
+<td>−0.010 m</td>
+<td>0.010 m</td>
+<td>20 毫米</td>
+</tr>
+</tbody>
+</table></div>
+<p>选中<strong>破口网格</strong>，在「用双手拉开下方梯纹」中分别指定「左手抓点」和「右手抓点」，点 <strong>按拉距展开梯纹</strong>。拖到第 1、12、22、32 帧查看。两个抓点的间距增加了 36 毫米，刚好等于这里的破口宽度。保持一段时间后梯纹完全展开，两手收回时已松脱的部分仍会保留。</p>
+<p>插件逐帧采样两个物体原点之间的世界距离，以场景起始帧为基准。增量超过破口宽度约 27% 才开始展开，继续拉至一个破口宽并保持至少 8 帧。结果写入破口和纱线副本的形态键。改过双手动作、起止帧或帧率后，重新点一次按钮。若想逐针计算线圈受力和真实脱圈，选<a href="Recipes.html">逐针编织</a>。</p>
+<h2 id="section_6">6. 保存与局限</h2>
+<p>按 <code>Ctrl+S</code> 另存工程，重开后试着移动指尖和拖动时间轴。生成结果保存在 Blender 文件里，回放无需运行插件。外部贴图或原工程已有的缓存仍要随工程保留。</p>
+<ul>
+<li>副本取自生成那一帧的可见网格，保留原有材质槽、UV 和常用颜色属性。源衣物、骨架和已有 NeDO 缓存均保留。</li>
+<li>角色后续动作不会自动传到这份姿势副本。持续弯腿或换姿势时，需另外处理布片的绑定或改走模拟流程。</li>
+<li>光照、织纹和皮肤透出取决于自己的材质与底层模型。空场景练习里透过破口看到的是背景。</li>
+</ul>
+<p><a href="Troubleshooting.html">排查破口位置和控制点问题</a> · <a href="WhiteStocking-MIZI.html">查看 MIZI 特写工作流</a></p></article>
+<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Arch-tear.md">查看 Markdown</a>
+<a href="Panel.html">面板与按键 →</a></footer>
+</main>
+</div>
+</body></html>

@@ -44,6 +44,20 @@ $b = "C:\Blender\blender.exe"
 
 `bpy.ops.nedo_cloth.hand_example(fabric="STOCKING")` 和 `bpy.ops.nedo_cloth.hand_example(fabric="FISHNET")` 创建可烘焙的源物体。`bpy.ops.nedo_cloth.grip_controllers()` 为当前衣物已指定组、未指定控制器的手创建关键帧。`grip_tools.py` 根据抓点中心和网格法线构造拉动方向，`runtime/grip_motion.py` 生成手势。手套网格和形态键由 `nedo_cloth/grip_hands.py` 提供，独立于求解器。调用 `bpy.ops.nedo_cloth.stitch_example()` 创建逐针丝袜样布。`hand_example(fabric="FISHNET", microfibers=True)` 和 `stitch_example(microfibers=True)` 创建 4 股的手撕样布。加上 `fiber_collision=True` 启用逐股三维接触。需要保存各股轨迹时，再对源物体设置 `obj.nedo_cloth.fiber_geometry = True`。两种操作默认启用逐指碰撞，传入 `fingers=False` 可关闭接触并保留演示手套，传入 `gloves=False` 可只创建样布与空物体控制器。
 
+## 1.7 拱形破口、梯纹与指尖
+
+[1.7 安装回放记录](validation/compatibility-1.7.json)覆盖 Blender 3.6.23、4.2.23、4.5.12 和 5.2.0。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后一条命令需要新的输出路径，发布的练习工程用 Blender 4.5.12 生成。
+
+```powershell
+python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_arch_tool.py
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_rim_lift.py
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_run_motion.py
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python examples/arch_demo.py -- dist/Flexora-Arch-Test.blend
+```
+
+`nedo_cloth/arch.py` 在展开平面中定义破口、梯纹、横丝和脱圈进度。`arch_tool.py` 把轮廓切入当前姿势的衣物副本。`run_motion.py` 采样两处抓点的世界距离，把下方梯纹的发展写入形态键。`rim_lift.py` 为布面和纱线装上实时挑起的几何节点。[MIZI](../examples/mizi/) 复用轮廓和指尖节点，在共用皮肤与袜面的模型上另做投影。
+
 ## 1.6 丝袜横丝回归测试
 
 从仓库根目录执行。将第一行的路径换成要测试的 Blender。

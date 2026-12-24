@@ -6,7 +6,7 @@
 <title>按效果选模拟方式 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Recipes.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.6.0 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.7.0 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -15,7 +15,7 @@
 </nav></header>
 <div class="layout">
 <aside>
-<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Panel.html">面板与按键</a><a href="Recipes.html" aria-current="page">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">拱形破口与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html" aria-current="page">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
 <li><a href="#section">从布面裂口到两层纱线，怎么选模拟方法</a><ul>
@@ -44,6 +44,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>在指定位置开出横向破口，挑起弧边，让梯纹随拉距展开</td>
+<td><a href="Arch-tear.html">拱形破口与指尖挑起</a></td>
+<td>独立的有面网格和 3D 游标。可自动创建指尖控制点，无需 CUDA</td>
+</tr>
 <tr>
 <td>衣料沿拉力裂开，保留印花</td>
 <td>普通衣料</td>
@@ -76,7 +81,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>以下设置适用于 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora 1.6.0</a>。每次改变参数后都要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
+<p>以下设置适用于 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.7.0">Flexora 1.7.0</a>。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
 <p><a href="https://recode2025.github.io/Flexora/?scene=fabrics&amp;lang=zh&amp;frame=27"><img alt="机织布、针织面片和菱形渔网在相同方向拉伸下的表现" src="../media/fabrics.jpg" /></a></p>
 <p><a href="https://recode2025.github.io/Flexora/?scene=fabrics&amp;lang=zh&amp;frame=27">逐帧比较三种样布</a>，留意斜向裂口、残余横丝与逐根断线的区别。</p>
 <h2 id="section_1">1. 普通衣料，把第一道裂口放在指定位置</h2>
@@ -163,6 +168,7 @@
 <p><strong>已有规则四边面袜筒</strong>，选「渔网袜 · 逐线 → 面转菱形网眼」。插件连接相邻边的中点。固定组要包含完整的边，抓握组之间要留空隙。网眼大小由原网格疏密决定。仅在材质里用透明贴图画菱形，无法让每根线独立承力。</p>
 <p>先试断裂拉伸比 <strong>1.65</strong>、线半径 <strong>0.48 毫米</strong>。如果拉扯时网眼几乎挤成一条线，逐渐增加「网结抗剪」，可从内置手撕样布的 <strong>0.025</strong> 开始，再在 0.01–0.05 之间试。0 允许网眼自由收窄。</p>
 <h2 id="section_5">5. 让指尖碰到布料</h2>
+<p><strong>只想挑起拱形破口的左上缘</strong>，可以用<a href="Arch-tear.html">指尖控制点</a>。一根手指决定哪里隆起，另外两个抓点的间距可以驱动下方的梯纹展开。这个工具适合固定姿势的近景。需要根据手的碰撞和摩擦计算布的反应时，按下面的步骤烘焙。</p>
 <p><strong>局部抓握</strong> 让指定的顶点跟着控制器走，<strong>逐指碰撞</strong> 让旁边的布碰到手指时绕开。只做手指扫过布面的镜头，可单独开逐指碰撞。要捏住并持续拉扯，还要设抓握组。</p>
 <p>在衣物上勾选 <strong>逐指碰撞</strong>，按手部来源选一种做法。</p>
 <div class="table" tabindex="0"><table>

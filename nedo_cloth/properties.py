@@ -47,6 +47,20 @@ class NEDO_Preferences(bpy.types.AddonPreferences):
 
 
 class NEDO_PG_cloth(bpy.types.PropertyGroup):
+    arch_panel: BoolProperty(name="拱形破口与指尖挑起", default=False)
+    arch_width_mm: FloatProperty(name="破口宽 (毫米)", min=2, max=500, default=36)
+    arch_height: FloatProperty(name="拱高 / 宽", min=.15, max=.55, default=.351, precision=3)
+    arch_offset: FloatProperty(name="梯纹左右偏移", min=-.33, max=.33, default=-.265, precision=3,
+                               description="相对宽度，负值向左，正值向右")
+    arch_length: FloatProperty(name="梯纹长 / 宽", min=.30, max=1.8, default=1.425, precision=3)
+    arch_roll: FloatProperty(name="绕法线旋转", default=0, subtype="ANGLE")
+    arch_radius_mm: FloatProperty(name="指腹影响半径 (毫米)", default=14, min=1, max=500)
+    arch_reach_mm: FloatProperty(name="松脱高度 (毫米)", default=28, min=1, max=500,
+                                description="指尖抬得太远时让布边平顺滑脱")
+    arch_finger: PointerProperty(name="指尖接触点", type=bpy.types.Object,
+                                 description="原点对准指腹接触处。留空时自动创建空物体")
+    arch_pull_a: PointerProperty(name="左手抓点", type=bpy.types.Object)
+    arch_pull_b: PointerProperty(name="右手抓点", type=bpy.types.Object)
     last_take: StringProperty(name="上次结果", options={"HIDDEN"})
     fabric: EnumProperty(name="织物", items=MATERIAL_ITEMS, default="WOVEN", update=_material)
     net_source: EnumProperty(name="网眼来源", default="EDGES", items=[

@@ -126,6 +126,23 @@ class NEDO_PT_cloth(bpy.types.Panel):
         obj = context.active_object
         if obj and obj.get("nedo_rungs"):
             obj = obj.parent
+        if obj and obj.get("flexora_arch"):
+            box = layout.box()
+            box.label(text="拱形破口 · 实时挑起", icon="MOD_CLOTH")
+            finger = obj.get("flexora_finger")
+            if finger:
+                box.label(text="移动接触点  " + finger.name)
+                box.prop(finger, "location", text="位置")
+                box.label(text="沿袜面滑动或向外抬起")
+            controls = obj.nedo_cloth
+            grow = layout.box()
+            grow.label(text="用双手拉开下方梯纹")
+            grow.prop(controls, "arch_pull_a")
+            grow.prop(controls, "arch_pull_b")
+            grow.label(text="手距增加一个破口宽时完全展开")
+            grow.operator("nedo_cloth.animate_run", icon="ACTION")
+            layout.operator("nedo_cloth.source", icon="LOOP_BACK")
+            return
         if obj and obj.get("nedo_source"):
             box = layout.box()
             start, end = obj["nedo_frames"]
@@ -154,6 +171,19 @@ class NEDO_PT_cloth(bpy.types.Panel):
             box.operator("nedo_cloth.source", text="切回整组源网格" if obj.get("nedo_group") else "切回源网格",
                          icon="LOOP_BACK")
             return
+
+        if obj and obj.type == "MESH" and context.mode == "OBJECT":
+            arch = obj.nedo_cloth
+            if _fold(layout, arch, "arch_panel"):
+                box = layout.box()
+                box.label(text="将 3D 游标放在破口中心", icon="PIVOT_CURSOR")
+                box.label(text="复制当前姿势，无需 CUDA")
+                for field in ("arch_width_mm", "arch_height", "arch_offset", "arch_length", "arch_roll",
+                              "arch_finger", "arch_radius_mm", "arch_reach_mm"):
+                    box.prop(arch, field)
+                if not arch.arch_finger:
+                    box.label(text="留空会生成可移动的指尖控制点")
+                box.operator("nedo_cloth.arch_tear", icon="MOD_CLOTH")
 
         if not runtime_ui.can_bake(context):
             box = layout.box()

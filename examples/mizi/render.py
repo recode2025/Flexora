@@ -242,7 +242,11 @@ def camera():
         push = ease(i, 26, 47)
         lead = ease(i, 16, 27) * (1 - ease(i, 31, 42))
         target = Vector(
-            (0.095 + 0.007 * lead + 0.006 * push, 0.266 + 0.009 * (1 - turn), 0.224 - 0.015 * push)
+            (
+                0.095 + 0.007 * lead + 0.006 * push,
+                0.266 + 0.009 * (1 - turn),
+                0.224 - 0.015 * push + 0.012 * (1 - push) * ease(i, 20, 28),
+            )
         )
         radius = (
             0.421 - 0.097 * ease(i, 0, 12) + 0.11 * turn + 0.045 * lead - 0.025 * push

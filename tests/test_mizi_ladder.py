@@ -41,7 +41,10 @@ def test_run_follows_the_fitted_opening(sample):
     chord = 0.5 * (z[0] + z[120])
     assert z.max() - chord > 1.8 * (chord - z.min())
     assert len(ladder.BARS) == 2
-    assert not active[20, sizes > 0.20].any()
+    # The synthetic input jumps to full extension at frame 18. The first
+    # gathered bar starts unravelling soon after the yarn fails.
+    assert not active[17, sizes > 0.20].any()
+    assert active[20, sizes > 0.20].any()
     assert active[-1, sizes > 0.20].any()
     np.testing.assert_array_equal(lines, original)
 
