@@ -34,14 +34,16 @@ class NEDO_Preferences(bpy.types.AddonPreferences):
     python_path: StringProperty(
         name="NeDO 引擎 Python", subtype="FILE_PATH",
         description="独立环境的 python.exe 或 python。留空时使用已登记的本机环境")
+    installer_python: StringProperty(
+        name="安装用 Python", subtype="FILE_PATH",
+        description="独立的 64 位 Python 3.12–3.14，留空时自动查找。只用于创建环境")
+    managed_only: BoolProperty(
+        name="仅使用插件管理的环境", default=False,
+        description="关闭后恢复自动查找外部环境，手动选择的 Python 始终优先")
 
     def draw(self, context):
-        from .jobs import interpreter
-        col = self.layout.column()
-        col.prop(self, "python_path")
-        path = interpreter(context)
-        col.label(text=str(path) if path else "未找到环境，请先运行 setup_runtime.py", icon="INFO")
-        col.label(text="需要 NVIDIA CUDA。首次计算会编译内核，后续复用。")
+        from .runtime_ui import draw_preferences
+        draw_preferences(self, context)
 
 
 class NEDO_PG_cloth(bpy.types.PropertyGroup):

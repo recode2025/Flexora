@@ -15,8 +15,8 @@ PROJECT_URL = "https://github.com/recode2025/Flexora"
 
 def register():
     import bpy
-    from . import properties, operators, ui
-    for cls in (*properties.CLASSES, *operators.CLASSES, *ui.CLASSES):
+    from . import properties, operators, runtime_ui, ui
+    for cls in (*properties.CLASSES, *operators.CLASSES, *runtime_ui.CLASSES, *ui.CLASSES):
         bpy.utils.register_class(cls)
     bpy.types.Object.nedo_cloth = bpy.props.PointerProperty(type=properties.NEDO_PG_cloth)
     bpy.types.Scene.nedo_bake = bpy.props.PointerProperty(type=properties.NEDO_PG_scene)
@@ -25,11 +25,12 @@ def register():
 
 def unregister():
     import bpy
-    from . import properties, operators, ui
+    from . import properties, operators, runtime_ui, ui
+    runtime_ui.unregister()
     operators.stop_job(None)
     if operators.stop_job in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(operators.stop_job)
     del bpy.types.Object.nedo_cloth
     del bpy.types.Scene.nedo_bake
-    for cls in reversed((*properties.CLASSES, *operators.CLASSES, *ui.CLASSES)):
+    for cls in reversed((*properties.CLASSES, *operators.CLASSES, *runtime_ui.CLASSES, *ui.CLASSES)):
         bpy.utils.unregister_class(cls)

@@ -58,19 +58,15 @@
 
 1.5.0 已在 14 个 Windows 构建中验证安装、GPU 烘焙与缓存回放，覆盖 Blender 3.6.23、4.0.2、4.1.1、4.2.23、4.3.2、4.4.3、4.5.12、4.5.18、5.0.1、5.1.2、5.2.0、5.2.2 NPR、5.2.6 和 5.3.1。共完成 48 次单件 GPU 烘焙和 28 次双层联合烘焙。每个构建都调换活动物体后重烘同一组，并在禁用插件后重开 8 个示例。在本机的 24 帧联合验证样片中，14 个构建产生的四份 PC2 分别逐字节一致，跨层接触和断裂计数也一致。另有 4 个构建验证了烘焙中途取消和重烘焙。见[兼容性记录](validation/compatibility.json)。未列出的平台、补丁版本与未来版本仍需验证。
 
-**如果本机已登记环境**，启用后在 3D 视图按 `N` 打开 **Flexora** 即可。插件偏好里的「NeDO 引擎 Python」留空。该字段也可直接指定独立环境的 `python.exe` 绝对路径。
+**配置计算环境。** 新烘焙需要 NVIDIA GPU、支持 CUDA 13 的驱动和独立的 64 位 Python 3.12–3.14。已在 Windows 11、Python 3.14.6 和 RTX 5070 Laptop 上验证。打开 **编辑 → 偏好设置 → 插件**，展开 **Flexora**，等待后台检测计算环境与 CUDA。
 
-**新电脑或未登记环境**需要 NVIDIA GPU、能运行 CUDA 13 构建的显卡驱动和独立的 64 位 Python 3.12–3.14。已在 Windows 11、Python 3.14.6 和 RTX 5070 Laptop 上验证。运行一次 [setup_runtime.py](../dist/setup_runtime.py)，初次安装需要联网下载 PyTorch 等大型依赖。在脚本所在目录打开 PowerShell 执行
+- **已有环境**时，将「NeDO 引擎 Python」留空以使用已登记的环境，也可以直接指定已有环境的 `Scripts\python.exe`。检测失败时点「查看日志」，修正后点「重新检测」。
+- **未安装**时，允许 Blender 联网，点 **安装计算环境**。首次安装会下载 PyTorch 等大型依赖。插件会自动查找独立 Python，找不到时请在「安装用 Python」中选择它的 `python.exe`。
+- **卸载**时，先停止其他 Blender 中的烘焙，再点 **卸载计算环境**，核对路径并确认。卸载共享环境会影响共用它的其他 Blender 版本。外部环境只解除关联，文件和已烘焙的缓存都会保留。
 
-```powershell
-python .\setup_runtime.py
-```
+插件将共享环境安装到 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，验证通过后才把解释器路径写入 `%LOCALAPPDATA%\NeDOCloth\python-v1.txt`。Blender 自带的 Python 保持不变。
 
-发行版脚本默认把环境放在 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，源码目录下的脚本默认用项目 `.venv`。只有检查成功才将解释器路径写入 `%LOCALAPPDATA%\NeDOCloth\python-v1.txt`。插件本身不改 Blender 的 Python 环境。若移动了源码目录，可重新创建环境，或用下列命令核验已有的环境并更新路径。
-
-```powershell
-python .\setup_runtime.py --env "D:\nedo-plugin\.venv" --verify-only
-```
+如果使用没有环境管理按钮的旧安装包，可在 [setup_runtime.py](../dist/setup_runtime.py) 所在目录打开 PowerShell，执行 `python .\setup_runtime.py`。已有环境可用 `python .\setup_runtime.py --verify-only` 核验并重新登记。
 
 无 CUDA 时可以浏览示例与播放先前烘焙的结果。当前版本的求解只支持 CUDA。首次使用某些网格和选项会编译计算内核，耗时会更长。
 

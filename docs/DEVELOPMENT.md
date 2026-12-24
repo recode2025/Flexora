@@ -11,7 +11,7 @@
 
 ## 开发环境与常规检查
 
-下列命令在项目根目录的 PowerShell 中执行。使用独立 64 位 Python 3.12–3.14。`setup_runtime.py` 创建或复用专用环境，安装固定版本的依赖。使用 `--no-register` 时不会更新本机路径，测试安装包前通过环境变量指定解释器。
+下列命令在项目根目录的 PowerShell 中执行。使用独立 64 位 Python 3.12–3.14。源码中的 `setup_runtime.py` 默认创建或复用项目 `.venv`，安装固定版本的依赖。使用 `--no-register` 时不会更新本机路径，测试安装包前通过环境变量指定解释器。
 
 ```powershell
 python .\setup_runtime.py --no-register
@@ -25,7 +25,11 @@ $env:NEDO_TEST_GPU = "1"
 python .\scripts\build_addon.py
 ```
 
-安装包的计算环境查找顺序为插件偏好设置、`NEDO_PYTHON`、源码旁的 `.venv`、用户目录的 `NeDOCloth/python-v1.txt`。显式指定的偏好路径无效时会提示修正。`.blend` 内的自定义属性不能指定解释器。独立进程用 `-I -B -u -X utf8` 启动。
+若移动了源码目录，可用 `python .\setup_runtime.py --env ".\.venv" --verify-only` 核验已有环境并更新登记路径。需要重建时再运行安装脚本。
+
+从当前源码构建的两种插件 ZIP 都内置环境管理。展开 Flexora 偏好设置后，独立进程运行 `worker.py --probe` 检测依赖、CUDA 和模型。插件默认安装到 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，验证通过才登记路径。卸载测试应使用临时用户目录，确认外部虚拟环境和烘焙缓存仍然存在。
+
+「NeDO 引擎 Python」指定的路径优先，无效时会提示修正。留空时默认依次查找 `NEDO_PYTHON`、源码旁的 `.venv` 和用户目录的 `NeDOCloth/python-v1.txt`。解除外部环境关联后，取消勾选「仅使用插件管理的环境」可恢复自动查找。`.blend` 内的自定义属性不能指定解释器。独立进程用 `-I -B -u -X utf8` 启动。
 
 ## 手撕、逐针与逐指输入检查
 

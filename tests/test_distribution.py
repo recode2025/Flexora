@@ -366,6 +366,9 @@ def test_repeatable_packages_contain_the_same_official_runtime(tmp_path, monkeyp
         assert b"bl_info" in legacy.read("nedo_cloth/__init__.py")
         assert "engine/LICENSE" in modern.namelist() and "LICENSE" in modern.namelist()
         assert "engine/nedo/solver/solver.py" in modern.namelist()
+        assert "network" in manifest["permissions"]
+        assert {"runtime_ui.py", "runtime_manager.py", "python_discovery.py"} <= set(modern.namelist())
+        assert modern.read("setup_runtime.py") == (tmp_path / "setup_runtime.py").read_bytes()
         grab = {"grip_hands.py", "grip_tools.py", "runtime/grip_motion.py", "runtime/grasp.py"}
         assert grab <= set(modern.namelist())
         assert {"finger_capture.py", "runtime/fingers.py", "runtime/stitches.py"} <= set(modern.namelist())

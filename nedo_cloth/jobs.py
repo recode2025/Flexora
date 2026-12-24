@@ -1,6 +1,5 @@
 """Local job directory and isolated subprocess. Blender only imports NumPy."""
 import json
-import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -11,33 +10,16 @@ import bpy
 from .capture import Capture, GroupCapture
 from .playback import publish, publish_group
 from .properties import read_settings
-
-
-def runtime_marker():
-    base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share")
-    return base / "NeDOCloth" / "python-v1.txt"
+from .runtime_manager import interpreter_path, isolated_env, FLAGS
 
 
 def interpreter(context):
     """Use only a user preference, a machine setting, or this checkout's own environment."""
     addon = context.preferences.addons.get(__package__)
-    explicit = addon.preferences.python_path.strip() if addon else ""
-    root = Path(__file__).resolve().parent
-    local = root.parent / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    candidates = [explicit] if explicit else [os.environ.get("NEDO_PYTHON", "")]
-    if not explicit:
-        if (root.parent / "nedo" / "model.py").is_file():
-            candidates.append(str(local))
-        try:
-            candidates.append(runtime_marker().read_text(encoding="utf-8").strip())
-        except OSError:
-            pass
-    for name in candidates:
-        if name and not name.startswith("//"):
-            path = Path(name).expanduser()
-            if path.is_absolute() and path.is_file():
-                return path
-    return None
+    if addon:
+        prefs = addon.preferences
+        return interpreter_path(prefs.python_path.strip(), prefs.managed_only)
+    return interpreter_path()
 
 
 def _directory(scene):
@@ -59,15 +41,10 @@ def _directory(scene):
 def launch(exe, folder):
     # Avoid inherited Blender Python paths and BLAS thread storms. The -I
     # interpreter ignores PYTHONPATH and the current working directory.
-    env = os.environ.copy()
-    for key in ("PYTHONHOME", "PYTHONPATH", "PYTHONUSERBASE", "VIRTUAL_ENV"):
-        env.pop(key, None)
-    env["OMP_NUM_THREADS"] = "1"
-    env["OPENBLAS_NUM_THREADS"] = "1"
-    args = [str(exe), "-I", "-B", "-u", "-X", "utf8", str(Path(__file__).with_name("worker.py")),
+    args = [str(exe), *FLAGS, str(Path(__file__).with_name("worker.py")),
             "--job", str(folder), "--watch-parent"]
     with (folder / "worker.log").open("wb") as log:
-        return subprocess.Popen(args, cwd=str(exe.parent), env=env, stdin=subprocess.PIPE,
+        return subprocess.Popen(args, cwd=str(exe.parent), env=isolated_env(), stdin=subprocess.PIPE,
                                 stdout=log, stderr=subprocess.STDOUT,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
@@ -97,7 +74,7 @@ class BakeJob:
     def __init__(self, context, *, coupled=False):
         self.exe = interpreter(context)
         if not self.exe:
-            raise ValueError("找不到 NeDO 环境。请在插件偏好设置指定独立环境的 Python")
+            raise ValueError("找不到 NeDO 环境。请在插件偏好设置安装计算环境或指定已有环境")
         scene = context.scene
         obj = context.active_object
         if not obj or obj.type != "MESH" or obj.mode != "OBJECT" or obj.get("nedo_source"):

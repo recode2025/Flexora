@@ -2,13 +2,62 @@
 import argparse
 import importlib
 import json
+import os
 from pathlib import Path
 import sys
 import time
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import addon_utils
 import bpy
 import numpy as np
+
+
+def runtime_controls(module, context, folder):
+    """Exercise the packaged preferences without a network, a real interpreter or user settings."""
+    ui = importlib.import_module(module + ".runtime_ui")
+    prefs = context.preferences.addons[module].preferences
+    buttons = []
+    layout = SimpleNamespace(column=lambda: layout, row=lambda **kw: layout, prop=lambda *a: None,
+                             label=lambda **kw: None, operator=lambda op, **kw: buttons.append(op))
+
+    def draw():
+        buttons.clear()
+        ui.draw_preferences(SimpleNamespace(layout=layout, managed_only=prefs.managed_only,
+                                            python_path=prefs.python_path), context)
+        return set(buttons)
+
+    install = "nedo_cloth.runtime_install"
+    remove = "nedo_cloth.runtime_uninstall"
+    with patch.dict(os.environ, LOCALAPPDATA=str(folder), NEDO_PYTHON=""):
+        try:
+            assert draw() == {install}
+            assert bpy.ops.nedo_cloth.runtime_install.poll() == getattr(bpy.app, "online_access", True)
+            external = folder / "external" / ui.manager.EXE
+            external.parent.mkdir(parents=True)
+            external.touch()
+            prefs.python_path = str(external)
+            assert not draw() and bpy.app.timers.is_registered(ui._auto_check)
+            bpy.app.timers.unregister(ui._auto_check)
+            ui.status.checked, ui.status.ready = external, True
+            assert draw() == {"nedo_cloth.runtime_check", remove}
+            assert not bpy.ops.nedo_cloth.runtime_install.poll()
+            with patch.object(ui.operators, "active_job", object()):
+                assert not draw()
+                assert not bpy.ops.nedo_cloth.runtime_uninstall.poll()
+                assert not bpy.ops.nedo_cloth.runtime_check.poll()
+            with patch.object(ui.status, "process", object()), patch.object(ui.status, "action", "probe"):
+                assert not draw() and not bpy.ops.nedo_cloth.bake.poll()
+            ui.status.ready = False
+            assert install in draw() and not bpy.ops.nedo_cloth.bake.poll()
+            op = SimpleNamespace(exe=external, remove=False)
+            assert ui.NEDO_OT_runtime_uninstall.execute(op, context) == {"FINISHED"}
+            assert draw() == {install} and external.exists() and not prefs.python_path
+        finally:
+            prefs.python_path = ""
+            prefs.managed_only = False
+            ui.unregister()
 
 
 def cli():
@@ -261,6 +310,7 @@ def main():
     assert Path(addon.__file__).resolve().is_relative_to(args.work.resolve()), addon.__file__
     assert "torch" not in sys.modules and "warp" not in sys.modules
     assert hasattr(bpy.types.Object, "nedo_cloth")
+    runtime_controls(module, context, args.work / "runtime-test")
     scene.frame_start = 7
     scene.frame_end = 64
     scene.render.fps = 24

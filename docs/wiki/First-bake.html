@@ -21,9 +21,9 @@
 <li><a href="#section">第一次烘焙，跟着手套拉开一块针织样布</a><ul>
 <li><a href="#section_1">1. 把插件装进 Blender</a></li>
 <li><a href="#section_2">2. 配置烘焙环境</a></li>
-<li><a href="#section_3">3. 创建样布</a></li>
-<li><a href="#section_4">4. 烘焙和回放</a></li>
-<li><a href="#section_5">5. 只改一个条件，做第二次烘焙</a></li>
+<li><a href="#section_5">3. 创建样布</a></li>
+<li><a href="#section_6">4. 烘焙和回放</a></li>
+<li><a href="#section_7">5. 只改一个条件，做第二次烘焙</a></li>
 </ul>
 </li>
 </ul>
@@ -61,6 +61,11 @@
 <p>安装包沿用了 <code>nedo_cloth</code> 文件名。拿到<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">1.5.0 完整工具包</a>时，先解压外层，里面的 ZIP 是 1.5.0 版。要用主破口和横丝分股，请安装上表的 1.6.0 版。GitHub 的 <code>Source code</code> 压缩包不适用于这个安装入口。</p>
 <h2 id="section_2">2. 配置烘焙环境</h2>
 <p>以下步骤适用于 Windows。新烘焙需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。</p>
+<h3 id="section_3">使用当前源码构建的 ZIP</h3>
+<p>打开「编辑 → 偏好设置 → 插件」，展开 <strong>Flexora</strong>。插件会在后台检测已有环境与 CUDA。「NeDO 引擎 Python」留空即可使用已登记环境，也可以手动指定已有环境的 <code>Scripts\python.exe</code>。</p>
+<p>缺少环境时，允许 Blender 联网，点 <strong>安装计算环境</strong>。插件会自动查找独立 Python，找不到时在「安装用 Python」中选择它的 <code>python.exe</code>。首次安装会下载 PyTorch 等依赖。看到「计算环境已就绪」后，继续第 3 步。检测失败时先看<a href="Troubleshooting.html">环境检查</a>。</p>
+<h3 id="section_4">使用上表中已发布的 v1.6.0 ZIP</h3>
+<p>这个版本还没有环境管理按钮。请按下面的步骤登记环境。</p>
 <ol>
 <li>下载 <a href="https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py">setup_runtime.py</a>。记住保存的文件夹。</li>
 <li>用文件资源管理器打开该文件夹，在地址栏输入 <code>powershell</code> 并回车。这样终端就开在脚本所在位置。</li>
@@ -71,7 +76,7 @@ python .\setup_runtime.py
 </code></pre>
 <p>第一次会联网下载 PyTorch 等依赖，等到出现 <code>Registered for NeDO Cloth</code> 和 <code>NeDO Python</code>，记下最后一行给出的 <code>python.exe</code> 路径。独立环境装在 <code>%LOCALAPPDATA%\NeDOCloth\runtime-v1</code>，Blender 自带的 Python 保持原样。</p>
 <p>回 Blender，打开「编辑 → 偏好设置 → 插件」，展开 <strong>Flexora</strong>。让 <strong>NeDO 引擎 Python</strong> 留空以使用已登记环境。面板如果仍显示「未找到独立 NeDO 环境」，在这个字段指定上一段记下的 <code>python.exe</code>，再看路径是否正确。脚本运行报错时，先看<a href="Troubleshooting.html">环境检查</a>。</p>
-<h2 id="section_3">3. 创建样布</h2>
+<h2 id="section_5">3. 创建样布</h2>
 <ol>
 <li>新建一个常规场景。选中默认立方体，按 <code>X</code> 确认删除，避免它挡住位于原点的样布。保留相机和灯。</li>
 <li>在「输出属性」里将帧率设为 <strong>24 fps</strong>，时间轴开始帧设 <strong>1</strong>、结束帧设 <strong>48</strong>。按 <code>Ctrl+S</code> 将工程保存到一个新文件夹，例如 <code>KnitTest/KnitTest.blend</code>。稍后缓存会写在旁边。</li>
@@ -81,7 +86,7 @@ python .\setup_runtime.py
 </ol>
 <p><a href="../media/first-swatch.png" aria-label="查看面板原图"><img alt="逐针样布刚创建时是完整布面。侧栏勾选逐针编织，显示约 1,728 针" src="../media/first-swatch.png" /></a></p>
 <p>如果看见的只有「在物体模式选择衣物网格」，先检查是否点到了控制器。在大纲视图重新选择名称含「逐针手撕」的网格。</p>
-<h2 id="section_4">4. 烘焙和回放</h2>
+<h2 id="section_6">4. 烘焙和回放</h2>
 <ol>
 <li>暂停时间轴，选中样布，在面板底部将「质量」设为 <strong>均衡</strong>。确认按钮上方显示 <strong>48 帧 · 7 子步 × 12 次迭代</strong>。样布创建时已把插件范围设为第 1–48 帧、重力设为 1.5。</li>
 <li>点 <strong>烘焙到新物体</strong>。侧栏会依次显示采样、启动 NeDO 和求解进度。首次计算要编译内核。等待期间保持当前场景打开，需要停止就按 <code>Esc</code> 或点「取消烘焙」。</li>
@@ -116,7 +121,7 @@ python .\setup_runtime.py
 </table></div>
 <p><a href="../media/first-bake.png" aria-label="查看面板原图"><img alt="烘焙后第 18 帧。手套拉开中间的针织网格，侧栏显示缓存就绪" src="../media/first-bake.png" /></a></p>
 <p>上图是这次练习的第 18 帧。为了看清线圈，视图背景调成了浅灰色。右侧「缓存就绪」下方的 7 处断裂和 28 处脱圈统计了整段烘焙。别在这一帧里数 7 个洞，先找左手指尖右边那几根已经松开的线。</p>
-<h2 id="section_5">5. 只改一个条件，做第二次烘焙</h2>
+<h2 id="section_7">5. 只改一个条件，做第二次烘焙</h2>
 <p>选中结果，记下侧栏的断裂数和脱圈数。点 <strong>切回源网格</strong>，取消勾选 <strong>允许撕裂</strong>，其余设置保持不变，再点 <strong>烘焙到新物体</strong>。检查两次结果的第 18 帧。第二次仍能被手拉伸，断裂计数应为 0。这样就能分清控制器给出的动作和求解器产生的断口。</p>
 <p>每次烘焙都会创建新物体和新缓存。<strong>显示上次结果</strong> 只切换显示，修改参数后需要重新烘焙才能看到变化。保存并重开工程，再拖动时间轴，确认缓存路径可用。</p>
 <p>下一步可以<a href="Panel.html">自己做抓点和关键帧</a>，也可以直接看 <a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 工程的做法</a>。</p></article>

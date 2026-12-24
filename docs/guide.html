@@ -230,6 +230,7 @@ footer a:first-of-type{margin-left:auto}
     <span id="zip" aria-live="polite">nedo_cloth-{{VERSION}}.zip</span>
     <ol>
       <li>进入「编辑 / 偏好设置 / 插件」，<span id="method">在右上角选择「从磁盘安装」</span>。选上面的 ZIP，启用 Flexora。</li>
+      <li>展开 Flexora，等待后台检测。缺少环境时，允许 Blender 联网，点「安装计算环境」。</li>
       <li>在 3D 视图按 <kbd>N</kbd> 打开 Flexora，点「手撕丝袜 · 逐针编织」。试渔网时，在「手撕」一行点「渔网袜」。</li>
       <li>开启「微纤维」和「全空间独立碰撞」。单件点「烘焙到新物体」。两件叠穿时多选源网格，点「联合烘焙」。</li>
     </ol>
@@ -414,8 +415,11 @@ footer a:first-of-type{margin-left:auto}
   </div>
   <div>
     <h2>常见问题</h2>
-    <details><summary>提示未找到独立 NeDO 环境</summary>
-      <p>如已登记环境，请把插件偏好设置中的 Python 路径留空。有现成虚拟环境也可直接选其 <code>Scripts/python.exe</code>。新电脑安装 64 位 Python 3.12–3.14 和支持 CUDA 13 的 NVIDIA 驱动后，在本目录的 PowerShell 中执行 <code>python .\setup_runtime.py</code>。首次安装需联网。<a href="setup_runtime.py" download>另存脚本</a></p>
+    <details><summary>怎样安装、检测或卸载计算环境</summary>
+      <p>新烘焙需要支持 CUDA 13 的 NVIDIA 驱动和独立的 64 位 Python 3.12–3.14。插件会自动查找 Python，找不到时在「安装用 Python」中选择它的 <code>python.exe</code>。首次安装需要联网下载 PyTorch 等依赖。</p>
+      <p>「NeDO 引擎 Python」留空可使用已登记的环境，也可直接指定已有环境的 <code>Scripts\python.exe</code>。检测失败时点「查看日志」，修正后点「重新检测」。</p>
+      <p>点「卸载计算环境」后，核对路径再确认。插件只删除自己管理的共享环境，外部环境只解除关联。已烘焙的缓存会保留。</p>
+      <p>如果使用没有安装按钮的旧版插件，可在 <a href="setup_runtime.py" download>setup_runtime.py</a> 所在目录打开 PowerShell，运行 <code>python .\setup_runtime.py</code>。</p>
     </details>
     <details><summary>股间碰撞需要同时打开 DAT 吗</summary>
       <p>开启「微纤维」和「全空间独立碰撞」就能求解各股接触。DAT 控制布料层自碰撞，按叠层需求另开。检查缓存时，留意面板中是否提示达到轮数上限。接触特别密集时，先减小子步时间，再尝试 4–6 轮。</p>

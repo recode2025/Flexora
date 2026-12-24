@@ -11,4 +11,5 @@ license = ["SPDX:GPL-3.0-or-later"]
 tags = ["Physics", "Animation", "3D View"]
 
 [permissions]
-files = "Run the local NeDO worker and read and write simulation caches"
+files = "Manage the local NeDO runtime and simulation caches"
+network = "Download PyTorch and dependencies during runtime installation"

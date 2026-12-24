@@ -1,8 +1,8 @@
 """Flexora's cloth and yarn controls."""
 import bpy
 
-from . import PROJECT_URL, operators
-from .jobs import interpreter, joint_objects
+from . import PROJECT_URL, operators, runtime_ui
+from .jobs import joint_objects
 from .properties import read_settings
 
 
@@ -155,10 +155,13 @@ class NEDO_PT_cloth(bpy.types.Panel):
                          icon="LOOP_BACK")
             return
 
-        if not interpreter(context):
+        if not runtime_ui.can_bake(context):
             box = layout.box()
-            box.label(text="未找到独立 NeDO 环境", icon="ERROR")
-            box.label(text="请在插件偏好设置指定 Python")
+            if runtime_ui.status.process:
+                box.label(text="正在管理计算环境", icon="TIME")
+            else:
+                box.label(text="计算环境未就绪", icon="ERROR")
+            box.operator("preferences.addon_show", text="打开插件设置", icon="PREFERENCES").module = __package__
         for op, title in (("hand_example", "手撕"), ("example", "拉伸")):
             demo = layout.row(align=True)
             demo.label(text=title)
@@ -258,7 +261,6 @@ class NEDO_PT_cloth(bpy.types.Panel):
             return
         row = layout.row()
         row.scale_y = 1.45
-        row.enabled = bool(interpreter(context))
         row.operator("nedo_cloth.bake", text="烘焙到新物体", icon="REC").coupled = False
         if cfg.fiber_collision:
             count = sum(o.type == "MESH" for o in context.selected_objects)
@@ -270,7 +272,6 @@ class NEDO_PT_cloth(bpy.types.Panel):
                     rounds = max(c.fiber_iterations for _, c in items)
                     box.label(text=f"{rounds} 轮碰撞 · 分别保存每件衣物")
                     row = box.row()
-                    row.enabled = bool(interpreter(context))
                     row.operator("nedo_cloth.bake", text=f"联合烘焙所选 {count} 件衣物",
                                  icon="REC").coupled = True
                 except ValueError as error:

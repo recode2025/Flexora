@@ -4,6 +4,7 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 import venv
 
 
@@ -27,23 +28,39 @@ def main():
     runtime = args.env.expanduser().absolute()
     exe = runtime / EXE
     if not args.verify_only:
-        if not (3, 12) <= sys.version_info[:2] <= (3, 14):
+        if sys.maxsize <= 2**32 or not (3, 12) <= sys.version_info[:2] <= (3, 14):
             raise SystemExit("Use Python 3.12, 3.13 or 3.14 (64 bit), independent of Blender.")
-        if runtime.exists() and any(runtime.iterdir()) and not (runtime / "pyvenv.cfg").is_file():
+        if (runtime.exists() and not (runtime / "pyvenv.cfg").is_file()
+                and any(item.name != ".nedo-runtime-v1" for item in runtime.iterdir())):
             raise SystemExit("Use an empty directory or a dedicated Python virtual environment.")
         if not exe.is_file():
+            print("正在创建独立计算环境", flush=True)
             venv.EnvBuilder(with_pip=True).create(runtime)
+        # Never let an invalid venv redirect the installation to the base interpreter.
+        subprocess.run([str(exe), "-I", "-B", "-c",
+                        "import sys, pathlib; "
+                        "sys.exit(0 if sys.prefix != sys.base_prefix and "
+                        "pathlib.Path(sys.prefix).samefile(sys.argv[1]) else 'Invalid NeDO venv')",
+                        str(runtime)], check=True)
         pip = [str(exe), "-I", "-m", "pip", "install", "--disable-pip-version-check",
-               "--only-binary=:all:", "--timeout", "120"]
+               "--only-binary=:all:", "--timeout", "120", "--no-input", "--progress-bar", "off"]
+        print("正在安装 PyTorch CUDA 13", flush=True)
         subprocess.run(pip + ["torch==2.14.1+cu130", "--extra-index-url",
                               "https://download.pytorch.org/whl/cu130"], check=True)
+        print("正在安装 NeDO 依赖", flush=True)
         subprocess.run(pip + REQUIREMENTS, check=True)
     if not exe.is_file():
         raise SystemExit(f"Missing {exe}")
     # CUDA + Triton are needed in the worker only. Do not modify Blender Python.
-    probe = ROOT / "nedo_cloth" / "worker.py"
-    if probe.is_file():
-        subprocess.run([str(exe), "-I", "-B", "-X", "utf8", str(probe), "--probe"], check=True)
+    print("正在检查计算环境与 CUDA", flush=True)
+    bundled = (ROOT / "runtime_manager.py").is_file()
+    probe = ROOT / "worker.py" if bundled else ROOT / "nedo_cloth" / "worker.py"
+    if bundled or probe.is_file():
+        result = subprocess.run([str(exe), "-I", "-B", "-X", "utf8", str(probe), "--probe"],
+                                stdout=subprocess.PIPE)
+        print(result.stdout.decode("utf-8", errors="replace"), end="", flush=True)
+        if result.returncode or b"NEDO_READY" not in result.stdout.splitlines():
+            raise SystemExit("NeDO 检测失败，请检查安装日志和 NVIDIA 驱动")
     else:
         subprocess.run([str(exe), "-I", "-c",
                         "import torch, triton, warp, numpy, scipy, yaml, trimesh; warp.init(); "
@@ -51,9 +68,9 @@ def main():
     if not args.no_register:
         BASE.mkdir(parents=True, exist_ok=True)
         marker = BASE / "python-v1.txt"
-        tmp = marker.with_suffix(".tmp")
-        tmp.write_text(str(exe), encoding="utf-8")
-        tmp.replace(marker)
+        with tempfile.NamedTemporaryFile(dir=BASE, delete=False) as stream:
+            stream.write(str(exe).encode("utf-8"))
+        Path(stream.name).replace(marker)
         print(f"Registered for NeDO Cloth: {marker}")
     print(f"NeDO Python: {exe}")
 

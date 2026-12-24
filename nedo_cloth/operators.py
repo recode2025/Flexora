@@ -14,10 +14,10 @@ active_job = None
 last_message = ""
 
 
-def _redraw(context):
+def redraw(context, *, progress_only=False):
     for window in context.window_manager.windows:
         for area in window.screen.areas:
-            if area.type == "VIEW_3D":
+            if area.type == "VIEW_3D" or (not progress_only and area.type == "PREFERENCES"):
                 area.tag_redraw()
 
 
@@ -31,7 +31,7 @@ def _finish(context, job):
     finally:
         if active_job is job:
             active_job = None
-        _redraw(context)
+        redraw(context)
 
 
 @persistent
@@ -55,9 +55,10 @@ class NEDO_OT_bake(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
+        from .runtime_ui import can_bake
         obj = context.active_object
         return bool(active_job is None and obj and obj.type == "MESH" and obj.mode == "OBJECT"
-                    and not obj.get("nedo_source") and not obj.get("nedo_rungs"))
+                    and not obj.get("nedo_source") and not obj.get("nedo_rungs") and can_bake(context))
 
     def execute(self, context):
         global active_job, last_message
@@ -67,7 +68,7 @@ class NEDO_OT_bake(bpy.types.Operator):
             if not bpy.app.background:
                 self.job.timer = context.window_manager.event_timer_add(.04, window=context.window)
                 context.window_manager.modal_handler_add(self)
-                _redraw(context)
+                redraw(context)
                 return {"RUNNING_MODAL"}
             while not self.job.step(context):
                 if self.job.process:
@@ -86,7 +87,7 @@ class NEDO_OT_bake(bpy.types.Operator):
             return {"PASS_THROUGH"}
         try:
             if not self.job.step(context):
-                _redraw(context)
+                redraw(context, progress_only=True)
                 return {"RUNNING_MODAL"}
         except Exception as error:
             return self._end(context, error)

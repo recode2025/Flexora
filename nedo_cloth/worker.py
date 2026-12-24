@@ -74,6 +74,8 @@ def main():
         watch_parent()
     folder = options.job.resolve() if options.job else None
     try:
+        if options.probe and (sys.maxsize <= 2**32 or not (3, 12) <= sys.version_info[:2] <= (3, 14)):
+            raise RuntimeError("需要独立的 64 位 Python 3.12–3.14")
         if folder:
             publish(folder / "progress.json", {"phase": "loading"})
         from runtime.settings import Settings, PROTOCOL

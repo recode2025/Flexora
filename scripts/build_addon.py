@@ -549,6 +549,8 @@ def main():
         path.relative_to(SOURCE).as_posix(): package_text(path)
         for path in SOURCE.rglob("*.py") if "__pycache__" not in path.parts
     }
+    # The standalone installer and both add-on formats share one set of pins.
+    modules["setup_runtime.py"] = package_text(ROOT / "setup_runtime.py")
     legacy_info = ast.literal_eval(next(node.value for node in ast.parse(modules["__init__.py"]).body
                                        if isinstance(node, ast.Assign) and
                                        getattr(node.targets[0], "id", "") == "bl_info"))
@@ -575,7 +577,7 @@ def main():
     extension = DIST / f"{stem}.zip"
     write_zip(extension, modules)
     setup = DIST / "setup_runtime.py"
-    setup.write_bytes(package_text(ROOT / setup.name))
+    setup.write_bytes(modules[setup.name])
     paths = [extension, legacy, setup]
     if args.samples:
         paths.append(sample_archive(version))
