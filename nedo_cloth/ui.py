@@ -135,6 +135,18 @@ class NEDO_PT_cloth(bpy.types.Panel):
                 box.prop(finger, "location", text="位置")
                 box.label(text="沿袜面滑动或向外抬起")
             controls = obj.nedo_cloth
+            load = layout.box()
+            load.label(text="指尖续撕 · 逐针双向受力", icon="PHYSICS")
+            load.label(text="先给指尖目标的位置插入关键帧")
+            for key in ("hook_engage", "hook_radius_mm", "hook_strength", "hook_stiffness"):
+                load.prop(controls, key)
+            load.operator("nedo_cloth.bake_hook", text="烘焙指尖续撕", icon="ACTION")
+            actual = obj.get("flexora_hook_tip")
+            if actual:
+                load.label(text="手指模型跟随  " + actual.name)
+                load.label(text=f"脱开 {obj.get('flexora_hook_breaks', 0)} 针 · 峰值 {obj.get('flexora_hook_peak', 0):.3f} N")
+                load.label(text="目标或参数改变后需重新烘焙")
+                load.operator("nedo_cloth.clear_hook", text="清除续撕并恢复实时预览", icon="LOOP_BACK")
             grow = layout.box()
             grow.label(text="用双手拉开下方梯纹")
             grow.prop(controls, "arch_pull_a")

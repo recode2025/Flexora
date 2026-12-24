@@ -6,7 +6,7 @@
 <title>使用指南 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.7.0 中文指南 · 使用指南。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.8.0 中文指南 · 使用指南。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -29,9 +29,9 @@
 </aside>
 <main>
 <article><h1 id="section">Flexora 使用指南</h1>
-<p>第一次用 <strong>Flexora 1.7.0</strong>，可以在 Blender 里加一块平面，放好 3D 游标，点 <strong>生成拱形破口</strong>。把左上角的小球抬起来，布边和细丝会一起升起。这个练习只需安装插件。</p>
-<p><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=66"><img alt="MIZI 白丝袜特写，指尖挑起破口上缘" src="../media/mizi-lift.png" /></a></p>
-<p><a href="Arch-tear.html">用平面试指尖挑起</a> · <a href="WhiteStocking-MIZI.html">跟做 MIZI 案例</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.7.0">下载 1.7.0 插件</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">1.5.0 示例与完整工具包</a> · <a href="https://github.com/recode2025/Flexora">项目源码</a></p>
+<p>第一次用 <strong>Flexora 1.8.0</strong>，可以在 Blender 里加一块平面，放好 3D 游标，点 <strong>生成拱形破口</strong>。把左上角的小球抬起来，布边和细丝会一起升起。给指尖目标插入关键帧，选中破口副本，点 <strong>烘焙指尖续撕</strong>。线圈拉紧后会阻挡指尖，超过承受范围就会逐针脱开。这个练习只需安装插件。</p>
+<p><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=76"><img alt="MIZI 白丝袜特写，圆头木棒挑起破口上缘" src="../media/mizi-lift.png" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4">只看木棒续撕（无手 MP4）</a> · <a href="Arch-tear.html">用平面试指尖挑起</a> · <a href="WhiteStocking-MIZI.html">跟做 MIZI 案例</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.8.0">下载 1.8.0 插件</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">1.5.0 示例与完整工具包</a> · <a href="https://github.com/recode2025/Flexora">项目源码</a></p>
 <h2 id="section_1">你现在做到哪一步了？</h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -59,7 +59,7 @@
 </tr>
 <tr>
 <td>想重现仓库首页那段动画</td>
-<td><a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 实作</a>从捏起袜面、拉开裂口到松手，逐帧讲解怎样保留贴腿的织纹和裂口间的细丝</td>
+<td><a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 实作</a>讲解前 48 帧双手捏开袜面、后 48 帧木棒挑起上缘的做法，保留贴腿的织纹和裂口间的细丝</td>
 </tr>
 <tr>
 <td>找不到插件、布没有动、穿模或换电脑后缓存丢了</td>
@@ -68,9 +68,9 @@
 </tbody>
 </table></div>
 <h2 id="section_2">先看成品</h2>
-<p>白丝袜演示可直接看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=16">捏起</a>、<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=28">撕开</a>、<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">松手后</a>和<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=66">挑起上缘</a>四个阶段。要复现这段特写，请自备同版 MIZI 模型。要在自己的独立袜面上开洞，可以直接使用插件里的拱形破口工具。</p>
+<p>白丝袜演示可直接看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=16">捏起</a>、<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=28">撕开</a>、<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">松手后</a>、<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=76">木棒续撕</a>和<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=96">木棒退出后</a>五个阶段。要复现这段特写，请自备同版 MIZI 模型。要在自己的独立袜面上开洞，可以直接使用插件里的拱形破口工具。</p>
 <p>没有 NVIDIA 显卡也可以看烘焙结果。下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">1.5.0 双层工程</a>，解压整个目录，保留 <code>NeDO_Cache</code>，用 Blender 打开里面的 <code>.blend</code>。在时间轴输入 <code>16</code>，朝渔网断头处放大，按一次 <code>→</code> 比较下一帧。</p>
-<p>如果要计算布料受力、撕裂和碰撞，请按<a href="First-bake.html">首次烘焙</a>配置求解环境。建议第一次只改一个参数，每次烘焙保留一个独立结果。这样切换前后两个物体，就能看出改动影响的是开裂时间、裂口走向，还是剩下的纱线。</p></article>
+<p>如果要做 NeDO 整片布料的受力、撕裂和碰撞模拟，请按<a href="First-bake.html">首次烘焙</a>配置求解环境。建议第一次只改一个参数，每次烘焙保留一个独立结果。这样切换前后两个物体，就能看出改动影响的是开裂时间、裂口走向，还是剩下的纱线。</p></article>
 <footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Home.md">查看 Markdown</a>
 <a href="First-bake.html">安装与首次烘焙 →</a></footer>
 </main>

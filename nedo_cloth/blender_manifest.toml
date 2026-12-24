@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "nedo_cloth"
-version = "1.7.0"
+version = "1.8.0"
 name = "Flexora"
 tagline = "Simulate cloth tears, knit loops and fishnet strands with NeDO"
 maintainer = "Flexora contributors"

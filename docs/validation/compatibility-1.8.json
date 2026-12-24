@@ -1,0 +1,266 @@
+{
+  "build": "1.8.0",
+  "results": [
+    {
+      "version": "4.5.12 LTS",
+      "build": "84afd5f785f7",
+      "python": "3.11.11",
+      "numpy": "1.26.4",
+      "gpu": false,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 14,
+          "mean_ms": 0,
+          "wall_seconds": 0.07800000000861473,
+          "vertices": 835
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 11,
+          "mean_ms": 0,
+          "wall_seconds": 0.0779999999795109,
+          "vertices": 435
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.1090000000258442,
+          "vertices": 838
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.125,
+          "vertices": 3198
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.09299999999348074,
+          "vertices": 1625
+        }
+      ],
+      "samples": [],
+      "package": "nedo_cloth-1.8.0.zip",
+      "sha256": "9bc20e0d889cae4357b98e4196f2d8cd5946880b3e757fe85286cfc11c223201"
+    },
+    {
+      "version": "5.2.0 LTS",
+      "build": "fbe6228777e7",
+      "python": "3.13.13",
+      "numpy": "2.3.4",
+      "gpu": false,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 14,
+          "mean_ms": 0,
+          "wall_seconds": 0.0780873000039719,
+          "vertices": 835
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 11,
+          "mean_ms": 0,
+          "wall_seconds": 0.06369810001342557,
+          "vertices": 435
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.10784080001758412,
+          "vertices": 838
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.12307040000450797,
+          "vertices": 3198
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.1138366999803111,
+          "vertices": 1625
+        }
+      ],
+      "samples": [],
+      "package": "nedo_cloth-1.8.0.zip",
+      "sha256": "9bc20e0d889cae4357b98e4196f2d8cd5946880b3e757fe85286cfc11c223201"
+    },
+    {
+      "version": "3.6.23",
+      "build": "e467db79ca8c",
+      "python": "3.10.13",
+      "numpy": "1.23.5",
+      "gpu": false,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_CN",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 14,
+          "mean_ms": 0,
+          "wall_seconds": 0.0629999999946449,
+          "vertices": 835
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 11,
+          "mean_ms": 0,
+          "wall_seconds": 0.062000000005355105,
+          "vertices": 435
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.09400000001187436,
+          "vertices": 838
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.125,
+          "vertices": 3198
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.1090000000258442,
+          "vertices": 1625
+        }
+      ],
+      "samples": [],
+      "package": "nedo_cloth-1.8.0-legacy.zip",
+      "sha256": "d2d9df78b5f293fd81993d25e25e62e2c507a237edddc228197016effd416481"
+    },
+    {
+      "version": "4.2.23 LTS",
+      "build": "d0cbe84903e8",
+      "python": "3.11.7",
+      "numpy": "1.24.3",
+      "gpu": false,
+      "armature_sampling_verified": true,
+      "hand_locale": "zh_HANS",
+      "precision_only": false,
+      "cases": [
+        {
+          "fabric": "STOCKING",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 14,
+          "mean_ms": 0,
+          "wall_seconds": 0.0629999999946449,
+          "vertices": 835
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 11,
+          "mean_ms": 0,
+          "wall_seconds": 0.0629999999946449,
+          "vertices": 435
+        },
+        {
+          "fabric": "WOVEN",
+          "grip": false,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.11000000001513399,
+          "vertices": 838
+        },
+        {
+          "fabric": "STOCKING",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.125,
+          "vertices": 3198
+        },
+        {
+          "fabric": "FISHNET",
+          "grip": true,
+          "finger_collision": false,
+          "stitch": false,
+          "cuts": 16,
+          "mean_ms": 0,
+          "wall_seconds": 0.125,
+          "vertices": 1625
+        }
+      ],
+      "samples": [],
+      "package": "nedo_cloth-1.8.0.zip",
+      "sha256": "9bc20e0d889cae4357b98e4196f2d8cd5946880b3e757fe85286cfc11c223201"
+    }
+  ],
+  "errors": []
+}

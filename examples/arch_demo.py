@@ -2,7 +2,7 @@
 """Build the standalone Flexora arch swatch from the source checkout.
 
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-    --python examples/arch_demo.py -- path/to/Flexora-Arch-1.7.0.blend
+    --python examples/arch_demo.py -- path/to/Flexora-Arch-1.8.0.blend
 
 Use Blender 4.5 for a file readable in 4.5 and later. No external assets,
 installed extension, CUDA runtime or cache is needed.
@@ -129,6 +129,39 @@ def grips(scene):
         yield ctrl
 
 
+def indicators(scene, finger, actual):
+    """Ring at the requested pose, bead at the solved, compliant fingertip."""
+    ring = material("06 · Coral", (1.0, 0.11, 0.025), 0.24)
+    ring.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (
+        0.76,
+        0.07,
+        0.01,
+        1.0,
+    )
+    ring.node_tree.nodes["Principled BSDF"].inputs[
+        "Emission Strength"
+    ].default_value = 0.42
+    bpy.ops.mesh.primitive_torus_add(
+        major_radius=0.00215, minor_radius=0.00021, major_segments=56, minor_segments=12
+    )
+    hoop = bpy.context.object
+    hoop.name = "Coral · 目标环"
+    hoop.parent = finger
+    hoop.location = (0, 0, 0)
+    hoop.data.materials.append(ring)
+    hoop.constraints.new("COPY_ROTATION").target = scene.camera
+    pearl(
+        actual,
+        "Mint · 实际接触点",
+        0.00142,
+        material("07 · Mint", (0.073, 0.90, 0.62), 0.22, 0.13),
+    )
+    for marker in (hoop, bpy.context.object):
+        for frame, scale in ((1, 0), (49, 0), (55, 1), (86, 1), (89, 0)):
+            marker.scale = (scale,) * 3
+            marker.keyframe_insert("scale", frame=frame)
+
+
 def studio(scene):
     cam = bpy.data.objects.new("Camera · Knit study", bpy.data.cameras.new("Detail"))
     cam.data.type = "ORTHO"
@@ -138,8 +171,8 @@ def studio(scene):
     for frame, yaw, scale, y in [
         (1, 10, 0.152, -0.006),
         (39, 10, 0.152, -0.006),
-        (66, 35, 0.132, -0.002),
-        (80, 35, 0.132, -0.002),
+        (66, 46, 0.110, 0.003),
+        (80, 46, 0.110, 0.003),
         (96, 10, 0.152, -0.006),
     ]:
         angle = yaw * pi / 180
@@ -202,40 +235,47 @@ def make(path):
     threads.data.materials[0] = material("05 · Silk", (0.011, 0.032, 0.051), 0.44)
     obj.nedo_cloth.arch_pull_a, obj.nedo_cloth.arch_pull_b = grips(scene)
     finger = obj["flexora_finger"]
-    finger.name = "Tip · 指尖接触点"
+    finger.name = "Tip · 指尖目标"
     finger.empty_display_size = 0.0026
-    for frame, pos in [
-        (1, (-10, 6, -7)),
-        (46, (-10, 6, -7)),
-        (54, (-10, 7, 0)),
-        (66, (-10, 10, 12)),
-        (70, (-10, 10, 12)),
-        (80, (-2, 12, 12)),
-        (88, (-2, 8, 0)),
-        (96, (-2, 6, -7)),
+    for frame, pos, engage in [
+        (1, (-10, 6, -7), 0),
+        (46, (-10, 6, -7), 0),
+        (54, (-10, 7, 0), 0),
+        (59, (-10, 9, 4), 1),
+        (66, (-10, 10, 12), 1),
+        (70, (-10, 10, 12), 1),
+        (80, (-2, 12, 26), 1),
+        (82, (-2, 12, 26), 1),
+        (88, (-2, 8, 0), 0),
+        (96, (-2, 6, -7), 0),
     ]:
         finger.location = Vector(pos) * 0.001
         finger.keyframe_insert("location", frame=frame)
-    pearl(
-        finger,
-        "Mint · 接触标记",
-        0.0026,
-        material("06 · Mint", (0.08, 0.89, 0.58), 0.21, 0.18),
-        (0, -0.0019, -0.0017),
-    )
+        obj.nedo_cloth.hook_engage = engage
+        obj.nedo_cloth.keyframe_insert("hook_engage", frame=frame)
     for item in list(context.selected_objects):
         item.select_set(False)
     context.view_layer.objects.active = obj
     obj.select_set(True)
     if bpy.ops.nedo_cloth.animate_run() != {"FINISHED"}:
         raise RuntimeError("Could not animate run")
+    if bpy.ops.nedo_cloth.bake_hook() != {"FINISHED"}:
+        raise RuntimeError("Could not bake the hooked stitches")
+    actual = obj["flexora_hook_tip"]
+    actual.name = "Response · 受力指尖"
+    indicators(scene, finger, actual)
+    for item in list(context.selected_objects):
+        item.select_set(False)
+    context.view_layer.objects.active = obj
+    obj.select_set(True)
     for frame, name in [
         (1, "初始"),
         (30, "拉开"),
         (46, "松手留痕"),
-        (66, "挑起 12 mm"),
-        (80, "横移 8 mm"),
-        (96, "回落"),
+        (54, "橙色目标环 · 薄荷色受力指尖"),
+        (66, "轻抬 12 mm"),
+        (80, "横移 8 mm · 续撕"),
+        (96, "移开留孔"),
     ]:
         scene.timeline_markers.new(name, frame=frame)
     scene.frame_set(1)
@@ -261,8 +301,24 @@ def verify(path):
     assert not bpy.data.libraries and not any(
         i.source == "FILE" for i in bpy.data.images
     )
-    peaks = {}
-    for frame in (1, 30, 46, 66, 80, 96, 1):
+
+    def opening():
+        from mathutils.bvhtree import BVHTree
+
+        tree = BVHTree.FromObject(obj, ctx.evaluated_depsgraph_get())
+        return sum(
+            tree.ray_cast((x, y, 0.05), (0, 0, -1))[0] is None
+            for x in np.linspace(-0.014, 0.006, 52)
+            for y in np.linspace(0.009, 0.020, 24)
+        )
+
+    target = obj["flexora_finger"]
+    actual = obj["flexora_hook_tip"]
+    ring = scene.objects["Coral · 目标环"]
+    bead = scene.objects["Mint · 实际接触点"]
+    assert ring.parent == target and bead.parent == actual
+    peaks, drops = {}, {}
+    for frame in (1, 30, 46, 54, 66, 70, 72, 74, 76, 78, 80, 82, 88, 96, 1):
         scene.frame_set(frame)
         mesh = obj.evaluated_get(ctx.evaluated_depsgraph_get()).data
         xyz = np.empty(len(mesh.vertices) * 3, "f")
@@ -270,23 +326,42 @@ def verify(path):
         pts = xyz.reshape(-1, 3)
         peak = Vector(pts[pts[:, 2].argmax()])
         peaks[frame] = peak
+        drops[frame] = actual["broken"]
         screen = world_to_camera_view(scene, scene.camera, peak)
         assert 0 < screen.x < 1 and 0 < screen.y < 1
         state = float(obj.data.shape_keys.eval_time)
-        if frame in (46, 66, 80, 96):
+        if frame == 46:
+            before = opening()
+        if frame == 96:
+            after = opening()
+        if frame >= 46:
             assert state < 0.01
         elif frame == 1:
             assert state > 1
+        offset = (target.location - actual.location).length
+        for marker, parent in ((ring, target), (bead, actual)):
+            assert (
+                marker.matrix_world.translation - parent.matrix_world.translation
+            ).length < 1e-6
+        if frame == 80:
+            assert offset > 0.0002 and actual["force_N"] > 0
         print(
             "FRAME",
             frame,
-            "key",
-            state,
             "peak_mm",
             tuple(round(v * 1000, 2) for v in peak),
+            "tip_mm",
+            tuple(round(v * 1000, 3) for v in actual.location),
+            "force_N",
+            round(actual["force_N"], 4),
+            "drops",
+            drops[frame],
+            flush=True,
         )
-    assert min(peaks[f].z for f in (66, 80)) > 0.011
-    assert peaks[80].x - peaks[66].x > 0.004 and peaks[96].z < 0.001
+    print("OPEN", before, after, "PEAK_FORCE", obj["flexora_hook_peak"], flush=True)
+    assert peaks[66].z > 0.007 and peaks[80].z > 0.015
+    assert peaks[80].x - peaks[66].x > 0.003 and peaks[96].z < 0.002
+    assert drops[66] == 0 and drops[96] >= drops[80] > 0 and after > before + 10
     print("ARCH_DEMO_PASS", bpy.app.version_string)
 
 

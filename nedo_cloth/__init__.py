@@ -2,7 +2,7 @@
 bl_info = {
     "name": "Flexora",
     "author": "Flexora contributors",
-    "version": (1, 7, 0),
+    "version": (1, 8, 0),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > Flexora",
     "description": "Simulate garment tears, knit loops and fishnet strands with the NeDO engine",
@@ -15,8 +15,8 @@ PROJECT_URL = "https://github.com/recode2025/Flexora"
 
 def register():
     import bpy
-    from . import properties, operators, runtime_ui, arch_tool, run_motion, ui
-    for cls in (*properties.CLASSES, *operators.CLASSES, *runtime_ui.CLASSES, *arch_tool.CLASSES, *run_motion.CLASSES, *ui.CLASSES):
+    from . import properties, operators, runtime_ui, arch_tool, run_motion, hook_bake, ui
+    for cls in (*properties.CLASSES, *operators.CLASSES, *runtime_ui.CLASSES, *arch_tool.CLASSES, *run_motion.CLASSES, *hook_bake.CLASSES, *ui.CLASSES):
         bpy.utils.register_class(cls)
     bpy.types.Object.nedo_cloth = bpy.props.PointerProperty(type=properties.NEDO_PG_cloth)
     bpy.types.Scene.nedo_bake = bpy.props.PointerProperty(type=properties.NEDO_PG_scene)
@@ -25,12 +25,12 @@ def register():
 
 def unregister():
     import bpy
-    from . import properties, operators, runtime_ui, arch_tool, run_motion, ui
+    from . import properties, operators, runtime_ui, arch_tool, run_motion, hook_bake, ui
     runtime_ui.unregister()
     operators.stop_job(None)
     if operators.stop_job in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(operators.stop_job)
     del bpy.types.Object.nedo_cloth
     del bpy.types.Scene.nedo_bake
-    for cls in reversed((*properties.CLASSES, *operators.CLASSES, *runtime_ui.CLASSES, *arch_tool.CLASSES, *run_motion.CLASSES, *ui.CLASSES)):
+    for cls in reversed((*properties.CLASSES, *operators.CLASSES, *runtime_ui.CLASSES, *arch_tool.CLASSES, *run_motion.CLASSES, *hook_bake.CLASSES, *ui.CLASSES)):
         bpy.utils.unregister_class(cls)

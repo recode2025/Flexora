@@ -6,7 +6,7 @@
 <title>拱形破口与指尖挑起 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Arch-tear.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.7.0 中文指南 · 拱形破口与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.8.0 中文指南 · 拱形破口与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -18,13 +18,14 @@
 <nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html" aria-current="page">拱形破口与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
-<li><a href="#section">在袜面上开一个拱形破口，用指尖挑起上缘</a><ul>
+<li><a href="#section">从指尖挑起，到沿着破口继续撕</a><ul>
 <li><a href="#section_1">1. 用平面试一次</a></li>
 <li><a href="#section_2">2. 从左侧挑起，再滑到右侧</a></li>
-<li><a href="#section_3">3. 换成自己的丝袜</a></li>
-<li><a href="#section_4">4. 把控制点放在真实手指上</a></li>
-<li><a href="#section_5">5. 可选，让双手拉出下方梯纹</a></li>
-<li><a href="#section_6">6. 保存与局限</a></li>
+<li><a href="#section_3">3. 用同一个破口试轻拉和重拉</a></li>
+<li><a href="#section_5">4. 换成自己的丝袜</a></li>
+<li><a href="#section_6">5. 把控制点放在真实手指上</a></li>
+<li><a href="#section_7">6. 可选，让双手拉出下方梯纹</a></li>
+<li><a href="#section_8">7. 保存与局限</a></li>
 </ul>
 </li>
 </ul>
@@ -32,11 +33,18 @@
 </details>
 </aside>
 <main>
-<article><h1 id="section">在袜面上开一个拱形破口，用指尖挑起上缘</h1>
-<p>先看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">第 48 帧的破口</a>，再看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=66">第 66 帧的指尖</a>。留意破口左上方的两条纵纹。指尖往外抬时，它们和弧边一起升起，下沿的横丝和下面那条梯纹仍然贴着腿。</p>
-<p><a href="../media/mizi-lift.png"><img alt="指尖从拱形破口左上缘下方把袜面撑起" src="../media/mizi-lift.png" /></a></p>
-<p>安装 <a href="First-bake.html">Flexora 1.7.0</a> 后，直接用 Blender 自带的平面就能跟做。这个工具用当前姿势创建一个有真实开口的网格副本。指尖控制点通过几何节点带动布边和纱线，无需 CUDA、独立 Python 或 MIZI 模型。</p>
-<p><strong>先试成品</strong>　下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/Flexora-Arch-1.7.0.blend">独立样布工程</a>，用 Blender 4.5 或 5.2 打开，按空格播放 96 帧。金色抓点拉开时，梯纹从已有的破口向下展开。第 46 帧松开后，梯纹保留。第 66 帧薄荷色定位珠挑起 12 毫米，第 80 帧横移 8 毫米。想自己拖动，在大纲中选中 <code>Tip · 指尖接触点</code>，按 <code>G</code> <code>X</code> 试试。</p>
+<article><h1 id="section">从指尖挑起，到沿着破口继续撕</h1>
+<p>先看 MIZI <a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">第 48 帧的上缘</a>。圆头木棒伸到弧边下面，往外挑，再向上带。到<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=76">第 76 帧</a>，棒头附近的线圈正在脱开。到<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=96">第 96 帧</a>，袜面落回腿上，左上方多了一块缺口。</p>
+<p><a href="../media/mizi-lift.png"><img alt="第 76 帧，木棒托起上缘，线圈继续脱开" src="../media/mizi-lift.png" /></a></p>
+<p><a href="../media/mizi-after.png"><img alt="第 96 帧，木棒退出，左上缘保留新撕开的缺口" src="../media/mizi-after.png" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4">打开木棒续撕片段（无手 MP4）</a>，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。</p>
+<p><strong>先试成品</strong>　用 Blender 4.5 或 5.2 打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend">独立样布工程</a>，按空格播放。这份样布用橙色环和薄荷色珠演示指尖受力，有独立的动作和帧号。</p>
+<ul>
+<li>第 1–46 帧，两个金色抓点拉开下方梯纹。松手后，梯纹保留。</li>
+<li>第 66 帧，橙色环是手指想去的位置，薄荷色珠是受力后到达的位置。目标抬高 12 毫米，实际抬高约 10.2 毫米，线圈还连着。</li>
+<li>第 80 帧，目标向右移了 8 毫米，抬高到 26 毫米，实际抬高约 23.6 毫米。到第 96 帧手指已退出，共脱开 46 针。</li>
+</ul>
+<p>回放无需插件。想改动作，安装 <a href="First-bake.html">Flexora 1.8.0</a>，给 <code>Tip · 指尖目标</code> 的「位置」重新插帧，在 <code>03 · 拱形破口</code> 上点 <strong>烘焙指尖续撕</strong>。观察 <code>Response · 受力指尖</code> 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。</p>
 <h2 id="section_1">1. 用平面试一次</h2>
 <ol>
 <li>在新场景里选中默认立方体，按 <code>X</code> 确认删除。保持默认单位比例 <strong>1</strong>。按 <code>Shift+S</code> → <strong>游标到世界原点</strong>。</li>
@@ -76,7 +84,101 @@
 </table></div>
 <p><strong>要让它动起来</strong>，先停在第 1 帧，把鼠标悬停在指尖的「位置」字段，按 <code>I</code> 给位置插入关键帧。依次转到第 9、17、25 帧，各执行表中前三步之一，每次移动后再给位置插帧。回到第 1 帧按空格播放，或用左右方向键逐帧看。选中破口网格时，也可以在 <strong>拱形破口 · 实时挑起</strong> 下调整同一接触点的位置。</p>
 <p><strong>试一下滑脱</strong>，从贴着布面的位置沿 +Z 抬起 30 毫米。按默认松脱高度，抬到约 20 毫米之后影响开始减弱，到 28 毫米时布边回落。把控制点移回边缘附近就会再次接触。这一步依赖当前位置，支持拖动时间轴和倒放。</p>
-<h2 id="section_3">3. 换成自己的丝袜</h2>
+<h2 id="section_3">3. 用同一个破口试轻拉和重拉</h2>
+<p>上一步拖动的是<strong>目标</strong>，几何节点只预览挑起的位置。在这里给这个目标做动画，再由插件逐针计算布对手的反力。请从第 1 节生成的平面开始，保留默认破口宽度 <strong>36 毫米</strong>。如果第 2 节已给指尖插过帧，先用「切回源网格」再生成一个新副本，避免混入旧的关键帧。</p>
+<ol>
+<li>确认指尖已经回到布面。在「输出属性」把帧率设为 <strong>24 fps</strong>，<strong>场景</strong>起止帧改为 <strong>1–48</strong>。烘焙会读取整个场景帧范围。</li>
+<li>选中破口副本。在 <strong>N → Flexora</strong> 的「位置」中把指尖 X 设为 <strong>−0.007 m</strong>，Y 设为 <strong>0.011 m</strong>。这两个数只适用于第 1 节位于原点的水平平面。</li>
+<li>逐行跳到下表的帧，设置 Z 的<strong>绝对位置</strong>。每次把鼠标放在「位置」字段上按 <code>I</code>。再到 <strong>指尖续撕 · 逐针双向受力</strong>，设好「勾住程度」，鼠标悬停在该字段上按 <code>I</code>。即使与上一帧数值相同也要插帧，才能保持这一段动作。保留默认的贝塞尔插值。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>帧</th>
+<th>指尖目标 Z</th>
+<th>勾住程度</th>
+<th>这一步的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0 m</td>
+<td>0</td>
+<td>指腹贴近布面</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0 m</td>
+<td>1</td>
+<td>从内侧勾住上缘</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0.007 m</td>
+<td>1</td>
+<td>向外挑起</td>
+</tr>
+<tr>
+<td>21</td>
+<td>0.025 m</td>
+<td>1</td>
+<td>继续拉到 25 毫米</td>
+</tr>
+<tr>
+<td>26</td>
+<td>0.025 m</td>
+<td>1</td>
+<td>停一下，观察哪些针还在脱开</td>
+</tr>
+<tr>
+<td>34</td>
+<td>0 m</td>
+<td>0</td>
+<td>收回指尖，松开布边</td>
+</tr>
+<tr>
+<td>48</td>
+<td>0 m</td>
+<td>0</td>
+<td>留时间让袜面回落</td>
+</tr>
+</tbody>
+</table></div>
+<p>回到破口副本，保留 <strong>指腹半径 7 毫米</strong>、<strong>断裂载荷倍率 1</strong>、<strong>指尖刚度倍率 1</strong>。暂停播放，点 <strong>烘焙指尖续撕</strong>。用 <code>←</code> 和 <code>→</code> 查看两枚空物体。原来的 <strong>Flexora · 指尖</strong> 保存目标动作，新生成的 <strong>Flexora · 受力指尖</strong> 记录实际接触位置。</p>
+<p><strong>检查结果</strong>　用 Blender 4.5.12 和 5.2.0 按表烘焙，第 21 帧指尖实际抬高约 <strong>22.7 毫米</strong>，已脱开 <strong>34 针</strong>。第 26 帧目标保持原位，指尖又往外走了约 1.2 毫米，累计脱开 <strong>39 针</strong>。这时线圈给手指的阻力减小了。第 48 帧反力归零，缺口保留。</p>
+<p><strong>做一次轻拉</strong>　只把第 21、26 帧的目标 Z 都改成 <strong>0.008 m</strong>，在这两帧各自更新位置关键帧。再点一次 <strong>烘焙指尖续撕</strong>。同一平面只有隆起，脱开 <strong>0 针</strong>。如果结果不同，先对比位置插值、单位比例、场景帧率和「勾住程度」曲线。</p>
+<p><strong>让手指回来再撕一次</strong>　第一次松手后，把场景结束帧延长。在新缺口的上缘附近调整目标 X、Y，靠近时将「勾住程度」设为 0，贴住后插到 1，再抬高。保留第一次的关键帧，从同一个场景起始帧重新烘焙。每次烘焙会从初始破口重算整段，直接重复点按钮不会叠加损伤。</p>
+<h3 id="section_4">怎么调力和读结果</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>勾住程度</td>
+<td>0 松开，1 完全勾住。在进入、退出时给 0，靠近边缘后逐渐升到 1。可逐帧调整</td>
+</tr>
+<tr>
+<td>指腹半径 (毫米)</td>
+<td>默认 7。覆盖线圈太少时稍增大。接触区、受力和断针位置都可能改变</td>
+</tr>
+<tr>
+<td>断裂载荷倍率</td>
+<td>默认 1。想让同样的动作更容易撕开，先试 0.8。要多留几针，先试 1.3</td>
+</tr>
+<tr>
+<td>指尖刚度倍率</td>
+<td>默认 1。降低后，手指更容易被纱线牵住，实际位置离目标更远。提高后，指尖更接近目标</td>
+</tr>
+</tbody>
+</table></div>
+<p>侧栏显示<strong>整段</strong>累计脱开针数和峰值反力。想知道某一帧的值，选中 <strong>Flexora · 受力指尖</strong>，打开「物体属性 → 自定义属性」。<code>force_N</code> 是该帧的合反力大小，单位牛顿，<code>broken</code> 是到该帧为止累计脱开的针数。上述平面的重拉峰值约 3.63 N，轻拉约 1.11 N。它们用于对照动作，材料参数未经实物标定。</p>
+<p>修改目标动画、勾住程度、物理参数、帧范围或帧率后，需要重新烘焙。只想拖动预览，点 <strong>清除续撕并恢复实时预览</strong>。原目标动画和下方梯纹会保留。</p>
+<h2 id="section_5">4. 换成自己的丝袜</h2>
 <p><strong>先检查袜面是不是独立的。</strong> 在大纲视图暂时隐藏丝袜。如果腿也消失，先检查网格和材质。工具会在选中的布面副本上真正开洞。袜子和皮肤共用一片曲面时，请先准备独立的袜面和完整的腿部底层，或参考 <a href="WhiteStocking-MIZI.html">MIZI 的材质与布片做法</a>。</p>
 <ol>
 <li>暂停在要使用的姿势。选中有面的外层袜子，按 <code>Tab</code> 进入编辑模式，用主键盘 <code>3</code> 切到面选择，按 <code>Alt+A</code> 取消全选，只选一个朝向镜头的面。按 <code>Shift+S</code> → <strong>游标到所选</strong>，再按 <code>Tab</code> 返回物体模式。游标落点对应破口左右两角连线的中点。带变形修改器的网格要核对游标与当前可见袜面的距离。</li>
@@ -126,27 +228,28 @@
 <tr>
 <td>指腹影响半径 (毫米)</td>
 <td>14</td>
-<td>增大后有更宽的布面一起升起。留意附近的纵纹</td>
+<td>实时预览的隆起范围。续撕烘焙另用「指腹半径」</td>
 </tr>
 <tr>
 <td>松脱高度 (毫米)</td>
 <td>28</td>
-<td>控制指尖抬高到何处滑脱。取值应大于预计的挑起高度</td>
+<td>实时预览的滑脱距离。续撕烘焙时给「勾住程度」插帧控制松开</td>
 </tr>
 </tbody>
 </table></div>
 <p>要改破口位置、形状或作用范围，请选中结果，点 <strong>切回源网格</strong>，再移动游标或改参数，重新生成。<strong>显示上次结果</strong> 可回到最近一次生成的副本。</p>
-<h2 id="section_4">4. 把控制点放在真实手指上</h2>
+<h2 id="section_6">5. 把控制点放在真实手指上</h2>
 <p>手模型的物体原点常在手腕或身体中央。插件读取接触点的<strong>世界位置</strong>。把一个空物体放在指腹表面，可以精确控制哪一点把布托起。</p>
 <ol>
 <li>在指腹贴近破口上缘的姿势，放大指尖。在物体模式用 <code>Shift+右键</code> 将游标放到指腹表面，转动视图核对深度。按 <code>Shift+A</code> → <strong>空物体 → 球体</strong>，命名为 <code>Index.Contact</code>，适当减小显示尺寸。</li>
 <li>让空物体跟随手指。手指是独立网格时，先选空物体，再按住 <code>Shift</code> 选手指，按 <code>Ctrl+P</code> → <strong>物体（保持变换）</strong>。手指由骨架驱动时，给空物体添加 <strong>子级（Child Of）</strong> 约束，目标选骨架，骨骼选食指末节，点 <strong>设置反向</strong> 并核对指腹处的位置。</li>
 <li>重新把 3D 游标放在袜面破口中心。选袜面，在「指尖接触点」中指定 <code>Index.Contact</code>，再生成。移动手或指骨，让指腹从破口内侧贴近上弧，再向外抬。动画中若接触点飘到指甲外面，先修正空物体相对指骨的位置。</li>
 </ol>
-<p>接触是单向的。几何节点沿破口外法线抬起附近顶点，手指姿势由你控制，布不会把手指推开。空物体的显示尺寸也不会改变影响半径。需要整根手指和多层布之间的碰撞、摩擦或纱线受力时，请看<a href="Recipes.html">逐指碰撞与物理烘焙</a>。</p>
-<h2 id="section_5">5. 可选，让双手拉出下方梯纹</h2>
+<p><strong>让画面里的手指也受到阻力</strong>　以上三步让插件读到手的目标动作。要显示烘焙后的手指位置，请让渲染用的手指跟随 <strong>Flexora · 受力指尖</strong>。例如另用一根无位置动画的独立手指，在没有受力的起始帧把指腹对齐受力指尖，先选手指，再按住 <code>Shift</code> 选受力指尖，按 <code>Ctrl+P</code> → <strong>物体（保持变换）</strong>。检查一下手指抬起后的角度。</p>
+<p>用骨架时，可以让独立的手指 IK 目标跟随受力指尖。保留原目标动作，避免把输入用的 <code>Index.Contact</code> 再绑回这个输出，否则下次采样会读到上次的结果。插件给出指腹接触位置，弯曲指节、旋转手腕和核对指甲穿插仍由动画师处理。要处理多根手指和多层布的接触，请看<a href="Recipes.html">逐指碰撞与物理烘焙</a>。</p>
+<h2 id="section_7">6. 可选，让双手拉出下方梯纹</h2>
 <p>单独生成时梯纹已经展开。想让它从破口下方逐行出现，可以另建两个抓点。这个动作只控制下方的梯纹，主破口始终存在。指尖挑起仍然可以独立调整。</p>
-<p>用前面的水平平面练习，把<strong>场景时间轴</strong>起止设为 1–32。在物体模式添加两个空物体，分别命名为 <code>Pull.L</code> 和 <code>Pull.R</code>。在「物体属性 → 变换」里设置下列<strong>绝对位置</strong>，Y 和 Z 均为 0，每次设置后给两个物体的位置都插入关键帧。</p>
+<p>用前面的水平平面练习，场景起始帧设为 1，结束帧至少为 32。可沿用第 3 节的 1–48 帧。在物体模式添加两个空物体，分别命名为 <code>Pull.L</code> 和 <code>Pull.R</code>。在「物体属性 → 变换」里设置下列<strong>绝对位置</strong>，Y 和 Z 均为 0，每次设置后给两个物体的位置都插入关键帧。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -184,11 +287,17 @@
 </tbody>
 </table></div>
 <p>选中<strong>破口网格</strong>，在「用双手拉开下方梯纹」中分别指定「左手抓点」和「右手抓点」，点 <strong>按拉距展开梯纹</strong>。拖到第 1、12、22、32 帧查看。两个抓点的间距增加了 36 毫米，刚好等于这里的破口宽度。保持一段时间后梯纹完全展开，两手收回时已松脱的部分仍会保留。</p>
-<p>插件逐帧采样两个物体原点之间的世界距离，以场景起始帧为基准。增量超过破口宽度约 27% 才开始展开，继续拉至一个破口宽并保持至少 8 帧。结果写入破口和纱线副本的形态键。改过双手动作、起止帧或帧率后，重新点一次按钮。若想逐针计算线圈受力和真实脱圈，选<a href="Recipes.html">逐针编织</a>。</p>
-<h2 id="section_6">6. 保存与局限</h2>
-<p>按 <code>Ctrl+S</code> 另存工程，重开后试着移动指尖和拖动时间轴。生成结果保存在 Blender 文件里，回放无需运行插件。外部贴图或原工程已有的缓存仍要随工程保留。</p>
+<p>插件逐帧采样两个物体原点之间的世界距离，以场景起始帧为基准。增量超过破口宽度约 27% 才开始展开，继续拉至一个破口宽并保持至少 8 帧。结果写入破口和纱线副本的形态键。改过双手动作、起止帧或帧率后，重新点一次按钮。下方梯纹按拉距展开，可以和第 3 节的上缘续撕同时播放。要让整块布从完好到断纱都按线圈计算，选<a href="Recipes.html">逐针编织</a>。</p>
+<h2 id="section_8">7. 保存与局限</h2>
+<p>用「文件 → 另存为」保存工程，重开后拖动时间轴核对松手前后。上缘位移保存在隐藏的「Flexora · 线圈位移」对象里。保留它们和破口上的几何节点修改器，回放无需运行插件。外部贴图或原工程已有的缓存仍要随工程保留。</p>
 <ul>
-<li>副本取自生成那一帧的可见网格，保留原有材质槽、UV 和常用颜色属性。源衣物、骨架和已有 NeDO 缓存均保留。</li>
+<li>续撕只计算破口上缘 <strong>17 行 × 33 列</strong> 的局部线圈。指腹施加压力和摩擦，线圈把反力传回指尖。边缘线圈受力脱开后，开口移到下一排仍然咬合的线圈。范围受这片局部网格限制。</li>
+<li>
+<p>每次求解一个指腹接触点。插件用简化的线圈和弹性指腹近似接触，不会自动检测整个手指网格、指甲或腿部碰撞。</p>
+</li>
+<li>
+<p>副本取自生成那一帧的可见网格，保留原有材质槽、UV 和常用颜色属性。源衣物、骨架和已有 NeDO 缓存均保留。</p>
+</li>
 <li>角色后续动作不会自动传到这份姿势副本。持续弯腿或换姿势时，需另外处理布片的绑定或改走模拟流程。</li>
 <li>光照、织纹和皮肤透出取决于自己的材质与底层模型。空场景练习里透过破口看到的是背景。</li>
 </ul>

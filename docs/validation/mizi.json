@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "source": "WhiteStocking_MIZI.blend",
   "pose": 996,
   "source_vertices": 7104,
@@ -9,39 +9,44 @@
     "recoil_comparison": "Frame 48, same bake and camera. Left SET=0.00, right SET=0.70.",
     "preview_fps": 12,
     "engine": "EEVEE",
-    "samples": 512,
+    "samples_by_frame": {
+      "1-48": 512,
+      "49-96": 256
+    },
     "resolution": [
       1536,
       816
     ],
     "scene_frames": [
       949,
-      1028
+      1044
     ],
-    "display_frames": 80,
+    "display_frames": 96,
     "pinch_frames": [
       1,
       48
     ],
-    "fingertip_frames": [
+    "dowel_frames": [
       49,
-      80
+      96
     ],
     "held_atlas_tile": 48,
     "material": "StockingWhite",
-    "projection": "The first 48 frames project the arch and dropped stitches on the fitted material. During release, the shot retains part of the circumferential and axial displacement while the radius relaxes. In the final 32 frames the fingertip drives the edge and yarn via nedo_cloth/rim_lift.py.",
+    "projection": "The first 48 frames project the arch and dropped stitches on the fitted material. During release, the shot retains part of the circumferential and axial displacement while the radius relaxes. The final 48 frames couple a compliant rod tip to the knit with nedo_cloth/hook_physics.py. The inset follows the release front via examples/mizi/needle.py and the rod tip via rim_lift.py.",
     "release_reference_frame": 31,
     "retained_tangential_fraction": 0.7,
-    "comparison": "Frame 28 stretching and progressive run, frame 48 release, frame 66 fingertip lifting the left edge.",
+    "comparison": "Same opening at frame 48, continuing tear at frame 76, permanent extension at frame 96.",
     "sha256": {
-      "docs/media/mizi-comparison.jpg": "4e5fc5aa4c9590d682a6805d1fb7a374cd58784d8c0bb3bf3ac967282b2537e1",
-      "docs/media/mizi.mp4": "ef52ae0a13073ccdd4dfb51be6262c1ec32187338f60c2d2607cc89af1460c4f",
-      "assets/MIZI.gif": "7dc7d7ed20890fa639cfa7e9bf2e5b20345c8b4aa0f010ca186f1130aa682126",
-      "docs/media/mizi.jpg": "6ea4996aba8e82a2a4a6e1eb90f5a46a572ff16ae6f9c7fe590ed2e394b79026",
+      "docs/media/mizi-comparison.jpg": "35d1d8abe2ef1cfb8d9e0058177f03ba3378b2bf65144826e513c5e9fbf04406",
+      "docs/media/mizi.mp4": "1a50684521450dc8d28ded1e62d529a7bfcb46bcfab637637f422311484719da",
+      "docs/media/mizi-rod.mp4": "abaed81213d38fc998fbdc0a6dbc3b752d3075a6a7f54e5705f2508682b0318d",
+      "assets/MIZI.gif": "8cea67f48700b481ccbb0744265fe5256c6d1730ea6fdab3b40fda5ff28e2f8e",
+      "docs/media/mizi.jpg": "b67b8487d78f0e18881ee297e80bbe4c31603b5b91b336fe6987ebac3c0ff75d",
       "docs/media/mizi-detail.png": "f3657384e902bb851f69877295f93f128290f916a16fdee504b0e2b244715839",
-      "docs/media/mizi-lift.png": "2862d4aa4f1ac8ce5b294d453cdbbfb3a609004f0af9386a8248c181138b50a4",
+      "docs/media/mizi-lift.png": "392f6c127b6e4c608b2523350e09423a075eaaaf3f22c1ca2d552f0189f03d0f",
+      "docs/media/mizi-after.png": "18e6532ecfe0cf47892c442be1a552a2fdeef259e8166c07d76f508f0e197207",
       "docs/media/mizi-panel.png": "2ff5a82f2657536a7f3950c9acc6dd857c9662ba8fbbf54178dc80c025c19da2",
-      "docs/media/share.jpg": "c9247df54ba3ba1364d82603bfeee44a969cd8ffcb264357931baa06fcb95be2",
+      "docs/media/share.jpg": "5240ebd2669493a407f37f87941d51c4beff59bbd15bdfde533dc89fb06184b5",
       "docs/media/mizi-recoil.jpg": "c42a3d26f92ebecc11515c79fca22e34c26ea68792d593831d897ba95b19b06d"
     },
     "frame_48_pixel_differences": {
@@ -152,7 +157,23 @@
       1025,
       1026,
       1027,
-      1028
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044
     ],
     "rig_pose_matrices_match": true,
     "lighting_matches": [
@@ -209,55 +230,364 @@
         31
       ]
     },
-    "fingertip_lift": {
-      "method": "Evaluated BVH triangle intersections between the modeled index and the posed body, lifted cloth and edge yarn at integer frames 49\u201380. Lift is maximum vertex displacement on the lifted knit relative to frame 49. At frame 66 move the controller 8 mm along -X, measure the shift in the rest-space centroid of the top 20% displacement band, then move 100 mm along +Y.",
-      "index_vs_body_cloth_yarn_hits": [
+    "dowel_lift": {
+      "method": "Evaluated BVH triangle intersections at display frames 49\u201396. Relative to the pre-hook frame 49, measure the maximum in-plane XY motion and the peak rise in Z of the first row of rim vertices. Force is the magnitude of the simulated pad reaction, not a calibrated measurement.",
+      "dowel_vs_body_cloth_yarn_hits": [
         0,
         0,
         0
       ],
-      "peak_displacement_mm_by_frame_49_to_80": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        1.457,
-        4.944,
-        10.079,
-        12.671,
-        13.351,
-        15.07,
-        17.295,
-        19.366,
-        20.829,
-        21.762,
-        22.403,
-        22.862,
-        22.847,
-        22.323,
-        21.43,
-        19.954,
-        17.717,
-        15.333,
-        13.911,
-        10.765,
-        4.469,
-        1.321,
-        0.0,
-        0.0,
-        0.0
+      "columns": [
+        "display_frame",
+        "reaction_N",
+        "cumulative_dropped_stitches",
+        "peak_XY_motion_mm",
+        "peak_lip_rise_mm"
       ],
-      "move_8mm_peak_centroid_shift_mm": 9.3644,
-      "withdrawn_peak_mm": 0.0
+      "samples": [
+        [
+          49,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          50,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          51,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          52,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          53,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          54,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          55,
+          0.0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          56,
+          0.0,
+          0,
+          1.739,
+          0.0
+        ],
+        [
+          57,
+          0.0,
+          0,
+          5.58,
+          0.0
+        ],
+        [
+          58,
+          0.0,
+          0,
+          10.271,
+          0.0
+        ],
+        [
+          59,
+          0.0,
+          0,
+          12.797,
+          0.0
+        ],
+        [
+          60,
+          0.0,
+          0,
+          13.226,
+          0.0
+        ],
+        [
+          61,
+          0.45105,
+          0,
+          13.074,
+          0.055
+        ],
+        [
+          62,
+          1.16922,
+          0,
+          12.6,
+          0.21
+        ],
+        [
+          63,
+          1.73093,
+          0,
+          12.769,
+          0.315
+        ],
+        [
+          64,
+          2.01505,
+          0,
+          13.16,
+          0.406
+        ],
+        [
+          65,
+          2.13935,
+          0,
+          13.652,
+          0.476
+        ],
+        [
+          66,
+          2.45266,
+          0,
+          14.332,
+          0.488
+        ],
+        [
+          67,
+          2.80335,
+          0,
+          14.974,
+          0.521
+        ],
+        [
+          68,
+          3.16237,
+          0,
+          15.608,
+          0.57
+        ],
+        [
+          69,
+          3.53279,
+          1,
+          16.235,
+          0.618
+        ],
+        [
+          70,
+          3.57962,
+          4,
+          17.178,
+          1.236
+        ],
+        [
+          71,
+          3.63621,
+          9,
+          18.121,
+          2.094
+        ],
+        [
+          72,
+          3.68504,
+          16,
+          19.074,
+          2.921
+        ],
+        [
+          73,
+          3.76354,
+          22,
+          19.992,
+          3.85
+        ],
+        [
+          74,
+          3.7412,
+          30,
+          20.492,
+          4.364
+        ],
+        [
+          75,
+          3.78913,
+          38,
+          20.917,
+          5.012
+        ],
+        [
+          76,
+          3.7166,
+          46,
+          21.452,
+          5.167
+        ],
+        [
+          77,
+          2.66949,
+          55,
+          21.431,
+          6.388
+        ],
+        [
+          78,
+          2.20609,
+          58,
+          20.846,
+          6.512
+        ],
+        [
+          79,
+          1.95452,
+          59,
+          20.097,
+          6.575
+        ],
+        [
+          80,
+          1.33236,
+          59,
+          19.484,
+          6.637
+        ],
+        [
+          81,
+          0.57877,
+          59,
+          18.999,
+          6.7
+        ],
+        [
+          82,
+          0.04432,
+          59,
+          18.264,
+          6.584
+        ],
+        [
+          83,
+          0.0,
+          59,
+          17.055,
+          6.425
+        ],
+        [
+          84,
+          0.0,
+          59,
+          16.394,
+          6.316
+        ],
+        [
+          85,
+          0.0,
+          59,
+          15.451,
+          6.244
+        ],
+        [
+          86,
+          0.0,
+          59,
+          11.597,
+          6.195
+        ],
+        [
+          87,
+          0.0,
+          59,
+          5.715,
+          6.162
+        ],
+        [
+          88,
+          0.0,
+          59,
+          1.756,
+          6.139
+        ],
+        [
+          89,
+          0.0,
+          59,
+          0.289,
+          6.123
+        ],
+        [
+          90,
+          0.0,
+          59,
+          0.289,
+          6.112
+        ],
+        [
+          91,
+          0.0,
+          59,
+          0.288,
+          6.104
+        ],
+        [
+          92,
+          0.0,
+          59,
+          0.288,
+          6.098
+        ],
+        [
+          93,
+          0.0,
+          59,
+          0.288,
+          6.094
+        ],
+        [
+          94,
+          0.0,
+          59,
+          0.288,
+          6.091
+        ],
+        [
+          95,
+          0.0,
+          59,
+          0.288,
+          6.089
+        ],
+        [
+          96,
+          0.0,
+          59,
+          0.288,
+          6.087
+        ]
+      ]
     }
   },
   "projected_coverage": {
     "method": "In each cylindrical mask tile, sum B/255 for opening area including ladder strips and max(B-R, 0)/255 for yarn inside the opening. Area retention is the mean of frames 43\u201348 divided by that variant's peak area. Yarn share is total yarn coverage divided by opening area over those six frames.",
     "profile_method": "In frame 48, find the topmost row with the maximum sum of B/255. Count yarn below that row, plus half the yarn on it, as a percentage of all yarn within the opening. Rows run from the top of the unwrapped mask to the bottom.",
-    "scope": "The 48 cylindrical tiles describe mask coverage in frames 1\u201348, including the ladder and narrow runs. The main_aperture section measures the arch alone. In frames 49\u201380 the fitted material holds tile 48 while the fingertip lifts separate geometry. Mask coverage does not measure that lift.",
+    "scope": "The 48 cylindrical tiles describe mask coverage in frames 1\u201348, including the ladder and narrow runs. The main_aperture section measures the arch alone. In frames 49\u201396 the fitted material holds tile 48 while the rod tip lifts separate geometry. Mask coverage does not measure that lift.",
     "previous_commit": "6be261d402b75766ddaf9e9c1a351c097139b368",
     "previous": {
       "atlas_sha256": "fb3ccc47f7194675a99de96d26cf3f7e2ae647edd3dd7386c81d7f16dd786ddf",
@@ -722,7 +1052,7 @@
       },
       "surviving_rungs": 14,
       "playback_filaments": 56,
-      "notes": "Frames 1\u201348 reuse the original 1.6.0 NeDO simulation. Flexora 1.7.0 uses nedo_cloth/arch.py to shape the arch and strands and advance the ladder from measured stretch and snapped cross threads. Presentation curves add no solver degrees of freedom. Frames 49\u201380 use a fingertip control and Geometry Nodes on a separate rim and its yarn."
+      "notes": "Frames 1\u201348 reuse the original 1.6.0 NeDO simulation. Flexora 1.8.0 uses nedo_cloth/arch.py to shape the arch and strands and advance the ladder from measured stretch and snapped cross threads. Presentation curves add no solver degrees of freedom. Frames 49\u201396 use the local 17 by 33 knit and compliant pad in hook_physics.py. Surviving loop rows move the lip. Geometry Nodes use the solved rod tip position to carry the surface and yarn."
     }
   }
 }

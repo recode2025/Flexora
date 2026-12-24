@@ -252,6 +252,7 @@ def create(context, source):
         obj["flexora_normal"] = tuple(chart.normal)
         obj["flexora_along"] = tuple(chart.along)
         obj["flexora_width"] = float(width)
+        obj["flexora_height"] = float(options.arch_height)
         obj["flexora_length"] = float(options.arch_length)
         obj["flexora_offset"] = float(options.arch_offset)
         obj["nedo_source"] = source

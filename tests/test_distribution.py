@@ -368,7 +368,7 @@ def test_repeatable_packages_contain_the_same_official_runtime(tmp_path, monkeyp
         assert "engine/nedo/solver/solver.py" in modern.namelist()
         assert "network" in manifest["permissions"]
         assert {"runtime_ui.py", "runtime_manager.py", "python_discovery.py"} <= set(modern.namelist())
-        assert {"arch.py", "arch_tool.py", "rim_lift.py", "run_motion.py"} <= set(modern.namelist())
+        assert {"arch.py", "arch_tool.py", "rim_lift.py", "run_motion.py", "hook_physics.py", "hook_bake.py"} <= set(modern.namelist())
         assert modern.read("setup_runtime.py") == (tmp_path / "setup_runtime.py").read_bytes()
         grab = {"grip_hands.py", "grip_tools.py", "runtime/grip_motion.py", "runtime/grasp.py"}
         assert grab <= set(modern.namelist())

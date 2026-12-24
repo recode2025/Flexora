@@ -44,19 +44,28 @@ $b = "C:\Blender\blender.exe"
 
 `bpy.ops.nedo_cloth.hand_example(fabric="STOCKING")` 和 `bpy.ops.nedo_cloth.hand_example(fabric="FISHNET")` 创建可烘焙的源物体。`bpy.ops.nedo_cloth.grip_controllers()` 为当前衣物已指定组、未指定控制器的手创建关键帧。`grip_tools.py` 根据抓点中心和网格法线构造拉动方向，`runtime/grip_motion.py` 生成手势。手套网格和形态键由 `nedo_cloth/grip_hands.py` 提供，独立于求解器。调用 `bpy.ops.nedo_cloth.stitch_example()` 创建逐针丝袜样布。`hand_example(fabric="FISHNET", microfibers=True)` 和 `stitch_example(microfibers=True)` 创建 4 股的手撕样布。加上 `fiber_collision=True` 启用逐股三维接触。需要保存各股轨迹时，再对源物体设置 `obj.nedo_cloth.fiber_geometry = True`。两种操作默认启用逐指碰撞，传入 `fingers=False` 可关闭接触并保留演示手套，传入 `gloves=False` 可只创建样布与空物体控制器。
 
-## 1.7 拱形破口、梯纹与指尖
+## 1.8 拱形破口、梯纹与逐针续撕
 
-[1.7 安装回放记录](validation/compatibility-1.7.json)覆盖 Blender 3.6.23、4.2.23、4.5.12 和 5.2.0。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后一条命令需要新的输出路径，发布的练习工程用 Blender 4.5.12 生成。
+[1.8 安装回放记录](validation/compatibility-1.8.json)覆盖 Blender 3.6.23、4.2.23、4.5.12 和 5.2.0。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后一条命令需要新的输出路径，发布的练习工程用 Blender 4.5.12 生成。
 
 ```powershell
-python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py
+python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py tests/test_hook_physics.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_arch_tool.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_rim_lift.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_run_motion.py
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_hook_bake.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python examples/arch_demo.py -- dist/Flexora-Arch-Test.blend
 ```
 
-`nedo_cloth/arch.py` 在展开平面中定义破口、梯纹、横丝和脱圈进度。`arch_tool.py` 把轮廓切入当前姿势的衣物副本。`run_motion.py` 采样两处抓点的世界距离，把下方梯纹的发展写入形态键。`rim_lift.py` 为布面和纱线装上实时挑起的几何节点。[MIZI](../examples/mizi/) 复用轮廓和指尖节点，在共用皮肤与袜面的模型上另做投影。
+`nedo_cloth/arch.py` 在展开平面中定义破口、梯纹、横丝和脱圈进度。`arch_tool.py` 把轮廓切入当前姿势的衣物副本。`run_motion.py` 采样两处抓点的世界距离，把下方梯纹的发展写入形态键。`rim_lift.py` 为布面和纱线装上实时挑起的几何节点。[MIZI](../examples/mizi/) 复用轮廓和接触节点，在共用皮肤与袜面的模型上另做投影。
+
+### 指尖反力与脱圈
+
+`hook_physics.py` 在 17 × 33 的局部线圈上计算双腿张力、相邻沉降弧、针冠互锁和指腹摩擦。用弹簧表示手指让步，按接触载荷与互锁储能累计脱圈损伤。只有暴露在边缘的针才能失效。反力为模拟量，参数未经实物标定。这里的求解是局部过阻尼模型，不涉及整只手、指骨或整件衣服的动力学。
+
+`hook_bake.py` 将世界空间的目标投影到局部布面，逐帧采样「勾住程度」，把布面和纱线位移存进独立的网格形态键。下方梯纹原有的形态键仍可编辑。重烘时复用「受力指尖」，保留其与手指的绑定。检查 3.6、4.2、4.5 和 5.2 时应覆盖改变勾住程度、单位换算、撤回、重烘、失败回滚和禁用插件重开。
+
+[MIZI 特写](../examples/mizi/) 复用同一个局部求解器，圆头榉木棒绑定到受力后的接触点。角色的皮肤和袜面共用曲面，案例把脱针边界映射至带有原始织纹的独立布片，保留原来腿上的材质。保存工程后可以从 Blender 文本编辑器运行 `examples/mizi/retake.py`，用改动过的目标位置重新求解这一段。
 
 ## 1.6 丝袜横丝回归测试
 

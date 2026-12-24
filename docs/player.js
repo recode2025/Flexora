@@ -1,9 +1,9 @@
 // Each original MP4 has ten lead-in frames, then two samples per Blender frame at 24 fps.
 const scenes = [
   {
-    id: 'mizi', frames: 80, fps: 12, name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
-    description: ['Watch a ladder form below the tear in the MIZI stocking. A fingertip slips under the upper left edge and lifts just that part of the knit.', 'MIZI 白丝袜拉开后，破口左下方留下一道梯纹。指尖从左上缘探入，沿着破口滑动，只有指尖附近的织物被撑起。'],
-    moments: [[28, 'Pull apart', '拉开'], [48, 'Ladder', '梯状抽丝'], [66, 'Lift rim', '挑起上缘']]
+    id: 'mizi', frames: 96, intro: 49, fps: 12, name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
+    description: ['A rounded beech dowel lifts the torn edge of the MIZI stocking. The knit resists, then the loops slip free one by one.', '圆头榉木棒从 MIZI 白丝袜的破口内侧挑起上缘。织纹沿着棒头绷紧，继续往外拉，线圈逐针脱开。'],
+    moments: [[28, 'Pull apart', '拉开'], [76, 'Tear again', '挑起续撕'], [96, 'Withdraw', '抽出木棒']]
   },
   {
     id: 'layers', name: ['Two layers', '双层手撕'], note: ['Knit under net', '内层针织，外层渔网'],
@@ -156,11 +156,14 @@ function loadScene(start = 0) {
   byId('message').textContent = '';
   film.poster = src + '.jpg';
   renderScene();
-  showFrame(start || (reduced.matches ? selected.moments[1][0] : 1));
+  // Open on the dowel, keeping the first tear available on the same timeline.
+  const intro = !start && !reduced.matches && selected.intro;
+  showFrame(start || intro || (reduced.matches ? selected.moments[1][0] : 1));
   updatePlay();
   film.onloadedmetadata = () => {
     film.playbackRate = Number(byId('speed').value);
     if (film.paused) seek(frame);
+    else if (intro) film.currentTime = timeAt(intro);
   };
   film.preload = 'auto';
   film.src = src + '.mp4';

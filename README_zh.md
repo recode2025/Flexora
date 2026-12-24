@@ -1,22 +1,22 @@
 # Flexora
 
-在 Blender 里给衣物做撕裂动画。可以在现有袜面上直接开洞，用指尖勾起边缘，也可以从完整布料开始，烘焙双手拉扯直到断线的过程。
+在 Blender 里做布料撕裂动画。可以从完整布料开始拉扯，也可以在现有衣物上开洞，挑起边缘，让绷紧的线圈逐针脱开。
 
-[下载 1.7.0](https://github.com/recode2025/Flexora/releases/tag/v1.7.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
+[下载 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
-[![双手捏起白丝袜，向两侧拉开。梯纹从左下角逐行延伸，食指从破口内侧挑起上缘。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
+[![圆头榉木棒伸进破口，挑起上缘，抽出后留下新的缺口。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)
 
-**WhiteStocking_MIZI** · [高清 MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [松手原图](docs/media/mizi-detail.png) · [挑起原图](docs/media/mizi-lift.png) · [镜头制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**WhiteStocking_MIZI** · [木棒特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [挑起前](docs/media/mizi-detail.png) · [受力时](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)看破口左下方，横丝一排排露出来，末端还连着几针。[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)双手松开，袜面贴回小腿，脱开的线圈留了下来。[第 66 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=66)食指从内侧托起左上缘，旁边两条纵纹跟着指腹弯曲，下沿仍贴着腿。
+对比完整动画的[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)和[第 96 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=96)。木棒抽出后，下方的梯纹还在原处，破口左上缘又向上裂开了约 **6.1 毫米**。在[第 76 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=76)，目标抬高了 25 毫米，受纱线阻力影响，棒头接触点实际抬起 21.1 毫米。到第 79 帧，14 列里一共脱开了 59 针。
 
-![双手拉开、松手留痕、指尖挑起。对应第 28、48、66 帧。](docs/media/mizi-comparison.jpg)
+![从左到右为第 48 帧的原破口、第 76 帧木棒挑起上缘、第 96 帧木棒抽出后的破口。](docs/media/mizi-comparison.jpg)
 
-**自己拖一下指尖**　下载[拱形破口练习工程](https://github.com/recode2025/Flexora/releases/download/v1.7.0/Flexora-Arch-1.7.0.blend)，用 Blender 4.5 或 5.2 打开，按空格播放。停在第 66 帧，选中大纲里的 `Tip · 指尖接触点`，按 `G` `X` 移动。薄荷色小球代表指腹，布边最高处会跟着它走。这个工程用独立样布，回放无需安装插件。
+**试试双向受力**　下载[独立样布工程](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend)，用 Blender 4.5 或 5.2 打开，按空格播放。橙环是手指要去的位置，薄荷色珠子是受力后的指尖。第 66 帧轻抬，布面绷紧。到第 80 帧，继续上拉已经扯开了几排线圈。回放无需安装插件。
 
-**在自己的袜面上做**　安装插件，选中独立袜面，把 3D 游标放在要开洞的位置，按 **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**。工具在当前姿势的副本上开洞，保留 UV 和材质。移动「指尖」可实时撑起边缘，也可以把接触点绑到指骨。要让下方梯纹随手拉开，给两个抓点做动画，在结果上点 **按拉距展开梯纹**。改了抓点动画就再点一次。这两项都无需 CUDA。[图文教程与按键](https://recode2025.github.io/Flexora/wiki/Arch-tear.html)
+**换成自己的袜面**　安装插件，在独立衣物上放好 3D 游标，按 **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**。工具会在当前姿势的副本上开洞。给指尖目标位置和「勾住程度」插帧，选中破口副本，点 **烘焙指尖续撕**。把木棒或手指模型绑到「受力指尖」，修改动作后重新烘焙。局部求解覆盖 33 列 × 17 排线圈，无需 CUDA。反力数值供动画调节参考。[按键和分步教程](https://github.com/recode2025/Flexora/wiki/Arch-tear)
 
-MIZI 的丝袜和腿共用曲面，所以[案例脚本](examples/mizi/)把插件的破口轮廓映射回原材质，另用可变形布片和纱线做挑起特写。[同一次烘焙的松手对照](docs/media/mizi-recoil.jpg)中，第 43–48 帧主破口平均面积从峰值的 0.2% 提高到 **86.0%**。这是案例里保留部分拉伸后的结果，按展开的袜面计量，扣除了梯纹和短纵纹。[材质、回弹与指尖接触记录](docs/validation/mizi.json)
+MIZI 的丝袜和腿共用曲面，所以[案例脚本](examples/mizi/)把插件的破口轮廓映射回原材质，另用可变形布片和纱线做挑起特写。[同一次烘焙的松手对照](docs/media/mizi-recoil.jpg)中，第 43–48 帧主破口平均面积从峰值的 0.2% 提高到 **86.0%**。这是案例里保留部分拉伸后的结果，按展开的袜面计量，扣除了梯纹和短纵纹。[材质、回弹与木棒接触记录](docs/validation/mizi.json)
 
 ## 在 NeDO 的基础上加了什么
 
@@ -36,12 +36,12 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 | Blender 版本 | 下载插件 | 编辑 → 偏好设置 → 插件 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.7.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0.zip) | 右上角菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.7.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0-legacy.zip) | 安装 |
+| 4.2 起 | [nedo_cloth-1.8.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0.zip) | 右上角菜单 → 从磁盘安装 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.8.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0-legacy.zip) | 安装 |
 
 1. 保持 ZIP 格式，选中对应的安装包，安装后勾选 **Flexora**。文件名沿用了旧工程的 `nedo_cloth` 标识。
 2. 只用拱形破口工具时，到这里就可以开始了。需要 NeDO 烘焙时，在插件列表里展开 **Flexora**。两个安装包都会在后台检测计算环境和 CUDA。缺少环境时，允许 Blender 联网，点 **安装计算环境**。首次安装会下载 PyTorch 等依赖，Blender 自带的 Python 保持不变。若找不到独立 Python，在「安装用 Python」中指定它的 `python.exe`。
-   - 也可以下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.7.0/setup_runtime.py)，在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。
+   - 也可以下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.8.0/setup_runtime.py)，在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。
 3. 新建场景，删除默认立方体，帧率设为 24 fps，停在第 1 帧并保存。物体模式下把鼠标移进 3D 视图，按 **N → Flexora → 手撕丝袜 · 逐针编织**。
 4. 点 **烘焙到新物体**。看到「缓存就绪」后保存，拖动时间轴查看 1–48 帧。想改参数，点 **切回源网格** 再烘焙一次。
 
@@ -68,7 +68,7 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 ## 开发与反馈
 
-- [构建与测试](docs/DEVELOPMENT.md) · [1.7 在 3.6、4.2、4.5 和 5.2 的安装与回放测试](docs/validation/compatibility-1.7.json) · [1.5 在 14 个 Blender 版本上的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.7.0/SHA256SUMS.txt)
+- [构建与测试](docs/DEVELOPMENT.md) · [1.8 在 3.6、4.2、4.5 和 5.2 的安装与回放测试](docs/validation/compatibility-1.8.json) · [1.5 在 14 个 Blender 版本上的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.8.0/SHA256SUMS.txt)
 - [NeDO 推理、训练与论文引用](docs/NeDO.md) · [Wiki 源文档](wiki/Home.md)
 - [反馈问题](https://github.com/recode2025/Flexora/issues)时，请附上 Blender 和插件版本、显卡、织物模式，以及最早出现异常的帧号。
 

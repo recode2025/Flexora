@@ -1,20 +1,20 @@
 # Flexora
 
-Cloth tearing for Blender. Cut a run into a fitted garment and lift the edge with a fingertip, or bake a two-handed pull from the first stretch to the last broken thread.
+Cloth tearing for Blender. Pull on the edge of a hole to see the knit stretch, resist and come apart one stitch at a time.
 
-[Download 1.7.0](https://github.com/recode2025/Flexora/releases/tag/v1.7.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [GitHub Wiki (中文)](https://github.com/recode2025/Flexora/wiki) · [Guide (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
+[Download 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [GitHub Wiki (中文)](https://github.com/recode2025/Flexora/wiki) · [Guide (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
-[![Fingers pull the fitted stocking apart. A ladder runs down from the lower left. An index finger slips under the upper rim and lifts it.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
+[![A rounded beech dowel slips under the upper rim of a tear and lifts the knit. The opening stays wider after the dowel slides out.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)
 
-**WhiteStocking_MIZI** · [Watch the MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Release close-up](docs/media/mizi-detail.png) · [Fingertip close-up](docs/media/mizi-lift.png) · [Reproduce the shot](examples/mizi/)
+**WhiteStocking_MIZI** · [Dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Before the lift](docs/media/mizi-detail.png) · [Under load](docs/media/mizi-lift.png) · [Reproduce the shot](examples/mizi/)
 
-At [frame 28](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28), look just below the left corner. The cross threads appear row by row, tapering into a few stitches still holding on. At [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48), the knit settles against the calf and the ladder stays open. At [frame 66](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=66), the two vertical runs bend around the fingertip while the lower edge stays put.
+Compare [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48) with [frame 96](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=96) in the full animation. The ladder below the opening stays put. After the dowel slides out, the upper left edge sits **6.1 mm higher**. At [frame 76](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=76), the target rises 25 mm. Tension in the knit holds the contact point to 21.1 mm. By frame 79, 59 stitches across 14 columns have let go.
 
-![Frames 28, 48 and 66. Pulling apart, releasing and lifting the upper rim.](docs/media/mizi-comparison.jpg)
+![The same tear before the lift, supported by a beech dowel and after the dowel slides out.](docs/media/mizi-comparison.jpg)
 
-**Move the fingertip.** Open the [practice scene](https://github.com/recode2025/Flexora/releases/download/v1.7.0/Flexora-Arch-1.7.0.blend) in Blender 4.5 or 5.2 and press Space. Pause at frame 66, select `Tip · 指尖接触点` in the Outliner and press `G` `X`. The high point follows the mint-colored ball across the opening. This scene uses a standalone fabric sample and plays without the add-on.
+**Try the two-way contact.** [Open the practice scene](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend) in Blender 4.5 or 5.2 and press Space. The orange ring marks the target. The mint bead is the actual fingertip. At frame 66, the cloth resists but holds. At frame 80, the finger has pulled through several rows. The standalone swatch plays without the add-on.
 
-**Try your own garment.** Install the add-on. Select a separate cloth mesh, place the 3D cursor on the fabric and choose **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**. This cuts a copy of the current pose with its UVs and materials. Drag the fingertip control or parent it to a finger bone for a live lift. To unravel the ladder, animate two grip objects and click **按拉距展开梯纹** on the result. Repeat after editing the grip animation. Both tools run without CUDA. [Step-by-step guide (中文)](https://recode2025.github.io/Flexora/wiki/Arch-tear.html)
+**Try your own garment.** Place the 3D cursor on a separate cloth mesh. Use **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口** to cut a copy of the current pose. Animate the target and the engagement control, then click **烘焙指尖续撕** on the result. Parent a rod or finger mesh to the solved contact point. Bake again after editing the motion. The local 33 × 17 stitch model runs in Blender without CUDA. Its force values are illustrative. [Step-by-step guide (中文)](https://github.com/recode2025/Flexora/wiki/Arch-tear)
 
 MIZI shares one surface for skin and stocking. The [shot scripts](examples/mizi/) project the add-on’s pattern onto the original material and lift a separate patch and yarn for the close-up. [Compare recoil on the same bake](docs/media/mizi-recoil.jpg). Retaining part of the stretch in this shot raises the average opening area over frames 43–48 from 0.2% to **86.0%** of peak. This measures the main aperture on the unwrapped stocking, excluding the ladder and side runs. [Material, recoil and contact checks](docs/validation/mizi.json)
 
@@ -36,12 +36,12 @@ Flexora uses [NeDO’s original model weights](docs/DEVELOPMENT.md). It adds too
 
 | Blender | ZIP to install | Preferences → Add-ons |
 | --- | --- | --- |
-| 4.2 and later | [nedo_cloth-1.7.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0.zip) | Menu → Install from Disk |
-| 3.6, 4.0, 4.1 | [nedo_cloth-1.7.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0-legacy.zip) | Install |
+| 4.2 and later | [nedo_cloth-1.8.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0.zip) | Menu → Install from Disk |
+| 3.6, 4.0, 4.1 | [nedo_cloth-1.8.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0-legacy.zip) | Install |
 
 1. Install the matching ZIP as downloaded and enable **Flexora**. The package keeps the original `nedo_cloth` identifier.
 2. For arch tears you are ready to go. For NeDO bakes, expand **Flexora** in Preferences → Add-ons. Both packages check the runtime and CUDA in the background. If the runtime is missing, allow online access and click **安装计算环境** (Install). The first install downloads PyTorch and other dependencies outside Blender. If Python discovery fails, select your standalone interpreter under **安装用 Python**.
-   - For a command-line install of the runtime, download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.7.0/setup_runtime.py) and run `python .\setup_runtime.py` from its folder in PowerShell.
+   - For a command-line install of the runtime, download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.8.0/setup_runtime.py) and run `python .\setup_runtime.py` from its folder in PowerShell.
 3. Save a new scene at 24 fps, remove the default cube and go to frame 1. In Object Mode, press **N → Flexora → 手撕丝袜 · 逐针编织** to create the knit sample.
 4. Click **烘焙到新物体** (bake to new object). When **缓存就绪** appears, save and step through frames 1–48. Use **切回源网格** to change the settings and bake another take.
 
@@ -68,7 +68,7 @@ Each cell is the median of three run means over frames 3–48. Balanced quality,
 
 ## Development and support
 
-- [Build and test](docs/DEVELOPMENT.md) · [1.7 install and playback tests in Blender 3.6, 4.2, 4.5 and 5.2](docs/validation/compatibility-1.7.json) · [1.5 compatibility across 14 Blender builds](docs/validation/compatibility.json) · [Checksums](https://github.com/recode2025/Flexora/releases/download/v1.7.0/SHA256SUMS.txt)
+- [Build and test](docs/DEVELOPMENT.md) · [1.8 install and playback tests in Blender 3.6, 4.2, 4.5 and 5.2](docs/validation/compatibility-1.8.json) · [1.5 compatibility across 14 Blender builds](docs/validation/compatibility.json) · [Checksums](https://github.com/recode2025/Flexora/releases/download/v1.8.0/SHA256SUMS.txt)
 - [NeDO inference, training and citation](docs/NeDO.md) · [Wiki source](wiki/Home.md)
 - [Report an issue](https://github.com/recode2025/Flexora/issues). Include the Blender and Flexora versions, GPU, fabric mode and the first frame that looks wrong.
 

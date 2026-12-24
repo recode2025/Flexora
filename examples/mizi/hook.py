@@ -13,16 +13,19 @@ from mathutils.interpolate import poly_3d_calc
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fit import take, polar, ease  # noqa: E402
 from ladder import layout  # noqa: E402
-from pinch import digit, mesh, loft  # noqa: E402
+from pinch import animate, mesh, loft  # noqa: E402
 from nedo_cloth.rim_lift import attach  # noqa: E402
+
+from dowel import dowel  # noqa: E402
+from needle import FRAMES, WIDTH, LAST, pull, slide, fringe  # noqa: E402
 
 FIRST = 949
 START = 996
-END = 1028
+END = 948 + LAST
 
 
 def visibility(obj, show):
-    for frame, hidden in ((START, show), (START + 1, not show), (END, show)):
+    for frame, hidden in ((START, show), (START + 1, not show), (END + 1, show)):
         obj.hide_render = hidden
         obj.hide_viewport = hidden
         for key in ("hide_render", "hide_viewport"):
@@ -70,7 +73,7 @@ def reveal(mat, anchor, raised):
     area = op("MULTIPLY", above, band, 5, 0)
     level = node("Value", 5, -1)
     level.label = "Transfer to raised rim"
-    for f, v in ((996, 0), (1000, 1), (1025, 1), (1028, 0)):
+    for f, v in ((996, 0), (1000, 1), (END, 1), (END + 1, 0)):
         level.outputs[0].default_value = v
         level.outputs[0].keyframe_insert("default_value", frame=f)
     area = op("MULTIPLY", area, level.outputs[0], 6, 0)
@@ -78,6 +81,14 @@ def reveal(mat, anchor, raised):
         clear = node("BsdfTransparent", 8, -1)
         tree.links.new(clear.outputs[0], mix.inputs[1])
     else:
+        # Fade out the old contact shadow wherever the fabric is now free.
+        scale = next(n for n in tree.nodes if n.label == "Flexora · 裂口内接触阴影")
+        light = scale.inputs["Scale"].links[0].from_socket
+        blend = node("MixRGB", 8, -2)
+        tree.links.new(area, blend.inputs[0])
+        tree.links.new(light, blend.inputs[1])
+        blend.inputs[2].default_value = (0.76, 0.76, 0.76, 1.0)
+        tree.links.new(blend.outputs[0], scale.inputs["Scale"])
         inverse = node("Math", 7, 0)
         inverse.operation = "SUBTRACT"
         inverse.inputs[0].default_value = 1.0
@@ -200,53 +211,51 @@ def patch(collection, body, curve):
         np.asarray(loft(len(a), 6))[None]
         + np.arange(len(paths))[:, None, None] * len(a) * 6
     )
+    targets, result = pull()
+    surface = theta, levels, polar(np.array(pos))[1].reshape(levels.shape)
+    base = tubes.reshape(-1, 3)
+    loops = fringe(base, len(a), result, 0)
+    extra = (
+        np.asarray(loft(*loops.shape[1:3]))[None]
+        + len(base)
+        + np.arange(len(loops))[:, None, None] * np.prod(loops.shape[1:3])
+    )
     threads = mesh(
         collection,
         "Flexora · Rim threads",
-        tubes.reshape(-1, 3),
-        quads.reshape(-1, 4).tolist(),
+        np.vstack([base, loops.reshape(-1, 3)]),
+        np.vstack([quads.reshape(-1, 4), extra.reshape(-1, 4)]).tolist(),
         bpy.data.materials["Filaments"],
     )
-    return center, ac, level, query, panel, threads
+
+    def thread_samples():
+        for frame, path in enumerate(slide(base, result, a, z, surface)):
+            loose = fringe(path, len(a), result, frame)
+            yield np.vstack([path, loose.reshape(-1, 3)])
+
+    animate(panel, slide(np.asarray(pos), result, a, z, surface), START + 1)
+    animate(threads, thread_samples(), START + 1)
+    return center, ac, level, query, panel, threads, targets, result
 
 
-def finger(collection, center, ac, z, query, panel, threads):
-    tip = bpy.data.objects.new("Flexora · Fingertip", None)
+def insert_rod(collection, center, ac, z, query, panel, threads, targets, result):
+    tip = bpy.data.objects.new("Flexora · Rod contact", None)
     tip.empty_display_type = "SPHERE"
     tip.empty_display_size = 0.0024
     tip.show_in_front = True
     collection.objects.link(tip)
-    index = digit(
-        collection,
-        START,
-        [],
-        1,
-        True,
-        [bpy.data.materials["Fingertips"], bpy.data.materials["Nail"]],
-    )
-    index.name = "Flexora · Hook index"
     up = Vector((0, 0, 1))
     normal = Vector((-sin(ac - 0.17), cos(ac - 0.17), 0))
     right = up.cross(normal)
     forward = (0.74 * right - 0.68 * up + 0.14 * normal).normalized()
     across = normal.cross(forward).normalized()
     face = forward.cross(across)
-    twist = 0.96
-    transform = Matrix(
-        [
-            forward,
-            face * cos(twist) + across * sin(twist),
-            face * sin(twist) - across * cos(twist),
-        ]
-    ).transposed()
-    index.parent = tip
-    index.rotation_euler = transform.to_euler()
-    index.scale = (0.815, 0.815, 0.815)
-    index.location = -(transform @ Vector((-0.0013, 0.0001, 0.0062))) - normal * 0.00675
-    # The empty rides on the upper pad. Drag it to reposition the finger;
-    # the same node setup as the standalone add-on deforms knit and yarn.
+    transform = Matrix([forward, face, -across]).transposed()
+    rod = dowel(collection, tip, normal, 0.0068)
+    rod.rotation_euler = transform.to_euler()
+    # Use a rigid dowel on the compliant contact instead of modeling joints.
     for part in (panel, threads):
-        mod = attach(part, tip, center, normal, up, 0.036, radius=0.020, reach=0.039)
+        mod = attach(part, tip, center, normal, up, WIDTH, radius=0.024, reach=0.044)
         socket = next(
             x for x in mod.node_group.interface.items_tree if x.name == "挑起强度"
         )
@@ -255,9 +264,9 @@ def finger(collection, center, ac, z, query, panel, threads):
             (55, 0.0),
             (57, 0.46),
             (59, 1.0),
-            (74, 1.0),
-            (76, 0.46),
-            (78, 0.0),
+            (85, 1.0),
+            (87, 0.46),
+            (89, 0.0),
         ):
             amount.value = value
             amount.keyframe_insert("value", frame=948 + f)
@@ -265,60 +274,80 @@ def finger(collection, center, ac, z, query, panel, threads):
     for name in ("table", "outline_obj"):
         if name in bpy.data.objects:
             visibility(bpy.data.objects[name], False)
-    for part in (panel, threads, index):
+    for part in (panel, threads, rod):
         visibility(part, True)
     for name in ("Index.L", "Thumb.L", "Index.R", "Thumb.R"):
         visibility(bpy.data.objects[name], False)
-    for f, angle, dz, lift, away in [
-        (48, 0.03, 0.003, 0.015, 0.11),
-        (51, 0.03, 0.003, 0.015, 0.071),
-        (54, 0.03, 0.003, 0.015, 0.025),
-        (57, 0.01, 0.004, 0.015, 0),
-        (60, -0.19, 0.007, 0.014, 0),
-        (63, -0.29, 0.010, 0.019, 0),
-        (66, -0.31, 0.0105, 0.022, 0),
-        (68, -0.28, 0.0108, 0.0225, 0),
-        (71, -0.16, 0.0105, 0.020, 0),
-        (74, -0.075, 0.008, 0.0145, 0),
-        (76, 0.03, 0.003, 0.015, 0),
-        (78, 0.03, 0.003, 0.015, 0.042),
-        (80, 0.03, 0.003, 0.015, 0.112),
-    ]:
-        tip.location = query(ac + angle, z + dz)[0] + normal * lift + forward * away
-        tip.keyframe_insert("location", frame=948 + f)
-    pad = index.location.copy()
-    # Fit the top of the pad beneath the supported rim. Check the entire
-    # fingertip including the free nail edge against cloth and yarn. Keep
-    # the controller independent of this secondary pose adjustment.
-    rotation = index.matrix_basis.to_3x3()
-    sample = [rotation @ v.co for v in index.data.vertices]
-    index.data.calc_loop_triangles()
-    faces = [tri.vertices[:] for tri in index.data.loop_triangles]
-    for f in range(57, 77):
+    goal = bpy.data.objects.new("Flexora · Pull target", None)
+    collection.objects.link(goal)
+    goal.empty_display_type = "PLAIN_AXES"
+    goal.empty_display_size = 0.002
+    goal.show_in_front = True
+    for i, display in enumerate(FRAMES):
+        f = int(display)
+        frame = 948 + f
+        away = 0.110 * (1 - ease(f, 49, 57) + ease(f, 87, 95))
+        for obj, (x, y, lift) in ((goal, targets[i]), (tip, result.tip[i])):
+            obj.location = (
+                query(ac + float(x) / 0.037, z + float(y))[0]
+                + normal * float(lift)
+                + forward * away
+            )
+            obj.keyframe_insert("location", frame=frame)
+        tip["force_N"] = float(np.linalg.norm(result.force[i]))
+        tip["broken"] = int(result.broken[i].sum())
+        for key in ("force_N", "broken"):
+            tip.keyframe_insert(data_path=f'["{key}"]', frame=frame)
+    print(
+        "PHYSICS",
+        result.broken.sum(axis=(1, 2)).tolist(),
+        result.broken[-1].sum(axis=0).tolist(),
+        flush=True,
+    )
+    pad = rod.location.copy()
+    # Keep the shaft under the lip. Offset the solid by the residual gap
+    # between the projected stocking and the local contact surface.
+    rod.data.calc_loop_triangles()
+    faces = [tri.vertices[:] for tri in rod.data.loop_triangles]
+    for f in range(56, 90):
         bpy.context.scene.frame_set(948 + f)
         dep = bpy.context.evaluated_depsgraph_get()
         sheet = BVHTree.FromObject(panel, dep)
         seam = BVHTree.FromObject(threads, dep)
-        start = tip.location + pad
+        # Pivot around the rounded end as the material moves up the shaft.
+        angle = -0.23 * ease(f, 62, 76) * (1 - ease(f, 79, 88))
+        pivot = Matrix.Rotation(float(angle), 3, normal)
+        pose = pivot @ transform
+        rod.rotation_euler = pose.to_euler()
+        rod.keyframe_insert("rotation_euler", frame=948 + f)
+        sample = [pose @ (v.co * rod.scale.x) for v in rod.data.vertices]
+        start = tip.location + pivot @ pad
 
         def clear(offset):
             origin = start + normal * offset
-            fingertip = BVHTree.FromPolygons(
+            dowel_surface = BVHTree.FromPolygons(
                 [origin + v for v in sample], faces, all_triangles=True
             )
-            return not fingertip.overlap(sheet) and not fingertip.overlap(seam)
+            return not dowel_surface.overlap(sheet) and not dowel_surface.overlap(seam)
 
-        if not clear(0):
-            raise ValueError(f"Check index pose on frame {f}")
-        lo, hi = 0.0, 0.0017 * ease(f, 57, 61) * (1 - ease(f, 72, 76))
+        lo, hi = 0.0, 0.0022 * ease(f, 57, 61) * (1 - ease(f, 82, 87))
+        while not clear(lo) and lo > -0.003:
+            lo -= 0.00025
+        if not clear(lo):
+            raise ValueError(f"Check shaft clearance on frame {f}")
         for _ in range(6):
             test = (lo + hi) / 2
             if clear(test):
                 lo = test
             else:
                 hi = test
-        index.location = pad + normal * max(0, lo - 0.00012)
-        index.keyframe_insert("location", frame=948 + f)
+        # Slide the shaft back slightly as it rounds the calf. Sliding
+        # along its axis keeps the supported yarn on the cylindrical side.
+        slide_back = 0.00235 * ease(f, 61, 64) * (1 - ease(f, 65, 68))
+        rod.location = (
+            pivot @ pad + normal * (lo - 0.00012) + (pivot @ forward) * slide_back
+        )
+        rod.keyframe_insert("location", frame=948 + f)
     return tip
 
 
@@ -327,15 +356,15 @@ def shot(scene, center):
     base = cam.location.copy()
     rot = cam.rotation_euler.copy()
     target = center + Vector((0.006, 0.005, 0.008))
-    for f in range(49, 81):
-        w = ease(f, 48, 61) * (1 - ease(f, 69, 80))
+    for f in range(49, LAST + 1):
+        w = ease(f, 48, 61) * (1 - ease(f, 77, 95))
         angle = 0.135 + 0.56 * w
         direction = Vector((sin(angle), cos(angle), 0.060 - 0.25 * w)).normalized()
         aim = Vector((0.101, 0.266, 0.209)).lerp(target, w)
         cam.location = aim + direction * (0.409 - 0.130 * w)
         cam.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
         cam.rotation_euler.rotate_axis("Z", -0.336 + 0.12 * w)
-        if f == 80:
+        if f == LAST:
             cam.location = base
             cam.rotation_euler = rot
         for name in ("location", "rotation_euler"):
@@ -348,18 +377,26 @@ def main():
     folder.mkdir(exist_ok=False, parents=True)
     scene = bpy.context.scene
     scene.frame_set(START)
+    scene.eevee.taa_render_samples = 256
     scene.frame_end = END
     scene.frame_preview_end = END
     collection = bpy.data.collections.new("Flexora · Under the rim")
     scene.collection.children.link(collection)
     data, _, lines = take(Path(args[0]).resolve())
     contour = layout(data, lines)[0][0][-1, :121]
-    center, ac, z, query, panel, threads = patch(
+    center, ac, z, query, panel, threads, targets, result = patch(
         collection, bpy.data.objects["body_base"], contour
     )
-    tip = finger(collection, center, ac, z, query, panel, threads)
+    tip = insert_rod(collection, center, ac, z, query, panel, threads, targets, result)
     shot(scene, center)
-    scene.frame_set(1014)
+    for display, label in [
+        (48, "松手 · 原破口"),
+        (66, "木棒挑起"),
+        (76, "继续撕开"),
+        (96, "木棒退出 · 新破口"),
+    ]:
+        scene.timeline_markers.new(label, frame=948 + display)
+    scene.frame_set(1024)
     print("CONTACT", center, ac, z, tip.location, flush=True)
     for ob in bpy.context.selected_objects:
         ob.select_set(False)
@@ -369,10 +406,12 @@ def main():
     bpy.ops.wm.save_as_mainfile(
         filepath=str(folder / "WhiteStocking_MIZI-Flexora.blend"), compress=True
     )
-    frames = range(49, 81) if args[2:] == ["all"] else map(int, args[2:] or ["66"])
+    frames = (
+        range(49, LAST + 1) if args[2:] == ["all"] else map(int, args[2:] or ["66"])
+    )
     for f in frames:
-        if not 49 <= f <= 80:
-            raise ValueError("The finger shot runs from 49 to 80.")
+        if not 49 <= f <= LAST:
+            raise ValueError("The dowel shot runs from 49 to 96.")
         scene.frame_set(948 + f)
         scene.render.filepath = str(folder / f"{f:03d}.png")
         bpy.ops.render.render(write_still=True)

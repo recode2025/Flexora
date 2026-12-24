@@ -59,6 +59,14 @@ class NEDO_PG_cloth(bpy.types.PropertyGroup):
                                 description="指尖抬得太远时让布边平顺滑脱")
     arch_finger: PointerProperty(name="指尖接触点", type=bpy.types.Object,
                                  description="原点对准指腹接触处。留空时自动创建空物体")
+    hook_engage: FloatProperty(name="勾住程度", default=1.0, min=0, max=1, subtype="FACTOR",
+                                description="给进入、退出动作插帧。0 时松开，1 时指腹完全勾住布边")
+    hook_radius_mm: FloatProperty(name="指腹半径 (毫米)", default=7, min=0.5, max=60,
+                                  description="参与局部线圈接触的指腹尺寸")
+    hook_strength: FloatProperty(name="断裂载荷倍率", default=1.0, min=0.1, max=8.0,
+                                 description="调低时线圈更容易脱开，调高时可以承受更大的拉力")
+    hook_stiffness: FloatProperty(name="指尖刚度倍率", default=1.0, min=0.1, max=5.0,
+                                  description="越低越容易被纱线拉住，越高越接近目标位置")
     arch_pull_a: PointerProperty(name="左手抓点", type=bpy.types.Object)
     arch_pull_b: PointerProperty(name="右手抓点", type=bpy.types.Object)
     last_take: StringProperty(name="上次结果", options={"HIDDEN"})

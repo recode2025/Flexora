@@ -6,7 +6,7 @@
 <title>安装与首次烘焙 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/First-bake.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.7.0 中文指南 · 安装与首次烘焙。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.8.0 中文指南 · 安装与首次烘焙。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -20,7 +20,7 @@
 <ul>
 <li><a href="#section">第一次烘焙，跟着手套拉开一块针织样布</a><ul>
 <li><a href="#section_1">1. 把插件装进 Blender</a></li>
-<li><a href="#section_2">2. 配置烘焙环境</a></li>
+<li><a href="#section_2">2. 配置 NeDO 烘焙环境</a></li>
 <li><a href="#section_5">3. 创建样布</a></li>
 <li><a href="#section_6">4. 烘焙和回放</a></li>
 <li><a href="#section_7">5. 只改一个条件，做第二次烘焙</a></li>
@@ -32,8 +32,9 @@
 </aside>
 <main>
 <article><h1 id="section">第一次烘焙，跟着手套拉开一块针织样布</h1>
-<p>这次练习用 Flexora 1.7.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。</p>
-<p><strong>只想先看效果</strong>，下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">带缓存的双层工程</a>。解压整个文件夹，保留 <code>NeDO_Cache</code>，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>，播放第 1–48 帧。回放可以跳过下面的安装步骤。这份成品有两层布，下面的入门练习只做一层。</p>
+<p>这次练习用 Flexora 1.8.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。</p>
+<p><strong>先试单指续撕</strong>　用 Blender 4.5 或 5.2 打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend">独立样布工程</a>，按空格播放。第 66 帧轻抬，第 80 帧用力挑开。橙环标出目标，薄荷色珠子显示实际接触位置。回放无需插件。</p>
+<p><strong>想看两层布一起撕开</strong>，下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">带缓存的双层工程</a>。解压整个文件夹，保留 <code>NeDO_Cache</code>，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>，播放第 1–48 帧。回放可以跳过下面的安装步骤。这份成品有两层布，下面的入门练习只做一层。</p>
 <h2 id="section_1">1. 把插件装进 Blender</h2>
 <p>在 Blender 启动画面右上角查看版本号。只下载匹配的一个插件 ZIP，<strong>保持 ZIP 格式</strong>。</p>
 <div class="table" tabindex="0"><table>
@@ -47,28 +48,28 @@
 <tbody>
 <tr>
 <td>4.2 起</td>
-<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0.zip">nedo_cloth-1.7.0.zip</a></td>
+<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0.zip">nedo_cloth-1.8.0.zip</a></td>
 <td>编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装</td>
 </tr>
 <tr>
 <td>3.6、4.0、4.1</td>
-<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/nedo_cloth-1.7.0-legacy.zip">nedo_cloth-1.7.0-legacy.zip</a></td>
+<td><a href="https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0-legacy.zip">nedo_cloth-1.8.0-legacy.zip</a></td>
 <td>编辑 → 偏好设置 → 插件 → 安装</td>
 </tr>
 </tbody>
 </table></div>
 <p>在文件选择器中选中 ZIP，安装后搜索 <strong>Flexora</strong> 并勾选。回到 3D 视图，把鼠标移到模型所在的区域，按 <code>N</code> 打开侧栏，右侧应有 <strong>Flexora</strong> 标签。</p>
-<p>安装包沿用了 <code>nedo_cloth</code> 文件名。拿到<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">1.5.0 完整工具包</a>时，先解压外层，里面的 ZIP 是 1.5.0 版。要用拱形破口和指尖挑起，请安装上表的 1.7.0 版。GitHub 的 <code>Source code</code> 压缩包不适用于这个安装入口。</p>
-<p><strong>只想开一个破口，用指尖撑起边缘？</strong> 安装到这里即可。按<a href="Arch-tear.html">拱形破口与指尖挑起</a>先生成一个带破口的副本，再移动控制点。这个功能和按双手拉距展开梯纹都能在 Blender 内运行。下面的计算环境供 NeDO 物理烘焙使用。</p>
-<h2 id="section_2">2. 配置烘焙环境</h2>
-<p>以下步骤适用于 Windows。新烘焙需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。</p>
+<p>安装包沿用了 <code>nedo_cloth</code> 文件名。拿到<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">1.5.0 完整工具包</a>时，先解压外层，里面的 ZIP 是 1.5.0 版。要用指尖逐针续撕，请安装上表的 1.8.0 版。GitHub 的 <code>Source code</code> 压缩包不适用于这个安装入口。</p>
+<p><strong>准备在现有袜面上开洞再撕开</strong>，安装到这里即可。物体模式下选中独立袜面，按 <strong>N → Flexora → 拱形破口与指尖挑起</strong>，生成破口后给指尖位置和「勾住程度」插帧，点 <strong>烘焙指尖续撕</strong>。按<a href="Arch-tear.html">平面练习</a>可以重现轻拉和重拉的差别。实时挑起、按拉距展开梯纹、烘焙指尖续撕都在 Blender 内运行，无需 CUDA。</p>
+<h2 id="section_2">2. 配置 NeDO 烘焙环境</h2>
+<p>以下步骤适用于 Windows。要继续本页的双手逐针编织练习，需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。</p>
 <h3 id="section_3">在 Flexora 偏好设置中安装</h3>
 <p>打开「编辑 → 偏好设置 → 插件」，展开 <strong>Flexora</strong>。插件会在后台检测已有环境与 CUDA。「NeDO 引擎 Python」留空即可使用已登记环境，也可以手动指定已有环境的 <code>Scripts\python.exe</code>。</p>
 <p>缺少环境时，允许 Blender 联网，点 <strong>安装计算环境</strong>。插件会自动查找独立 Python，找不到时在「安装用 Python」中选择它的 <code>python.exe</code>。首次安装会下载 PyTorch 等依赖。看到「计算环境已就绪」后，继续第 3 步。检测失败时先看<a href="Troubleshooting.html">环境检查</a>。</p>
 <h3 id="section_4">早先下载的安装包没有环境管理按钮怎么办？</h3>
-<p>上表中的两个 v1.7.0 安装包都能在偏好设置中管理计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。</p>
+<p>上表中的两个 v1.8.0 安装包都能在偏好设置中管理计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。</p>
 <ol>
-<li>下载 <a href="https://github.com/recode2025/Flexora/releases/download/v1.7.0/setup_runtime.py">setup_runtime.py</a>。记住保存的文件夹。</li>
+<li>下载 <a href="https://github.com/recode2025/Flexora/releases/download/v1.8.0/setup_runtime.py">setup_runtime.py</a>。记住保存的文件夹。</li>
 <li>用文件资源管理器打开该文件夹，在地址栏输入 <code>powershell</code> 并回车。这样终端就开在脚本所在位置。</li>
 <li>运行下面的第一行。结果应包含上面列出的 Python 版本，末尾数字应为 <code>64</code>。确认后运行第二行。</li>
 </ol>
@@ -125,7 +126,7 @@ python .\setup_runtime.py
 <h2 id="section_7">5. 只改一个条件，做第二次烘焙</h2>
 <p>选中结果，记下侧栏的断裂数和脱圈数。点 <strong>切回源网格</strong>，取消勾选 <strong>允许撕裂</strong>，其余设置保持不变，再点 <strong>烘焙到新物体</strong>。检查两次结果的第 18 帧。第二次仍能被手拉伸，断裂计数应为 0。这样就能分清控制器给出的动作和求解器产生的断口。</p>
 <p>每次烘焙都会创建新物体和新缓存。<strong>显示上次结果</strong> 只切换显示，修改参数后需要重新烘焙才能看到变化。保存并重开工程，再拖动时间轴，确认缓存路径可用。</p>
-<p>下一步可以<a href="Panel.html">自己做抓点和关键帧</a>，也可以直接看 <a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 工程的做法</a>。</p></article>
+<p>下一步可以<a href="Panel.html">自己做抓点和关键帧</a>，也可以看 <a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 工程的做法</a>。这段示范先由双手拉开袜面，再用圆头木棒挑起上缘。<a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4">单独打开第 49–96 帧的木棒片段（无手 MP4）</a>。</p></article>
 <footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/First-bake.md">查看 Markdown</a>
 <a href="Arch-tear.html">拱形破口与指尖挑起 →</a></footer>
 </main>
