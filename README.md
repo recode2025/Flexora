@@ -2,7 +2,7 @@
 
 Cloth tearing for Blender. Cut a run into a fitted garment and lift the edge with a fingertip, or bake a two-handed pull from the first stretch to the last broken thread.
 
-[Download 1.7.0](https://github.com/recode2025/Flexora/releases/tag/v1.7.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [Wiki (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
+[Download 1.7.0](https://github.com/recode2025/Flexora/releases/tag/v1.7.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [GitHub Wiki (中文)](https://github.com/recode2025/Flexora/wiki) · [Guide (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
 [![Fingers pull the fitted stocking apart. A ladder runs down from the lower left. An index finger slips under the upper rim and lifts it.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
 

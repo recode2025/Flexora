@@ -2,7 +2,7 @@
 
 在 Blender 里给衣物做撕裂动画。可以在现有袜面上直接开洞，用指尖勾起边缘，也可以从完整布料开始，烘焙双手拉扯直到断线的过程。
 
-[下载 1.7.0](https://github.com/recode2025/Flexora/releases/tag/v1.7.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [使用 Wiki](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
+[下载 1.7.0](https://github.com/recode2025/Flexora/releases/tag/v1.7.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
 [![双手捏起白丝袜，向两侧拉开。梯纹从左下角逐行延伸，食指从破口内侧挑起上缘。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
 
