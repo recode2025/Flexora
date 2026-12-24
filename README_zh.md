@@ -38,12 +38,12 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 | 3.6、4.0、4.1 | [nedo_cloth-1.6.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip) | 安装 |
 
 1. 保持 ZIP 格式，选中对应的安装包，安装后勾选 **Flexora**。文件名沿用了旧工程的 `nedo_cloth` 标识。
-2. 在插件列表里展开 **Flexora**。用[当前源码构建](docs/DEVELOPMENT.md)的两种 ZIP 都会在后台检测计算环境和 CUDA。缺少环境时，允许 Blender 联网，点 **安装计算环境**。首次安装会下载 PyTorch 等依赖，Blender 自带的 Python 保持不变。若找不到独立 Python，在「安装用 Python」中指定它的 `python.exe`。
-   - 上表中 **GitHub 已发布的 v1.6.0** 还没有环境管理按钮。若尚未登记环境，请下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py)，在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。
+2. 在插件列表里展开 **Flexora**。上表中更新后的两个 v1.6.0 安装包和[本地构建版本](docs/DEVELOPMENT.md)都会在后台检测计算环境和 CUDA。缺少环境时，允许 Blender 联网，点 **安装计算环境**。首次安装会下载 PyTorch 等依赖，Blender 自带的 Python 保持不变。若找不到独立 Python，在「安装用 Python」中指定它的 `python.exe`。
+   - 若早先下载的 v1.6.0 没有环境管理按钮，请从上表重新下载并安装对应的 ZIP。也可以下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py)，在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。
 3. 新建场景，删除默认立方体，帧率设为 24 fps，停在第 1 帧并保存。物体模式下把鼠标移进 3D 视图，按 **N → Flexora → 手撕丝袜 · 逐针编织**。
 4. 点 **烘焙到新物体**。看到「缓存就绪」后保存，拖动时间轴查看 1–48 帧。想改参数，点 **切回源网格** 再烘焙一次。
 
-已有环境时，「NeDO 引擎 Python」留空即可自动查找，也可手动选择已有环境的 `Scripts\python.exe`。使用当前源码构建的插件时，点 **卸载计算环境**，核对路径再确认。删除共享环境会影响使用它的其他 Blender 版本。外部环境只解除关联，已烘焙的缓存会保留。
+已有环境时，「NeDO 引擎 Python」留空即可自动查找，也可手动选择已有环境的 `Scripts\python.exe`。要移除共享环境，点 **卸载计算环境**，核对路径再确认。删除共享环境会影响使用它的其他 Blender 版本。外部环境只解除关联，已烘焙的缓存会保留。
 
 [安装图文与首次烘焙](https://recode2025.github.io/Flexora/wiki/First-bake.html) · [操作面板和按键](https://recode2025.github.io/Flexora/wiki/Panel.html) · [按效果选模拟方式](https://recode2025.github.io/Flexora/wiki/Recipes.html) · [MIZI 实作](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [常见问题](https://recode2025.github.io/Flexora/wiki/Troubleshooting.html)
 

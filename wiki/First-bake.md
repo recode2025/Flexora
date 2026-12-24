@@ -23,15 +23,15 @@
 
 以下步骤适用于 Windows。新烘焙需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。
 
-### 使用当前源码构建的 ZIP
+### 在 Flexora 偏好设置中安装
 
 打开「编辑 → 偏好设置 → 插件」，展开 **Flexora**。插件会在后台检测已有环境与 CUDA。「NeDO 引擎 Python」留空即可使用已登记环境，也可以手动指定已有环境的 `Scripts\python.exe`。
 
 缺少环境时，允许 Blender 联网，点 **安装计算环境**。插件会自动查找独立 Python，找不到时在「安装用 Python」中选择它的 `python.exe`。首次安装会下载 PyTorch 等依赖。看到「计算环境已就绪」后，继续第 3 步。检测失败时先看[环境检查](Troubleshooting.md)。
 
-### 使用上表中已发布的 v1.6.0 ZIP
+### 早先下载的安装包没有环境管理按钮怎么办？
 
-这个版本还没有环境管理按钮。请按下面的步骤登记环境。
+上表中的两个 v1.6.0 安装包都已更新，重新下载并安装对应的 ZIP 即可在偏好设置中安装或卸载计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。
 
 1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py)。记住保存的文件夹。
 2. 用文件资源管理器打开该文件夹，在地址栏输入 `powershell` 并回车。这样终端就开在脚本所在位置。

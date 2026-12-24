@@ -38,12 +38,12 @@ Flexora uses [NeDO’s original model weights](docs/DEVELOPMENT.md). It adds too
 | 3.6, 4.0, 4.1 | [nedo_cloth-1.6.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.6.0/nedo_cloth-1.6.0-legacy.zip) | Install |
 
 1. Install the matching ZIP as downloaded and enable **Flexora**. The package keeps the original `nedo_cloth` identifier.
-2. Expand **Flexora** in Preferences → Add-ons. Both ZIPs [built from this source](docs/DEVELOPMENT.md) check the runtime and CUDA in the background. If the runtime is missing, allow online access and click **安装计算环境** (Install). The first install downloads PyTorch and other dependencies outside Blender. If Python discovery fails, select your standalone interpreter under **安装用 Python**.
-   - If you downloaded the **published v1.6.0 ZIPs** above, the runtime buttons are unavailable. If you have no registered runtime, download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py) and run `python .\setup_runtime.py` from its folder in PowerShell.
+2. Expand **Flexora** in Preferences → Add-ons. Both updated v1.6.0 ZIPs and [local builds](docs/DEVELOPMENT.md) check the runtime and CUDA in the background. If the runtime is missing, allow online access and click **安装计算环境** (Install). The first install downloads PyTorch and other dependencies outside Blender. If Python discovery fails, select your standalone interpreter under **安装用 Python**.
+   - If your earlier v1.6.0 download lacks the runtime controls, download and install the updated ZIP from the table above. You can also download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.6.0/setup_runtime.py) and run `python .\setup_runtime.py` from its folder in PowerShell.
 3. Save a new scene at 24 fps, remove the default cube and go to frame 1. In Object Mode, press **N → Flexora → 手撕丝袜 · 逐针编织** to create the knit sample.
 4. Click **烘焙到新物体** (bake to new object). When **缓存就绪** appears, save and step through frames 1–48. Use **切回源网格** to change the settings and bake another take.
 
-To reuse an existing environment, leave **NeDO 引擎 Python** blank for automatic detection or choose its `Scripts\python.exe`. In a build from this source, click **卸载计算环境** (Uninstall) and confirm the path to remove the shared runtime. This affects every Blender version using it. External environments are only disconnected. Baked caches are preserved.
+To reuse an existing environment, leave **NeDO 引擎 Python** blank for automatic detection or choose its `Scripts\python.exe`. To remove the shared runtime, click **卸载计算环境** (Uninstall) and confirm the path. This affects every Blender version using it. External environments are only disconnected. Baked caches are preserved.
 
 [First bake](https://recode2025.github.io/Flexora/wiki/First-bake.html) · [Panel and keys](https://recode2025.github.io/Flexora/wiki/Panel.html) · [Simulation recipes](https://recode2025.github.io/Flexora/wiki/Recipes.html) · [MIZI walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Troubleshooting](https://recode2025.github.io/Flexora/wiki/Troubleshooting.html)
 
