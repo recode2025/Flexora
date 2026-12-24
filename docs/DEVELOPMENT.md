@@ -9,9 +9,35 @@
 - `nedo/nn/fused.py` 让 Triton 内核接收动态填充步长，用 `live_count` 排除预留区空行。Flexora 在实测的 SM 12.0 大网格上调整编码线程组和更新流水级数，其他架构保留常规配置。另在 `nedo/energy/kernels.py` 和 `nedo/energy/physical.py` 加入可选定点力累加路径。直接使用上游接口时沿用原来的浮点路径。未改训练、推理权重和演示数据。升级引擎时检查这三个文件，重测活动行、物理梯度误差和重复烘焙。
 - 安装包同时保留插件 GPL-3.0-or-later、上游 Apache-2.0 与来源说明。可查阅 [NOTICE](../nedo_cloth/NOTICE.md)。局部抓握、逐指接触、高速扫掠、逐针编织、多股纱线滑移、撕裂模型、材质参数、线网预条件和 Blender 集成是本项目新增的功能。
 
+## 1.10 一键安装与验证
+
+普通用户在 Blender 中启用匹配的 ZIP，点 **N → Flexora → 一键安装计算环境**。插件偏好设置提供同一个入口。只回放、生成拱形破口、烘焙双棒撕裂或指尖续撕时，跳过 NeDO 环境安装。安装完整环境的硬件与平台条件见[首次烘焙指南](../wiki/First-bake-zh.md)。
+
+- Windows 10/11 x64 使用独立进程检查默认 CUDA 设备。默认流程要求 NVIDIA 计算能力至少 8.0、驱动 API 至少 13.0，随后从 GitHub Releases 下载固定版本的独立 CPython 3.14.11。下载与解包前后的验证在 `private_python.py` 中实现。PyTorch 和其他运行库由内置的 `setup_runtime.py` 安装。建议系统盘预留 15 GB，另留工程缓存空间。
+- 将安装按钮与插件注册分开。只有用户点击按钮且 Blender 允许联网时才启动下载。默认模式独立于系统 Python、环境变量 PATH 和 Blender 的包目录。已有外部解释器和手动安装用 Python 均在「计算环境高级设置」里选择。
+- Linux x86_64 仅供已有独立 Python 3.12–3.14 或兼容外部环境的用户试用，未实机验证。其他平台可尝试回放和局部工具，不提供完整求解环境安装。
+
+### 在隔离的 Blender 中复测
+
+在开发机上构建 ZIP 后，用以下命令检查安装入口。测试程序单独设置 Blender 偏好和用户目录，并从子进程 PATH 排除系统 Python。首次运行使用不存在的工作目录。示例默认使用 Blender 5.2，其他路径可用 `--blender` 指定。
+
+```powershell
+$package = ".\dist\nedo_cloth-1.10.0.zip"
+python .\tests\blender_one_click.py --package $package --work ".\.cache\runtime-dry"
+```
+
+完整验证会下载依赖、运行 CUDA 烘焙，再在同一测试目录中重新检测和卸载。下列三条命令使用同一个 ZIP 和同一份私有测试配置。
+
+```powershell
+$trial = ".\.cache\runtime-install"
+python .\tests\blender_one_click.py --package $package --work $trial --install
+python .\tests\blender_one_click.py --package $package --work $trial --check
+python .\tests\blender_one_click.py --package $package --work $trial --uninstall
+```
+
 ## 开发环境与常规检查
 
-下列命令在项目根目录的 PowerShell 中执行。使用独立 64 位 Python 3.12–3.14。源码中的 `setup_runtime.py` 默认创建或复用项目 `.venv`，安装固定版本的依赖。使用 `--no-register` 时不会更新本机路径，测试安装包前通过环境变量指定解释器。
+下列命令仅供开发者从源码运行测试，在项目根目录的 PowerShell 中执行。使用独立 64 位 Python 3.12–3.14。源码中的 `setup_runtime.py` 默认创建或复用项目 `.venv`，安装固定版本的依赖。使用 `--no-register` 时不会更新本机路径，测试安装包前通过环境变量指定解释器。
 
 ```powershell
 python .\setup_runtime.py --no-register
@@ -50,7 +76,7 @@ Blender 的 RNA、菜单和操作符统一用英文。新增名称时，在 `pro
 
 ## 1.9 双棒逐针撕裂与指尖续撕
 
-[1.9.0 安装回放记录](validation/compatibility-1.9.json)覆盖 Blender 3.6、4.0、4.1、4.2、4.5 和 5.2。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后两条命令各需一个新的输出路径，发布的练习工程用 Blender 4.5 生成。
+[1.10.0 安装回放记录](validation/compatibility-1.10.json)覆盖 Blender 3.6、4.0、4.1、4.2、4.5 和 5.2。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后两条命令各需一个新的输出路径，发布的练习工程用 Blender 4.5 生成。
 
 ```powershell
 python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py tests/test_hook_physics.py tests/test_spread_physics.py

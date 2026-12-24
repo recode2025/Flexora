@@ -2,8 +2,9 @@
 
 [简体中文](Panel-zh.md) · [Wiki home](Home.md) · [First bake](First-bake.md) · [Simulation recipes](Recipes.md) · [WhiteStocking_MIZI walkthrough](WhiteStocking-MIZI.md)
 
-This guide uses the English interface in [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) and Blender’s default keymap. Move the pointer into the **3D Viewport**, press `N` and click **Flexora** in the sidebar. The controls depend on the active object.
+This guide uses the English interface in [Flexora 1.10.0](https://github.com/recode2025/Flexora/releases/tag/v1.10.0) and Blender’s default keymap. Move the pointer into the **3D Viewport**, press `N` and click **Flexora** in the sidebar. The controls depend on the active object.
 
+- **First NeDO bake.** On a supported Windows x64 PC, click **Install Runtime**. Flexora takes care of Python and dependencies. If you see **Runtime ready**, you can start. See [requirements and installation](First-bake.md). The local tear tools work independently.
 - **Source garment.** Adjust the fabric, vertex groups, grips and solver settings. If you select several meshes, the last one you select is usually active. Check the name in the panel.
 - **Arch tear copy.** Assign two grips under **Two Dowels · Two-Way Stitch Forces** to pull runs above and below the hole. To lift just the upper edge, use **Rim Pull · Two-Way Stitch Forces**.
 - **NeDO bake result.** The panel shows **Cache Ready**, a break count and milliseconds per frame. Click **Show Source Mesh** to edit the settings. For a joint bake, click **Show All Source Meshes**.

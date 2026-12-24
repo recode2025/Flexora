@@ -4,7 +4,7 @@
 
 **界面语言**　Flexora 跟随 Blender。要对照本教程的中文按钮，在 Edit → Preferences → Interface → Translation 中选择简体中文并勾选 Interface。切回 English 即可使用英文按钮，切换时不用关闭工程或重新生成破口。
 
-这次练习用 Flexora 1.9.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
+这次练习用 Flexora 1.10.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
 
 **只想试局部撕裂**　用 Blender 4.5 或 5.2 打开[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)，按空格播放。观察两根木棒向外撑开时，破口附近的线圈怎样沿纵向脱开。另有[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)，第 66 帧轻抬，第 80 帧继续撕。两份工程回放均无需插件。
 
@@ -16,41 +16,38 @@
 
 | Blender 版本 | 下载安装包 | 在 Blender 里的操作 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.9.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.9.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
+| 4.2 起 | [nedo_cloth-1.10.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.10.0/nedo_cloth-1.10.0.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.10.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.10.0/nedo_cloth-1.10.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
 
 在文件选择器中选中 ZIP，安装后搜索 **Flexora** 并勾选。回到 3D 视图，把鼠标移到模型所在的区域，按 `N` 打开侧栏，右侧应有 **Flexora** 标签。
 
-安装包沿用了 `nedo_cloth` 文件名。拿到[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)时，先解压外层，里面的 ZIP 是 1.5.0 版。要重算双棒逐针撕裂，请安装上表的 1.9.0 版。GitHub 的 `Source code` 压缩包不适用于这个安装入口。
+插件保留了 `nedo_cloth` 文件名。GitHub 的 `Source code` 压缩包用于开发，旧版 [1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip) 里的安装包也没有新版的一键安装功能。请用上表中的 1.10.0 安装包。
 
 **在自己的布上开洞**　装好插件即可。物体模式下选中独立布面，按 **N → Flexora → 拱形破口与指尖挑起**。生成破口后，给两个空物体做向外拉开的动画。选中破口副本，指定「左棒抓点」和「右棒抓点」，点 **烘焙双棒逐针撕裂**。想单独挑起上缘，可给指尖目标位置和「勾住程度」插帧，点 **烘焙指尖续撕**。按[平面练习](Arch-tear-zh.md)可以重现轻拉和重拉的差别。两项局部烘焙均在 Blender 内运行，无需 CUDA。
 
-## 2. 配置 NeDO 烘焙环境
+## 2. 在 Windows 上一键安装 NeDO
 
-以下步骤适用于 Windows。要继续本页的双手逐针编织练习，需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。
+本页后面的双手撕样布练习会用 NeDO 计算整片针织物。**如果只想回放或用双棒、指尖撕开局部布面，可以跳过这一步。** 已经看到「计算环境就绪」时可以直接到第 3 节。多个 Blender 版本可共用同一套环境。
 
-### 在 Flexora 偏好设置中安装
+### 先核对电脑配置
 
-打开「编辑 → 偏好设置 → 插件」，展开 **Flexora**。插件会在后台检测已有环境与 CUDA。「NeDO 引擎 Python」留空即可使用已登记环境，也可以手动指定已有环境的 `Scripts\python.exe`。
+| 电脑配置 | 整片布料的 NeDO 烘焙 |
+| --- | --- |
+| Windows 10 或 11 x64、计算能力 8.0 及以上的 NVIDIA 显卡，以及支持 CUDA 13.0 及以上的驱动 | 支持一键安装。常见机型包括 GeForce RTX 30、40 和 50 系列。 |
+| Linux x86_64 和兼容的 NVIDIA 显卡 | 仅供高级用户试用，需已有独立 64 位 Python 3.12–3.14 或兼容的外部 NeDO 环境。自动下载 Python 只支持 Windows。Linux 尚未实机验证。 |
+| macOS、其他平台、GeForce RTX 20 系列、GTX，或只有 AMD、Intel 显卡或 CPU | 不支持完整 NeDO 烘焙。这个求解器需要 NVIDIA CUDA。 |
 
-缺少环境时，允许 Blender 联网，点 **安装计算环境**。插件会自动查找独立 Python，找不到时在「安装用 Python」中选择它的 `python.exe`。首次安装会下载 PyTorch 等依赖。看到「计算环境已就绪」后，继续第 3 步。检测失败时先看[环境检查](Troubleshooting-zh.md)。
+先在 [NVIDIA 显卡清单](https://developer.nvidia.com/cuda/gpus)查型号，对照 [Triton 的硬件要求](https://github.com/triton-lang/triton#compatibility)，再检查 [CUDA 驱动要求](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver)。计算能力取决于显卡本身，更新驱动无法提高它。
 
-### 早先下载的安装包没有环境管理按钮怎么办？
+首次安装需要能从 GitHub Releases、PyPI 和 PyTorch 下载文件。建议系统盘预留 **15 GB** 存放依赖和临时文件，工程缓存另算。目前实机测试使用 Windows。其他系统可在兼容的 Blender 版本上尝试回放与局部工具。
 
-上表中的两个 v1.9.0 安装包都能在偏好设置中管理计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。
+### 点一次安装按钮
 
-1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py)。记住保存的文件夹。
-2. 用文件资源管理器打开该文件夹，在地址栏输入 `powershell` 并回车。这样终端就开在脚本所在位置。
-3. 运行下面的第一行。结果应包含上面列出的 Python 版本，末尾数字应为 `64`。确认后运行第二行。
+![首次烘焙前，Flexora 侧栏顶部显示一键安装计算环境](../docs/media/runtime-zh.png)
 
-```powershell
-python -c "import sys, struct; print(sys.version.split()[0], struct.calcsize('P') * 8)"
-python .\setup_runtime.py
-```
-
-第一次会联网下载 PyTorch 等依赖，等到出现 `Registered for NeDO Cloth` 和 `NeDO Python`，记下最后一行给出的 `python.exe` 路径。独立环境装在 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，Blender 自带的 Python 保持原样。
-
-回 Blender，打开「编辑 → 偏好设置 → 插件」，展开 **Flexora**。让 **NeDO 引擎 Python** 留空以使用已登记环境。面板如果仍显示「未找到独立 NeDO 环境」，在这个字段指定上一段记下的 `python.exe`，再看路径是否正确。脚本运行报错时，先看[环境检查](Troubleshooting-zh.md)。
+1. 在 3D 视图按 **N → Flexora**，点 **一键安装计算环境**。也可以展开 **编辑 → 偏好设置 → 插件 → Flexora**，在这里点同一个按钮。若 Blender 禁止联网，请先到「偏好设置 → 系统」勾选「允许联网」。
+2. 保持 Blender 打开，等待插件安装并验证环境。默认下载并校验独立的 CPython 3.14.11，再安装 PyTorch 等依赖。电脑上没有 Python 也可以直接使用。无需手动安装 Python、pip 或 CUDA Toolkit，无需打开终端或填写路径。显卡驱动需要事先就绪。
+3. 看到 **计算环境就绪** 后继续下一节。默认环境在 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，验证成功后自动登记。Blender 自带的 Python 保持原样。遇到问题可点 **查看日志**，按[排错指南](Troubleshooting-zh.md)检查。
 
 ## 3. 创建样布
 
@@ -88,4 +85,4 @@ python .\setup_runtime.py
 
 每次烘焙都会创建新物体和新缓存。**显示上次结果** 只切换显示，修改参数后需要重新烘焙才能看到变化。保存并重开工程，再拖动时间轴，确认缓存路径可用。
 
-下一步可以[自己做抓点和关键帧](Panel-zh.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI-zh.md)。在[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0)中，两根圆头木棒先向两侧撑开袜面，再由一根木棒挑起破口上缘。[只看第 49–96 帧的单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)。
+下一步可以[自己做抓点和关键帧](Panel-zh.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI-zh.md)。在[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.10.0)中，两根圆头木棒先向两侧撑开袜面，再由一根木棒挑起破口上缘。[只看第 49–96 帧的单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0)。

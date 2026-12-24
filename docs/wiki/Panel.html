@@ -10,12 +10,12 @@
 <link rel="alternate" hreflang="x-default" href="https://recode2025.github.io/Flexora/wiki/Panel.html">
 <link rel="stylesheet" href="wiki.css?v=2">
 <script defer src="wiki.js?v=1"></script>
-<meta name="description" content="Panel and shortcuts for Flexora 1.9.0. Learn to animate grips, tear cloth and unravel knitwear in Blender.">
+<meta name="description" content="Panel and shortcuts for Flexora 1.10.0. Learn to animate grips, tear cloth and unravel knitwear in Blender.">
 </head>
 <body>
 <header><nav aria-label="Project">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.9.0&amp;lang=en">Demos</a>
+<a href="../?v=1.10.0&amp;lang=en">Demos</a>
 <a href="https://github.com/recode2025/Flexora/wiki/Panel">GitHub</a>
 <a id="language" lang="zh-CN" hreflang="zh-CN" href="Panel-zh.html">简体中文</a>
 </nav></header>
@@ -41,15 +41,16 @@
 </aside>
 <main>
 <article><h1 id="section">Flexora panel guide and keyboard shortcuts</h1>
-<p>This guide uses the English interface in <a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">Flexora 1.9.0</a> and Blender’s default keymap. Move the pointer into the <strong>3D Viewport</strong>, press <code>N</code> and click <strong>Flexora</strong> in the sidebar. The controls depend on the active object.</p>
+<p>This guide uses the English interface in <a href="https://github.com/recode2025/Flexora/releases/tag/v1.10.0">Flexora 1.10.0</a> and Blender’s default keymap. Move the pointer into the <strong>3D Viewport</strong>, press <code>N</code> and click <strong>Flexora</strong> in the sidebar. The controls depend on the active object.</p>
 <ul>
+<li><strong>First NeDO bake.</strong> On a supported Windows x64 PC, click <strong>Install Runtime</strong>. Flexora takes care of Python and dependencies. If you see <strong>Runtime ready</strong>, you can start. See <a href="First-bake.html">requirements and installation</a>. The local tear tools work independently.</li>
 <li><strong>Source garment.</strong> Adjust the fabric, vertex groups, grips and solver settings. If you select several meshes, the last one you select is usually active. Check the name in the panel.</li>
 <li><strong>Arch tear copy.</strong> Assign two grips under <strong>Two Dowels · Two-Way Stitch Forces</strong> to pull runs above and below the hole. To lift just the upper edge, use <strong>Rim Pull · Two-Way Stitch Forces</strong>.</li>
 <li><strong>NeDO bake result.</strong> The panel shows <strong>Cache Ready</strong>, a break count and milliseconds per frame. Click <strong>Show Source Mesh</strong> to edit the settings. For a joint bake, click <strong>Show All Source Meshes</strong>.</li>
 <li><strong>Empty, glove or armature.</strong> Move the controls directly. To edit the cloth settings, reselect the garment in the Outliner. A glove is also a mesh, so check which object you are about to bake.</li>
 <li><strong>NeDO bake in progress.</strong> The panel shows progress. Click <strong>Cancel Bake</strong> or press <code>Esc</code> to stop.</li>
 </ul>
-<p><a href="../media/mizi-panel-en.png?v=1.9.0" aria-label="Open full-size screenshot"><img alt="Flexora sidebar with the MIZI.White proxy selected. Orange marks the grips, red the weak region and blue the pinned area." src="../media/mizi-panel-en.png?v=1.9.0" /></a></p>
+<p><a href="../media/mizi-panel-en.png?v=1.10.0" aria-label="Open full-size screenshot"><img alt="Flexora sidebar with the MIZI.White proxy selected. Orange marks the grips, red the weak region and blue the pinned area." src="../media/mizi-panel-en.png?v=1.10.0" /></a></p>
 <p>The <a href="WhiteStocking-MIZI.html">MIZI simulation scene</a> uses blue for pins, orange for the two hand groups and red for the weak region. In frames 1–48, the proxy supplies the grip paths and the first break. The two dowels and the loops around the tear then exert forces on each other. In frames 49–96, one dowel lifts the top edge from inside.</p>
 <p>To check the fit, open the render project, go to <strong>Blender frame 996</strong> and select <code>body_base</code>. In the Shader Editor, open <code>StockingWhite · Flexora</code> and find the node group named <code>Flexora</code>. The second input controls the opening and the third controls the cross threads. Keep the character’s original vertex colors.</p>
 <h2 id="section_1">Keyboard shortcuts</h2>

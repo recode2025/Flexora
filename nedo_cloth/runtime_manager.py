@@ -1,7 +1,9 @@
 """Shared runtime paths and the out-of-process installer/uninstaller. Standard library only."""
 from contextlib import contextmanager
+import errno
 import os
 from pathlib import Path
+import platform
 import shutil
 import stat
 import subprocess
@@ -16,8 +18,21 @@ OWNER = ".nedo-runtime-v1"
 if __name__ == "__main__":
     sys.path.insert(0, str(ADDON))
     from python_discovery import find_python, python_file
+    from private_python import prepare_python, check_gpu
 else:
-    from .python_discovery import python_file
+    from .python_discovery import find_python, python_file
+    from .private_python import prepare_python, check_gpu
+
+
+def supports_auto_install():
+    return (sys.platform == "win32" and sys.maxsize > 2**32
+            and platform.machine().lower() in ("amd64", "x86_64")
+            and sys.getwindowsversion().major >= 10)
+
+
+def platform_supported():
+    return supports_auto_install() or (sys.platform == "linux" and sys.maxsize > 2**32
+                                       and platform.machine().lower() == "x86_64")
 
 
 def base():
@@ -86,7 +101,8 @@ def _check_location():
     folder = runtime_dir()
     if (not folder.is_absolute() or ".." in folder.parts
             or any(_redirected(p) for p in (base(), folder, folder / OWNER, folder / "pyvenv.cfg",
-                                            (folder / EXE).parent))):
+                                            (folder / EXE).parent, folder / EXE, folder / ".flexora",
+                                            base() / "runtime.lock"))):
         raise RuntimeError("计算环境路径包含链接或重定向，已停止操作")
 
 
@@ -121,7 +137,7 @@ def _exclusive():
         yield
 
 
-def install(python):
+def install(python=None):
     setup = ADDON / "setup_runtime.py"
     if not setup.is_file() and (ADDON.parent / "nedo" / "model.py").is_file():
         setup = ADDON.parent / "setup_runtime.py"
@@ -130,14 +146,20 @@ def install(python):
     with _exclusive():
         folder = runtime_dir()
         folder.mkdir(exist_ok=True)
-        args = [str(python), *FLAGS, str(setup), "--env", str(folder)]
-        if any(folder.iterdir()) and not managed():
+        verify = any(folder.iterdir()) and not managed()
+        if verify:
             if not (folder / "pyvenv.cfg").is_file() or not python_file(folder / EXE):
                 raise RuntimeError(f"目录已被其他文件占用，未修改 {folder}")
-            # A legacy install can outlive its registration. Verify it without pip.
-            args.append("--verify-only")
         else:
             (folder / OWNER).write_text("NeDO Cloth v1", encoding="utf-8")
+        if python is None:
+            if not supports_auto_install():
+                raise RuntimeError("此平台不支持一键安装")
+            # Reconnect a legacy installation without writing inside it.
+            python = folder / EXE if verify else prepare_python(folder / ".flexora")
+        args = [str(python), *FLAGS, str(setup), "--env", str(folder)]
+        if verify:
+            args.append("--verify-only")
         result = subprocess.run(args, cwd=python.parent, env=isolated_env())
         if result.returncode or interpreter_path(managed_only=True) != folder / EXE:
             raise SystemExit(result.returncode or 1)
@@ -159,11 +181,18 @@ if __name__ == "__main__":
         if sys.argv[1:] == ["uninstall"]:
             uninstall()
         elif len(sys.argv) == 4 and sys.argv[1] == "install":
-            # This read-only helper may use Blender's interpreter. Only the discovered
-            # standalone Python can create a venv or run the bundled setup script.
-            print("正在查找独立 Python")
-            install(find_python(sys.argv[2], blender_binary=sys.argv[3]))
+            if not platform_supported():
+                raise RuntimeError("此平台不支持一键安装")
+            if supports_auto_install():
+                print("正在检查显卡与驱动", flush=True)
+                check_gpu()
+            if sys.argv[2].strip() or not supports_auto_install():
+                print("正在查找独立 Python", flush=True)
+                install(find_python(sys.argv[2], blender_binary=sys.argv[3]))
+            else:
+                install()
         else:
             raise SystemExit("Invalid runtime operation")
     except (OSError, RuntimeError) as error:
-        raise SystemExit(str(error))
+        message = "存储空间不足，请释放磁盘空间后重试" if getattr(error, "errno", None) == errno.ENOSPC else str(error)
+        raise SystemExit(message)

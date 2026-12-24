@@ -2,8 +2,9 @@
 
 [English](Panel.md) · [Wiki 首页](Home-zh.md) · [首次烘焙](First-bake-zh.md) · [模拟配方](Recipes-zh.md) · [WhiteStocking_MIZI 案例](WhiteStocking-MIZI-zh.md)
 
-以下按 [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) 中文界面和 Blender 默认键位说明。先把鼠标放进 **3D 视图**，按 `N`，点右侧的 **Flexora**。面板随活动物体变化。
+以下按 [Flexora 1.10.0](https://github.com/recode2025/Flexora/releases/tag/v1.10.0) 中文界面和 Blender 默认键位说明。先把鼠标放进 **3D 视图**，按 `N`，点右侧的 **Flexora**。面板随活动物体变化。
 
+- **首次进行 NeDO 烘焙**，在支持的 Windows x64 电脑上点 **一键安装计算环境**。插件会自动取得所需的 Python 和依赖。已显示「计算环境就绪」时，可直接开始。详见[配置与安装](First-bake-zh.md)。局部撕裂工具可独立使用。
 - **选中衣物源网格**，可改织物、顶点组、抓握和求解设置。多选时，最后选中的网格通常是活动物体，先核对面板显示的物体名。
 - **选中拱形破口副本**，在「双棒拉开 · 逐针双向受力」里指定两个抓点，模拟破口上下的抽丝。想单独挑起上缘，使用「指尖续撕 · 逐针双向受力」。
 - **选中 NeDO 烘焙结果**，会看到「缓存就绪」、断裂数和毫秒数。点 **切回源网格** 才能修改参数。联合结果的按钮是 **切回整组源网格**。

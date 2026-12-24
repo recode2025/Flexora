@@ -18,7 +18,7 @@
 
 ## 先看效果
 
-如果拿到的是 `Flexora-1.5.0-Bundle.zip`，请先解压整个工具包，再双击里面的 `Flexora.html`。其中两个以 `nedo_cloth-` 开头的 ZIP 可直接供 Blender 安装。完整工具包内含示例、视频和环境安装脚本，Python 依赖需另行安装一次。
+如果拿到的是 `Flexora-1.5.0-Bundle.zip`，请先解压整个工具包，再双击里面的 `Flexora.html`。可离线查看其中的示例和视频。若要重新烘焙整片布料，请使用下方的新版插件，首次配置需要联网。
 
 **先看 1.5 版双层手撕。** 离线指南默认打开 `Flexora_Layers.mp4`。在[双层工程与近景特写](../dist/Flexora.html#fibers)另存 `Flexora-Layers-1.5.0.zip`，解压后打开 `Flexora_Layers/Flexora_Layers.blend`，保留同目录的 `NeDO_Cache`。直接播放第 1–48 帧无需插件、Python 或 CUDA。
 
@@ -59,22 +59,20 @@
 
 | Blender | 文件 | 操作 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.9.0.zip](../dist/nedo_cloth-1.9.0.zip) | 编辑 → 偏好设置 → 插件，右上角下拉菜单 → 从磁盘安装，选择 ZIP，确认 Flexora 已勾选。 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.9.0-legacy.zip](../dist/nedo_cloth-1.9.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装，选择 legacy ZIP，搜索 Flexora 并勾选。 |
+| 4.2 起 | [nedo_cloth-1.10.0.zip](../dist/nedo_cloth-1.10.0.zip) | 编辑 → 偏好设置 → 插件，右上角下拉菜单 → 从磁盘安装，选择 ZIP，确认 Flexora 已勾选。 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.10.0-legacy.zip](../dist/nedo_cloth-1.10.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装，选择 legacy ZIP，搜索 Flexora 并勾选。 |
 
 1.5.0 已在 14 个 Windows 构建中验证安装、GPU 烘焙与缓存回放，覆盖 Blender 3.6.23、4.0.2、4.1.1、4.2.23、4.3.2、4.4.3、4.5.12、4.5.18、5.0.1、5.1.2、5.2.0、5.2.2 NPR、5.2.6 和 5.3.1。共完成 48 次单件 GPU 烘焙和 28 次双层联合烘焙。每个构建都调换活动物体后重烘同一组，并在禁用插件后重开 8 个示例。在本机的 24 帧联合验证样片中，14 个构建产生的四份 PC2 分别逐字节一致，跨层接触和断裂计数也一致。另有 4 个构建验证了烘焙中途取消和重烘焙。见[兼容性记录](validation/compatibility.json)。未列出的平台、补丁版本与未来版本仍需验证。
 
-**配置计算环境。** 新烘焙需要 NVIDIA GPU、支持 CUDA 13 的驱动和独立的 64 位 Python 3.12–3.14。已在 Windows 11、Python 3.14.6 和 RTX 5070 Laptop 上验证。打开 **编辑 → 偏好设置 → 插件**，展开 **Flexora**，等待后台检测计算环境与 CUDA。
+**只看回放或做局部撕裂**　回放已烘焙的工程无需安装插件。在自己的布面上开拱形破口、烘焙双棒撕裂或指尖续撕，只需启用插件，无需安装 NeDO 环境或 CUDA。实机测试使用 Windows，其他平台可在兼容的 Blender 版本上尝试这些功能。
 
-- **已有环境**时，将「NeDO 引擎 Python」留空以使用已登记的环境，也可以直接指定已有环境的 `Scripts\python.exe`。检测失败时点「查看日志」，修正后点「重新检测」。
-- **未安装**时，允许 Blender 联网，点 **安装计算环境**。首次安装会下载 PyTorch 等大型依赖。插件会自动查找独立 Python，找不到时请在「安装用 Python」中选择它的 `python.exe`。
-- **卸载**时，先停止其他 Blender 中的烘焙，再点 **卸载计算环境**，核对路径并确认。卸载共享环境会影响共用它的其他 Blender 版本。外部环境只解除关联，文件和已烘焙的缓存都会保留。
+**完整 NeDO 烘焙**　使用 Windows 10 或 11 x64、计算能力 8.0 及以上的 NVIDIA 显卡（例如 GeForce RTX 30、40、50 系列）以及支持 CUDA 13.0 及以上的驱动。GeForce RTX 20 系列、GTX、只有 AMD 或 Intel 显卡的电脑、纯 CPU 以及 macOS 等平台不支持这一求解方式。Linux x86_64 仅供已有兼容 NVIDIA 显卡和独立 Python 或外部环境的高级用户试用，尚未验证。
 
-插件将共享环境安装到 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，验证通过后才把解释器路径写入 `%LOCALAPPDATA%\NeDOCloth\python-v1.txt`。Blender 自带的 Python 保持不变。
-
-如果使用没有环境管理按钮的旧安装包，可在 [setup_runtime.py](../dist/setup_runtime.py) 所在目录打开 PowerShell，执行 `python .\setup_runtime.py`。已有环境可用 `python .\setup_runtime.py --verify-only` 核验并重新登记。
-
-无 CUDA 时可以浏览示例与播放先前烘焙的结果。当前版本的求解只支持 CUDA。首次使用某些网格和选项会编译计算内核，耗时会更长。
+1. 首次配置需要从 GitHub Releases、PyPI 和 PyTorch 下载文件，建议系统盘预留 15 GB，工程缓存另算。若 Blender 有「偏好设置 → 系统 → 允许联网」，请先勾选。
+2. 在 3D 视图按 **N → Flexora → 一键安装计算环境**。也可在「编辑 → 偏好设置 → 插件」展开 **Flexora**，点同一个按钮。插件先检查显卡和驱动，再下载并校验独立 Python，安装 PyTorch 等依赖。全程无需终端、填写路径、手动安装 Python、pip 或 CUDA Toolkit。
+3. 看到 **计算环境就绪** 即可烘焙。验证成功后自动登记共享环境 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，保留 Blender 自带的 Python。首次使用某些网格和选项时会编译计算内核，耗时较长。
+4. 遇到问题时点 **查看日志**，检查网络、磁盘和驱动。若以前指定过失效的解释器，可在「计算环境高级设置」清空「NeDO 引擎 Python」和「安装用 Python」，再试一次。
+5. 如需卸载，在其他 Blender 中先停止烘焙，点 **卸载计算环境**，核对路径再确认。共享环境卸载后会影响使用它的所有 Blender 版本。外部环境只解除关联，保留已有缓存。
 
 ## 试做一次双手撕扯
 

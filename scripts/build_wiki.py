@@ -97,7 +97,7 @@ def build(key, lang, text):
     )
     zoom = "查看面板原图" if zh else "Open full-size screenshot"
     body = re.sub(
-        r'<img ([^>]*src="(\.\./media/(?:mizi-panel|first-swatch|first-bake)(?:-en)?\.png)"[^>]*)/>',
+        r'<img ([^>]*src="(\.\./media/(?:(?:mizi-panel|first-swatch|first-bake)(?:-en)?|runtime-(?:en|zh))\.png)"[^>]*)/>',
         rf'<a href="\2" aria-label="{zoom}"><img \1/></a>',
         body,
     )

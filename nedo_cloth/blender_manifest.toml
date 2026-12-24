@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "nedo_cloth"
-version = "1.9.0"
+version = "1.10.0"
 name = "Flexora"
 tagline = "Simulate cloth tears, knit loops and fishnet strands with NeDO"
 maintainer = "Flexora contributors"
@@ -12,4 +12,4 @@ tags = ["Physics", "Animation", "3D View"]
 
 [permissions]
 files = "Manage the local NeDO runtime and simulation caches"
-network = "Download PyTorch and dependencies during runtime installation"
+network = "Download private Python, PyTorch and NeDO runtime dependencies"

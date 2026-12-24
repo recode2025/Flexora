@@ -2,7 +2,7 @@
 
 [简体中文](First-bake-zh.md) · [Wiki home](Home.md) · [Panel and shortcuts](Panel.md) · [Troubleshooting](Troubleshooting.md)
 
-This exercise uses the two-hand animation included in Flexora 1.9.0. Start at frame 1 with every loop intact, play until the yarn breaks, then step backward to find the first stitch that slipped.
+This exercise uses the two-hand animation included in Flexora 1.10.0. Start at frame 1 with every loop intact, play until the yarn breaks, then step backward to find the first stitch that slipped.
 
 **Interface language.** Flexora follows Blender. For the labels in this guide, open **Edit → Preferences → Interface → Translation** and set **Language** to **English**. To follow the Chinese guide, select Simplified Chinese and enable **Interface**. You can switch while the file is open and keep any tears you have already created.
 
@@ -16,41 +16,38 @@ Check the version number in the upper right corner of Blender’s splash screen.
 
 | Blender version | Package | Where to install it |
 | --- | --- | --- |
-| 4.2 or later | [nedo_cloth-1.9.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0.zip) | Edit → Preferences → Add-ons → menu at the top right → Install from Disk |
-| 3.6, 4.0, 4.1 | [nedo_cloth-1.9.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0-legacy.zip) | Edit → Preferences → Add-ons → Install |
+| 4.2 or later | [nedo_cloth-1.10.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.10.0/nedo_cloth-1.10.0.zip) | Edit → Preferences → Add-ons → menu at the top right → Install from Disk |
+| 3.6, 4.0, 4.1 | [nedo_cloth-1.10.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.10.0/nedo_cloth-1.10.0-legacy.zip) | Edit → Preferences → Add-ons → Install |
 
 Select the ZIP in the file browser. Once the installation finishes, search for **Flexora** and make sure its checkbox is on. Move the pointer over the 3D Viewport and press `N` to open the sidebar. Look for the **Flexora** tab on the right.
 
-The packages keep the original `nedo_cloth` filename. If you downloaded the [1.5.0 bundle](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip), extract the outer archive to get the 1.5.0 installers. To rebake the two-dowel scene with individual stitch forces, use 1.9.0 from the table. GitHub’s *Source code* archives cannot be installed through this menu.
+The add-on keeps the `nedo_cloth` filename. GitHub’s *Source code* archives are for development. The older installers inside the [1.5.0 bundle](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip) predate automatic Python setup. Use a 1.10.0 ZIP from the table above.
 
 **To cut a hole in your own fabric**, you can start here. In Object Mode, select a separate cloth mesh. Open **N → Flexora → Arch Tear & Rim Pull** and click **Create Arch Tear**. Animate two empties moving apart. On the torn copy, assign them to **Left Grip** and **Right Grip** and click **Bake Two-Dowel Tear**. To lift just the upper rim, keyframe the fingertip target’s position and **Hook Engagement**, then click **Bake Rim Pull**. The [plane exercise](Arch-tear.md) walks through a gentle lift and a harder pull. Both local tools run inside Blender without CUDA.
 
-## 2. Set up the NeDO runtime
+## 2. Install NeDO with one click on Windows
 
-The following steps cover Windows. To bake the two-glove exercise, you need an NVIDIA GPU, a driver with CUDA 13 support and a standalone 64-bit installation of Python 3.12, 3.13 or 3.14. If an earlier version already registered a working NeDO runtime, try section 3. Several Blender versions can share the same runtime.
+The two-glove exercise below uses NeDO to simulate the entire knit. **Skip this step for playback, local two-dowel tears and rim pulls.** If the panel already says **Runtime ready**, continue to section 3. Several Blender versions can share one runtime.
 
-### Install from Flexora preferences
+### Check your computer
 
-Open **Edit → Preferences → Add-ons** and expand **Flexora**. The add-on checks for a runtime and CUDA in the background. Leave **NeDO Runtime Python** blank to use the registered environment, or select an existing environment’s `Scripts\python.exe`.
+| System | Full NeDO bakes |
+| --- | --- |
+| Windows 10 or 11 x64 with an NVIDIA GPU of compute capability 8.0 or higher and a driver supporting CUDA 13.0 or later | One-click setup. GeForce RTX 30, 40 and 50 series are examples. |
+| Linux x86_64 with a compatible NVIDIA GPU | Experimental. Advanced users need an existing 64-bit Python 3.12–3.14 or a compatible external NeDO runtime. Automatic Python setup is Windows-only. Linux has not been tested. |
+| macOS, other platforms, GeForce RTX 20 series, GTX, AMD or Intel graphics only, or CPU only | Unsupported for full NeDO bakes. The solver requires NVIDIA CUDA. |
 
-If the runtime is missing, allow Blender to go online and click **Install Runtime**. Flexora looks for standalone Python automatically. If it cannot find yours, select its `python.exe` under **Installer Python**. The first installation downloads PyTorch and other dependencies. Continue to section 3 once you see **Runtime ready**. If the check fails, see [runtime troubleshooting](Troubleshooting.md).
+Check your model in [NVIDIA’s GPU table](https://developer.nvidia.com/cuda/gpus) against [Triton’s hardware requirements](https://github.com/triton-lang/triton#compatibility). Also check the [CUDA driver requirements](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver). An updated driver cannot raise a GPU’s compute capability.
 
-### What if my older package has no runtime buttons?
+For the first installation, allow downloads from GitHub Releases, PyPI and PyTorch. We recommend **15 GB free** on the system drive for packages and temporary files. Keep additional space for your project caches. Testing so far covers Windows. On other systems you can try playback and local tools in a compatible Blender build.
 
-Both 1.9.0 packages in the table include the runtime controls. If you prefer to keep an earlier installation, you can register a runtime manually.
+### Install from the sidebar
 
-1. Download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py) and note the folder where you saved it.
-2. Open that folder in File Explorer. Type `powershell` in the address bar and press Enter to open a terminal in the same folder.
-3. Run the first line below. Check that the version is one of the supported versions above and that the last number is `64`. Then run the second line.
+![The Install Runtime button in the Flexora sidebar before the first NeDO bake](../docs/media/runtime-en.png)
 
-```powershell
-python -c "import sys, struct; print(sys.version.split()[0], struct.calcsize('P') * 8)"
-python .\setup_runtime.py
-```
-
-The first run downloads PyTorch and other dependencies. Wait for `Registered for NeDO Cloth` and `NeDO Python`, then copy the path to `python.exe` from the last line. The installer creates a separate environment under `%LOCALAPPDATA%\NeDOCloth\runtime-v1` and leaves Blender’s bundled Python in place.
-
-Back in Blender, open **Edit → Preferences → Add-ons** and expand **Flexora**. Leave **NeDO Runtime Python** blank to use the registered environment. If the panel still reports a missing runtime, enter the path you copied and check that it points to the correct executable. For errors from the setup script, see [runtime troubleshooting](Troubleshooting.md).
+1. In the 3D Viewport, press **N**, open **Flexora** and click **Install Runtime**. You can also find the same button under **Edit → Preferences → Add-ons → Flexora**. If Blender blocks network access, enable **Preferences → System → Allow Online Access** first.
+2. Leave Blender open while Flexora sets up and checks the runtime. By default it downloads and verifies a private copy of CPython 3.14.11, even on PCs without Python. Flexora handles pip, PyTorch and the remaining dependencies. You can leave the path fields blank. No terminal or separate CUDA Toolkit installation is required. The graphics driver must already be installed.
+3. Continue when the panel shows **Runtime ready**. Flexora registers the shared environment at `%LOCALAPPDATA%\NeDOCloth\runtime-v1` after the checks pass. Blender keeps its own Python. If setup fails, click **View Log** and see [runtime troubleshooting](Troubleshooting.md).
 
 ## 3. Create the swatch
 
@@ -88,4 +85,4 @@ Select the result and note the break and dropped stitch counts in the sidebar. C
 
 Each bake creates a new object and cache. **Show Last Result** switches visibility. To see a change in settings, bake again. Save, reopen the file and scrub the Timeline to check that Blender can still find the cache.
 
-Next, [set up your own grips and keyframes](Panel.md) or [work through the WhiteStocking_MIZI shot](WhiteStocking-MIZI.md). In the [full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0), two rounded dowels pull the fabric apart, then one lifts the upper rim. You can also [watch just the rim pull in frames 49–96](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0).
+Next, [set up your own grips and keyframes](Panel.md) or [work through the WhiteStocking_MIZI shot](WhiteStocking-MIZI.md). In the [full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.10.0), two rounded dowels pull the fabric apart, then one lifts the upper rim. You can also [watch just the rim pull in frames 49–96](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0).

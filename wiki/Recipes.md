@@ -16,11 +16,11 @@ Start with the closest view in the shot. If you can see the print but individual
 | Plies in one yarn break in sequence in a close-up | Individual stitches or fishnet with Microfibers and Full 3D Ply Collisions | Get the motion right with a single bundle first. |
 | The same hands pull two interacting garments | Full 3D Ply Collisions on both garments, then a joint bake | Two source meshes, their own vertex groups and shared or separate controllers |
 
-The settings below apply to [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0). Bake again after changing physics settings. Keep the motion, frame rate, quality and random seed fixed while comparing results.
+The settings below apply to [Flexora 1.10.0](https://github.com/recode2025/Flexora/releases/tag/v1.10.0). Bake again after changing physics settings. Keep the motion, frame rate, quality and random seed fixed while comparing results.
 
-[![Woven cloth, a hosiery sheet and a diamond net under the same direction of stretch](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=en&frame=27)
+[![Woven cloth, a hosiery sheet and a diamond net under the same direction of stretch](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?v=1.10.0&scene=fabrics&lang=en&frame=27)
 
-[Compare the three swatches frame by frame](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=en&frame=27). Look for the diagonal split, the surviving cross threads and the individual net strands snapping.
+[Compare the three swatches frame by frame](https://recode2025.github.io/Flexora/?v=1.10.0&scene=fabrics&lang=en&frame=27). Look for the diagonal split, the surviving cross threads and the individual net strands snapping.
 
 ## 1. Start a tear at a specific spot in woven cloth
 
@@ -102,9 +102,9 @@ For a fixed-pose close-up, create an [arch tear](Arch-tear.md). Move `Flexora ·
 2. Hover over **Hook Engagement** and press `I`. Use 0 before entry, 1 while hooked and 0 again before withdrawal. Click **Bake Rim Pull**.
 3. Have the visible finger follow the output `Flexora · Fingertip Contact`. For a lift only, shorten the upward motion or raise **Break Load Multiplier**. To extend the tear again, key another pull from the new edge and rebake the full range.
 
-At [frame 76](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76), a rounded dowel lifts the loops. Check the outline after it slides out at [frame 96](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96). This method computes only the loops around the upper rim. For an intact garment with every stitch in motion, see section 3.
+At [frame 76](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=76), a rounded dowel lifts the loops. Check the outline after it slides out at [frame 96](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=96). This method computes only the loops around the upper rim. For an intact garment with every stitch in motion, see section 3.
 
-[Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [MIZI controls and how to recalculate the shot](WhiteStocking-MIZI.md)
+[Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.10.0) · [Single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0) · [MIZI controls and how to recalculate the shot](WhiteStocking-MIZI.md)
 
 ### Let several fingers touch a garment
 
@@ -150,9 +150,9 @@ To inspect the result first, download the [1.5.0 two-layer scene and caches](htt
 
 **Check the joint bake.** Select either result and look for **Joint bake × 2** and **Cross-object contacts**. If the layers meet during the shot, the contact count should be positive. Repeated contacts between the same pair of segments at different times count separately. Each garment has its own break statistics. The timing covers the whole group. When the garments use different collision pass counts, the joint bake uses the highest value.
 
-[![Joint bake of the knit lining and outer fishnet](../docs/media/layers.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=en&frame=16)
+[![Joint bake of the knit lining and outer fishnet](../docs/media/layers.jpg)](https://recode2025.github.io/Flexora/?v=1.10.0&scene=layers&lang=en&frame=16)
 
-[Go to frame 16 of the layer demo](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=en&frame=16) and press the right arrow once to inspect the next frame.
+[Go to frame 16 of the layer demo](https://recode2025.github.io/Flexora/?v=1.10.0&scene=layers&lang=en&frame=16) and press the right arrow once to inspect the next frame.
 
 **Compare the release cache.** Extract the [1.5.0 complete bundle](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip) and open `Flexora.html`. In the single-bundle close-up at frame 16, the fourth ply of outer net strand 913 has snapped. The other three still hold. At frame 17 all three break. These frame numbers belong to the supplied bake. Changes to the motion, mesh or environment can shift the timing in your own cache.
 

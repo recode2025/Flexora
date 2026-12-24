@@ -4,9 +4,11 @@
 
 想看看拉得轻和拉得重有什么差别？用 Blender 4.5 或 5.2 打开 [Flexora 1.9.0 双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)，按空格播放。看破口上下的竖纹，有的线圈会停住，有的会继续脱开。木棒收回后，已经松脱的部分会留下。回放无需安装插件。
 
-[![MIZI 第 28 帧，两根圆头榉木棒向两侧撑开袜面](../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)
+[![MIZI 第 28 帧，两根圆头榉木棒向两侧撑开袜面](../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=28)
 
-[播放完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [用平面试指尖挑起](Arch-tear-zh.md) · [跟做 MIZI 案例](WhiteStocking-MIZI-zh.md) · [下载 1.9.0 插件](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [1.5.0 示例与完整工具包](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
+[播放完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.10.0) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0) · [用平面试指尖挑起](Arch-tear-zh.md) · [跟做 MIZI 案例](WhiteStocking-MIZI-zh.md) · [下载 1.10.0 插件](https://github.com/recode2025/Flexora/releases/tag/v1.10.0) · [1.5.0 示例与完整工具包](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
+
+**首次安装。** 在 [Windows 10 或 11 x64 上配置 NeDO](First-bake-zh.md)，先安装匹配的插件 ZIP，再点 **N → Flexora → 一键安装计算环境**。无需手动装 Python。只有完整 NeDO 烘焙才需要 计算能力 8.0 及以上的 NVIDIA 显卡和支持 CUDA 13.0 及以上的驱动。
 
 ## 你现在做到哪一步了？
 
@@ -22,7 +24,7 @@
 
 ## 先看成品
 
-白丝袜演示可直接看[提起袜面](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=16)、[双棒撑开](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)、[双棒撤离后](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48)、[单棒续撕](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)和[木棒退出后](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)五个阶段。要复现这段特写，请自备同版 MIZI 模型。要在自己的独立袜面上开洞，可以直接使用插件里的拱形破口工具。
+白丝袜演示可直接看[提起袜面](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=16)、[双棒撑开](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=28)、[双棒撤离后](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=48)、[单棒续撕](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=76)和[木棒退出后](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=96)五个阶段。要复现这段特写，请自备同版 MIZI 模型。要在自己的独立袜面上开洞，可以直接使用插件里的拱形破口工具。
 
 没有 NVIDIA 显卡也可以看烘焙结果。下载[1.5.0 双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)，解压整个目录，保留 `NeDO_Cache`，用 Blender 打开里面的 `.blend`。在时间轴输入 `16`，朝渔网断头处放大，按一次 `→` 比较下一帧。
 

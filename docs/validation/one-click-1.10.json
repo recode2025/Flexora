@@ -1,0 +1,40 @@
+{
+  "build": "1.10.0",
+  "os": "Windows 11 x64 (10.0.26300)",
+  "nvidia_driver": "621.01",
+  "test": "tests/blender_one_click.py",
+  "environment": "Separate Blender profiles. No Python on PATH, no registered NeDO runtime or Python override. Private CPython downloaded from the pinned release. pip reused cached wheels.",
+  "results": [
+    {
+      "package": "nedo_cloth-1.10.0.zip",
+      "blender": "5.2.0 LTS",
+      "package_sha256": "1ffb9e4fc8fbb44f1bcc2f97a53368d8159d7baa69ff2af67749f1670603ae3c",
+      "private_python": "3.14.11",
+      "runtime": "Runtime ready  NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "frames": 48,
+      "cuts": 20,
+      "cache_bytes": 486176,
+      "reopened_bake_matches": true,
+      "blender_online_access_disabled_on_reopen": true,
+      "uninstalled": true,
+      "retained_cache_files": 2
+    },
+    {
+      "package": "nedo_cloth-1.10.0-legacy.zip",
+      "blender": "3.6.23",
+      "package_sha256": "2cd5372333b9686f193ef3292741900a514358d1b1f099d98f22b0185a813ad2",
+      "private_python": "3.14.11",
+      "runtime": "Runtime ready  NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "frames": 48,
+      "cuts": 20,
+      "cache_bytes": 486176,
+      "reopened_bake_matches": true,
+      "blender_online_access_disabled_on_reopen": false,
+      "uninstalled": true,
+      "retained_cache_files": 2
+    }
+  ],
+  "installed_bytes_measured_in_blender_5_2": 4039375588
+}

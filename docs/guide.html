@@ -223,14 +223,14 @@ footer a:first-of-type{margin-left:auto}
   </figure>
   <aside id="install">
     <h1>在 Blender 里手撕布料</h1>
-    <p>1.5 版支持<a href="#fibers">逐股断裂和跨物体碰撞</a>。让一双手同时撕开两层织物，近看单股断开、回缩和其余纤维继续承力。重新烘焙需要 NVIDIA 显卡和独立的 NeDO 环境。</p>
+    <p>1.5 版支持<a href="#fibers">逐股断裂和跨物体碰撞</a>。让一双手同时撕开两层织物，近看单股断开、回缩和其余纤维继续承力。回放无需安装插件。完整 NeDO 烘焙需要兼容的 NVIDIA 显卡。</p>
     <label for="version">你的 Blender 版本</label>
     <select id="version"><option value="modern">4.2 至 5.3</option><option value="legacy">3.6、4.0 或 4.1</option></select>
     <a class="download" id="package" href="nedo_cloth-{{VERSION}}.zip" download><svg viewBox="0 0 20 20" width="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>另存安装包</a>
     <span id="zip" aria-live="polite">nedo_cloth-{{VERSION}}.zip</span>
     <ol>
       <li>进入「编辑 / 偏好设置 / 插件」，<span id="method">在右上角选择「从磁盘安装」</span>。选上面的 ZIP，启用 Flexora。</li>
-      <li>展开 Flexora，等待后台检测。缺少环境时，允许 Blender 联网，点「安装计算环境」。</li>
+      <li>在 Windows 10/11 x64 上，允许 Blender 联网，点「Flexora → 一键安装计算环境」。看到「计算环境就绪」即可继续。</li>
       <li>在 3D 视图按 <kbd>N</kbd> 打开 Flexora，点「手撕丝袜 · 逐针编织」。试渔网时，在「手撕」一行点「渔网袜」。</li>
       <li>开启「微纤维」和「全空间独立碰撞」。单件点「烘焙到新物体」。两件叠穿时多选源网格，点「联合烘焙」。</li>
     </ol>
@@ -416,10 +416,11 @@ footer a:first-of-type{margin-left:auto}
   <div>
     <h2>常见问题</h2>
     <details><summary>怎样安装、检测或卸载计算环境</summary>
-      <p>新烘焙需要支持 CUDA 13 的 NVIDIA 驱动和独立的 64 位 Python 3.12–3.14。插件会自动查找 Python，找不到时在「安装用 Python」中选择它的 <code>python.exe</code>。首次安装需要联网下载 PyTorch 等依赖。</p>
-      <p>「NeDO 引擎 Python」留空可使用已登记的环境，也可直接指定已有环境的 <code>Scripts\python.exe</code>。检测失败时点「查看日志」，修正后点「重新检测」。</p>
+      <p>在 Windows 10 或 11 x64 上用 NeDO 完整烘焙，需要计算能力 8.0 及以上的 NVIDIA 显卡（如 GeForce RTX 30、40、50 系列）和支持 CUDA 13.0 及以上的驱动。缓存回放、局部双棒撕裂和指尖续撕无需 CUDA。</p>
+      <p>预留约 15 GB 空间用于首次安装，允许从 GitHub Releases、PyPI 和 PyTorch 下载文件。在 3D 视图按 <kbd>N</kbd>，打开 Flexora，点「一键安装计算环境」。插件会下载并校验独立 Python，安装 PyTorch 等依赖。无需手动安装 Python、pip 或 CUDA Toolkit。</p>
+      <p>也可在「编辑 → 偏好设置 → 插件」中展开 Flexora，在这里安装或查看日志。已有环境检测失败时，在「计算环境高级设置」检查是否填写了失效的路径，修正后点「重新检测」。</p>
       <p>点「卸载计算环境」后，核对路径再确认。插件只删除自己管理的共享环境，外部环境只解除关联。已烘焙的缓存会保留。</p>
-      <p>如果使用没有安装按钮的旧版插件，可在 <a href="setup_runtime.py" download>setup_runtime.py</a> 所在目录打开 PowerShell，运行 <code>python .\setup_runtime.py</code>。</p>
+      <p>供开发者检查环境的独立脚本为 <a href="setup_runtime.py" download>setup_runtime.py</a>。直接从 Blender 安装时可跳过。</p>
     </details>
     <details><summary>股间碰撞需要同时打开 DAT 吗</summary>
       <p>开启「微纤维」和「全空间独立碰撞」就能求解各股接触。DAT 控制布料层自碰撞，按叠层需求另开。检查缓存时，留意面板中是否提示达到轮数上限。接触特别密集时，先减小子步时间，再尝试 4–6 轮。</p>

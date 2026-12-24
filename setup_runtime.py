@@ -30,10 +30,15 @@ def main():
     if not args.verify_only:
         if sys.maxsize <= 2**32 or not (3, 12) <= sys.version_info[:2] <= (3, 14):
             raise SystemExit("Use Python 3.12, 3.13 or 3.14 (64 bit), independent of Blender.")
+        private = (runtime == BASE / "runtime-v1" and (runtime / ".nedo-runtime-v1").is_file()
+                   and Path(sys.executable).parent.parent == runtime / ".flexora")
+        allowed = {".nedo-runtime-v1", ".flexora"} if private else {".nedo-runtime-v1"}
         if (runtime.exists() and not (runtime / "pyvenv.cfg").is_file()
-                and any(item.name != ".nedo-runtime-v1" for item in runtime.iterdir())):
+                and any(item.name not in allowed for item in runtime.iterdir())):
             raise SystemExit("Use an empty directory or a dedicated Python virtual environment.")
-        if not exe.is_file():
+        # A failed first install may have created a launcher before bootstrapping pip.
+        # Refresh the private venv without clearing installed packages on a retry.
+        if private or not exe.is_file():
             print("正在创建独立计算环境", flush=True)
             venv.EnvBuilder(with_pip=True).create(runtime)
         # Never let an invalid venv redirect the installation to the base interpreter.
@@ -42,8 +47,10 @@ def main():
                         "sys.exit(0 if sys.prefix != sys.base_prefix and "
                         "pathlib.Path(sys.prefix).samefile(sys.argv[1]) else 'Invalid NeDO venv')",
                         str(runtime)], check=True)
+        # Our private CPython ships pip with machine-readable download progress.
+        # Older manually selected interpreters may lack this option.
         pip = [str(exe), "-I", "-m", "pip", "install", "--disable-pip-version-check",
-               "--only-binary=:all:", "--timeout", "120", "--no-input", "--progress-bar", "off"]
+               "--only-binary=:all:", "--timeout", "120", "--no-input", "--progress-bar", "raw" if private else "off"]
         print("正在安装 PyTorch CUDA 13", flush=True)
         subprocess.run(pip + ["torch==2.14.1+cu130", "--extra-index-url",
                               "https://download.pytorch.org/whl/cu130"], check=True)

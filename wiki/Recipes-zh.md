@@ -16,11 +16,11 @@
 | 近看一束里的几股先后断开 | 逐针或渔网，再启用微纤维和全空间碰撞 | 先让单束模式的运动正确 |
 | 同一双手拉开两件能互相接触的衣物 | 两件都开启全空间碰撞，联合烘焙 | 两件源网格、各自的顶点组、共用或独立的控制器 |
 
-以下设置适用于 [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0)。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。
+以下设置适用于 [Flexora 1.10.0](https://github.com/recode2025/Flexora/releases/tag/v1.10.0)。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。
 
-[![机织布、针织面片和菱形渔网在相同方向拉伸下的表现](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=zh&frame=27)
+[![机织布、针织面片和菱形渔网在相同方向拉伸下的表现](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?v=1.10.0&scene=fabrics&lang=zh&frame=27)
 
-[逐帧比较三种样布](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=zh&frame=27)，留意斜向裂口、残余横丝与逐根断线的区别。
+[逐帧比较三种样布](https://recode2025.github.io/Flexora/?v=1.10.0&scene=fabrics&lang=zh&frame=27)，留意斜向裂口、残余横丝与逐根断线的区别。
 
 ## 1. 普通衣料，把第一道裂口放在指定位置
 
@@ -100,9 +100,9 @@
 2. 在「勾住程度」上按 `I` 插帧。伸入前设 0，勾住时设 1，退出前降回 0。点 **烘焙指尖续撕**。
 3. 让可见手指跟随输出的 **Flexora · 受力指尖**。如果只想撑起，同样的动作可以先缩短抬起距离或提高「断裂载荷倍率」。需要继续撕开，可以改为勾住新边缘再拉一次，重新烘焙整段。
 
-[第 76 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)的圆头木棒正在向上带动线圈，到[第 96 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)可以检查木棒退出后的轮廓。这个方法只计算上缘的局部线圈。要从一张完好布面开始计算整件衣物上每一针的运动，见第 3 节。
+[第 76 帧](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=76)的圆头木棒正在向上带动线圈，到[第 96 帧](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=96)可以检查木棒退出后的轮廓。这个方法只计算上缘的局部线圈。要从一张完好布面开始计算整件衣物上每一针的运动，见第 3 节。
 
-[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [只看单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [查看 MIZI 木棒的控制点和重算步骤](WhiteStocking-MIZI-zh.md)
+[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.10.0) · [只看单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0) · [查看 MIZI 木棒的控制点和重算步骤](WhiteStocking-MIZI-zh.md)
 
 ### 多根手指与整件衣物接触
 
@@ -148,9 +148,9 @@
 
 **如何确认联合生效**。选中任一结果，侧栏应有「联合烘焙 2 件」和「跨物体接触」。若两件在运动中相遇，后者应有计数。接触次数包含同一对线段在不同时刻的反复接触。每件的断裂统计单独显示，耗时按整组显示。不同衣物的碰撞轮数可以不同，联合计算取最高值。
 
-[![里层针织和外层渔网的联合烘焙](../docs/media/layers.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=zh&frame=16)
+[![里层针织和外层渔网的联合烘焙](../docs/media/layers.jpg)](https://recode2025.github.io/Flexora/?v=1.10.0&scene=layers&lang=zh&frame=16)
 
-[前往双层演示第 16 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=zh&frame=16)，按一次右箭头看下一帧。
+[前往双层演示第 16 帧](https://recode2025.github.io/Flexora/?v=1.10.0&scene=layers&lang=zh&frame=16)，按一次右箭头看下一帧。
 
 **对照发行版缓存**。在[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)解压后的 `Flexora.html` 中查看单束特写。第 16 帧外层第 913 号网线的第 4 股已经断开，另外三股仍连着。第 17 帧余下三股也断开了。这个帧号属于随包提供的烘焙，自己改动作、网格或环境后以自己的缓存为准。
 

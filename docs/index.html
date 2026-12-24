@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en" data-release="1.9.0">
+<html lang="en" data-release="1.10.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flexora — Open-source cloth tearing for Blender</title>
-<meta name="description" content="Step through a two-dowel cloth tear in Blender, inspect the reaction forces and dropped stitches, then try the practice scene with Flexora 1.9.0.">
+<meta name="description" content="Step through a two-dowel cloth tear in Blender, inspect the reaction forces and dropped stitches, then try the practice scene with Flexora 1.10.0.">
 <link rel="canonical" href="https://recode2025.github.io/Flexora/">
 <meta property="og:title" content="Flexora — Cloth tearing in Blender">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://recode2025.github.io/Flexora/">
-<meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg?v=1.9.0">
+<meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg?v=1.10.0">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Two rounded beech dowels pull the white knit apart, leaving fine yarn across the opening">
-<meta property="og:description" content="See how individual runs spread in a knit. Explore seven Blender animations frame by frame and try the two-dowel swatch in Flexora 1.9.0.">
+<meta property="og:description" content="See how individual runs spread in a knit. Explore seven Blender animations frame by frame and try the two-dowel swatch in Flexora 1.10.0.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230071ec'/%3E%3Cpath fill='white' d='M6 32L13 8H35L33 14H18L13 32ZM17 32L21 18H32L30 24H25L23 32Z'/%3E%3C/svg%3E">
 <style>
@@ -311,9 +311,9 @@ footer a {padding:0}
   <nav class="wrap">
     <a class="brand" href="#top" aria-label="Flexora"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 35 10 5H39L36.8 12.5H16L9.3 35ZM14 35 19.5 17H35.5L33.1 24.5H25.6L22.5 35Z"/></svg>Flexora</a>
     <button id="language" lang="zh-CN">中文</button>
-    <a href="wiki/?v=1.9.0" data-zh-href="wiki/index-zh.html?v=1.9.0">Wiki</a>
+    <a href="wiki/?v=1.10.0" data-zh-href="wiki/index-zh.html?v=1.10.0">Wiki</a>
     <a class="star" href="https://github.com/recode2025/Flexora"><svg class="star" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-star"/></svg><span>GitHub</span></a>
-    <a href="#download" class="pill" aria-label="Download Flexora 1.9.0" data-label="下载 Flexora 1.9.0"><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><b data-zh="下载">Download</b> 1.9.0</span></a>
+    <a href="#download" class="pill" aria-label="Download Flexora 1.10.0" data-label="下载 Flexora 1.10.0"><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><b data-zh="下载">Download</b> 1.10.0</span></a>
   </nav>
 </header>
 <main id="top">
@@ -326,8 +326,8 @@ footer a {padding:0}
       <div id="scenes" role="group" aria-label="Scenes" data-label="示例场景"></div>
       <div id="player">
         <div class="screen">
-          <video id="film" width="1152" height="612" controls playsinline muted loop preload="none" poster="media/mizi.jpg?v=1.9.0" aria-labelledby="caption" src="media/mizi.mp4?v=1.9.0"></video>
-          <div id="fallback" hidden><a href="media/mizi.mp4?v=1.9.0" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
+          <video id="film" width="1152" height="612" controls playsinline muted loop preload="none" poster="media/mizi.jpg?v=1.10.0" aria-labelledby="caption" src="media/mizi.mp4?v=1.10.0"></video>
+          <div id="fallback" hidden><a href="media/mizi.mp4?v=1.10.0" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
         </div>
         <div id="transport" hidden>
           <div class="controls">
@@ -372,17 +372,17 @@ footer a {padding:0}
       <a class="guide" href="wiki/Arch-tear.html" data-zh-href="wiki/Arch-tear-zh.html"><span data-zh="给自己的衣物做双棒撕裂">Tear Your Own Mesh</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       <div class="compare">
         <figure>
-          <a href="media/mizi-spread.png?v=1.9.0" aria-label="Open frame 28 at full size, showing the first tear between two dowels" data-label="查看第 28 帧原图，两根木棒向外撑开袜面"><img src="media/mizi-spread.png?v=1.9.0" alt="" width="1536" height="816" loading="lazy"></a>
+          <a href="media/mizi-spread.png?v=1.10.0" aria-label="Open frame 28 at full size, showing the first tear between two dowels" data-label="查看第 28 帧原图，两根木棒向外撑开袜面"><img src="media/mizi-spread.png?v=1.10.0" alt="" width="1536" height="816" loading="lazy"></a>
           <figcaption><strong data-zh="第 28 帧 · 双棒撑开">Frame 28 · Two Dowels Spread the Knit</strong><span data-zh="这时已脱开 92 针。上缘四列从左到右分别松开 15、6、5、10 针。木棒撤离后，竖纹仍留在袜面上。">By this frame, 92 loops have slipped. The four upper runs account for 15, 6, 5 and 10 stitches from left to right. They remain after the dowels withdraw.</span></figcaption>
         </figure>
         <figure>
-          <a href="media/mizi-lift.png?v=1.9.0" aria-label="Open frame 76 at full size, showing a single dowel lifting the upper edge" data-label="查看第 76 帧原图，单根木棒从内侧挑起上缘"><img src="media/mizi-lift.png?v=1.9.0" alt="" width="1536" height="816" loading="lazy"></a>
+          <a href="media/mizi-lift.png?v=1.10.0" aria-label="Open frame 76 at full size, showing a single dowel lifting the upper edge" data-label="查看第 76 帧原图，单根木棒从内侧挑起上缘"><img src="media/mizi-lift.png?v=1.10.0" alt="" width="1536" height="816" loading="lazy"></a>
           <figcaption><strong data-zh="第 76 帧 · 单棒挑起">Frame 76 · One Dowel Lifts the Rim</strong><span data-zh="木棒从里面挑起上缘，织纹绕着圆头弯曲。木棒抽出后，下方的梯纹还在，左上缘多了一小块缺口。">The knit bends around the rounded end. As it slides out, a new gap stays open at the upper left. The ladder below remains in place.</span></figcaption>
         </figure>
       </div>
-      <a class="guide" href="media/mizi-detail.png?v=1.9.0"><span data-zh="第 48 帧 · 双棒撤离后">Frame 48 · After the First Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <a class="guide" href="media/mizi-after.png?v=1.9.0"><span data-zh="第 96 帧 · 单棒退出后">Frame 96 · After the Second Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <a class="guide" href="media/mizi-rod.mp4?v=1.9.0"><span data-zh="单棒续撕特写 · MP4">Single-Dowel Close-Up · MP4</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-detail.png?v=1.10.0"><span data-zh="第 48 帧 · 双棒撤离后">Frame 48 · After the First Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-after.png?v=1.10.0"><span data-zh="第 96 帧 · 单棒退出后">Frame 96 · After the Second Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-rod.mp4?v=1.10.0"><span data-zh="单棒续撕特写 · MP4">Single-Dowel Close-Up · MP4</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
     </div>
     <p class="samples" data-resource="layers" hidden>
       <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载双层工程与缓存">Download the Two-Layer Scene</span></a>
@@ -396,14 +396,14 @@ footer a {padding:0}
   <section id="download" aria-labelledby="get">
     <div class="wrap install">
       <div>
-        <h2 id="get" data-zh="安装 Flexora 1.9.0">Install Flexora 1.9.0</h2>
+        <h2 id="get" data-zh="安装 Flexora 1.10.0">Install Flexora 1.10.0</h2>
         <div class="downloads">
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.9.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.9.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
-          <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py"><span><strong data-zh="计算环境安装脚本（可选）">Optional Runtime Setup Script</strong><small>setup_runtime.py</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.10.0/nedo_cloth-1.10.0.zip"><span><strong data-zh="Blender 4.2 及以上">Blender 4.2 and Later</strong><small>nedo_cloth-1.10.0.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
+          <a href="https://github.com/recode2025/Flexora/releases/download/v1.10.0/nedo_cloth-1.10.0-legacy.zip"><span><strong>Blender 3.6 / 4.0 / 4.1</strong><small>nedo_cloth-1.10.0-legacy.zip</small></span><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg></a>
         </div>
-        <p class="requirements" data-zh="在 Blender 偏好设置中安装对应的 ZIP。生成拱形破口后，给两个空物体做向外拉开的动画。选中破口网格，指定左右棒抓点，点「烘焙双棒逐针撕裂」。局部计算无需 CUDA。">Install the ZIP in Blender Preferences. Click “Create Arch Tear” and animate two empties moving apart. On the torn mesh, assign Left Grip and Right Grip, then click “Bake Two-Dowel Tear”. This local bake runs without CUDA.</p>
-        <p class="requirements" data-zh="首次烘焙 NeDO 模拟前，在插件设置中点「安装计算环境」。Windows 下需要 64 位 Python 3.12–3.14 和支持 CUDA 13 的 NVIDIA 驱动。">For NeDO bakes, click “Install Runtime” in the add-on preferences. The Windows setup requires 64-bit Python 3.12–3.14 and an NVIDIA driver with CUDA 13 support.</p>
+        <p class="requirements" data-zh="安装并启用 ZIP，按 N 打开 Flexora。局部破口、双棒撕裂和指尖续撕可直接使用，不需要 CUDA。">Install and enable the ZIP. Press N in the 3D Viewport and open Flexora. Local arch tears, two-dowel tears and rim pulls work without CUDA.</p>
+        <p class="requirements" data-zh="在 Windows 10 或 11 x64 上做完整 NeDO 烘焙时，允许 Blender 联网，点「一键安装计算环境」。插件会下载并校验专用 Python，安装依赖并检测显卡。首次安装建议留出 15 GB 空间。">For full NeDO bakes on Windows 10 or 11 x64, allow online access and click “Install Runtime”. Flexora checks your GPU and sets up a verified private Python and all dependencies. Allow 15 GB of free space for setup.</p>
+        <p class="requirements" data-zh="需要计算能力 8.0 及以上的 NVIDIA 显卡（如 RTX 30 系列或更新型号）和支持 CUDA 13 的驱动。macOS、纯 CPU 及仅配 AMD 或 Intel 显卡的电脑无法做完整 NeDO 烘焙。">Full bakes require an NVIDIA GPU with compute capability 8.0 or higher, such as a GeForce RTX 30 series or newer, and a CUDA 13 driver. Full bakes are unavailable on macOS and CPU-only, AMD-only or Intel-only systems.</p>
         <a class="guide" href="wiki/First-bake.html" data-zh-href="wiki/First-bake-zh.html"><span data-zh="安装与第一次烘焙">Follow the Setup Guide</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       </div>
       <div>
@@ -425,11 +425,11 @@ footer a {padding:0}
 </main>
 <footer class="wrap">
   <span><span data-zh="独立开源插件，基于">An independent open-source add-on powered by</span> <a href="https://github.com/zhojyu/nedo">NeDO</a></span>
-  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">Flexora v1.9.0</a>
-  <a href="validation/compatibility-1.9.json" data-zh="1.9.0 兼容性报告">1.9.0 Compatibility Report</a>
-  <a id="miziReport" href="validation/mizi.json?v=1.9.0" data-zh="MIZI 验证报告">MIZI Test Results</a>
+  <a href="https://github.com/recode2025/Flexora/releases/tag/v1.10.0">Flexora v1.10.0</a>
+  <a href="validation/compatibility-1.10.json" data-zh="1.10.0 兼容性报告">1.10.0 Compatibility Report</a>
+  <a id="miziReport" href="validation/mizi.json?v=1.10.0" data-zh="MIZI 验证报告">MIZI Test Results</a>
   <a href="https://github.com/recode2025/Flexora/issues" data-zh="反馈问题">Report an Issue</a>
 </footer>
-<script src="player.js?v=1.9.0&amp;ui=2"></script>
+<script src="player.js?v=1.10.0&amp;ui=2"></script>
 </body>
 </html>

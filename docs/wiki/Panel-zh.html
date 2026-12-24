@@ -10,12 +10,12 @@
 <link rel="alternate" hreflang="x-default" href="https://recode2025.github.io/Flexora/wiki/Panel.html">
 <link rel="stylesheet" href="wiki.css?v=2">
 <script defer src="wiki.js?v=1"></script>
-<meta name="description" content="Flexora 1.9.0 中文指南 · 面板与按键。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.10.0 中文指南 · 面板与按键。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
 <a class="brand" href="index-zh.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.9.0&amp;lang=zh">看演示</a>
+<a href="../?v=1.10.0&amp;lang=zh">看演示</a>
 <a href="https://github.com/recode2025/Flexora/wiki/Panel-zh">GitHub</a>
 <a id="language" lang="en" hreflang="en" href="Panel.html">English</a>
 </nav></header>
@@ -41,15 +41,16 @@
 </aside>
 <main>
 <article><h1 id="section">读懂 Flexora 面板，给自己的网格做一次拉扯</h1>
-<p>以下按 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">Flexora 1.9.0</a> 中文界面和 Blender 默认键位说明。先把鼠标放进 <strong>3D 视图</strong>，按 <code>N</code>，点右侧的 <strong>Flexora</strong>。面板随活动物体变化。</p>
+<p>以下按 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.10.0">Flexora 1.10.0</a> 中文界面和 Blender 默认键位说明。先把鼠标放进 <strong>3D 视图</strong>，按 <code>N</code>，点右侧的 <strong>Flexora</strong>。面板随活动物体变化。</p>
 <ul>
+<li><strong>首次进行 NeDO 烘焙</strong>，在支持的 Windows x64 电脑上点 <strong>一键安装计算环境</strong>。插件会自动取得所需的 Python 和依赖。已显示「计算环境就绪」时，可直接开始。详见<a href="First-bake-zh.html">配置与安装</a>。局部撕裂工具可独立使用。</li>
 <li><strong>选中衣物源网格</strong>，可改织物、顶点组、抓握和求解设置。多选时，最后选中的网格通常是活动物体，先核对面板显示的物体名。</li>
 <li><strong>选中拱形破口副本</strong>，在「双棒拉开 · 逐针双向受力」里指定两个抓点，模拟破口上下的抽丝。想单独挑起上缘，使用「指尖续撕 · 逐针双向受力」。</li>
 <li><strong>选中 NeDO 烘焙结果</strong>，会看到「缓存就绪」、断裂数和毫秒数。点 <strong>切回源网格</strong> 才能修改参数。联合结果的按钮是 <strong>切回整组源网格</strong>。</li>
 <li><strong>选中了空物体、手套或骨架</strong>，可以直接移动控制点。要设置布面参数，请在大纲视图重新点衣物。手套也是网格，很容易误把手套当作模拟对象。</li>
 <li><strong>正在进行 NeDO 烘焙</strong>，面板显示进度和 <strong>取消烘焙</strong>。可以用 <code>Esc</code> 停止本次计算。</li>
 </ul>
-<p><a href="../media/mizi-panel.png?v=1.9.0" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png?v=1.9.0" /></a></p>
+<p><a href="../media/mizi-panel.png?v=1.10.0" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png?v=1.10.0" /></a></p>
 <p>截图来自 <a href="WhiteStocking-MIZI-zh.html">MIZI 案例</a>的模拟工程。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧，代理布给出抓点轨迹和起裂位置，双棒与破口边缘的线圈再互相施力。第 49–96 帧，单棒从里面挑起上缘。若要检查贴合效果，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
 <h2 id="section_1">快捷键速查</h2>
 <p>Flexora 没有为烘焙注册全局快捷键。以下是操作插件时常用的 Blender 键位，行业兼容键位和自定义键位可能不同。</p>

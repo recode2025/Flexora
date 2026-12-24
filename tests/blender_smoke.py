@@ -18,22 +18,84 @@ def runtime_controls(module, context, folder):
     """Exercise the packaged preferences without a network, a real interpreter or user settings."""
     ui = importlib.import_module(module + ".runtime_ui")
     prefs = context.preferences.addons[module].preferences
-    buttons = []
-    layout = SimpleNamespace(column=lambda: layout, row=lambda **kw: layout, prop=lambda *a: None,
-                             label=lambda **kw: None, operator=lambda op, **kw: buttons.append(op))
+    view = context.preferences.view
+    previous_language, previous_translation = view.language, view.use_translate_interface
+    buttons, props, labels = [], [], []
 
-    def draw():
+    def operator(op, **kw):
+        buttons.append(op)
+        return SimpleNamespace()
+
+    layout = SimpleNamespace(column=lambda: layout, box=lambda: layout, row=lambda **kw: layout,
+                             prop=lambda data, key, **kw: props.append(key),
+                             label=lambda text, **kw: labels.append(text), operator=operator)
+
+    def draw(panel=False):
         buttons.clear()
-        ui.draw_preferences(SimpleNamespace(layout=layout, managed_only=prefs.managed_only,
-                                            python_path=prefs.python_path), context)
+        props.clear()
+        labels.clear()
+        if panel:
+            ui.draw_launcher(layout, context)
+        else:
+            ui.draw_preferences(SimpleNamespace(layout=layout, managed_only=prefs.managed_only,
+                                                runtime_advanced=prefs.runtime_advanced,
+                                                installer_python=prefs.installer_python,
+                                                python_path=prefs.python_path), context)
         return set(buttons)
 
     install = "nedo_cloth.runtime_install"
     remove = "nedo_cloth.runtime_uninstall"
-    with patch.dict(os.environ, LOCALAPPDATA=str(folder), NEDO_PYTHON=""):
+    with patch.dict(os.environ, LOCALAPPDATA=str(folder), NEDO_PYTHON=""), \
+            patch.object(ui.manager, "platform_supported", return_value=True) as supported, \
+            patch.object(ui.manager, "supports_auto_install", return_value=True), \
+            patch.object(ui.subprocess, "Popen") as launch:
         try:
+            view.language, view.use_translate_interface = "en_US", True
             assert draw() == {install}
+            assert "installer_python" not in props and "python_path" not in props
+            prefs.runtime_advanced = True
+            assert draw() == {install} and {"installer_python", "python_path"} <= set(props)
+            prefs.runtime_advanced = False
+            assert install in draw(panel=True) and "Downloads Python and PyTorch" in labels
             assert bpy.ops.nedo_cloth.runtime_install.poll() == getattr(bpy.app, "online_access", True)
+            supported.return_value = False
+            assert not bpy.ops.nedo_cloth.runtime_install.poll() and install not in draw(panel=True)
+            supported.return_value = True
+            with patch.object(ui, "_online_access", return_value=False):
+                assert install in draw() and "Preferences → System" in labels
+                assert not bpy.ops.nedo_cloth.runtime_install.poll()
+            launch.assert_not_called()
+            with patch.object(ui, "_online_access", return_value=True):
+                assert bpy.ops.nedo_cloth.runtime_install() == {"FINISHED"}
+                launch.assert_called_once()
+                assert launch.call_args.args[0][-3:] == ["install", "", bpy.app.binary_path]
+                assert not bpy.ops.nedo_cloth.runtime_install.poll() and install not in draw(panel=True)
+                bpy.app.timers.unregister(ui._poll)
+                launch.return_value.poll.return_value = None
+                log = ui.status.log
+                log.write_text("正在下载专用 Python\nFLEXORA_DOWNLOAD 5 20\n", encoding="utf8")
+                assert ui._poll() and ui.status.progress == .25
+                assert install not in draw() and any("25%" in label for label in labels)
+                assert "Downloading private Python" in labels
+                view.language = "zh_CN" if bpy.app.version < (4, 0, 0) else "zh_HANS"
+                assert install not in draw(panel=True) and "正在下载专用 Python" in labels
+                assert bpy.app.translations.pgettext_iface("Install Runtime", "Operator") == "一键安装计算环境"
+                view.language = "en_US"
+                log.write_text("FLEXORA_DOWNLOAD 20 20\n正在安装 PyTorch CUDA 13\n", encoding="utf8")
+                assert ui._poll() and ui.status.progress is None
+                # A long package download can push its stage marker out of the 16 KiB tail.
+                log.write_text("Progress 1 of 100\n" * 1200 + "Progress 60 of 100\n", encoding="utf8")
+                assert ui._poll() and ui.status.progress == .6
+                assert install not in draw(panel=True) and "Installing PyTorch for CUDA 13" in labels
+                log.write_text("Progress 60 of 100\nProgress 100 of 100\n", encoding="utf8")
+                assert ui._poll() and ui.status.progress is None
+                log.write_text("专用 Python 下载失败，请检查网络后重试\n", encoding="utf8")
+                launch.return_value.poll.return_value = 1
+                assert ui._poll() is None and not ui.status.ready
+                assert ui.status.error == "Python download failed. Check your connection and retry"
+                assert {install, "wm.path_open"} <= draw(panel=True)
+                assert bpy.ops.nedo_cloth.runtime_install.poll()
+            ui.unregister()
             external = folder / "external" / ui.manager.EXE
             external.parent.mkdir(parents=True)
             external.touch()
@@ -42,6 +104,7 @@ def runtime_controls(module, context, folder):
             bpy.app.timers.unregister(ui._auto_check)
             ui.status.checked, ui.status.ready = external, True
             assert draw() == {"nedo_cloth.runtime_check", remove}
+            assert install not in draw(panel=True) and "Runtime ready" in labels
             assert not bpy.ops.nedo_cloth.runtime_install.poll()
             with patch.object(ui.operators, "active_job", object()):
                 assert not draw()
@@ -55,8 +118,10 @@ def runtime_controls(module, context, folder):
             assert ui.NEDO_OT_runtime_uninstall.execute(op, context) == {"FINISHED"}
             assert draw() == {install} and external.exists() and not prefs.python_path
         finally:
+            view.language, view.use_translate_interface = previous_language, previous_translation
             prefs.python_path = ""
             prefs.managed_only = False
+            prefs.runtime_advanced = False
             ui.unregister()
 
 

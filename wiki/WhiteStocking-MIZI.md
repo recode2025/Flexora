@@ -1,16 +1,16 @@
 # How the MIZI stocking tears in two pulls
 
-[简体中文](WhiteStocking-MIZI-zh.md) · [Wiki home](Home.md) · [Panel and shortcuts](Panel.md) · [Example scripts](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) · [Watch the full shot](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Download the MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4)
+[简体中文](WhiteStocking-MIZI-zh.md) · [Wiki home](Home.md) · [Panel and shortcuts](Panel.md) · [Example scripts](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) · [Watch the full shot](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.10.0) · [Download the MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4)
 
-Two beech dowels with rounded tips lift the stocking and pull apart. Watch the first small split appear between the grips at [frame 18](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=18). Expand **Dowel forces and dropped stitches** below the player and use `→` to step forward. By [frame 28](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28), the four columns above the opening have dropped **15, 6, 5 and 10 stitches** from left to right. Follow each narrow run to see where it stops.
+Two beech dowels with rounded tips lift the stocking and pull apart. Watch the first small split appear between the grips at [frame 18](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=18). Expand **Dowel forces and dropped stitches** below the player and use `→` to step forward. By [frame 28](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=28), the four columns above the opening have dropped **15, 6, 5 and 10 stitches** from left to right. Follow each narrow run to see where it stops.
 
 ![Frame 28. The dowels pull apart while fine cross threads still bridge the lower part of the opening.](../docs/media/mizi-spread.png)
 
-Compare [frame 48](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=48) with [frame 96](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96). The ladder below the hole stays in place after both pulls. Look closely at the upper left side. The smooth arch now has a notch, with several loose loops hanging from it. Go back to [frame 76](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76) to see the dowel catch the underside of that edge and the neighboring runs bend around its tip.
+Compare [frame 48](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=48) with [frame 96](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=96). The ladder below the hole stays in place after both pulls. Look closely at the upper left side. The smooth arch now has a notch, with several loose loops hanging from it. Go back to [frame 76](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=76) to see the dowel catch the underside of that edge and the neighboring runs bend around its tip.
 
 ![Frames 48, 76 and 96. Both dowels have withdrawn, a single dowel catches the edge, and a new notch remains after release.](../docs/media/mizi-comparison.jpg)
 
-[Watch or download the single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0). The clip starts at frame 49 of the full shot and follows the dowel as it slides in, lifts the rim, frees more loops and slides out.
+[Watch or download the single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0). The clip starts at frame 49 of the full shot and follows the dowel as it slides in, lifts the rim, frees more loops and slides out.
 
 **Try the downloadable swatches first.** The [two-dowel swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) uses two grips to pull the fabric apart. The [fingertip swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend) uses an orange ring for the target and a mint ball for the contact point under load. Press Space to play. Each sample has its own mesh and timeline. To change the force or keyframes, follow [Two dowels and a rim pull](Arch-tear.md).
 
@@ -124,21 +124,21 @@ Select `MIZI.White` again and click **Bake to New Object**. When you see **Cache
 
 | Player | Render project | What to look for |
 | --- | ---: | --- |
-| [9 · Close](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=9) | 957 | The fabric narrows at both grips. |
-| [16 · Lift](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=16) | 964 | The two folds rise. The center still holds. |
-| [18 · First split](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=18) | 966 | Three mesh edges break and a small opening appears between the grips. |
-| [19–21 · Main opening](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=19) | 967–969 | Press `→` twice. Five central cross threads break, followed by one on each of the next two frames. |
-| [26 · Last mesh break](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=26) | 974 | The last proxy edge breaks. Nearby loops keep slipping. |
-| [28 · Spread](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28) | 976 | 92 stitches have dropped. The left and right reactions are about 0.190 and 0.221 N. |
-| [31 · Unload](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=31) | 979 | Release begins with 99 dropped stitches. Both local reactions fall to zero by frame 33. |
-| [36 · Let go](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=36) | 984 | Both grips release and the knit settles against the calf. |
-| [48 · Remaining runs](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=48) | 996 | The main ladder has dropped 26 stitches. Four shorter runs above and four below stop at different rows. |
-| [66 · Lift the rim](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=66) | 1014 | The tip supports the upper left arch. Check the gap between the arch and the leg. |
-| [69 · First loose loop](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=69) | 1017 | The first stitch in the upper rim slips free. |
-| [75 · Peak reaction](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=75) | 1023 | The tip meets about 3.79 N of resistance. This second pull has released 38 stitches. |
-| [76 · Extend the opening](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76) | 1024 | The tip supports the short loops. The count reaches 46. |
-| [79 · Last release](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=79) | 1027 | The count reaches 59 and the reaction falls to about 1.95 N. |
-| [96 · Withdraw](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96) | 1044 | Back at the frame 48 camera angle, the dowel has cleared the knit. The new notch remains. |
+| [9 · Close](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=9) | 957 | The fabric narrows at both grips. |
+| [16 · Lift](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=16) | 964 | The two folds rise. The center still holds. |
+| [18 · First split](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=18) | 966 | Three mesh edges break and a small opening appears between the grips. |
+| [19–21 · Main opening](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=19) | 967–969 | Press `→` twice. Five central cross threads break, followed by one on each of the next two frames. |
+| [26 · Last mesh break](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=26) | 974 | The last proxy edge breaks. Nearby loops keep slipping. |
+| [28 · Spread](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=28) | 976 | 92 stitches have dropped. The left and right reactions are about 0.190 and 0.221 N. |
+| [31 · Unload](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=31) | 979 | Release begins with 99 dropped stitches. Both local reactions fall to zero by frame 33. |
+| [36 · Let go](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=36) | 984 | Both grips release and the knit settles against the calf. |
+| [48 · Remaining runs](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=48) | 996 | The main ladder has dropped 26 stitches. Four shorter runs above and four below stop at different rows. |
+| [66 · Lift the rim](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=66) | 1014 | The tip supports the upper left arch. Check the gap between the arch and the leg. |
+| [69 · First loose loop](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=69) | 1017 | The first stitch in the upper rim slips free. |
+| [75 · Peak reaction](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=75) | 1023 | The tip meets about 3.79 N of resistance. This second pull has released 38 stitches. |
+| [76 · Extend the opening](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=76) | 1024 | The tip supports the short loops. The count reaches 46. |
+| [79 · Last release](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=79) | 1027 | The count reaches 59 and the reaction falls to about 1.95 N. |
+| [96 · Withdraw](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=96) | 1044 | Back at the frame 48 camera angle, the dowel has cleared the knit. The new notch remains. |
 
 The proxy lost **22 mesh edges** and its vertex count rose from 7,104 to 7,125. Of **21 cross threads**, seven consecutive threads broke in the center, leaving **14**. Four plies each gives **56 plies in the proxy playback cache**. Section 6 arranges the rungs and fine runs separately for the close-up. Three of the 42 vertices in the two grips slipped free. On an RTX 5070 Laptop GPU the solve averaged **50.20 ms per frame** for frames 2–48, excluding projection and rendering. [Inspect the bake record](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json)
 
@@ -165,7 +165,7 @@ Expand `Flexora · Spread` in the Outliner. Select `Flexora · Spreader.L` or `F
 
 The first proxy cross thread breaks at frame 19. From that moment the main ladder and eight possible vertical runs each have their own load history. The loop closest to the tear carries the load until it slips. The next loop then takes over. Each release lets the tips move a little farther apart and redistributes the load across the other columns. Holding the targets still can keep stressed loops slipping. Once the grips let go, released loops stay open. The shape of the original cut limits the direction and available length of each run.
 
-Open [frame 21](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=21) and expand **Dowel forces and dropped stitches**. Both reactions peak here at about **0.250 N** on the left and **0.279 N** on the right, with **25 stitches** released. Advance to frame 31 with `→`. The reactions have fallen, but the count has risen to **99**. The main ladder has dropped 26 stitches. Read left to right, the four upper runs have dropped 17, 6, 6 and 10 and the lower runs 8, 5, 14 and 7. The counts hold after frame 33. During the single-dowel close-up the panel holds the last two-dowel sample at frame 48. The second pull has its own count.
+Open [frame 21](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=en&frame=21) and expand **Dowel forces and dropped stitches**. Both reactions peak here at about **0.250 N** on the left and **0.279 N** on the right, with **25 stitches** released. Advance to frame 31 with `→`. The reactions have fallen, but the count has risen to **99**. The main ladder has dropped 26 stitches. Read left to right, the four upper runs have dropped 17, 6, 6 and 10 and the lower runs 8, 5, 14 and 7. The counts hold after frame 33. During the single-dowel close-up the panel holds the last two-dowel sample at frame 48. The second pull has its own count.
 
 **What if you only change the pull distance?** Keep the first split and grip schedule fixed and scale the two grip displacements supplied to the local solver. This leaves the NeDO proxy cache untouched. Use the forces and counts to compare animation settings. The material constants have not been calibrated against physical samples.
 

@@ -23,4 +23,7 @@ axial filament friction, optional independent 3D strand dynamics with
 continuous contact and friction, independent ply failure, simultaneous
 contact between garments, and finger contact.
 It has no affiliation with or endorsement by the upstream project.
-Third-party Python runtime packages are installed separately.
+Third-party Python runtime packages are installed separately. On Windows x64,
+Install Runtime downloads a private CPython distribution from
+[Astral python-build-standalone](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215).
+The add-on verifies its SHA-256 before extraction and preserves the included licenses.

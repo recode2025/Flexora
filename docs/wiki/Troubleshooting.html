@@ -10,12 +10,12 @@
 <link rel="alternate" hreflang="x-default" href="https://recode2025.github.io/Flexora/wiki/Troubleshooting.html">
 <link rel="stylesheet" href="wiki.css?v=2">
 <script defer src="wiki.js?v=1"></script>
-<meta name="description" content="Troubleshooting for Flexora 1.9.0. Learn to animate grips, tear cloth and unravel knitwear in Blender.">
+<meta name="description" content="Troubleshooting for Flexora 1.10.0. Learn to animate grips, tear cloth and unravel knitwear in Blender.">
 </head>
 <body>
 <header><nav aria-label="Project">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.9.0&amp;lang=en">Demos</a>
+<a href="../?v=1.10.0&amp;lang=en">Demos</a>
 <a href="https://github.com/recode2025/Flexora/wiki/Troubleshooting">GitHub</a>
 <a id="language" lang="zh-CN" hreflang="zh-CN" href="Troubleshooting-zh.html">简体中文</a>
 </nav></header>
@@ -66,8 +66,8 @@
 <td>The result is selected. Click <strong>Show Source Mesh</strong> or <strong>Show All Source Meshes</strong>.</td>
 </tr>
 <tr>
-<td>Blender cannot find a standalone NeDO runtime</td>
-<td>Check <strong>NeDO Runtime Python</strong> in the add-on preferences. A path entered here takes priority over the registered one. Clear a stale path to try automatic detection.</td>
+<td>No working NeDO runtime</td>
+<td>On a compatible Windows PC, click <strong>Install Runtime</strong>. If you already have a working runtime, check for a stale path in <strong>Advanced Runtime Settings</strong>.</td>
 </tr>
 <tr>
 <td>The bake button is missing</td>
@@ -95,7 +95,7 @@
 <tbody>
 <tr>
 <td>No <strong>Create Arch Tear</strong> button</td>
-<td>Check that Flexora 1.9.0 is enabled. In Object Mode select the source mesh and expand <strong>Arch Tear &amp; Rim Pull</strong>.</td>
+<td>Check that Flexora 1.10.0 is enabled. In Object Mode select the source mesh and expand <strong>Arch Tear &amp; Rim Pull</strong>.</td>
 </tr>
 <tr>
 <td>The opening extends beyond the cloth or overlaps itself</td>
@@ -115,7 +115,7 @@
 </tr>
 <tr>
 <td>No <strong>Bake Two-Dowel Tear</strong> button</td>
-<td>With 1.9.0 enabled, select the torn copy in Object Mode. Look below the rim pull for <strong>Two Dowels · Two-Way Stitch Forces</strong>. The section is hidden on a dowel, a grip or the source garment.</td>
+<td>With 1.10.0 enabled, select the torn copy in Object Mode. Look below the rim pull for <strong>Two Dowels · Two-Way Stitch Forces</strong>. The section is hidden on a dowel, a grip or the source garment.</td>
 </tr>
 <tr>
 <td>Both dowels move but both forces stay at zero</td>
@@ -147,7 +147,7 @@
 <tbody>
 <tr>
 <td>Live preview works but there is no bake control</td>
-<td>Enable 1.9.0, return to Object Mode and select the <strong>Arch Tear</strong> mesh copy. If the yarn, fingertip or preview modifier is missing, create a new tear on the retained source.</td>
+<td>Enable 1.10.0, return to Object Mode and select the <strong>Arch Tear</strong> mesh copy. If the yarn, fingertip or preview modifier is missing, create a new tear on the retained source.</td>
 </tr>
 <tr>
 <td>Dragging the target no longer moves the rim</td>
@@ -190,31 +190,48 @@
 <p><strong>The first MIZI shot still shows fingers or the older runs.</strong> Extract the <a href="https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip">1.9.0 source</a>. Follow <a href="WhiteStocking-MIZI.html">section 6 of the MIZI guide</a> to run <code>cover.py</code>, <code>render.py</code> and <code>hook.py</code> again on the same proxy cache. Installing the add-on leaves existing masks, yarn and dowel animation intact. To change the first break or the initial pull distance, edit the two controllers in the simulation scene and rebake the sheet. To experiment in the panel, open the <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">two-dowel swatch</a>.</p>
 <p><strong>The dowel misses the upper rim in the second MIZI shot.</strong> Open the full close-up saved by <code>hook.py</code> and go to Blender frame <strong>1024</strong>. Check that <code>Flexora · Beech dowel</code> follows <code>Flexora · Rod contact</code>. To change the stitch count, keyframe <code>Flexora · Pull target</code> and run <code>retake.py</code> as shown in <a href="WhiteStocking-MIZI.html">section 8</a>. Moving the rod mesh alone offsets it from the contact.</p>
 <h2 id="section_4">Check the Windows runtime</h2>
-<p>A new NeDO bake needs an NVIDIA driver that supports CUDA 13 and standalone 64-bit Python 3.12–3.14. Skip this section for cache playback.</p>
-<h3 id="section_5">Check from Blender</h3>
-<p>Expand <strong>Flexora</strong> under <strong>Edit → Preferences → Add-ons</strong> and wait for detection to finish.</p>
+<p>Check the system, GPU and driver in <a href="First-bake.html">the 1.10.0 installation guide</a>. Skip this section for cache playback, local two-dowel tears and rim pulls.</p>
+<h3 id="section_5">One-click setup issues</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No <strong>Install Runtime</strong> button</td>
+<td>If you see <strong>Runtime ready</strong>, start the bake. Otherwise check that 1.10.0 is enabled and open <strong>N → Flexora</strong> in the 3D Viewport, or expand <strong>Flexora</strong> under <strong>Edit → Preferences → Add-ons</strong>.</td>
+</tr>
+<tr>
+<td>The button is disabled</td>
+<td>Let any active probe, installation or bake finish. Check that you have Windows 10 or 11 x64. Enable <strong>Preferences → System → Allow Online Access</strong> if your Blender version has that option.</td>
+</tr>
+<tr>
+<td>Download timeout or checksum mismatch</td>
+<td>Click <strong>View Log</strong> for the download error. Check that your network allows downloads from GitHub Releases, PyPI and PyTorch, then retry. Keep the verification in place and let Flexora fetch the interpreter.</td>
+</tr>
+<tr>
+<td>Insufficient disk space</td>
+<td>We recommend 15 GB free on your system drive for the initial setup, plus space for caches. After freeing space, click <strong>Install Runtime</strong> again.</td>
+</tr>
+<tr>
+<td>Incompatible GPU or failed CUDA check</td>
+<td>Full simulation requires an NVIDIA GPU with compute capability 8.0 or higher and a driver supporting CUDA 13.0 or later. If the GPU qualifies, update the driver and restart Blender. Installing the CUDA Toolkit cannot fix an unsupported GPU or driver.</td>
+</tr>
+<tr>
+<td>No Python on this PC</td>
+<td>Flexora can download and verify its own interpreter. Leave the paths at their defaults and click <strong>Install Runtime</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section_6">Existing environments and removal</h3>
 <ul>
-<li>If <strong>Install Runtime</strong> is unavailable, wait for any bake to finish and allow online access under <strong>Preferences → System</strong>. Select a standalone interpreter under <strong>Installer Python</strong> if detection fails.</li>
-<li>If the installed environment fails detection, click <strong>View Log</strong>. Point <strong>NeDO Runtime Python</strong> at its <code>Scripts\python.exe</code> and click <strong>Check Again</strong>.</li>
-<li>Before <strong>Uninstall Runtime</strong>, stop bakes in other Blender windows. Confirm the path carefully. Removing the shared runtime affects all Blender versions using it. External environments can be unlinked. Baked caches remain intact. Clear <strong>Managed Runtime Only</strong> to restore discovery of external environments.</li>
+<li>Click <strong>View Log</strong> in add-on preferences for the last check or setup log. If you previously selected an interpreter, expand <strong>Advanced Runtime Settings</strong>. Clear stale paths from <strong>NeDO Runtime Python</strong> to restore automatic detection. Click <strong>Check Again</strong> to probe an existing interpreter.</li>
+<li>Advanced users can select an existing NeDO environment’s <code>Scripts\python.exe</code>. Leave this field blank during normal setup. Blender versions share the default runtime, which is registered only after verification.</li>
+<li>Before <strong>Uninstall Runtime</strong>, stop bakes in other Blender sessions. Check the path carefully. Removing the shared environment affects every Blender version using it. External environments can be unlinked. Baked caches stay in place. Clear <strong>Managed Runtime Only</strong> to resume discovery of external environments.</li>
 </ul>
-<h3 id="section_6">Check with the standalone script</h3>
-<p>If an older add-on lacks runtime controls, <a href="First-bake.html">install the matching ZIP</a> or use the standalone script.</p>
-<ol>
-<li>Open the folder containing <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py">setup_runtime.py</a>. Type <code>powershell</code> in the File Explorer address bar and press Enter.</li>
-<li>For a first install, run <code>python .\setup_runtime.py</code>. For an existing installation, run the following command to check the default environment and register the interpreter again without downloading dependencies.</li>
-</ol>
-<pre><code class="language-powershell">python .\setup_runtime.py --verify-only
-</code></pre>
-<ol start="3">
-<li>For a custom environment, replace the example directory below with the folder containing <code>pyvenv.cfg</code>. The script accepts the folder for <code>--env</code>. Blender expects the full path to <code>Scripts\python.exe</code> in that folder.</li>
-</ol>
-<pre><code class="language-powershell">python .\setup_runtime.py --env &quot;D:\FlexoraRuntime&quot; --verify-only
-</code></pre>
-<ol start="4">
-<li>Compare the printed <code>NeDO Python</code> path with the add-on preferences. The registration file is <code>%LOCALAPPDATA%\NeDOCloth\python-v1.txt</code>. A source checkout defaults to the project’s <code>.venv</code>. A standalone download uses <code>%LOCALAPPDATA%\NeDOCloth\runtime-v1</code>.</li>
-</ol>
-<p><strong>Python command missing.</strong> In PowerShell, use the full path to a standalone 64-bit interpreter, for example <code>&amp; "D:\Python314\python.exe" .\setup_runtime.py</code>. Keep solver libraries separate from Blender’s bundled Python.</p>
 <p><strong>First compilation appears stuck.</strong> Check whether the current <code>worker.log</code> is still growing. New meshes and options can trigger kernel compilation. If the log shows a CUDA Graph capture error, select the source mesh, open <strong>Solver and Cache</strong>, turn off <strong>Reuse CUDA Graph</strong> and retry. The solver still requires CUDA.</p>
 <h2 id="section_7">Cloth falls, intersects or refuses to tear</h2>
 <div class="table" tabindex="0"><table>

@@ -31,12 +31,14 @@ def _hand(self, obj):
 class NEDO_Preferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
+    runtime_advanced: BoolProperty(
+        name="Advanced Runtime Settings", default=False, options={"SKIP_SAVE"})
     python_path: StringProperty(
         name="NeDO Runtime Python", subtype="FILE_PATH",
         description="Select python.exe or python from a separate environment. Leave blank to use the registered local runtime")
     installer_python: StringProperty(
         name="Installer Python", subtype="FILE_PATH",
-        description="Use a standalone 64-bit Python 3.12–3.14 to create the runtime. Leave blank to search automatically")
+        description="Optional standalone 64-bit Python 3.12–3.14. Leave blank for automatic setup on Windows x64")
     managed_only: BoolProperty(
         name="Managed Runtime Only", default=False,
         description="Disable to find external runtimes automatically. A manually selected Python always takes priority")

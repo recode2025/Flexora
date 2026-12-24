@@ -2,7 +2,7 @@
 
 [English](Arch-tear.md) · [Wiki 首页](Home-zh.md) · [安装](First-bake-zh.md) · [面板与按键](Panel-zh.md) · [MIZI 案例](WhiteStocking-MIZI-zh.md)
 
-看 MIZI [第 28 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)，两根圆头木棒向两侧撑开了袜面。等它们撤走，记住[第 48 帧的上缘](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48)。接下来，一根木棒伸到弧边下面，往外挑，再向上带。到[第 76 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)，棒头附近的线圈正在脱开。到[第 96 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)，袜面落回腿上，左上方多了一块缺口。
+看 MIZI [第 28 帧](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=28)，两根圆头木棒向两侧撑开了袜面。等它们撤走，记住[第 48 帧的上缘](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=48)。接下来，一根木棒伸到弧边下面，往外挑，再向上带。到[第 76 帧](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=76)，棒头附近的线圈正在脱开。到[第 96 帧](https://recode2025.github.io/Flexora/?v=1.10.0&scene=mizi&lang=zh&frame=96)，袜面落回腿上，左上方多了一块缺口。
 
 [![第 28 帧，圆头木棒向外拉，破口上下的各列线圈分别松脱](../docs/media/mizi-spread.png)](../docs/media/mizi-spread.png)
 
@@ -12,7 +12,7 @@
 
 [![第 96 帧，木棒退出，左上缘保留新撕开的缺口](../docs/media/mizi-after.png)](../docs/media/mizi-after.png)
 
-[打开单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。
+[打开单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.10.0)，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。
 
 **再试指尖**　打开[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)，按空格播放。橙色环和薄荷色珠演示指尖受力。两个练习工程和 MIZI 特写各用自己的时间轴。
 
@@ -20,13 +20,13 @@
 - 第 66 帧，橙色环是手指想去的位置，薄荷色珠是受力后到达的位置。目标抬高 12 毫米，实际抬高约 10.2 毫米，线圈还连着。
 - 第 80 帧，目标向右移了 8 毫米，抬高到 26 毫米，实际抬高约 23.6 毫米。到第 96 帧手指已退出，共脱开 46 针。
 
-回放无需插件。想改动作，安装 [Flexora 1.9.0](First-bake-zh.md)，给 `Tip · 指尖目标` 的「位置」重新插帧，在 `03 · 拱形破口` 上点 **烘焙指尖续撕**。观察 `Response · 受力指尖` 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。
+回放无需插件。想改动作，安装 [Flexora 1.10.0](First-bake-zh.md)，给 `Tip · 指尖目标` 的「位置」重新插帧，在 `03 · 拱形破口` 上点 **烘焙指尖续撕**。观察 `Response · 受力指尖` 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。
 
 ## 1. 用平面试一次
 
 1. 在新场景里选中默认立方体，按 `X` 确认删除。保持默认单位比例 **1**。按 `Shift+S` → **游标到世界原点**。
 2. 在物体模式按 `Shift+A` → **网格 → 平面**。平面默认边长 2 米，立即按 `S`、输入 `0.1`、回车，得到边长 **200 毫米** 的布面。保持平面水平，法线朝世界 +Z。
-3. 按小键盘 `7` 从上面看，按小键盘 `.` 框显平面。鼠标留在 3D 视图里，按 `N` → **Flexora**，展开 **拱形破口与指尖挑起**。即使下面显示「计算环境未就绪」，这一栏仍可用。
+3. 按小键盘 `7` 从上面看，按小键盘 `.` 框显平面。鼠标留在 3D 视图里，按 `N` → **Flexora**，展开 **拱形破口与指尖挑起**。这一栏可以直接用，无需点「一键安装计算环境」。
 4. 保留默认值，让「指尖接触点」留空，点 **生成拱形破口**。源平面会隐藏。放大游标附近，应看到一个横向破口、左下方带两道粗横档的梯纹和右侧几条短纵纹。
 5. 在大纲视图展开名称带「拱形破口」的结果，找到 **Flexora · 指尖**。这个球形空物体位于左上弧边。它表示指腹与袜面接触的那个点，渲染画面里看不到球。
 
@@ -124,7 +124,7 @@
 
 ### 在现成的样布上试不同力度
 
-用 [Flexora-Spread-1.9.0.blend](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) 练习。回放无需插件。想改力度或关键帧，先[安装 1.9.0](First-bake-zh.md)，打开工程后另存一份。
+用 [Flexora-Spread-1.9.0.blend](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) 练习。回放无需插件。想改力度或关键帧，先[安装 1.10.0](First-bake-zh.md)，打开工程后另存一份。
 
 1. 暂停在第 **16** 帧，看轻拉时线圈是否还扣在一起。第 **32** 帧左棒拉得更远，累计脱开 31 针。第 **44–52** 帧，左棒目标向外移了 21 毫米，右棒目标移了 16 毫米。两边目标保持静止，累计脱针数从 73 增到 83。第 **62** 帧夹持程度降到 0。到第 **72** 帧，木棒已退出，仍保留 83 针。
 2. 在大纲视图选 `03 · 双棒样布`。进入 3D 视图，按 **N → Flexora → 双棒拉开 · 逐针双向受力**。记下第 52 帧左右棒的反力和各列脱圈数。

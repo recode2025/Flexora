@@ -74,8 +74,12 @@ def test_pages_matches_the_addon_release():
         revision = r"(?:&amp;ui=\d+)?" if asset == "player.js" else ""
         assert re.search(f'"{re.escape(asset)}[?]v={re.escape(version)}{revision}"', page)
         assert f'"{asset}"' not in page
-    for download in (f"nedo_cloth-{version}.zip", f"nedo_cloth-{version}-legacy.zip", f"Flexora-MIZI-{version}.mp4"):
+    for download in (f"nedo_cloth-{version}.zip", f"nedo_cloth-{version}-legacy.zip"):
         assert f"/releases/download/v{version}/{download}" in page
+    # Keep the published demo with its original simulation data across installer-only releases.
+    assert "/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4" in page
+    assert "Install Runtime" in page and "一键安装计算环境" in page
+    assert "setup_runtime.py" not in page
     guide = (docs / "wiki/WhiteStocking-MIZI.html").read_text(encoding="utf-8")
     assert f"?v={version}&amp;scene=mizi" in guide
     assert f"media/mizi-spread.png?v={version}" in guide

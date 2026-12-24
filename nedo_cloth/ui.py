@@ -124,6 +124,7 @@ class NEDO_PT_cloth(bpy.types.Panel):
                 box.progress(factor=job.fraction, type="BAR")
             box.operator("nedo_cloth.cancel", text="Cancel Bake  Esc", icon="CANCEL")
             return
+        runtime_ui.draw_launcher(layout, context)
         obj = context.active_object
         if obj and obj.get("nedo_rungs"):
             obj = obj.parent
@@ -220,13 +221,6 @@ class NEDO_PT_cloth(bpy.types.Panel):
                     box.label(text="Leave blank to create a fingertip control")
                 box.operator("nedo_cloth.arch_tear", icon="MOD_CLOTH")
 
-        if not runtime_ui.can_bake(context):
-            box = layout.box()
-            if runtime_ui.status.process:
-                box.label(text="Managing the runtime", icon="TIME")
-            else:
-                box.label(text="Runtime not ready", icon="ERROR")
-            box.operator("preferences.addon_show", text="Open Add-on Preferences", icon="PREFERENCES").module = __package__
         for op, title in (("hand_example", "Hand Tear"), ("example", "Stretch")):
             demo = layout.row(align=True)
             demo.label(text=title)
