@@ -2,7 +2,7 @@
 """Build the standalone Flexora arch swatch from the source checkout.
 
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-    --python examples/arch_demo.py -- path/to/Flexora-Arch-1.8.0.blend
+    --python examples/arch_demo.py -- path/to/Flexora-Arch-1.8.1.blend
 
 Use Blender 4.5 for a file readable in 4.5 and later. No external assets,
 installed extension, CUDA runtime or cache is needed.

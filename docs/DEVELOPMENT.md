@@ -46,7 +46,7 @@ $b = "C:\Blender\blender.exe"
 
 ## 1.8 拱形破口、梯纹与逐针续撕
 
-[1.8 安装回放记录](validation/compatibility-1.8.json)覆盖 Blender 3.6.23、4.2.23、4.5.12 和 5.2.0。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后一条命令需要新的输出路径，发布的练习工程用 Blender 4.5.12 生成。
+[1.8.1 安装回放记录](validation/compatibility-1.8.1.json)覆盖 Blender 3.6.23、4.2.23、4.5.12 和 5.2.0。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后一条命令需要新的输出路径，发布的练习工程用 Blender 4.5.12 生成。
 
 ```powershell
 python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py tests/test_hook_physics.py

@@ -15,7 +15,7 @@
 | 近看一束里的几股先后断开 | 逐针或渔网，再启用微纤维和全空间碰撞 | 先让单束模式的运动正确 |
 | 同一双手拉开两件能互相接触的衣物 | 两件都开启全空间碰撞，联合烘焙 | 两件源网格、各自的顶点组、共用或独立的控制器 |
 
-以下设置适用于 [Flexora 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0)。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。
+以下设置适用于 [Flexora 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1)。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。
 
 [![机织布、针织面片和菱形渔网在相同方向拉伸下的表现](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?scene=fabrics&lang=zh&frame=27)
 

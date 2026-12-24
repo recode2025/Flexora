@@ -2,7 +2,7 @@
 bl_info = {
     "name": "Flexora",
     "author": "Flexora contributors",
-    "version": (1, 8, 0),
+    "version": (1, 8, 1),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > Flexora",
     "description": "Simulate garment tears, knit loops and fishnet strands with the NeDO engine",

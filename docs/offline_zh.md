@@ -57,8 +57,8 @@
 
 | Blender | 文件 | 操作 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.8.0.zip](../dist/nedo_cloth-1.8.0.zip) | 编辑 → 偏好设置 → 插件，右上角下拉菜单 → 从磁盘安装，选择 ZIP，确认 Flexora 已勾选。 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.8.0-legacy.zip](../dist/nedo_cloth-1.8.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装，选择 legacy ZIP，搜索 Flexora 并勾选。 |
+| 4.2 起 | [nedo_cloth-1.8.1.zip](../dist/nedo_cloth-1.8.1.zip) | 编辑 → 偏好设置 → 插件，右上角下拉菜单 → 从磁盘安装，选择 ZIP，确认 Flexora 已勾选。 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.8.1-legacy.zip](../dist/nedo_cloth-1.8.1-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装，选择 legacy ZIP，搜索 Flexora 并勾选。 |
 
 1.5.0 已在 14 个 Windows 构建中验证安装、GPU 烘焙与缓存回放，覆盖 Blender 3.6.23、4.0.2、4.1.1、4.2.23、4.3.2、4.4.3、4.5.12、4.5.18、5.0.1、5.1.2、5.2.0、5.2.2 NPR、5.2.6 和 5.3.1。共完成 48 次单件 GPU 烘焙和 28 次双层联合烘焙。每个构建都调换活动物体后重烘同一组，并在禁用插件后重开 8 个示例。在本机的 24 帧联合验证样片中，14 个构建产生的四份 PC2 分别逐字节一致，跨层接触和断裂计数也一致。另有 4 个构建验证了烘焙中途取消和重烘焙。见[兼容性记录](validation/compatibility.json)。未列出的平台、补丁版本与未来版本仍需验证。
 

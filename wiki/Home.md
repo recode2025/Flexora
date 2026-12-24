@@ -1,10 +1,10 @@
 # Flexora 使用指南
 
-第一次用 **Flexora 1.8.0**，可以在 Blender 里加一块平面，放好 3D 游标，点 **生成拱形破口**。把左上角的小球抬起来，布边和细丝会一起升起。给指尖目标插入关键帧，选中破口副本，点 **烘焙指尖续撕**。线圈拉紧后会阻挡指尖，超过承受范围就会逐针脱开。这个练习只需安装插件。
+第一次用 **Flexora 1.8.1**，可以在 Blender 里加一块平面，放好 3D 游标，点 **生成拱形破口**。把左上角的小球抬起来，布边和细丝会一起升起。给指尖目标插入关键帧，选中破口副本，点 **烘焙指尖续撕**。线圈拉紧后会阻挡指尖，超过承受范围就会逐针脱开。这个练习只需安装插件。
 
 [![MIZI 第 28 帧，两根圆头榉木棒向两侧撑开袜面](../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)
 
-[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [用平面试指尖挑起](Arch-tear.md) · [跟做 MIZI 案例](WhiteStocking-MIZI.md) · [下载 1.8.0 插件](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) · [1.5.0 示例与完整工具包](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
+[播放完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [用平面试指尖挑起](Arch-tear.md) · [跟做 MIZI 案例](WhiteStocking-MIZI.md) · [下载 1.8.1 插件](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) · [1.5.0 示例与完整工具包](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
 
 ## 你现在做到哪一步了？
 

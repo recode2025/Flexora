@@ -2,7 +2,7 @@
 
 [Wiki 首页](Home.md) · [首次烘焙](First-bake.md) · [模拟配方](Recipes.md) · [WhiteStocking_MIZI 案例](WhiteStocking-MIZI.md)
 
-以下按 [Flexora 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) 中文界面和 Blender 默认键位说明。先把鼠标放进 **3D 视图**，按 `N`，点右侧的 **Flexora**。面板随活动物体变化。
+以下按 [Flexora 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) 中文界面和 Blender 默认键位说明。先把鼠标放进 **3D 视图**，按 `N`，点右侧的 **Flexora**。面板随活动物体变化。
 
 - **选中衣物源网格**，可改织物、顶点组、抓握和求解设置。多选时，最后选中的网格通常是活动物体，先核对面板显示的物体名。
 - **选中拱形破口副本**，上缘由「指尖续撕 · 逐针双向受力」控制。要让下方梯纹随双手拉开，另用「按拉距展开梯纹」。

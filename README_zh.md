@@ -2,11 +2,11 @@
 
 在 Blender 里做布料撕裂动画。可以从完整布料开始拉扯，也可以在现有衣物上开洞，挑起边缘，让绷紧的线圈逐针脱开。
 
-[下载 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
+[下载 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
 [![两根圆头木棒向两侧撑开白丝袜，随后一根木棒挑起上缘，破口逐针扩大。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4)
 
-**WhiteStocking_MIZI** · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [双棒撑开原图](docs/media/mizi-spread.png) · [单棒挑起原图](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**WhiteStocking_MIZI** · [下载视频](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [双棒撑开原图](docs/media/mizi-spread.png) · [单棒挑起原图](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
 两根榉木棒向两侧撑开袜面。[第 18 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=18)出现第一道裂口。到[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，左边的木棒已经拉过小腿轮廓，几根细丝还连着破口下沿。两根木棒撤离后，袜面重新贴住小腿，左下方留下梯纹。
 
@@ -14,7 +14,7 @@
 
 ![从左到右为第 48 帧的原破口、第 76 帧木棒挑起上缘、第 96 帧木棒抽出后的破口。](docs/media/mizi-comparison.jpg)
 
-**试试双向受力**　下载[独立样布工程](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend)，用 Blender 4.5 或 5.2 打开，按空格播放。橙环是手指要去的位置，薄荷色珠子是受力后的指尖。第 66 帧轻抬，布面绷紧。到第 80 帧，继续上拉已经扯开了几排线圈。回放无需安装插件。
+**试试双向受力**　下载[独立样布工程](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend)，用 Blender 4.5 或 5.2 打开，按空格播放。橙环是手指要去的位置，薄荷色珠子是受力后的指尖。第 66 帧轻抬，布面绷紧。到第 80 帧，继续上拉已经扯开了几排线圈。回放无需安装插件。
 
 **换成自己的袜面**　安装插件，在独立衣物上放好 3D 游标，按 **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**。工具会在当前姿势的副本上开洞。给指尖目标位置和「勾住程度」插帧，选中破口副本，点 **烘焙指尖续撕**。把木棒或手指模型绑到「受力指尖」，修改动作后重新烘焙。局部求解覆盖 33 列 × 17 排线圈，无需 CUDA。反力数值供动画调节参考。[按键和分步教程](https://github.com/recode2025/Flexora/wiki/Arch-tear)
 
@@ -38,12 +38,12 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 | Blender 版本 | 下载插件 | 编辑 → 偏好设置 → 插件 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.8.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0.zip) | 右上角菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.8.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.0/nedo_cloth-1.8.0-legacy.zip) | 安装 |
+| 4.2 起 | [nedo_cloth-1.8.1.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.1/nedo_cloth-1.8.1.zip) | 右上角菜单 → 从磁盘安装 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.8.1-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.1/nedo_cloth-1.8.1-legacy.zip) | 安装 |
 
 1. 保持 ZIP 格式，选中对应的安装包，安装后勾选 **Flexora**。文件名沿用了旧工程的 `nedo_cloth` 标识。
 2. 只用拱形破口工具时，到这里就可以开始了。需要 NeDO 烘焙时，在插件列表里展开 **Flexora**。两个安装包都会在后台检测计算环境和 CUDA。缺少环境时，允许 Blender 联网，点 **安装计算环境**。首次安装会下载 PyTorch 等依赖，Blender 自带的 Python 保持不变。若找不到独立 Python，在「安装用 Python」中指定它的 `python.exe`。
-   - 也可以下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.8.0/setup_runtime.py)，在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。
+   - 也可以下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.8.1/setup_runtime.py)，在脚本所在文件夹打开 PowerShell，运行 `python .\setup_runtime.py`。
 3. 新建场景，删除默认立方体，帧率设为 24 fps，停在第 1 帧并保存。物体模式下把鼠标移进 3D 视图，按 **N → Flexora → 手撕丝袜 · 逐针编织**。
 4. 点 **烘焙到新物体**。看到「缓存就绪」后保存，拖动时间轴查看 1–48 帧。想改参数，点 **切回源网格** 再烘焙一次。
 
@@ -70,7 +70,7 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 ## 开发与反馈
 
-- [构建与测试](docs/DEVELOPMENT.md) · [1.8 在 3.6、4.2、4.5 和 5.2 的安装与回放测试](docs/validation/compatibility-1.8.json) · [1.5 在 14 个 Blender 版本上的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.8.0/SHA256SUMS.txt)
+- [构建与测试](docs/DEVELOPMENT.md) · [1.8.1 在 3.6、4.2、4.5 和 5.2 的安装与回放测试](docs/validation/compatibility-1.8.1.json) · [1.5 在 14 个 Blender 版本上的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.8.1/SHA256SUMS.txt)
 - [NeDO 推理、训练与论文引用](docs/NeDO.md) · [Wiki 源文档](wiki/Home.md)
 - [反馈问题](https://github.com/recode2025/Flexora/issues)时，请附上 Blender 和插件版本、显卡、织物模式，以及最早出现异常的帧号。
 

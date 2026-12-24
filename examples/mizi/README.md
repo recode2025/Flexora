@@ -1,6 +1,6 @@
 # Spread the knit with two wooden dowels, then extend the tear with one
 
-[Full animation (MP4)](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Single-dowel close-up (MP4)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Download the practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend) · [Arch tool guide](https://recode2025.github.io/Flexora/wiki/Arch-tear.html) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Bake and verification data](../../docs/validation/mizi.json)
+[Watch the full animation](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Download the full MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [Single-dowel close-up (MP4)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Download the practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend) · [Arch tool guide](https://recode2025.github.io/Flexora/wiki/Arch-tear.html) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Bake and verification data](../../docs/validation/mizi.json)
 
 [![Frame 28. Two rounded beech dowels spread the knit apart. Fine strands still connect the lower edges.](../../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28)
 
@@ -12,7 +12,7 @@ MIZI uses one surface for the leg and stocking. In frames 1–48, two grips pull
 
 ## Reproduce both shots
 
-Download the [complete source tree from main](https://github.com/recode2025/Flexora/tree/main) for the two-dowel animation. Keep `nedo_cloth` alongside `examples`, since these scripts import the pattern, contact and stitch solver from the add-on. If you already have the matching 48-frame MIZI bake from 1.6.0, reuse it and begin at step 2.
+Download and extract the [v1.8.1 source ZIP](https://github.com/recode2025/Flexora/archive/refs/tags/v1.8.1.zip) for the two-dowel animation. Keep `nedo_cloth` alongside `examples`, since these scripts import the pattern, contact and stitch solver from the add-on. If you already have the matching 48-frame MIZI bake from 1.6.0, reuse it and begin at step 2.
 
 You need the vertex-color revision of `WhiteStocking_MIZI.blend` and Blender 5.2. Baking the initial NeDO sheet also needs a [configured Flexora runtime](https://recode2025.github.io/Flexora/wiki/First-bake.html). The original model, its maps and the derived meshes stay local. The projection is specific to this pose and file.
 
@@ -125,7 +125,7 @@ These forces come from the animation model. The parameters have not been calibra
 
 **Adjust the pose.** At frame 1024, use global axes, press `G`, `X` and type `0.002`. The sphere shifts 2 mm, moving the entire dowel and the local bulge. Press `Esc` to cancel or confirm with `Enter` and press `I` over Location to update the key. Check the round end and shaft against the cloth from the side. This preview leaves the released stitches and recorded forces unchanged. To change the release pattern, edit the target and run the local solver again.
 
-**Re-solve a small change in the existing project.** Save a copy of the 1.8 close-up. At Blender frame 1024, select `Flexora · Pull target`. Press `G`, `Y`, type `-0.002` and press `Enter`. This moves the target 2 mm toward the calf along global Y. Key its Location with `I`. In Blender’s Text Editor choose **Text → Open**, select [retake.py](retake.py) from the complete source tree and press `Alt+P` with the pointer over the editor. The script samples all 48 target positions and replaces the upper rim and yarn shape key coordinates, the rod contact keys and the two custom property curves. Check `broken` on `Flexora · Rod contact`. In the published shot this one-key edit reduced the count from 46 to **44** at Blender frame 1024 and from 59 to **55** at frame 1044. Save the new take manually.
+**Re-solve a small change in the existing project.** Save a copy of the 1.8.1 close-up. At Blender frame 1024, select `Flexora · Pull target`. Press `G`, `Y`, type `-0.002` and press `Enter`. This moves the target 2 mm toward the calf along global Y. Key its Location with `I`. In Blender’s Text Editor choose **Text → Open**, select [retake.py](retake.py) from the complete source tree and press `Alt+P` with the pointer over the editor. The script samples all 48 target positions and replaces the upper rim and yarn shape key coordinates, the rod contact keys and the two custom property curves. Check `broken` on `Flexora · Rod contact`. In the published shot this one-key edit reduced the count from 46 to **44** at Blender frame 1024 and from 59 to **55** at frame 1044. Save the new take manually.
 
 The retake keeps the existing fringe tube count and the local rotation and clearance keys of the dowel. Check the shaft from the side. For larger changes or if the dowel crosses the fabric, regenerate the shot to refit the rod.
 
@@ -137,7 +137,7 @@ You can compare the two paths without Blender. Run this from the repository root
 & $py -c "import sys, numpy as np; sys.path.insert(0, 'examples/mizi'); from needle import FRAMES, pull; goal, r = pull(); f = np.linalg.norm(r.force, axis=1); print('Peak N, frame', f.max(), FRAMES[f.argmax()]); print('At 76, target and actual mm', goal[27,2]*1000, r.tip[27,2]*1000); print('Released at 76 and 96', r.broken[27].sum(), r.broken[-1].sum())"
 ```
 
-**Change the pull in the practice swatch.** Install Flexora 1.8.0, open the separate `Flexora-Arch-1.8.0.blend` and animate `Tip · 指尖目标`. Select `03 · 拱形破口` and click **N → Flexora → 指尖续撕 · 逐针双向受力 → 烘焙指尖续撕**. The mint ball follows the response object `Response · 受力指尖`. Repeat after editing the target. The panel works on the add-on’s arch mesh. MIZI uses the script above because its stocking and skin share a surface.
+**Change the pull in the practice swatch.** Install Flexora 1.8.1, open the separate `Flexora-Arch-1.8.1.blend` and animate `Tip · 指尖目标`. Select `03 · 拱形破口` and click **N → Flexora → 指尖续撕 · 逐针双向受力 → 烘焙指尖续撕**. The mint ball follows the response object `Response · 受力指尖`. Repeat after editing the target. The panel works on the add-on’s arch mesh. MIZI uses the script above because its stocking and skin share a surface.
 
 #### How the second shot works
 

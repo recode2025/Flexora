@@ -6,7 +6,7 @@
 <title>拱形破口与指尖挑起 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Arch-tear.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.8.0 中文指南 · 拱形破口与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.8.1 中文指南 · 拱形破口与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
@@ -38,13 +38,13 @@
 <p><a href="../media/mizi-lift.png"><img alt="第 76 帧，木棒托起上缘，线圈继续脱开" src="../media/mizi-lift.png" /></a></p>
 <p><a href="../media/mizi-after.png"><img alt="第 96 帧，木棒退出，左上缘保留新撕开的缺口" src="../media/mizi-after.png" /></a></p>
 <p><a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4">打开单棒续撕特写</a>，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。</p>
-<p><strong>先试成品</strong>　用 Blender 4.5 或 5.2 打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend">独立样布工程</a>，按空格播放。这份样布用橙色环和薄荷色珠演示指尖受力，有独立的动作和帧号。</p>
+<p><strong>先试成品</strong>　用 Blender 4.5 或 5.2 打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend">独立样布工程</a>，按空格播放。这份样布用橙色环和薄荷色珠演示指尖受力，有独立的动作和帧号。</p>
 <ul>
 <li>第 1–46 帧，两个金色抓点拉开下方梯纹。松手后，梯纹保留。</li>
 <li>第 66 帧，橙色环是手指想去的位置，薄荷色珠是受力后到达的位置。目标抬高 12 毫米，实际抬高约 10.2 毫米，线圈还连着。</li>
 <li>第 80 帧，目标向右移了 8 毫米，抬高到 26 毫米，实际抬高约 23.6 毫米。到第 96 帧手指已退出，共脱开 46 针。</li>
 </ul>
-<p>回放无需插件。想改动作，安装 <a href="First-bake.html">Flexora 1.8.0</a>，给 <code>Tip · 指尖目标</code> 的「位置」重新插帧，在 <code>03 · 拱形破口</code> 上点 <strong>烘焙指尖续撕</strong>。观察 <code>Response · 受力指尖</code> 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。</p>
+<p>回放无需插件。想改动作，安装 <a href="First-bake.html">Flexora 1.8.1</a>，给 <code>Tip · 指尖目标</code> 的「位置」重新插帧，在 <code>03 · 拱形破口</code> 上点 <strong>烘焙指尖续撕</strong>。观察 <code>Response · 受力指尖</code> 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。</p>
 <h2 id="section_1">1. 用平面试一次</h2>
 <ol>
 <li>在新场景里选中默认立方体，按 <code>X</code> 确认删除。保持默认单位比例 <strong>1</strong>。按 <code>Shift+S</code> → <strong>游标到世界原点</strong>。</li>
