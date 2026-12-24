@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build the visible fingertip gestures and raised fabric in the MIZI shot.
-The grips drive the simulation. The digits follow it, with no second collision pass.
+"""Fit two rounded wooden spreaders to the raised fabric in the MIZI shot.
+The grips drive the simulation. The spreaders follow the simulated fold.
 """
 
 from math import pi
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+from mathutils import Vector
+
+from shot_mesh import animate, loft, mesh
+from dowel import dowel
 
 from bake import extract
 from fit import cartesian, ease, polar, take
@@ -23,289 +27,167 @@ def material(name, color, roughness):
     return mat
 
 
-def mesh(collection, name, points, faces, mat):
-    me = bpy.data.meshes.new(name)
-    me.from_pydata(points.tolist(), [], faces)
-    me.polygons.foreach_set("use_smooth", [True] * len(faces))
-    me.update()
-    me.materials.append(mat)
-    obj = bpy.data.objects.new(name, me)
-    collection.objects.link(obj)
-    return obj
+def caught_wales(collection, first, coords, rods, radius, material):
+    """Draw the short lifted runs between the fold and each round tip."""
+    # Interpolate anchors in material space, keeping both ends of every
+    # strand attached to the moving fold as it splits and recoils.
+    x, y, z = coords[0].T
+    curves = []
+    n = 26
+    j = np.arange(n)
+    drift = (j + 0.23 * np.sin(3.7 * j)) / (n - 1)
+    for _, side, _, poses in rods:
+        anchors = []
+        for sign in (1, -1):
+            u = 0.095 + side * (
+                0.003 + 0.010 * drift + 0.001 * np.sin(4 * drift + sign)
+            )
+            h = 0.224 + sign * (
+                0.011 + 0.010 * (1 - drift) + 0.003 * np.cos(3.2 * j + side)
+            )
+            d = (x[None, :] - u[:, None]) ** 2 + (z[None, :] - h[:, None]) ** 2
+            w = np.exp(-d / 0.003**2) * (y > 0.234)
+            w /= w.sum(axis=1, keepdims=True)
+            anchors.append(np.einsum("ij,fjk->fik", w, coords))
+        for f, (center, axis) in enumerate(poses, 1):
+            if not 9 <= f <= 32:
+                continue
+            axis = np.array(axis)
+            center = np.array(center)
+            up = np.cross(axis, [0, 1, 0]) * side
+            up /= np.linalg.norm(up)
+            front = np.cross(up, axis) * side
+            hold = ease(f, 8, 14) * (1 - ease(f, 30, 32.5))
+            # Gather around the cap. Strands slide toward its crown on release.
+            axial = radius * (
+                -0.96 + hold * (0.29 + 0.72 * drift) + 0.015 * np.cos(12 * drift)
+            )
+            cap = center + axial[:, None] * axis
+            r = np.sqrt((radius + 0.000115) ** 2 - np.minimum(axial, 0) ** 2)
+            a, b = [p[f - 1] for p in anchors]
 
+            def tangent(p, sign):
+                q = p - cap
+                vertical = (q @ up) * sign
+                depth = q @ front
+                target = r - np.minimum(axial, 0) * (q @ axis) / r
+                angle = np.arctan2(depth, vertical) + np.arccos(
+                    np.clip(target / np.hypot(depth, vertical), -1, 1)
+                )
+                return np.clip(angle, -0.94, 1.17)
 
-def animate(obj, frames, first):
-    obj.shape_key_add(name="Basis")
-    keys = obj.data.shape_keys
-    keys.use_relative = False
-    for i, positions in enumerate(frames):
-        key = keys.key_blocks[0] if not i else obj.shape_key_add(name=f"F{i + 1:02}")
-        key.interpolation = "KEY_LINEAR"
-        key.data.foreach_set("co", np.asarray(positions, dtype="f").ravel())
-        keys.eval_time = key.frame
-        keys.keyframe_insert("eval_time", frame=first + i)
-
-
-def loft(rows, cols, flip=False, wrap=True):
-    j, k = np.mgrid[: rows - 1, : cols - int(not wrap)]
-    a = (j * cols + k).ravel()
-    b = (j * cols + (k + 1) % cols).ravel()
-    faces = np.stack([a, b, b + cols, a + cols], axis=1)
-    return (faces[:, ::-1] if flip else faces).tolist()
-
-
-def pads(cloth, side):
-    x, y, z = cloth[0].T
-    core = (np.hypot(x - 0.095 - side * 0.016, z - 0.224) < 0.005) & (y > 0.234)
-    center = cloth[:, core].mean(axis=1)
-    center[:, 1] = cloth[:, core, 1].max(axis=1)
-    center[31:] = center[30]
-    return center
-
-
-def digit(collection, first, tip, side, index, materials):
-    # Longitudinal section of the distal, middle and proximal phalanges in mm.
-    # Radius changes at the creases. The thumb has two phalanges and a wider pad.
-    profile = np.array(
-        [
-            [-7, 1, 8, 0.06, 0.06],
-            [-6.8, 1, 8, 1.9, 1.7],
-            [-6, 1, 8, 3.6, 3.4],
-            [-4, 0.5, 7.8, 5.05, 5.45],
-            [-2, 0.2, 7.6, 5.8, 6.65],
-            [1, 0, 7.6, 6.35, 7.24],
-            [4, 0.16, 7.8, 6.55, 7.35],
-            [7, 0.55, 8.4, 6.63, 7.12],
-            [11, 1.6, 10, 6.66, 6.86],
-            [14, 2.55, 11.7, 6.64, 6.9],
-            [15.6, 3.1, 12.5, 6.45, 6.86],
-            [16.5, 3.4, 13, 6.83, 7.28],
-            [19.5, 4.5, 14.7, 7.16, 7.63],
-            [22, 5.4, 16, 7.10, 7.52],
-            [25, 6.6, 17.35, 7.04, 7.24],
-            [30, 8.3, 19.45, 7.22, 7.47],
-            [36, 10.4, 21.65, 7.37, 7.5],
-            [40, 12, 22.65, 7.36, 7.45],
-            [41, 12.4, 22.75, 7.05, 7.12],
-            [42, 12.8, 22.95, 7.6, 7.8],
-            [46, 14, 23.3, 8.15, 8.39],
-            [51, 15.6, 22.5, 8.12, 8.44],
-            [60, 19, 20.6, 8.24, 8.65],
-            [72, 25, 17, 8.55, 9.1],
-            [82, 31, 12, 9, 10],
-            [92, 35, 8, 12.5, 14],
-            [103, 41, 7, 17, 20],
-            [150, 65, 8, 21, 28],
-        ]
+            angle = np.linspace(tangent(a, 1), pi - tangent(b, -1), 42, axis=1)
+            arc = cap[:, None, :] + r[:, None, None] * (
+                np.sin(angle[..., None]) * front + np.cos(angle[..., None]) * up
+            )
+            # Blend the fans of fine threads into the visible weave.
+            start = np.linspace(a, arc[:, 0], 10, endpoint=False, axis=1)
+            end = np.linspace(b, arc[:, -1], 10, endpoint=False, axis=1)
+            path = np.concatenate((start, arc, end[:, ::-1]), axis=1)
+            curves.append(path)
+    steps = curves[0].shape[1]
+    lines = (
+        np.array(curves)
+        .reshape(2, 24, n, steps, 3)
+        .transpose(1, 0, 2, 3, 4)
+        .reshape(24, 2 * n, steps, 3)
     )
-    sign = 1 if index else -1
-    if not index:
-        profile[:, :] *= [1.16, 1.48, 1.20, 1.31, 1.12]
-        profile[:, 2] -= np.maximum(0, profile[:, 0] - 25) * 0.21
-        profile[:, 2] = np.maximum(profile[:, 2], 8.5)
-        profile[:, 3:] += np.clip((profile[:, 0:1] - 37) * 0.28, 0, 11)
-    profile[:, 3:] *= [1.12, 1.09]
-    profile[:, 2] += 0.21
-    # Soften the transition across the interphalangeal joints.
-    for k in (10, 18):
-        profile[k, 3:] = 0.5 * (profile[k - 1, 3:] + profile[k + 1, 3:]) - 0.08
-    profile[:, 2] -= np.minimum(4.3, np.maximum(0, profile[:, 0] - 9) * 0.11)
-
-    # Cubic interpolation keeps the silhouette rounded without a subdivision
-    # modifier changing the position of the nail bed.
-    def sample(u, angle, extra=0):
-        i = np.clip(np.searchsorted(profile[:, 0], u) - 1, 0, len(profile) - 2)
-        x1, x2 = profile[i, 0], profile[i + 1, 0]
-        t = ((u - x1) / (x2 - x1))[..., None]
-        p0, p1, p2, p3 = (
-            profile[np.clip(i + k, 0, len(profile) - 1)] for k in (-1, 0, 1, 2)
-        )
-        m1 = (p2 - p0) * (p2 - p1)[..., :1] / (p2 - p0)[..., :1]
-        m2 = (p3 - p1) * (p2 - p1)[..., :1] / (p3 - p1)[..., :1]
-        q = p1 + (p2 - p1) * t * t * (3 - 2 * t) + t * (1 - t) * ((1 - t) * m1 - t * m2)
-        _, y, z, ry, rz = np.moveaxis(q, -1, 0)
-        return np.stack(
-            (
-                u,
-                y + (ry + extra) * np.cos(angle),
-                sign * (z + (rz + extra) * np.sin(angle)),
-            ),
-            -1,
-        )
-
-    curve = np.linspace(profile[:-1, 0], profile[1:, 0], 6, endpoint=False).T.ravel()
-    u, angle = np.meshgrid(curve, np.arange(48) * 2 * pi / 48, indexing="ij")
-    pts = sample(u, angle)
-    faces = loft(*u.shape, flip=side * sign < 0)
-    faces.append(list(range(48))[:: -side * sign])
-    # Rounded, curved nail with a small free edge.
-    r, phi = np.meshgrid(
-        np.array(
-            [
-                0.001,
-                0.25,
-                0.5,
-                0.65,
-                0.72,
-                0.76,
-                0.8,
-                0.85,
-                0.88,
-                0.91,
-                0.94,
-                0.97,
-                0.985,
-                1,
-            ]
-        ),
-        np.arange(96) * 2 * pi / 96,
-        indexing="ij",
+    tangent = np.gradient(lines, axis=2)
+    normal = np.cross(tangent, [0, 1, 0])
+    normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-9)
+    across = np.cross(normal, tangent)
+    across /= np.maximum(np.linalg.norm(across, axis=-1, keepdims=True), 1e-9)
+    phase = np.arange(6) * pi / 3
+    rings = normal[:, :, :, None, :] * np.cos(phase[:, None]) + across[
+        :, :, :, None, :
+    ] * np.sin(phase[:, None])
+    width = np.tile(0.000036 + 0.000012 * np.sin(4.3 * j), 2)
+    f = np.arange(9, 33)
+    strength = ease(f, 8.8, 15) * (1 - ease(f, 30, 32.3))
+    taper = np.linspace(0, 1, 11)[:-1] ** 1.25
+    profile = np.r_[taper, np.ones(steps - 20), taper[::-1]]
+    pts = (
+        lines[:, :, :, None, :]
+        + rings
+        * (strength[:, None] * width)[..., None, None, None]
+        * profile[:, None, None]
     )
-
-    def oval(a):
-        return np.sign(a) * abs(a) ** 0.71
-
-    nx = r * oval(np.cos(phi))
-    ny = r * oval(np.sin(phi))
-    u_nail = (1.05 + 6.7 * nx) * (1 if index else 1.16)
-    angle_nail = (0.98 if index else 0.68) + ny * 0.68
-    nail = sample(
-        u_nail, angle_nail, 0.12 + 0.32 * (1 - r**2) - 0.22 * ease(r, 0.96, 1)
+    faces = np.array(loft(steps, 6))[None, :, :] + np.arange(2 * n)[:, None, None] * (
+        steps * 6
     )
-    nf = np.array(loft(*r.shape, flip=side * sign > 0, wrap=True))
-    start = pts.size // 3
-    geom = np.vstack((pts.reshape(-1, 3), nail.reshape(-1, 3)))
-    label = ("Index" if index else "Thumb") + (".L" if side == 1 else ".R")
-    obj = mesh(
-        collection, label, geom * 0.001, faces + (nf + start).tolist(), materials[0]
+    pts = pts.reshape(24, -1, 3)
+    loops = mesh(
+        collection,
+        "Flexora · Caught wales",
+        pts[0],
+        faces.reshape(-1, 4).tolist(),
+        material,
     )
-    for mat in materials[1:]:
-        obj.data.materials.append(mat)
-    obj.data.polygons.foreach_set(
-        "material_index", np.r_[np.zeros(len(faces), "i"), np.ones(len(nf), "i")]
-    )
-    # A little colour at the fingertip and in the flexion creases.
-    v = geom[:, 0]
-    pink = 0.24 * np.exp(-(((v - 1) / 10) ** 2))
-    for k in [15.55, 41] if index else [18]:
-        pink += 0.09 * np.exp(-(((v - k) / 0.68) ** 2))
-    col = np.array([0.64, 0.35, 0.265, 1]) - pink[:, None] * [0.22, 0.42, 0.26, 0]
-    edge = ease(-nx.ravel() - 0.13 * ny.ravel() ** 2, 0.74, 0.85)
-    col[start:] = np.array([0.73, 0.384, 0.34, 1]) + edge[:, None] * [
-        0.08,
-        0.226,
-        0.164,
-        0,
-    ]
-    obj.data.color_attributes.new("Blush", "FLOAT_COLOR", "POINT").data.foreach_set(
-        "color", col.astype("f").ravel()
-    )
-    for i, anchor in enumerate(tip):
-        f = i + 1
-        enter = 1 - ease(f, 1, 8)
-        leaving = ease(f, 35, 44)
-        open_pad = 1 - ease(f, 4, 10) + ease(f, 31, 37)
-        obj.location = (
-            anchor[0] + side * (0.152 * enter + 0.099 * leaving),
-            anchor[1]
-            + 0.0002
-            + 0.007 * open_pad
-            + 0.018 * leaving
-            + 0.004 * ease(f, 9, 16) * (1 - ease(f, 16, 25)),
-            anchor[2] + sign * (0.009 * open_pad + 0.013 * leaving),
-        )
-        obj.scale = (side, 1, 1)
-        obj.rotation_euler = (
-            -0.16 * side,
-            -side * sign * (0.02 + 0.12 * open_pad),
-            side * (0.035 - 0.09 * leaving),
-        )
-        for prop in ("location", "rotation_euler"):
-            obj.keyframe_insert(prop, frame=first + i)
-    return obj
+    loops.visible_shadow = False
+    animate(loops, pts, first + 8)
+    for f, hidden in [(8, True), (9, False), (33, True)]:
+        loops.hide_render = loops.hide_viewport = hidden
+        for name in ("hide_render", "hide_viewport"):
+            loops.keyframe_insert(name, frame=first + f - 1)
 
 
-def hands(collection, first, cloth):
-    skin = material("Fingertips", (0.64, 0.35, 0.265), 0.51)
-    tree = skin.node_tree
-    color = tree.nodes.new("ShaderNodeVertexColor")
-    color.layer_name = "Blush"
-    color.location = (-520, 260)
-    shader = tree.nodes["Principled BSDF"]
-    tree.links.new(color.outputs[0], shader.inputs["Base Color"])
-    shader.inputs["Subsurface Weight"].default_value = 0.08
-    shader.inputs["Subsurface Scale"].default_value = 0.0012
-    nail = skin.copy()
-    nail.name = "Nail"
-    gloss = nail.node_tree.nodes["Principled BSDF"]
-    gloss.inputs["Roughness"].default_value = 0.295
-    gloss.inputs["Coat Weight"].default_value = 0.24
-    mats = [skin, nail]
-    # Feather the finger shadows under the source scene's directional sun.
-    for mat in mats:
-        nt = mat.node_tree
-        path = nt.nodes.new("ShaderNodeLightPath")
-        strength = nt.nodes.new("ShaderNodeMath")
-        strength.operation = "MULTIPLY"
-        strength.inputs[1].default_value = 0.68
-        shade = nt.nodes.new("ShaderNodeMixShader")
-        clear = nt.nodes.new("ShaderNodeBsdfTransparent")
-        nt.links.new(path.outputs["Is Shadow Ray"], strength.inputs[0])
-        nt.links.new(strength.outputs[0], shade.inputs[0])
-        nt.links.new(nt.nodes["Principled BSDF"].outputs[0], shade.inputs[1])
-        nt.links.new(clear.outputs[0], shade.inputs[2])
-        nt.links.new(shade.outputs[0], nt.nodes["Material Output"].inputs[0])
-        for n, xy in [
-            (path, (-510, 670)),
-            (strength, (-260, 670)),
-            (clear, (40, 680)),
-            (shade, (350, 480)),
-            (nt.nodes["Material Output"], (580, 480)),
-        ]:
-            n.location = xy
-
-    return [
-        digit(collection, first, pads(cloth, side), side, index, mats)
-        for side in (1, -1)
-        for index in (True, False)
-    ]
-
-
-def fit_pads(digits, first, body, patch):
-    """Place each visible pad against the evaluated fold without moving the leg.
-    This is one-way contact for the shot, independent of the solver's two grips.
-    """
+def spread(collection, first, coords, body, patch, yarn):
+    """Follow the two simulated grip regions with rounded beech spreaders."""
+    radius = 0.0056
     scene = bpy.context.scene
-    samples = [
-        np.array([v.co[:] for v in ob.data.vertices if v.co.x < 0.019]) for ob in digits
-    ]
+    x, y, z = coords[0].T
+    rods = []
+    for side, label in ((1, "L"), (-1, "R")):
+        # Average a material neighbourhood, including both copies of split
+        # vertices. Do not re-pick the closest grips after the mesh stretches.
+        core = (np.hypot(x - 0.095 - side * 0.010, z - 0.224) < 0.0045) & (y > 0.234)
+        path = coords[:, core].mean(axis=1)
+        rod = dowel(collection, radius, "Flexora · Spreader." + label)
+        rods.append((rod, side, path, []))
 
-    def front(vertices, surface):
-        shift = -0.02
-        for x, y, z in vertices.tolist():
-            hit = surface.ray_cast((x, 0.335, z), (0, -1, 0), 0.128)[0]
-            if hit is not None:
-                shift = max(shift, hit.y - y)
-        return shift
-
-    for f in range(7, 33):
+    for f in range(1, 49):
         scene.frame_set(first + f - 1)
-        depsgraph = bpy.context.evaluated_depsgraph_get()
-        fold = BVHTree.FromObject(patch, depsgraph)
-        for ob, verts in zip(digits, samples):
-            mat = np.array(ob.matrix_world)
-            v = verts @ mat[:3, :3].T + mat[:3, 3]
-            # The patch has zero thickness. Allow 0.25 mm of pad compression
-            # there, but keep a separate positive margin to the underlying body.
-            clearance = front(v, body) + 0.00018
-            contact = front(v, fold) - 0.00025
-            if f in (7, 32):
-                contact = max(contact + 0.0016, 0)
-            elif f == 8:
-                contact = max(contact, 0)
-            ob.location.y += max(clearance, contact)
-            ob.keyframe_insert("location", frame=first + f - 1)
-    scene.frame_set(996)
+        if 9 <= f <= 31:
+            deps = bpy.context.evaluated_depsgraph_get()
+            cloth = BVHTree.FromObject(patch, deps)
+            threads = BVHTree.FromObject(yarn, deps)
+        for rod, side, path, poses in rods:
+            load = ease(f, 14, 30)
+            entry = 1 - ease(f, 1, 9)
+            release = ease(f, 31, 40)
+            along = Vector(
+                (side * (0.62 + 0.31 * load), 0.66, -0.65 + 0.35 * load + side * 0.06)
+            ).normalized()
+            rod.rotation_euler = along.to_track_quat("X", "Z").to_euler()
+            center = Vector(path[min(max(f, 8), 31) - 1])
+            center.z -= 0.0015
+            center.x += side * (entry * 0.099 + release * 0.092)
+            if 9 <= f <= 31:
+                # Slide the rounded tip onto the outermost material. Use
+                # separate clearance tests for the knit, free strands and calf.
+                center.y = 0.320
+                for _ in range(24):
+                    gap = (
+                        min(s.find_nearest(center)[3] for s in (cloth, threads, body))
+                        - radius
+                    )
+                    if gap < 0.00010:
+                        break
+                    center.y -= gap - 0.00008
+                    if center.y < 0.245:
+                        raise ValueError(f"Missed the folded surface in frame {f}")
+            else:
+                center.y = (
+                    0.268 + 0.026 * entry
+                    if f < 9
+                    else path[30, 1] + 0.008 + 0.026 * release
+                )
+            poses.append((center.copy(), along))
+            rod.location = center
+            for key in ("location", "rotation_euler"):
+                rod.keyframe_insert(key, frame=first + f - 1)
+    caught_wales(collection, first, coords, rods, radius, yarn.data.materials[0])
+    scene.frame_set(first + 47)
 
 
 def gauze(mat, obj, rest):
@@ -427,7 +309,7 @@ def insert(path, first):
         raise ValueError(
             "Rebake with the matching pose, file version and zero refinement."
         )
-    collection = bpy.data.collections.new("Flexora · Pinch")
+    collection = bpy.data.collections.new("Flexora · Spread")
     bpy.context.scene.collection.children.link(collection)
     surface = BVHTree.FromPolygons(points.tolist(), quads)
 
@@ -447,7 +329,7 @@ def insert(path, first):
         zone = (1 - ease(abs(theta), 0.83, 1.13)) * (
             1 - ease(abs(z - 0.224), 0.034, 0.053)
         )
-        # Sharpen the fold where the two pads meet. Keep the spread and
+        # Sharpen the fold where the two rods catch the fabric. Keep the spread and
         # the sides of the split tied to the simulated positions.
         dz = z - 0.225 + np.sign(-theta) * 0.005 * ease(f, 16, 29)
         ridge = np.exp(-np.square(dz / 0.006))
@@ -471,24 +353,31 @@ def insert(path, first):
         else:
             # As the fold loses height, settle the transparent backing first.
             # Otherwise its outer edge would occlude part of the attached run.
-            # Come flush with the calf by the time the pads meet at frame 9.
+            # Come flush with the calf by the time the rods engage at frame 9.
             h -= 0.0038 * (1 - ease(f, 8, 9) + ease(f, 31, 36))
-            # The backing only rises under the pinched fold. Keep the
+            # The backing only rises under the raised fold. Keep the
             # lower, running courses visible on the original fitted knit.
             h -= 0.006 * (1 - ease(z, 0.200, 0.211)) * ease(f, 17, 22)
         out = cartesian(theta, body + h, z)
         # The left grip leads the pull. Amplify the raised part into a tapered
-        # veil beyond the silhouette. Both the jaws and yarn follow this map.
+        # veil beyond the silhouette. Both the dowels and yarn follow this map.
         load = ease(f, 16, 28) * grip * ease(height, 0.002, 0.013)
         pull = ease(-theta, 0.355, 0.625) * (1 - ease(-theta, 0.83, 1.07)) * load
         if thread:
             # Keep tension along the leading edge without splaying the ladder
-            # as far as the loose outer fold between the fingers.
+            # as far as the loose outer fold between the rods.
             pull = 0.75 * ease(-theta, 0.0, 0.66) * load * base
         pull *= np.exp(-(((z - 0.218) / 0.016) ** 2))
         out[:, :, 0] += 0.025 * pull
         out[:, :, 1] += 0.008 * pull
         out[:, :, 2] -= 0.0035 * pull
+        # Ease the opposite fold past the calf outline too. The right
+        # grip trails the left and lifts slightly higher on the calf.
+        right = ease(theta, 0.285, 0.49) * (1 - ease(theta, 0.71, 0.99)) * load
+        right *= np.exp(-(((z - 0.230) / 0.014) ** 2))
+        out[:, :, 0] -= 0.014 * right
+        out[:, :, 1] += 0.0035 * right
+        out[:, :, 2] += 0.001 * right
         return out
 
     theta, _, z = polar(data["vertices"])
@@ -498,7 +387,6 @@ def insert(path, first):
     selected, remap = np.unique(faces.ravel(), return_inverse=True)
     remap = remap.reshape(-1, 3)
     coords = lift(cloth[:, selected])
-    digits = hands(collection, first, coords)
     mat = bpy.data.materials["StockingWhite"].copy()
     mat.name = "StockingWhite · Fold"
     obj = mesh(collection, "Fold", coords[0], remap.tolist(), mat)
@@ -517,7 +405,6 @@ def insert(path, first):
     sub = obj.modifiers.new("Fold smoothing", "SUBSURF")
     sub.levels = 1
     sub.render_levels = 1
-    fit_pads(digits, first, surface, obj)
 
     _, paths, active, widths = layout(data, yarns)
     tracks = lift(paths.reshape(48, -1, 3), True).reshape(paths.shape)
@@ -576,3 +463,4 @@ def insert(path, first):
             ob.hide_viewport = away
             for name in ("hide_render", "hide_viewport"):
                 ob.keyframe_insert(name, frame=first + frame - 1)
+    spread(collection, first, coords, surface, obj, run)

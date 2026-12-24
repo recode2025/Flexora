@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flexora — Open-source cloth tearing for Blender</title>
-<meta name="description" content="Watch a wooden dowel pull a stocking apart stitch by stitch in Blender. Step through the MIZI shot, try a ready-to-play scene and download Flexora 1.8.0, an open-source add-on powered by NeDO.">
+<meta name="description" content="Watch two wooden dowels stretch a stocking until it tears in Blender. Step through the MIZI shot, try a ready-to-play scene and download Flexora 1.8.0, an open-source add-on powered by NeDO.">
 <link rel="canonical" href="https://recode2025.github.io/Flexora/">
 <meta property="og:title" content="Flexora — Cloth tearing in Blender">
 <meta property="og:type" content="website">
@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="A round beech dowel pulls the upper edge of a tear in the MIZI stocking">
-<meta property="og:description" content="See how an existing tear spreads when a wooden dowel catches the knit. Explore seven Blender animations frame by frame and try the controls on a knitted swatch.">
+<meta property="og:image:alt" content="Two rounded beech dowels pull the white knit apart, leaving fine yarn across the opening">
+<meta property="og:description" content="See the first tear form between two wooden dowels and spread under a second pull. Explore seven Blender animations frame by frame and try the controls on a knitted swatch.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230071ec'/%3E%3Cpath fill='white' d='M6 32L13 8H35L33 14H18L13 32ZM17 32L21 18H32L30 24H25L23 32Z'/%3E%3C/svg%3E">
 <style>
@@ -322,16 +322,17 @@ footer a {padding:0}
       <a class="guide" href="wiki/Arch-tear.html"><span data-zh="在自己的网格上做指尖续撕">Fingertip Tear Guide (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       <div class="compare">
         <figure>
-          <a href="media/mizi-detail.png" aria-label="Open frame 48 at full size, before the dowel catches the rim" data-label="查看第 48 帧原图，木棒挑起前的破口"><img src="media/mizi-detail.png" alt="" width="1536" height="816" loading="lazy"></a>
-          <figcaption><strong data-zh="第 48 帧 · 第一次松手">Frame 48 · First Release</strong><span data-zh="双手松开，袜面重新贴回小腿。下沿还绷着几根细丝，左下方留着一道梯纹。对照上缘的弧线，看木棒接下来从哪里撕开。">The knit settles against the calf. Threads still span the lower edge, with a ladder on the left. Follow the curve of the upper rim to see where the next tear starts.</span></figcaption>
+          <a href="media/mizi-spread.png" aria-label="Open frame 28 at full size, showing the first tear between two dowels" data-label="查看第 28 帧原图，两根木棒向外撑开袜面"><img src="media/mizi-spread.png" alt="" width="1536" height="816" loading="lazy"></a>
+          <figcaption><strong data-zh="第 28 帧 · 双棒撑开">Frame 28 · Two Dowels Spread the Knit</strong><span data-zh="两根木棒向外撑，左边拉得更远。破口下沿还连着几根细丝，左下方一排线圈松开，留下梯纹。">The left dowel travels farther. Fine strands still bridge the lower edge as a ladder forms below the opening.</span></figcaption>
         </figure>
         <figure>
-          <a href="media/mizi-after.png" aria-label="Open frame 96 at full size, showing the enlarged tear after release" data-label="查看第 96 帧原图，木棒抽出后留下的破口"><img src="media/mizi-after.png" alt="" width="1536" height="816" loading="lazy"></a>
-          <figcaption><strong data-zh="第 96 帧 · 木棒抽出后">Frame 96 · After the Second Pull</strong><span data-zh="第 69 帧开始脱圈。到第 79 帧，14 列里共有 59 针脱开。木棒退出后，破口上缘比第一次松手时高出约 6 毫米。">The first loops slip free at frame 69. By frame 79, 59 stitches across 14 columns have let go. After the dowel slides out, the opening extends about 6 mm farther up.</span></figcaption>
+          <a href="media/mizi-lift.png" aria-label="Open frame 76 at full size, showing a single dowel lifting the upper edge" data-label="查看第 76 帧原图，单根木棒从内侧挑起上缘"><img src="media/mizi-lift.png" alt="" width="1536" height="816" loading="lazy"></a>
+          <figcaption><strong data-zh="第 76 帧 · 单棒挑起">Frame 76 · One Dowel Lifts the Rim</strong><span data-zh="木棒从破口内侧挑起上缘，纵纹沿着棒头弯曲。到第 79 帧，14 列里共有 59 针脱开。木棒退出后，左上缘多裂开了约 6 毫米。">The vertical runs bend around the tip. By frame 79, 59 stitches across 14 columns have slipped free. The tear stays about 6 mm longer after the dowel slides out.</span></figcaption>
         </figure>
       </div>
-      <a class="guide" href="media/mizi-lift.png"><span data-zh="查看第 76 帧原图 · 木棒挑起续撕">View Frame 76 · The Tear Spreads</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <a class="guide" href="media/mizi-rod.mp4"><span data-zh="单独播放木棒特写 · 无手版 MP4">Watch the Dowel Close-Up · MP4</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-detail.png"><span data-zh="第 48 帧 · 双棒撤离后">Frame 48 · After the First Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-after.png"><span data-zh="第 96 帧 · 单棒退出后">Frame 96 · After the Second Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-rod.mp4"><span data-zh="单棒续撕特写 · MP4">Single-Dowel Close-Up · MP4</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
     </div>
     <p class="samples" data-resource="layers" hidden>
       <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载双层工程与缓存">Download the Two-Layer Scene</span></a>

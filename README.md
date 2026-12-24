@@ -4,11 +4,13 @@ Cloth tearing for Blender. Pull on the edge of a hole to see the knit stretch, r
 
 [Download 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [GitHub Wiki (中文)](https://github.com/recode2025/Flexora/wiki) · [Guide (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
-[![A rounded beech dowel slips under the upper rim of a tear and lifts the knit. The opening stays wider after the dowel slides out.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)
+[![Two rounded beech dowels spread the stocking apart. One dowel slips under the rim and pulls more stitches loose.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4)
 
-**WhiteStocking_MIZI** · [Dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Before the lift](docs/media/mizi-detail.png) · [Under load](docs/media/mizi-lift.png) · [Reproduce the shot](examples/mizi/)
+**WhiteStocking_MIZI** · [Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Two dowels](docs/media/mizi-spread.png) · [Rim close-up](docs/media/mizi-lift.png) · [Reproduce the shot](examples/mizi/)
 
-Compare [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48) with [frame 96](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=96) in the full animation. The ladder below the opening stays put. After the dowel slides out, the upper left edge sits **6.1 mm higher**. At [frame 76](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=76), the target rises 25 mm. Tension in the knit holds the contact point to 21.1 mm. By frame 79, 59 stitches across 14 columns have let go.
+Two beech dowels stretch the knit. It starts to tear at [frame 18](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=18). By [frame 28](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28), the left dowel has pulled the fabric past the outline of the calf. Fine strands still span the opening. When the dowels withdraw, the stocking settles back against the leg and a ladder remains on the left.
+
+For the [second pull](https://recode2025.github.io/Flexora/media/mizi-rod.mp4), one dowel slips under the upper rim. Compare [frame 48](docs/media/mizi-detail.png) with [frame 96](docs/media/mizi-after.png). The ladder stays put. The upper left edge of the opening sits **6.1 mm higher**.
 
 ![The same tear before the lift, supported by a beech dowel and after the dowel slides out.](docs/media/mizi-comparison.jpg)
 
@@ -16,7 +18,7 @@ Compare [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&fram
 
 **Try your own garment.** Place the 3D cursor on a separate cloth mesh. Use **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口** to cut a copy of the current pose. Animate the target and the engagement control, then click **烘焙指尖续撕** on the result. Parent a rod or finger mesh to the solved contact point. Bake again after editing the motion. The local 33 × 17 stitch model runs in Blender without CUDA. Its force values are illustrative. [Step-by-step guide (中文)](https://github.com/recode2025/Flexora/wiki/Arch-tear)
 
-MIZI shares one surface for skin and stocking. The [shot scripts](examples/mizi/) project the add-on’s pattern onto the original material and lift a separate patch and yarn for the close-up. [Compare recoil on the same bake](docs/media/mizi-recoil.jpg). Retaining part of the stretch in this shot raises the average opening area over frames 43–48 from 0.2% to **86.0%** of peak. This measures the main aperture on the unwrapped stocking, excluding the ladder and side runs. [Material, recoil and contact checks](docs/validation/mizi.json)
+The two dowels follow the grips from a NeDO bake. The second pull uses the stitch solver to model resistance at the tip. MIZI shares one surface for skin and stocking. The [shot scripts](examples/mizi/) project the add-on’s pattern onto the original material and lift a separate patch and yarn for the close-up. [Compare recoil on the same bake](docs/media/mizi-recoil.jpg). Retaining part of the stretch in this shot raises the average opening area over frames 43–48 from 0.2% to **86.0%** of peak. This measures the main aperture on the unwrapped stocking, excluding the ladder and side runs. [Material, recoil and contact checks](docs/validation/mizi.json)
 
 ## What Flexora adds to NeDO
 

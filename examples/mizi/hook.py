@@ -13,7 +13,7 @@ from mathutils.interpolate import poly_3d_calc
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fit import take, polar, ease  # noqa: E402
 from ladder import layout  # noqa: E402
-from pinch import animate, mesh, loft  # noqa: E402
+from shot_mesh import animate, mesh, loft  # noqa: E402
 from nedo_cloth.rim_lift import attach  # noqa: E402
 
 from dowel import dowel  # noqa: E402
@@ -251,7 +251,10 @@ def insert_rod(collection, center, ac, z, query, panel, threads, targets, result
     across = normal.cross(forward).normalized()
     face = forward.cross(across)
     transform = Matrix([forward, face, -across]).transposed()
-    rod = dowel(collection, tip, normal, 0.0068)
+    radius = 0.0068
+    rod = dowel(collection, radius)
+    rod.parent = tip
+    rod.location = -normal * (radius + 0.00025)
     rod.rotation_euler = transform.to_euler()
     # Use a rigid dowel on the compliant contact instead of modeling joints.
     for part in (panel, threads):
@@ -276,7 +279,7 @@ def insert_rod(collection, center, ac, z, query, panel, threads, targets, result
             visibility(bpy.data.objects[name], False)
     for part in (panel, threads, rod):
         visibility(part, True)
-    for name in ("Index.L", "Thumb.L", "Index.R", "Thumb.R"):
+    for name in ("Flexora · Spreader.L", "Flexora · Spreader.R"):
         visibility(bpy.data.objects[name], False)
     goal = bpy.data.objects.new("Flexora · Pull target", None)
     collection.objects.link(goal)
@@ -390,18 +393,22 @@ def main():
     tip = insert_rod(collection, center, ac, z, query, panel, threads, targets, result)
     shot(scene, center)
     for display, label in [
-        (48, "松手 · 原破口"),
+        (9, "双棒抵住织物"),
+        (18, "开始撕裂"),
+        (28, "双棒撑开"),
+        (48, "木棒撤离 · 原破口"),
         (66, "木棒挑起"),
         (76, "继续撕开"),
         (96, "木棒退出 · 新破口"),
     ]:
         scene.timeline_markers.new(label, frame=948 + display)
-    scene.frame_set(1024)
+    scene.frame_set(976)
     print("CONTACT", center, ac, z, tip.location, flush=True)
     for ob in bpy.context.selected_objects:
         ob.select_set(False)
-    tip.select_set(True)
-    bpy.context.view_layer.objects.active = tip
+    active = scene.objects["Flexora · Spreader.L"]
+    active.select_set(True)
+    bpy.context.view_layer.objects.active = active
     scene.render.filepath = "//frames/"
     bpy.ops.wm.save_as_mainfile(
         filepath=str(folder / "WhiteStocking_MIZI-Flexora.blend"), compress=True

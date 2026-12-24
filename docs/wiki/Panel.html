@@ -44,7 +44,7 @@
 <li><strong>正在进行 NeDO 烘焙</strong>，面板显示进度和 <strong>取消烘焙</strong>。可以用 <code>Esc</code> 停止本次计算。</li>
 </ul>
 <p><a href="../media/mizi-panel.png" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png" /></a></p>
-<p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。为了看清顶点组，我们给代理布加了分区颜色。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧用两个控制器抓布，渲染时的手指由脚本生成。第 49–96 帧换成圆头木棒，另算上缘脱圈。要对照松手后的裂口和横丝，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
+<p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。为了看清顶点组，我们给代理布加了分区颜色。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧，两个控制器带动抓点，渲染时两根圆头木棒跟随抓点向两侧撑开袜面。第 49–96 帧，单根木棒挑起上缘，另算棒头受力和线圈脱开。要对照双棒撤离后的裂口和横丝，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
 <h2 id="section_1">快捷键速查</h2>
 <p>Flexora 没有为烘焙注册全局快捷键。以下是操作插件时常用的 Blender 键位，行业兼容键位和自定义键位可能不同。</p>
 <div class="table" tabindex="0"><table>
@@ -145,7 +145,7 @@
 </table></div>
 <p><strong>结果怎么看</strong>　侧栏列出手指模型应跟随的输出物体、整段脱开的针数与峰值反力。选中 <strong>Flexora · 受力指尖</strong>，在「物体属性 → 自定义属性」查看当前帧的 <code>force_N</code>（合反力大小）与 <code>broken</code>（累计脱针数）。这是动画中简化指腹和线圈的计算值。手指网格或 IK 控制器可跟随这个输出。要编辑动作，请继续改原来的 <strong>Flexora · 指尖</strong>，再点烘焙。</p>
 <p><strong>回到拖动预览</strong>　点 <strong>清除续撕并恢复实时预览</strong>，目标动画和已展开的梯纹会保留。下方梯纹另由「左手抓点」「右手抓点」控制。给两个抓点做位置动画，点 <strong>按拉距展开梯纹</strong>。详见<a href="Arch-tear.html">平面练习、手指绑定和双手关键帧</a>。</p>
-<p><strong>对照 MIZI 木棒</strong>　手指和木棒可以共用同一种接触模型。<a href="WhiteStocking-MIZI.html">MIZI 特写工程</a>里的输入是 <code>Flexora · Pull target</code>，受力结果是 <code>Flexora · Rod contact</code>，它带动整根 <code>Flexora · Beech dowel</code>。该工程用专门的 <code>retake.py</code> 重算。上面的面板操作适用于插件生成的破口和独立样布。</p>
+<p><strong>对照 MIZI 后半段的单棒续撕</strong>　手指和木棒可以共用同一种接触模型。<a href="WhiteStocking-MIZI.html">MIZI 特写工程</a>里的输入是 <code>Flexora · Pull target</code>，受力结果是 <code>Flexora · Rod contact</code>，它带动整根 <code>Flexora · Beech dowel</code>。该工程用专门的 <code>retake.py</code> 重算。上面的面板操作适用于插件生成的破口和独立样布。</p>
 <h2 id="section_4">样布按钮</h2>
 <p>这些按钮会在 <strong>3D 游标处创建新物体</strong>。手头已有衣服时直接跳到下面的物体设置。</p>
 <div class="table" tabindex="0"><table>
@@ -257,7 +257,7 @@
 <p>调整这些参数后重新烘焙。主破口会影响横丝何时失效，分股只改变回放形状。想让同一束里的各股先后断开，请转到<a href="Recipes.html">逐针编织或渔网的微纤维设置</a>。如果只想改变松手后裂口收回的幅度，参考 <a href="WhiteStocking-MIZI.html">MIZI 第 6 节</a>的镜头处理。</p>
 <h2 id="section_8">让布跟着控制器走</h2>
 <p>勾选 <strong>手撕 · 局部抓握</strong>，把 <code>Grip_L</code>、<code>Grip_R</code> 填入 <strong>左手组</strong>、<strong>右手组</strong>。一只手时把另一边的组和控制器一起留空。两组里任意大于 0 的权重都算抓点，左右不能重叠，抓点也不能落在有效固定点上。</p>
-<p><strong>先填时间。</strong> 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的平面样布练习。<a href="WhiteStocking-MIZI.html">MIZI 捏起袜面的案例</a>另用第 2、9、31、36 帧。</p>
+<p><strong>先填时间。</strong> 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的平面样布练习。<a href="WhiteStocking-MIZI.html">MIZI 双棒撑开袜面的案例</a>另用第 2、9、31、36 帧。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>

@@ -86,4 +86,4 @@ python .\setup_runtime.py
 
 每次烘焙都会创建新物体和新缓存。**显示上次结果** 只切换显示，修改参数后需要重新烘焙才能看到变化。保存并重开工程，再拖动时间轴，确认缓存路径可用。
 
-下一步可以[自己做抓点和关键帧](Panel.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI.md)。这段示范先由双手拉开袜面，再用圆头木棒挑起上缘。[单独打开第 49–96 帧的木棒片段（无手 MP4）](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)。
+下一步可以[自己做抓点和关键帧](Panel.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI.md)。在[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4)中，两根圆头木棒先向两侧撑开袜面，再由一根木棒挑起破口上缘。[只看第 49–96 帧的单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)。

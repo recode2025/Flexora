@@ -4,11 +4,13 @@
 
 [下载 1.8.0](https://github.com/recode2025/Flexora/releases/tag/v1.8.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
-[![圆头榉木棒伸进破口，挑起上缘，抽出后留下新的缺口。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)
+[![两根圆头木棒向两侧撑开白丝袜，随后一根木棒挑起上缘，破口逐针扩大。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4)
 
-**WhiteStocking_MIZI** · [木棒特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [挑起前](docs/media/mizi-detail.png) · [受力时](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**WhiteStocking_MIZI** · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [双棒撑开原图](docs/media/mizi-spread.png) · [单棒挑起原图](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-对比完整动画的[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)和[第 96 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=96)。木棒抽出后，下方的梯纹还在原处，破口左上缘又向上裂开了约 **6.1 毫米**。在[第 76 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=76)，目标抬高了 25 毫米，受纱线阻力影响，棒头接触点实际抬起 21.1 毫米。到第 79 帧，14 列里一共脱开了 59 针。
+两根榉木棒向两侧撑开袜面。[第 18 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=18)出现第一道裂口。到[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，左边的木棒已经拉过小腿轮廓，几根细丝还连着破口下沿。两根木棒撤离后，袜面重新贴住小腿，左下方留下梯纹。
+
+[第二次拉扯](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)只用一根木棒，从破口内侧挑起上缘。对比[第 48 帧](docs/media/mizi-detail.png)和[第 96 帧](docs/media/mizi-after.png)，下方的梯纹还在原处，左上缘又裂开了约 **6.1 毫米**。
 
 ![从左到右为第 48 帧的原破口、第 76 帧木棒挑起上缘、第 96 帧木棒抽出后的破口。](docs/media/mizi-comparison.jpg)
 
@@ -16,7 +18,7 @@
 
 **换成自己的袜面**　安装插件，在独立衣物上放好 3D 游标，按 **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**。工具会在当前姿势的副本上开洞。给指尖目标位置和「勾住程度」插帧，选中破口副本，点 **烘焙指尖续撕**。把木棒或手指模型绑到「受力指尖」，修改动作后重新烘焙。局部求解覆盖 33 列 × 17 排线圈，无需 CUDA。反力数值供动画调节参考。[按键和分步教程](https://github.com/recode2025/Flexora/wiki/Arch-tear)
 
-MIZI 的丝袜和腿共用曲面，所以[案例脚本](examples/mizi/)把插件的破口轮廓映射回原材质，另用可变形布片和纱线做挑起特写。[同一次烘焙的松手对照](docs/media/mizi-recoil.jpg)中，第 43–48 帧主破口平均面积从峰值的 0.2% 提高到 **86.0%**。这是案例里保留部分拉伸后的结果，按展开的袜面计量，扣除了梯纹和短纵纹。[材质、回弹与木棒接触记录](docs/validation/mizi.json)
+前半段的两根木棒跟随 NeDO 烘焙出的两处抓点。后半段用逐针模型计算棒头和织物之间的反力。MIZI 的丝袜和腿共用曲面，所以[案例脚本](examples/mizi/)把插件的破口轮廓映射回原材质，另用可变形布片和纱线做挑起特写。[同一次烘焙的回弹对照](docs/media/mizi-recoil.jpg)中，第 43–48 帧主破口平均面积从峰值的 0.2% 提高到 **86.0%**。这是案例里保留部分拉伸后的结果，按展开的袜面计量，扣除了梯纹和短纵纹。[材质、回弹与木棒接触记录](docs/validation/mizi.json)
 
 ## 在 NeDO 的基础上加了什么
 

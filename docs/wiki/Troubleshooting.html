@@ -169,7 +169,8 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>MIZI 木棒没有带动上缘</strong>　先打开 <code>hook.py</code> 生成的完整特写工程，停在工程第 <strong>1024</strong> 帧。检查 <code>Flexora · Beech dowel</code> 是否跟随 <code>Flexora · Rod contact</code>。要改变脱针数，给 <code>Flexora · Pull target</code> 插帧，再按 <a href="WhiteStocking-MIZI.html">MIZI 教程第 8 节</a>运行 <code>retake.py</code>。直接移动木棒网格只会改变它和接触点的相对位置。</p>
+<p><strong>MIZI 前半段仍出现手指，或移动木棒后布没有跟着走</strong>　从 <a href="https://github.com/recode2025/Flexora/tree/main">main 分支</a>取完整源码，按 <a href="WhiteStocking-MIZI.html">MIZI 第 6 节</a>用原角色工程、同一份缓存和遮罩重新运行 <code>render.py</code>。在新工程第 <strong>976</strong> 帧检查两根木棒。前半段木棒跟随缓存中的抓点。要改变撕开的距离，请在模拟工程中修改左右控制器，重新烘焙，再依次运行 <code>cover.py</code>、<code>render.py</code> 和 <code>hook.py</code>。</p>
+<p><strong>MIZI 后半段木棒没有带动上缘</strong>　先打开 <code>hook.py</code> 生成的完整特写工程，停在工程第 <strong>1024</strong> 帧。检查 <code>Flexora · Beech dowel</code> 是否跟随 <code>Flexora · Rod contact</code>。要改变脱针数，给 <code>Flexora · Pull target</code> 插帧，再按 <a href="WhiteStocking-MIZI.html">MIZI 教程第 8 节</a>运行 <code>retake.py</code>。直接移动木棒网格只会改变它和接触点的相对位置。</p>
 <h2 id="section_4">Windows 环境检查</h2>
 <p>使用 NeDO 进行新烘焙需要支持 CUDA 13 的 NVIDIA 驱动，以及独立 64 位 Python 3.12–3.14。只有回放缓存时可以跳过这一节。</p>
 <h3 id="section_5">在 Flexora 偏好设置中检查</h3>

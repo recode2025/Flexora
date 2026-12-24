@@ -31,7 +31,7 @@ def read_cache(file):
     if not np.isfinite(data).all() or np.abs(data).max() > 1:
         raise ValueError("Expected a stable 48-frame MIZI cache in metres.")
     # Leave the radius free to fall back against the calf. Keep part of the
-    # circumferential and longitudinal extension after the hands let go.
+    # circumferential and longitudinal extension after the spreaders withdraw.
     theta, radius, z = polar(data[HOLD_FRAME - 1 :])
     delta = theta - theta[0]
     theta -= SET * np.arctan2(np.sin(delta), np.cos(delta))

@@ -4,7 +4,7 @@
 import bpy
 import numpy as np
 
-from pinch import loft, mesh
+from shot_mesh import loft, mesh
 
 
 def beech():
@@ -88,7 +88,7 @@ def beech():
     return mat
 
 
-def dowel(collection, tip, normal, radius):
+def dowel(collection, radius, name="Flexora · Beech dowel"):
     arc = np.linspace(-np.pi / 2, 0, 32)[1:]
     bevel = np.linspace(0, np.pi / 2, 8)[1:]
     x = np.r_[radius * np.sin(arc), 0.212 + 0.001 * np.sin(bevel)]
@@ -102,8 +102,6 @@ def dowel(collection, tip, normal, radius):
     faces = loft(len(x), columns)
     faces.append(list(reversed(range(columns))))
     faces.append(list(range((len(x) - 1) * columns, len(x) * columns)))
-    rod = mesh(collection, "Flexora · Beech dowel", xyz.reshape(-1, 3), faces, beech())
+    rod = mesh(collection, name, xyz.reshape(-1, 3), faces, beech())
     rod.data.polygons[-1].use_smooth = False
-    rod.parent = tip
-    rod.location = -normal * (radius + 0.00025)
     return rod

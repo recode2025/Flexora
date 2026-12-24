@@ -1,16 +1,18 @@
-# Pull a fitted stocking open and extend the tear with a wooden dowel
+# Spread the knit with two wooden dowels, then extend the tear with one
 
-[Watch the dowel alone, no hands (MP4)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Download the practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend) · [Arch tool guide](https://recode2025.github.io/Flexora/wiki/Arch-tear.html) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Bake and verification data](../../docs/validation/mizi.json)
+[Full animation (MP4)](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Single-dowel close-up (MP4)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Download the practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend) · [Arch tool guide](https://recode2025.github.io/Flexora/wiki/Arch-tear.html) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Bake and verification data](../../docs/validation/mizi.json)
+
+[![Frame 28. Two rounded beech dowels spread the knit apart. Fine strands still connect the lower edges.](../../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28)
 
 ![Frames 48, 76 and 96. A fitted stocking after the first pull, a rounded wooden dowel lifting the rim, and the larger opening after release.](../../docs/media/mizi-comparison.jpg)
 
 Compare [frame 48](../../docs/media/mizi-detail.png) with [frame 96](../../docs/media/mizi-after.png). The same ladder hangs below the opening in both. Look at the upper left edge. A cluster of loose loops marks the place where the rounded end caught the rim at [frame 76](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=76).
 
-MIZI uses one surface for the leg and stocking. Frames 1–48 use two grips on a separate NeDO simulation sheet. The visible fingertips follow that bake with per-finger collision disabled. Frames 49–96 show the beech dowel alone. Flexora’s local stitch solver models pressure and friction at its rounded end. The fabric pushes back against the rod and each released loop exposes the next row. The close-up maps the result back onto the original weave, keeping the leg and rig intact.
+MIZI uses one surface for the leg and stocking. In frames 1–48, two grips pull a separate NeDO sheet apart. Each beech dowel follows one of the baked grip regions. In frames 49–96, a single dowel slides under the upper edge. Flexora’s local stitch solver models pressure and friction at its rounded end. The fabric pushes back against the rod and each released loop exposes the next row. The close-up maps the result back onto the original weave, keeping the leg and rig intact.
 
 ## Reproduce both shots
 
-Download the [complete Flexora 1.8.0 source tree](https://github.com/recode2025/Flexora/tree/v1.8.0). Keep `nedo_cloth` alongside `examples`, since these scripts import the pattern, contact and stitch solver from the add-on. If you already have the matching 48-frame MIZI bake from 1.6.0, reuse it and begin at step 2.
+Download the [complete source tree from main](https://github.com/recode2025/Flexora/tree/main) for the two-dowel animation. Keep `nedo_cloth` alongside `examples`, since these scripts import the pattern, contact and stitch solver from the add-on. If you already have the matching 48-frame MIZI bake from 1.6.0, reuse it and begin at step 2.
 
 You need the vertex-color revision of `WhiteStocking_MIZI.blend` and Blender 5.2. Baking the initial NeDO sheet also needs a [configured Flexora runtime](https://recode2025.github.io/Flexora/wiki/First-bake.html). The original model, its maps and the derived meshes stay local. The projection is specific to this pose and file.
 
@@ -68,7 +70,7 @@ On a separate fabric mesh, the [add-on’s arch tool](https://recode2025.github.
 
 [Compare frame 48](../../docs/media/mizi-recoil.jpg). The left side uses `SET = 0` (**0.2%** retained), the right uses `SET = 0.70` (**86.0%** retained). The camera, bake and yarn layout rules stay the same. We measure the main opening on the unwrapped cylinder, excluding the ladder and other narrow runs. We then divide the mean area for frames 43–48 by that version’s peak.
 
-### 3. Render frames 1–48 from the original file
+### 3. Render the two dowels spreading the knit in frames 1–48
 
 ```powershell
 & $blender --background --factory-startup --disable-autoexec $source --python-exit-code 1 --python examples/mizi/render.py -- dist/mizi-take dist/mizi-coverage.png dist/mizi-fitted all
@@ -76,37 +78,37 @@ On a separate fabric mesh, the [add-on’s arch tool](https://recode2025.github.
 
 Use **the original scene** as Blender input. Replace `all` with `28 48` to compare the pull with the first release. The script packs the mask in `WhiteStocking_MIZI-Flexora.blend` and adds a detail camera alongside `CameraMain`. It saves the new project and renders the requested PNGs. The scene retains its original lights, world and color management.
 
-During the lift, `pinch.py` builds a 3D patch from the cached motion and the original UVs, color attributes and fabric material. The patch and raised filaments have animated shape keys. A local transparency pattern stretches with the raised knit. At frames 7–32 the script samples the visible fold and the leg separately to fit the finger pads. The fingers follow the bake and exert no extra force on the cloth. The shot amplifies the pull on the left side and adds curved rows of yarn sampled from the moving triangles. On the fitted surface, `FlexoraBind` locates the run and the original UVs still locate the weave. After release, a little contact shading under the threads gives the run depth.
+During the lift, `pinch.py` builds a 3D patch from the cached motion and the original UVs, color attributes and fabric material. The patch and raised filaments have animated shape keys. A local transparency pattern stretches with the raised knit. [dowel.py](dowel.py) builds the rounded rods and their wood grain. Each tip follows a grip on the moving patch. This part of the shot uses one-way motion from the bake, so moving a rod mesh in the render file will leave the tear unchanged. The shot extends the folds on both sides, with the left leading. The object `Flexora · Caught wales` carries 26 fine strands per side. They follow the moving triangles and wrap around the 5.6 mm radius of each spreader. Both shots use [shot_mesh.py](shot_mesh.py) to build and animate their meshes. On the fitted surface, `FlexoraBind` locates the run and the original UVs still locate the weave. After release, a little contact shading under the threads gives the run depth.
 
 | Player | Blender | What to inspect |
 | ---: | ---: | --- |
 | 1 | 949 | Original weave |
-| 9 | 957 | Both grips closed |
+| 9 | 957 | The two grip regions tighten. The rounded tips are 22.8 mm apart, measured between their centers. |
 | 16 | 964 | Fold lifted, knit still intact |
 | 18 | 966 | First three mesh edges break |
 | 19–21 | 967–969 | Five cross threads snap, followed by one in each of the next two frames |
 | 26 | 974 | Last mesh edge breaks |
-| 28 | 976 | The open arch and taut strands near the lower edge |
-| 31 | 979 | Grip force starts to decrease |
+| 28 | 976 | The dowels spread apart, revealing taut strands near the lower edge |
+| 31 | 979 | Grip force starts to decrease at a center distance of 113.1 mm. |
 | 36 | 984 | Grips released |
 | 48 | 996 | The fabric settles against the leg. Look for the two thick bars in the ladder on the left. |
 
 To compare materials, park the shot at **Blender frame 996** after the 3D fold has settled. Select `body_base` and find **Flexora · 贴合抽丝** in the Shader Editor for `StockingWhite · Flexora`. Set **撕裂** to 0 for the original material. With **撕裂** at 1, toggle **横丝** to compare the same opening with and without threads. The command-line equivalents are `i48 p48 48`.
 
-The fitted shot plays without the solver. To change where the two grips first tear the fabric, adjust the grip strength or the weak strip in the take, bake again and repeat steps 2–4. Keep the original pose, vertex order, zero refinement and 48-frame range. If you move the grips or change release timing, update the fingertip positions and contact interval in `pinch.py`, the mask timing in `render.py`, the release frame in `fit.py` and the ladder timing in `ladder.py` to match.
+The fitted shot plays without the solver. To change where the two grips first tear the fabric, adjust the grip strength or the weak strip in the take, bake again and repeat steps 2–4. Keep the original pose, vertex order, zero refinement and 48-frame range. If you move the grips or change release timing, update the dowel positions and contact interval in `pinch.py`, the mask timing in `render.py`, the release frame in `fit.py` and the ladder timing in `ladder.py` to match.
 
-### 4. Simulate the rounded end of the dowel and render frames 49–96
+### 4. Lift the rim with one dowel and render frames 49–96
 
 ```powershell
 $fitted = "dist/mizi-fitted/WhiteStocking_MIZI-Flexora.blend"
 & $blender --background --factory-startup --disable-autoexec $fitted --python-exit-code 1 --python examples/mizi/hook.py -- dist/mizi-take dist/mizi-hook all
 ```
 
-Open **`dist/mizi-hook/WhiteStocking_MIZI-Flexora.blend`**. Step 3 and step 4 save files with the same name in different folders. The second copy contains the complete 96-frame animation. For two quick stills, replace `all` with `76 96`. The script still solves all 48 frames of the second shot.
+Open **`dist/mizi-hook/WhiteStocking_MIZI-Flexora.blend`**. Step 3 and step 4 save files with the same name in different folders. Use the two-dowel scene from step 3 as input. The second copy contains the complete 96-frame animation. For two quick stills, replace `all` with `76 96`. The script still solves all 48 frames of the second shot.
 
 ![Frame 76. The dowel lifts the upper rim. Loose loops hang beside the rounded end as the opening grows.](../../docs/media/mizi-lift.png)
 
-The file opens at **Blender frame 1024** (player frame 76) with `Flexora · Rod contact` selected. In the Outliner, expand `Flexora · Under the rim`. Use `Shift+Alt+Z` to toggle overlays. The small axes named `Flexora · Pull target` record the desired path. The sphere named `Flexora · Rod contact` marks the contact position under load. The entire rod, `Flexora · Beech dowel`, moves with this sphere.
+The file opens at **Blender frame 976** (player frame 28) with the two dowels apart. Move to **1024** (player frame 76) and select `Flexora · Rod contact`. In the Outliner, expand `Flexora · Under the rim`. Use `Shift+Alt+Z` to toggle overlays. The small axes named `Flexora · Pull target` record the desired path. The sphere named `Flexora · Rod contact` marks the contact position under load. The entire rod, `Flexora · Beech dowel`, moves with this sphere.
 
 Check **Object Properties → Custom Properties** on the sphere. `force_N` is the magnitude of the cloth reaction in newtons. `broken` counts the stitches released in this **second** pull.
 
@@ -151,7 +153,7 @@ Render both steps with `all`. The command below joins the two numbered PNG seque
 ffmpeg -framerate 12 -start_number 1 -i "dist/mizi-fitted/%03d.png" -framerate 12 -start_number 49 -i "dist/mizi-hook/%03d.png" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,fps=24,tpad=start=10:start_mode=clone:stop=24:stop_mode=clone,format=yuv420p" -c:v libx264 -preset slow -crf 13 -g 24 -movflags +faststart dist/mizi.mp4
 ```
 
-For the [dowel-only video](https://recode2025.github.io/Flexora/media/mizi-rod.mp4), use the second sequence alone. The command below covers the original frames 49–96.
+For the [single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4), use the second sequence alone. The command below covers the original frames 49–96.
 
 ```powershell
 ffmpeg -framerate 12 -start_number 49 -i "dist/mizi-hook/%03d.png" -frames:v 48 -pix_fmt yuv420p -c:v libx264 -crf 13 -movflags +faststart dist/mizi-rod.mp4

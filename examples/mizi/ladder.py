@@ -63,7 +63,7 @@ def layout(data, lines):
     snapped = (frames >= died).sum(axis=1)
     intact = (opened & (frames < died)).sum(axis=1)
     extension = (split[:, 0] * scale) / 0.036
-    # Stop the drive when the fingers release. A jumping solver sample then
+    # Stop the drive when the two grips release. A jumping solver sample then
     # cannot advance the dropped stitch after the grip has opened.
     extension *= 1 - ease(frames[:, 0], HOLD_FRAME, HOLD_FRAME + 3)
     progress = run_history(extension, snapped)

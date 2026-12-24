@@ -49,7 +49,9 @@
 | 提示网格共享或缩放不一致 | 破口与横丝要使用各自独立的数据。先备份，检查是否做过关联复制。需要非等比缩放时，在源网格完成缩放再生成新副本 |
 | 找不到续撕的 PC2 文件 | 上缘位移存在当前工程隐藏的「Flexora · 线圈位移」物体中。不要删除这些物体或修改器，保存整个 `.blend` 即可 |
 
-**MIZI 木棒没有带动上缘**　先打开 `hook.py` 生成的完整特写工程，停在工程第 **1024** 帧。检查 `Flexora · Beech dowel` 是否跟随 `Flexora · Rod contact`。要改变脱针数，给 `Flexora · Pull target` 插帧，再按 [MIZI 教程第 8 节](WhiteStocking-MIZI.md)运行 `retake.py`。直接移动木棒网格只会改变它和接触点的相对位置。
+**MIZI 前半段仍出现手指，或移动木棒后布没有跟着走**　从 [main 分支](https://github.com/recode2025/Flexora/tree/main)取完整源码，按 [MIZI 第 6 节](WhiteStocking-MIZI.md)用原角色工程、同一份缓存和遮罩重新运行 `render.py`。在新工程第 **976** 帧检查两根木棒。前半段木棒跟随缓存中的抓点。要改变撕开的距离，请在模拟工程中修改左右控制器，重新烘焙，再依次运行 `cover.py`、`render.py` 和 `hook.py`。
+
+**MIZI 后半段木棒没有带动上缘**　先打开 `hook.py` 生成的完整特写工程，停在工程第 **1024** 帧。检查 `Flexora · Beech dowel` 是否跟随 `Flexora · Rod contact`。要改变脱针数，给 `Flexora · Pull target` 插帧，再按 [MIZI 教程第 8 节](WhiteStocking-MIZI.md)运行 `retake.py`。直接移动木棒网格只会改变它和接触点的相对位置。
 
 ## Windows 环境检查
 

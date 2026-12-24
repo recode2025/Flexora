@@ -180,7 +180,7 @@ def effect(o, atlas):
     fade = math("SUBTRACT", 0.9, dist, 19, -7)
     fade = math("MULTIPLY", fade, 2.5, 20, -7, True)
     coverage = math("MULTIPLY", fade, airborne, 21, -5)
-    # Reveal the fitted fray as the thin layer opens between the fingers.
+    # Reveal the fitted fray as the thin layer opens between the rods.
     expose = math("SUBTRACT", frame, 17, 19, -12)
     expose = math("DIVIDE", expose, 7, 20, -12, True)
     expose = math("MULTIPLY", expose, 0.85, 21, -12)
@@ -289,7 +289,7 @@ def main():
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.color_depth = "8"
     scene.render.use_border = False
-    # The original scene's 512 EEVEE samples, color management and lights stay intact.
+    scene.eevee.taa_render_samples = 256
     scene.render.use_file_extension = True
     scene.frame_set(FIRST + 27)
     scene.render.filepath = "//frames/"

@@ -2,13 +2,13 @@
 
 [Wiki 首页](Home.md) · [安装](First-bake.md) · [面板与按键](Panel.md) · [MIZI 案例](WhiteStocking-MIZI.md)
 
-先看 MIZI [第 48 帧的上缘](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)。圆头木棒伸到弧边下面，往外挑，再向上带。到[第 76 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=76)，棒头附近的线圈正在脱开。到[第 96 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=96)，袜面落回腿上，左上方多了一块缺口。
+看 MIZI [第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，两根圆头木棒向两侧撑开了袜面。等它们撤走，记住[第 48 帧的上缘](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)。接下来，一根木棒伸到弧边下面，往外挑，再向上带。到[第 76 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=76)，棒头附近的线圈正在脱开。到[第 96 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=96)，袜面落回腿上，左上方多了一块缺口。
 
 [![第 76 帧，木棒托起上缘，线圈继续脱开](../docs/media/mizi-lift.png)](../docs/media/mizi-lift.png)
 
 [![第 96 帧，木棒退出，左上缘保留新撕开的缺口](../docs/media/mizi-after.png)](../docs/media/mizi-after.png)
 
-[打开木棒续撕片段（无手 MP4）](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。
+[打开单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。
 
 **先试成品**　用 Blender 4.5 或 5.2 打开[独立样布工程](https://github.com/recode2025/Flexora/releases/download/v1.8.0/Flexora-Arch-1.8.0.blend)，按空格播放。这份样布用橙色环和薄荷色珠演示指尖受力，有独立的动作和帧号。
 
