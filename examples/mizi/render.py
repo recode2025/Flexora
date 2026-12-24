@@ -155,7 +155,7 @@ def effect(o, atlas):
     shadow = math("MULTIPLY", edge, opening, 17, -2)
     shadow = math("MULTIPLY", shadow, thread, 18, -2)
     shadow = math("MULTIPLY", shadow, strength, 19, -2)
-    shadow = math("MULTIPLY", shadow, 0.91, 20, -2)
+    shadow = math("MULTIPLY", shadow, 1.15, 20, -2)
     diff = math("SUBTRACT", 1, base, 14, 0, True)
     white = math("MULTIPLY", rim, diff, 16, 1)
     removed = math("MULTIPLY", opening, base, 17, 3)
@@ -180,6 +180,12 @@ def effect(o, atlas):
     fade = math("SUBTRACT", 0.9, dist, 19, -7)
     fade = math("MULTIPLY", fade, 2.5, 20, -7, True)
     coverage = math("MULTIPLY", fade, airborne, 21, -5)
+    # Reveal the fitted fray as the thin layer opens between the fingers.
+    expose = math("SUBTRACT", frame, 17, 19, -12)
+    expose = math("DIVIDE", expose, 7, 20, -12, True)
+    expose = math("MULTIPLY", expose, 0.85, 21, -12)
+    density = math("SUBTRACT", 1, expose, 22, -12)
+    coverage = math("MULTIPLY", coverage, density, 21, -6)
     coverage = math("SUBTRACT", 1, coverage, 22, -5)
     result = math("MULTIPLY", result, coverage, 23, 2)
     shade = math("MULTIPLY", shadow, coverage, 23, -2)
@@ -191,7 +197,7 @@ def effect(o, atlas):
     )
     attenuation = math("MULTIPLY", attenuation, 0.24, 24, -9)
     shade = math("ADD", shade, attenuation, 24, -2)
-    shade = math("MINIMUM", shade, 0.58, 25, -5)
+    shade = math("MINIMUM", shade, 0.75, 25, -5)
     light = math("SUBTRACT", 1, shade, 25, -2, True)
     out = node("NodeGroupOutput", 26, 2)
     wire(result, out.inputs[0])
@@ -235,15 +241,17 @@ def camera():
         turn = ease(i, 13, 31)
         push = ease(i, 26, 47)
         lead = ease(i, 16, 27) * (1 - ease(i, 31, 42))
-        target = Vector((0.095 + 0.007 * lead, 0.266 + 0.009 * (1 - turn), 0.224))
+        target = Vector(
+            (0.095 + 0.007 * lead + 0.006 * push, 0.266 + 0.009 * (1 - turn), 0.224 - 0.015 * push)
+        )
         radius = (
-            0.421 - 0.097 * ease(i, 0, 12) + 0.11 * turn + 0.045 * lead - 0.079 * push
+            0.421 - 0.097 * ease(i, 0, 12) + 0.11 * turn + 0.045 * lead - 0.025 * push
         )
         theta = 0.003 + 0.037 * turn + 0.095 * push
         direction = Vector((sin(theta), cos(theta), -0.382 + 0.442 * turn)).normalized()
         shot.location = target + float(radius) * direction
         shot.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
-        shot.rotation_euler.rotate_axis("Z", -0.06 - 0.063 * push)
+        shot.rotation_euler.rotate_axis("Z", -0.06 - 0.276 * push)
         shot.keyframe_insert("location", frame=FIRST + i)
         shot.keyframe_insert("rotation_euler", frame=FIRST + i)
     return shot

@@ -24,8 +24,8 @@
 <li><a href="#section_3">3. 在代理布上画四个顶点组</a></li>
 <li><a href="#section_4">4. 夹紧、提起、拉开，再松手</a></li>
 <li><a href="#section_5">5. 烘焙一次，检查这几帧</a></li>
-<li><a href="#section_6">6. 让袜面落回去，留下裂口和长丝</a></li>
-<li><a href="#section_7">7. 同一帧检查织纹和横丝</a></li>
+<li><a href="#section_6">6. 做横向拱形破口和左下梯纹</a></li>
+<li><a href="#section_9">7. 同一帧检查织纹和横丝</a></li>
 </ul>
 </li>
 </ul>
@@ -34,13 +34,13 @@
 </aside>
 <main>
 <article><h1 id="section">WhiteStocking_MIZI 实作，捏起袜面再撕开</h1>
-<p>看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=16">第 16 帧</a>，指尖已经捏出一道褶，织纹仍连着。再看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=28">第 28 帧</a>，中间有一块敞开的破口，往上、往下还能看见一排排拉细的纱。松手后，把<a href="https://recode2025.github.io/Flexora/media/mizi-detail.png">第 48 帧无损图</a>放大到 100%，看裂口两侧顺着袜长延伸的细纹和卷起的短线头。</p>
+<p>看<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=16">第 16 帧</a>，指尖已经捏出一道褶，织纹仍连着。到<a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=28">第 28 帧</a>，破口横向张开，上缘拱起，几束细丝绷在下沿。把<a href="https://recode2025.github.io/Flexora/media/mizi-detail.png">第 48 帧无损图</a>放大到 100%，顺着破口左下角往下看。窄梯纹中间有两道较粗的横档，越往下越细。右边只有几道较短的纵纹。</p>
 <p><img alt="从左到右是第 16 帧捏起袜面、第 28 帧拉开裂口、第 48 帧松手后留下的细丝" src="../media/mizi-comparison.jpg" /></p>
-<p>在 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora 1.6.0</a> 里，<strong>主破口大小</strong>影响哪些横丝先被拉断，<strong>每根横丝股数</strong>控制剩下的横丝在回放中分成几股。要做出中间破开、两头留丝的效果，先按第 4 节烘焙。细纹、毛边和松手后裂口留下的宽度由第 6 节的案例脚本处理。</p>
+<p>在 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.6.0">Flexora 1.6.0</a> 里，<strong>主破口大小</strong>影响哪些横丝先被拉断，<strong>每根横丝股数</strong>控制横丝在缓存回放中分成几股。先按第 4 节烘焙，再按第 6 节做拱形上缘、下沿的几束细丝和左侧梯纹。已经烘焙过 1.6.0 的 MIZI 案例，可以沿用那份缓存，直接从第 6 节开始。</p>
 <h2 id="section_1">1. 先分清腿、丝袜和模拟用的布</h2>
 <p>在 Blender 5.2 里打开顶点色修正版 <code>WhiteStocking_MIZI.blend</code>，先另存副本。到第 <strong>996</strong> 帧，在大纲视图选中 <code>body_base</code>。在「着色」工作区能看到材质 <code>StockingWhite</code>。它在同一片曲面上混合皮肤和袜料，原来的 UV、<code>StockingMask</code> 和 <code>SkinMask</code> 参与决定织纹、肤色和透光的变化。<code>toe_stocking</code> 只负责脚部。</p>
 <p>如果直接撕开 <code>body_base</code>，腿和丝袜会一起裂。我们复制一段小腿曲面给 Flexora 计算，下面称为<strong>代理布</strong>。抓起时，用一小片带原织纹的动画网格表现布料的高度。松手后，裂口和横丝留在原材质的副本上。腿的轮廓、骨架和脚部都保留。</p>
-<p>原模型没有随插件分发。如果手里有同版工程，可以直接按<a href="https://github.com/recode2025/Flexora/tree/main/examples/mizi">脚本说明</a>操作。</p>
+<p>原模型没有随插件分发。如果手里有同版工程，请从 <a href="https://github.com/recode2025/Flexora/tree/main/examples/mizi">main 分支</a>取整套脚本，按目录里的说明操作。1.6.0 标签里的脚本对应早期镜头，缺少这次用到的 <code>ladder.py</code>。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -58,7 +58,7 @@
 <tr>
 <td><code>cover.py</code></td>
 <td>读取同一份缓存，按帧记录裂口和细丝，输出一张遮罩图</td>
-<td>选用新缓存或改动 <code>fit.py</code> 中的回缩幅度和丝线弧度</td>
+<td>选用新缓存、改动 <code>fit.py</code> 的回缩幅度或 <code>ladder.py</code> 的破口和梯纹形状</td>
 </tr>
 <tr>
 <td><code>render.py</code></td>
@@ -188,7 +188,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>让中间先断。</strong> 勾选「允许撕裂」并把「残留横丝比例」调到 1，让每个分离点先有横丝承力。「主破口大小」设为 0.52 后，插件从第一条断边沿原网格寻找附近的横丝。中心横丝的断裂跨度最多为当地边长的 1.5 倍，往外逐渐过渡到原设定。只有拉到断裂跨度才断。远离起裂点的横丝可继续伸长，形成上下两段抽丝。</p>
+<p><strong>让中间先断。</strong> 勾选「允许撕裂」并把「残留横丝比例」调到 1，让每个分离点先有横丝承力。「主破口大小」设为 0.52 后，插件从第一条断边沿原网格寻找附近的横丝。中心横丝的断裂跨度最多为当地边长的 1.5 倍，往外逐渐过渡到原设定。只有拉到断裂跨度才断。在代理布上，远离起裂点的横丝还能继续伸长。</p>
 <p><strong>分辨根数和股数。</strong> 先用 1 股看断在哪里，再把「每根横丝股数」调到 4 重烘焙。每根横丝的四股在中间稍微散开，两端仍固定在布边。插件只计算原横丝的受力，四股随它一起断开。想让各股独立受力、先后断开，见<a href="Recipes.html">逐针和渔网的微纤维设置</a>。</p>
 <p><strong>先建抓点控制器。</strong> 左右控制器留空，点 <strong>生成猛拉控制器</strong>。在大纲视图找到 <code>NeDO · 左手</code>、<code>NeDO · 右手</code> 两个空物体。它们通过抓握组带动布面。渲染时看到的手指跟随抓取区域，手指本身不参与碰撞求解。</p>
 <p><strong>再把默认猛拉改成捏起。</strong> 用脚本复现时，<code>bake.py</code> 已经替换了默认动作，可以直接看下面的表。手动练习时，先另存副本，记下两个空物体的起点。逐个选中空物体，在动画摄影表里只显示所选物体的通道，选中该控制器的默认变换关键帧，按 <code>X</code> 删除。回到 3D 视图，按 <code>N</code> →「项目」，按表填写位置、旋转、缩放。鼠标悬停在各字段上按 <code>I</code> 插入关键帧。每到表中一帧，两边都要插，保持不动的位置也要插。</p>
@@ -304,7 +304,7 @@
 <tr>
 <td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=28">28 · 拉开</a></td>
 <td style="text-align: right;">976</td>
-<td>看敞开的主破口和上下两段细密的横丝</td>
+<td>看横向张开的破口和贴着下沿的几束细丝</td>
 </tr>
 <tr>
 <td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=31">31 · 松手</a></td>
@@ -319,28 +319,57 @@
 <tr>
 <td><a href="https://recode2025.github.io/Flexora/?scene=mizi&amp;lang=zh&amp;frame=48">48 · 留丝</a></td>
 <td style="text-align: right;">996</td>
-<td>看裂口边缘的织纹和横丝松下来的弧度</td>
+<td>看左下梯纹里的两道粗横档，以及右边较短的纵纹</td>
 </tr>
 </tbody>
 </table></div>
-<p>这次共断开 <strong>22 条网格边</strong>，求解顶点从 7,104 增至 7,125。形成的 <strong>21 根横丝</strong>中，中心连续 7 根断开，剩下 <strong>14 根</strong>。每根回放时分成 4 股，共 <strong>56 条主要细丝</strong>。两组抓点共 42 个，其中 3 个滑脱。RTX 5070 Laptop 上第 2–48 帧的求解均值为 <strong>50.20 ms/帧</strong>，不含投影和渲染。<a href="https://github.com/recode2025/Flexora/blob/main/docs/validation/mizi.json">查看烘焙记录</a></p>
+<p>这次共断开 <strong>22 条网格边</strong>，求解顶点从 7,104 增至 7,125。形成的 <strong>21 根横丝</strong>中，中心连续 7 根断开，剩下 <strong>14 根</strong>。每根分成 4 股，<strong>代理布的回放缓存里有 56 股</strong>。特写里的横档和细纹由下一节的脚本重新排布。两组抓点共 42 个，其中 3 个滑脱。RTX 5070 Laptop 上第 2–48 帧的求解均值为 <strong>50.20 ms/帧</strong>，不含投影和渲染。<a href="https://github.com/recode2025/Flexora/blob/main/docs/validation/mizi.json">查看烘焙记录</a></p>
 <ul>
 <li>整个袜筒跟着手跑，先检查 <code>Cuffs</code> 权重和固定组选择。</li>
 <li>抓点滑走，核对「夹紧」是否早于大幅横拉，再试着提高「指腹摩擦」。抓住了仍拉不开，可适当降低「断裂拉伸比」。</li>
 <li>中间仍然排满横丝，保留「横丝断裂跨度」28，把「主破口大小」从 0.52 试着调到 0.65。若上下也断得太多，反向调小。只想让每束看起来更细密，改「每根横丝股数」。点 <strong>切回源网格</strong>，每次只改一项，再烘焙比较。</li>
 </ul>
-<h2 id="section_6">6. 让袜面落回去，留下裂口和长丝</h2>
+<h2 id="section_6">6. 做横向拱形破口和左下梯纹</h2>
 <p><strong>先分清两个动作。</strong> 手松开后，布要沿小腿半径落回去，裂口两边却不必完全合拢。只增加横丝数量，布边依然会把丝带回去。这个镜头在读取缓存时分别控制这两个方向。下面是案例脚本的做法，具体命令见<a href="https://github.com/recode2025/Flexora/tree/main/examples/mizi">复现步骤</a>。</p>
 <ol>
 <li>保留同一份 <code>NeDO_Cache/take_…</code> 里的 <code>cloth.pc2</code>、<code>rungs.pc2</code>、<code>rung_fibers.pc2</code> 和 <code>topology.npz</code>。前两份 PC2 保存布片和承力横丝，第三份保存分股回放。<code>fit.py</code> 从第 31 帧起，在绕腿角度和沿腿高度上保留该帧的部分拉伸，让布面仍能沿半径落回去。它同时调整破口中段和两端的局部轮廓，布边与丝线一起移动。</li>
-<li><code>fit.py</code> 在相邻且仍连着的横丝间补入更细的半透明纤维，把断丝两端收成短小的卷曲毛边。<code>cover.py</code> 沿破口两侧补出顺着袜长延伸的细纹。这些都是案例渲染细节，不计入上面的 56 条主要细丝。输出遮罩上，红色通道记录带细丝的开口，绿色通道记录边缘、纵纹和接触阴影，蓝色通道记录去掉细丝的开口。</li>
+<li>运行 <code>cover.py</code>。它调用 <code>ladder.py</code> 读取横丝两端的位置和断裂帧，跟着布边的间距调整破口的宽度。纱线沿着拱形上缘收拢，下沿只留下几束绷紧的丝，左下方逐渐拉出一条窄梯纹。输出遮罩的红通道记录带细丝的开口，绿通道记录边缘、纵纹和接触阴影，蓝通道记录去掉细丝的开口。</li>
 <li><code>render.py</code> 读取原工程、同一次烘焙和遮罩图，给 <code>body_base</code> 的网格副本写入 <code>FlexoraBind</code> 参考位置。材质用它找到裂口，原 UV 继续定位织纹。<code>pinch.py</code> 给捏起的局部生成带形态键的布片和横丝，布片沿用原 UV、顶点色和材质，并加了一层随局部拉伸而变疏的透光纹理。第 7 到 32 帧，脚本分别检测指腹到布片和腿面的距离，沿 Y 轴修正手指位置。这一步只移动手指。左侧薄纱向外拉出的幅度由案例脚本放大，沿着袜面弯曲的细丝取自同一片动画网格。原角色骨架和场景灯光保留。</li>
 </ol>
-<p><strong>想少回弹一点</strong>，可以在 <code>fit.py</code> 把 <code>SET</code> 从 0.70 试着调到 0.80。想多回弹，试 0.50。设成 0 会关闭这项回缩限制，局部轮廓和毛边处理仍然保留。改完用新的输出路径重跑 <code>cover.py</code> 和 <code>render.py</code>，无需重做求解。改变松手时间时，除了重烘焙，还要同步调整 <code>fit.py</code> 的 <code>HOLD_FRAME</code>、<code>pinch.py</code> 中指腹接触和布片动画的时段，以及 <code>render.py</code> 中遮罩的过渡时间。</p>
-<p><code>SET</code> 控制裂口两侧的位置，和面积不成正比。下图用同一次烘焙、同一台相机渲染第 48 帧。左边设为 0，右边设为 0.70。比较中间露出的空隙、上下两段横丝的长度，再看周围贴在原位的织纹。</p>
+<h3 id="section_7">调整破口和梯纹</h3>
+<p>贴腿材质和提起的立体纱线共用 <code>ladder.py</code> 里的曲线。下面的数值都在案例脚本里，按当前破口的宽度计算。先改一项，换新输出路径重跑 <code>cover.py</code> 和 <code>render.py</code>，把渲染命令末尾的 <code>all</code> 换成 <code>28 48</code>，先对照拉开和松手两个姿势。调整这些细节无需重烘焙。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想调整哪里</th>
+<th>在 <code>ladder.py</code> 中怎么改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上缘的拱高</td>
+<td>把 <code>ARCH_HEIGHT</code> 从 0.351 调到 0.30，上缘就会平一些。</td>
+</tr>
+<tr>
+<td>梯纹偏左的程度</td>
+<td>把 <code>LADDER_OFFSET</code> 从 −0.265 往 0 调，梯纹会靠近中间。<code>column()</code> 里的 <code>half</code> 代表梯纹宽度的一半。</td>
+</tr>
+<tr>
+<td>梯纹的长度和两道横档</td>
+<td>将 <code>LADDER_LENGTH</code> 从 1.425 减到 1.1，梯纹会提前收尾。<code>BARS</code> 里的 <code>(start, depth)</code> 分别控制两道横档的位置和厚度。若梯纹过短，第二道横档可能不会出现。</td>
+</tr>
+<tr>
+<td>右侧的短纵纹</td>
+<td>在 <code>(start, extent, thick)</code> 列表里，<code>extent</code> 为正时向下延伸，为负时向上延伸。把正值调小，纵纹就会短一些。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section_8">调整松手后的回弹</h3>
+<p><strong>想少回弹一点</strong>，可以在 <code>fit.py</code> 把 <code>SET</code> 从 0.70 试着调到 0.80。想多回弹，试 0.50。设成 0 会关闭这项回缩限制，局部轮廓和梯纹处理仍然保留。改完同样重跑 <code>cover.py</code> 和 <code>render.py</code>。改变松手时间时，除了重烘焙，还要同步调整 <code>fit.py</code> 的 <code>HOLD_FRAME</code>、<code>ladder.py</code> 的抽丝和松手时段、<code>pinch.py</code> 的指腹接触和布片动画时段，以及 <code>render.py</code> 中遮罩的过渡时间。</p>
+<p><code>SET</code> 控制裂口两侧的位置，和面积不成正比。下图用同一次烘焙、同一台相机渲染第 48 帧。左边设为 0，右边设为 0.70。比较拱形开口的宽度和左下梯纹的长度，再看周围贴在原位的织纹。</p>
 <p><img alt="第 48 帧同机位对照，左侧正常收拢，右侧保留部分拉伸" src="../media/mizi-recoil.jpg" /></p>
-<p>把每帧遮罩蓝通道的值加起来，用最后六帧的平均值除以全片峰值，左图这组得到 <strong>3.4%</strong>，右图这组为 <strong>77.9%</strong>。<code>cover.py</code> 运行结束时会打印峰值帧和保留比例。这个数描述的是经过画面调整的投影面积，用来比较镜头里裂口收了多少。脚本仅读取 PC2 文件，原求解结果保持不变。</p>
-<h2 id="section_7">7. 同一帧检查织纹和横丝</h2>
+<p>把袜面沿圆柱展开，只量主破口的面积，排除梯纹和其他窄纹。用最后六帧的平均面积除以各自的全片峰值，左图这组得到 <strong>0.2%</strong>，右图这组为 <strong>86.0%</strong>。这个比例描述镜头里主破口保留了多少。脚本仅读取 PC2 文件，原求解结果保持不变。</p>
+<h2 id="section_9">7. 同一帧检查织纹和横丝</h2>
 <p>打开生成的 <code>WhiteStocking_MIZI-Flexora.blend</code>，时间轴输入 <strong>996</strong>。切到「着色」工作区，选中 <code>body_base</code>，在着色器编辑器里找到 <code>StockingWhite · Flexora</code> 材质中的 <strong>Flexora · 贴合抽丝</strong> 节点组。看不到节点时把鼠标放到节点区，按 <code>Home</code> 框显全部。</p>
 <p>保持这一帧和同一台相机，依次试下表的设置，按 <code>F12</code> 渲染。保留「原织纹」输入连线和「帧」动画。手指还捏着布时，另有局部立体布片参与渲染，所以选松手后的最后一帧做材质对照。</p>
 <div class="table" tabindex="0"><table>

@@ -9,7 +9,8 @@ import numpy as np
 from mathutils.bvhtree import BVHTree
 
 from bake import extract
-from fit import fibers, cartesian, ease, polar, take
+from fit import cartesian, ease, polar, take
+from ladder import layout
 
 
 def material(name, color, roughness):
@@ -317,7 +318,7 @@ def gauze(mat, obj, rest):
         (
             warp,
             (z - 0.224) * 1000,
-            np.exp(-((warp / 39) ** 4) - ((z - 0.224) / 0.034) ** 4),
+            np.exp(-((warp / 43) ** 4) - ((z - 0.224) / 0.047) ** 4),
         )
     )
     attr = obj.data.attributes.new("FlexoraKnit", "FLOAT_VECTOR", "POINT")
@@ -365,7 +366,7 @@ def gauze(mat, obj, rest):
     veil = op("SUBTRACT", 0.99, veil, 8, -3)
     veil = op("MULTIPLY", mask, veil, 9, -3)
     path = node("LightPath", 9, -5)
-    shadow = op("MULTIPLY", path.outputs["Is Shadow Ray"], 0.71, 10, -5)
+    shadow = op("MULTIPLY", path.outputs["Is Shadow Ray"], 1.0, 10, -5)
     veil = op("MAXIMUM", veil, shadow, 11, -3)
     clear = node("BsdfTransparent", 11, -1)
     mix = node("MixShader", 12, 0)
@@ -463,11 +464,20 @@ def insert(path, first):
         # material mask alone carries the tear on the fitted surface.
         if thread:
             h -= 0.0015 * (1 - grip)
+        else:
+            # As the fold loses height, settle the transparent backing first.
+            # Otherwise its outer edge would occlude part of the attached run.
+            # Come flush with the calf by the time the pads meet at frame 9.
+            h -= 0.0038 * (1 - ease(f, 8, 9) + ease(f, 31, 36))
         out = cartesian(theta, body + h, z)
         # The left grip leads the pull. Amplify the raised part into a tapered
         # veil beyond the silhouette. Both the jaws and yarn follow this map.
         load = ease(f, 16, 28) * grip * ease(height, 0.002, 0.013)
         pull = ease(-theta, 0.355, 0.625) * (1 - ease(-theta, 0.83, 1.07)) * load
+        if thread:
+            # Keep tension along the leading edge without splaying the ladder
+            # as far as the loose outer fold between the fingers.
+            pull = 0.75 * ease(-theta, 0.0, 0.66) * load
         pull *= np.exp(-(((z - 0.218) / 0.016) ** 2))
         out[:, :, 0] += 0.025 * pull
         out[:, :, 1] += 0.008 * pull
@@ -502,7 +512,7 @@ def insert(path, first):
     sub.render_levels = 1
     fit_pads(digits, first, surface, obj)
 
-    paths, active, widths = fibers(data, yarns)
+    _, paths, active, widths = layout(data, yarns)
     tracks = lift(paths.reshape(48, -1, 3), True).reshape(paths.shape)
     ribs, growing, sizes = dragged_loops(data["vertices"][selected], remap, coords)
     # Soften the direction changes at the inserted wales. Taper each

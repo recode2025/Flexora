@@ -4,17 +4,17 @@ Cloth tearing for Blender. Pin a hem, animate a grip and bake the tear to a mesh
 
 [Download 1.6.0](https://github.com/recode2025/Flexora/releases/tag/v1.6.0) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [Wiki (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
-[![Fingers pinch the fitted MIZI stocking, lift the knit and pull it open. The center opens, leaving two bands of fine strands.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
+[![Fingers pinch the fitted MIZI stocking, lift the knit and pull it open. A narrow ladder unravels from the lower left corner.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en)
 
 **WhiteStocking_MIZI** · [Watch the MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Full-resolution final frame](docs/media/mizi-detail.png) · [Reproduce the shot](examples/mizi/) · [中文教程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-[Frame 16](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=16) shows the pinch just before the first break. By [frame 28](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28) the fingers have pulled the fabric apart. At [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48) the knit lies against the calf again, with narrow ladders of yarn above and below the opening.
+[Frame 16](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=16) shows the pinch just before the first break. By [frame 28](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28) the fingers have pulled the fabric apart. At [frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48) the knit lies against the calf again, with a rounded opening and a single narrow ladder running down from its lower left corner.
 
 ![Frames 16, 28 and 48. Lift, tear and release.](docs/media/mizi-comparison.jpg)
 
 **Try it in 1.6.** Choose the stocking preset, turn off stitch mode and enable tearing. Set the surviving thread ratio to 1, **主破口大小** to 0.52 and **每根横丝股数** to 4. Bake again. In this shot, 7 of the 21 cross threads break near the first tear. Each of the 14 survivors fans into four fine strands during playback.
 
-The original MIZI leg and stocking share a surface. The [shot scripts](examples/mizi/) preserve the knit, fit the fingertips to the raised cloth and add loose ends and fine loops. [Compare the same bake after release](docs/media/mizi-recoil.jpg). Over the last six frames the opening retains **77.9%** of its peak projected area with the shot’s recoil adjustment, versus 3.4% without it. [Bake and material checks](docs/validation/mizi.json)
+The original MIZI leg and stocking share a surface. The [shot scripts](examples/mizi/) preserve the knit, fit the fingertips to the cloth and gather fine strands along the lower rim. [Compare the same bake after release](docs/media/mizi-recoil.jpg). The main opening retains **86.0%** of its peak area with the shot’s recoil adjustment and 0.2% without it. This is the average over the final six frames on the unwrapped stocking, excluding the ladder and smaller runs. [Bake and material checks](docs/validation/mizi.json)
 
 ## What Flexora adds to NeDO
 

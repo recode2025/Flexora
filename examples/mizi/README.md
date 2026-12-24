@@ -2,15 +2,17 @@
 
 [Pause at the tear](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Lossless frame 48](../../docs/media/mizi-detail.png) · [Bake and verification data](../../docs/validation/mizi.json)
 
-![Frames 16, 28 and 48. A fold lifts, the center breaks open and narrow ladders remain at both ends after release.](../../docs/media/mizi-comparison.jpg)
+![Frames 16, 28 and 48. A fold lifts, the center tears open and a narrow ladder trails from the lower left of the arch.](../../docs/media/mizi-comparison.jpg)
 
-Watch the center between frames 19 and 21. Seven adjacent cross threads snap under tension, leaving an open hole with fine strands above and below. [Flexora 1.6.0](https://github.com/recode2025/Flexora/releases/tag/v1.6.0) calculates where those threads fail. The playback geometry shows each surviving thread as a small fan of finer strands.
+Watch the center between frames 19 and 21. Seven adjacent cross threads snap under tension in the [Flexora 1.6.0](https://github.com/recode2025/Flexora/releases/tag/v1.6.0) bake. [Pause at frame 48](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=48) to inspect the curved upper edge and the few bundles stretched across the lower lip. Follow the narrow ladder down the left side to find two thicker bars. The runs on the right stop much earlier.
 
 The leg and stocking in MIZI share a surface. We simulate a separate sheet, lift a small patch with the original weave and project the run onto a copy of `StockingWhite`. Two animated grips pull the sheet. The visible fingertips follow the baked motion with per-finger collision disabled. The original rig and leg topology stay intact.
 
 ## Reproduce the shot
 
-You need your own copy of the vertex-color revision of `WhiteStocking_MIZI.blend`, Blender 5.2, the [1.6.0 source tree](https://github.com/recode2025/Flexora/tree/v1.6.0) and a [configured Flexora runtime](https://recode2025.github.io/Flexora/wiki/First-bake.html). The original model, its maps and the derived meshes stay local. Use the current `examples/mizi` scripts together. Their projection is specific to this pose and file.
+Get the [source tree on main](https://github.com/recode2025/Flexora/tree/main) and use its `examples/mizi` scripts together. The v1.6.0 tag contains an earlier shot. If you already baked that MIZI example, keep the same cache and start at step 2 with the scripts from main.
+
+You need the vertex-color revision of `WhiteStocking_MIZI.blend` and Blender 5.2. A new bake also needs a [configured Flexora runtime](https://recode2025.github.io/Flexora/wiki/First-bake.html). The original model, its maps and the derived meshes stay local. The projection is specific to this pose and file.
 
 Run these commands from the repository root in PowerShell. Set the first two paths to match your installation. The scripts create new output paths and leave the input file alone.
 
@@ -40,7 +42,7 @@ Select **丝袜 · 抽丝** with **逐针编织** off. The [walkthrough](https:/
 | `run_opening` | 0.52 | Threads nearest the first cut fail at shorter spans under tension. Set to 0 to remove this local weakening |
 | `rung_fibers`, `radius_mm` | 4, 0.145 | Playback shows four fine strands per surviving cross thread. All four share one simulated lifetime |
 
-The bake broke **22 mesh edges** and generated **21 cross threads**. Seven broke in the center, so 14 survived. Those 14 threads produce **56 main strands** in the close-up. To inspect the result, keep `cloth.pc2`, `rungs.pc2`, `rung_fibers.pc2` and `topology.npz` together. Re-bake after changing either the failure controls or the strand count.
+The bake broke **22 mesh edges** and generated **21 cross threads**. Seven broke in the center, so 14 survived. At four strands each, that gives **56 strands in the proxy playback cache**. The close-up arranges the yarn separately in step 2. Keep `cloth.pc2`, `rungs.pc2`, `rung_fibers.pc2` and `topology.npz` together. Re-bake after changing either the failure controls or the strand count.
 
 ### 2. Capture the opening and strands
 
@@ -48,13 +50,20 @@ The bake broke **22 mesh edges** and generated **21 cross threads**. Seven broke
 & $py examples/mizi/cover.py dist/mizi-take dist/mizi-coverage.png
 ```
 
-The script projects the triangles from `cloth.pc2` and the surviving strands from `rung_fibers.pc2` into cylindrical coordinates. The 48 masks fit into an 8 × 6 grid. Red stores the opening with threads, green the rim, lengthwise streaks and contact shading, and blue the opening alone. The mask contains no original textures. If the folder holds several bakes, pass the same `NeDO_Cache/take_*` directory to both steps 2 and 3.
+The script reads the baked thread endpoints and break frames. `ladder.py` uses them to position the opening on the calf, follow its width and lift, and draw the raised yarn and the fitted texture from the same paths. `cover.py` projects the paths onto a cylinder and packs 48 masks into an 8 × 6 grid. Red stores openings with threads, green the rim, lengthwise streaks and contact shading, and blue the openings alone. The mask contains no original textures. If the folder holds several bakes, pass the same `NeDO_Cache/take_*` directory to both steps 2 and 3.
 
-**Close-up details.** The shot scripts round the central opening, narrow the run at either end and add translucent fibers between adjacent surviving rows. Short tips curl back at broken rows. Fine lines follow the length of the stocking on each side. These details are added for rendering and do not enter the solver or the count of 56 strands.
+**Shape the close-up.** These controls live in `ladder.py`. They change the shot without adding any simulated breaks. Distances in the pattern are fractions of the current opening width. Make one small change at a time and repeat steps 2 and 3 with new output paths.
+
+| To change | Edit in `ladder.py` |
+| --- | --- |
+| Height of the arch | Reduce `ARCH_HEIGHT` from 0.351 for a flatter upper edge. |
+| Which side unravels | Move `LADDER_OFFSET` from −0.265 toward zero to bring the ladder closer to the center. The `half` value in `column()` sets half the width. |
+| Length of the ladder | Reduce `LADDER_LENGTH` from 1.425 to stop the run sooner. Each pair in `BARS` sets the distance to a thicker bar and its thickness. |
+| Short vertical runs | In the `(start, extent, thick)` list, positive extents run down, negative extents up. Shorten a positive extent to stop that run higher. |
 
 **Adjust the recoil.** In `fit.py`, `SET = 0.70` retains 70% of the angular and lengthwise displacement from frame 31 relative to each later frame. The fabric can settle radially against the leg. Try `0.50` to let the edges close further, or `0.80` to retain more of the opening. Use fresh output paths and repeat steps 2 and 3. This leaves all PC2 files untouched.
 
-[Compare frame 48](../../docs/media/mizi-recoil.jpg). The left side uses `SET = 0` (**3.4%** retained), the right uses `SET = 0.70` (**77.9%** retained). The camera, bake and local contour adjustment stay the same. We sum the blue channel per frame, then divide the mean for frames 43–48 by that version’s peak. This measures projected opening area in the mask.
+[Compare frame 48](../../docs/media/mizi-recoil.jpg). The left side uses `SET = 0` (**0.2%** retained), the right uses `SET = 0.70` (**86.0%** retained). The camera, bake and yarn layout rules stay the same. We measure the main opening on the unwrapped cylinder, excluding the ladder and other narrow runs. We then divide the mean area for frames 43–48 by that version’s peak.
 
 ### 3. Render from the original file
 
@@ -74,14 +83,14 @@ During the lift, `pinch.py` builds a 3D patch from the cached motion and the ori
 | 18 | 966 | First three mesh edges break |
 | 19–21 | 967–969 | Five cross threads snap, followed by one in each of the next two frames |
 | 26 | 974 | Last mesh edge breaks |
-| 28 | 976 | Open center with fine strands above and below |
+| 28 | 976 | The open arch and taut strands near the lower edge |
 | 31 | 979 | Grip force starts to decrease |
 | 36 | 984 | Grips released |
-| 48 | 996 | The fabric settles against the leg and the two ladders remain visible |
+| 48 | 996 | The fabric settles against the leg. Look for the two thick bars in the ladder on the left. |
 
 To compare materials, park the shot at **Blender frame 996** after the 3D fold has settled. Select `body_base` and find **Flexora · 贴合抽丝** in the Shader Editor for `StockingWhite · Flexora`. Set **撕裂** to 0 for the original material. With **撕裂** at 1, toggle **横丝** to compare the same opening with and without threads. The command-line equivalents are `i48 p48 48`.
 
-The packed shot plays without the solver. To change the physical tear, adjust the grip strength or the weak strip in the take, bake again and repeat steps 2 and 3. Keep the original pose, vertex order, zero refinement and 48-frame range. If you move the grips or change release timing, update the fingertip positions and contact interval in `pinch.py`, the mask timing in `render.py` and the release frame in `fit.py` to match.
+The packed shot plays without the solver. To change the physical tear, adjust the grip strength or the weak strip in the take, bake again and repeat steps 2 and 3. Keep the original pose, vertex order, zero refinement and 48-frame range. If you move the grips or change release timing, update the fingertip positions and contact interval in `pinch.py`, the mask timing in `render.py`, the release frame in `fit.py` and the ladder timing in `ladder.py` to match.
 
 ## Encode the web clip
 

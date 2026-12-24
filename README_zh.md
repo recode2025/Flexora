@@ -4,17 +4,17 @@
 
 [下载 1.6.0](https://github.com/recode2025/Flexora/releases/tag/v1.6.0) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [使用 Wiki](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
-[![手指捏起 MIZI 白丝袜，向两侧拉开。松手后袜面重新贴腿，几排细丝还连在裂口两侧。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
+[![手指捏起 MIZI 白丝袜，向两侧拉开。松手后袜面重新贴腿，拱形破口左下角留下一条窄梯纹。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh)
 
 **WhiteStocking_MIZI** · [高清 MP4](https://recode2025.github.io/Flexora/media/mizi.mp4) · [最后一帧无损原图](docs/media/mizi-detail.png) · [跟着做这个镜头](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-[第 16 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16)，手指捏起一小片袜面，织纹还连着。[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，双手把裂口拉开。到[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)，袜面已经贴回小腿，主破口上下各留了一段抽丝。
+[第 16 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16)，手指捏起一小片袜面，织纹还连着。[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，双手把裂口拉开。到[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)，袜面已经贴回小腿，破口上缘呈圆弧，几束细丝绷在下沿，左下角拖出一条窄梯纹。
 
 ![第 16、28、48 帧依次展示提起、撕开和松手后的织纹与拉丝。](docs/media/mizi-comparison.jpg)
 
 **在 1.6 里试试。** 选「丝袜 · 抽丝」，关闭「逐针编织」，开启「允许撕裂」。将「残留横丝比例」设为 1，**主破口大小**设为 0.52，**每根横丝股数**设为 4，重新烘焙。这个镜头共生成 21 根横丝，中间连续断了 7 根，剩余的 14 根在回放时各自展开成 4 股。
 
-MIZI 的丝袜和皮肤共用一片曲面。[案例脚本](examples/mizi/)保留原来的织纹，让指腹贴住提起的布片，再补上断头和细密的纱线。[同一次烘焙的松手对照](docs/media/mizi-recoil.jpg)中，关闭案例的回弹调整时，最后六帧的裂口投影面积平均只剩峰值的 3.4%，开启后保留 **77.9%**。[查看烘焙与材质核对记录](docs/validation/mizi.json)
+MIZI 的丝袜和皮肤共用一片曲面。[案例脚本](examples/mizi/)保留原来的织纹，让指腹贴住提起的布片，再排出两道较粗的横档和周围的细丝。[同一次烘焙的松手对照](docs/media/mizi-recoil.jpg)中，将袜面展开，单独测量主破口，排除梯纹和旁侧的短纵纹。关闭案例的回弹调整时，最后六帧的平均面积只剩峰值的 0.2%，开启后保留 **86.0%**。[查看烘焙与材质核对记录](docs/validation/mizi.json)
 
 ## 在 NeDO 的基础上加了什么
 
