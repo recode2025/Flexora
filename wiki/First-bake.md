@@ -2,9 +2,11 @@
 
 [Wiki 首页](Home.md) · [面板和按键](Panel.md) · [常见问题](Troubleshooting.md)
 
-这次练习用 Flexora 1.8.1 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
+**界面语言**　Flexora 跟随 Blender。要对照本教程的中文按钮，在 Edit → Preferences → Interface → Translation 中选择简体中文并勾选 Interface。切回 English 即可使用英文按钮，切换时不用关闭工程或重新生成破口。
 
-**先试单指续撕**　用 Blender 4.5 或 5.2 打开[独立样布工程](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend)，按空格播放。第 66 帧轻抬，第 80 帧用力挑开。橙环标出目标，薄荷色珠子显示实际接触位置。回放无需插件。
+这次练习用 Flexora 1.9.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
+
+**只想试局部撕裂**　用 Blender 4.5 或 5.2 打开[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)，按空格播放。观察两根木棒向外撑开时，破口附近的线圈怎样沿纵向脱开。另有[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)，第 66 帧轻抬，第 80 帧继续撕。两份工程回放均无需插件。
 
 **想看两层布一起撕开**，下载[带缓存的双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)。解压整个文件夹，保留 `NeDO_Cache`，打开 `Flexora_Layers/Flexora_Layers.blend`，播放第 1–48 帧。回放可以跳过下面的安装步骤。这份成品有两层布，下面的入门练习只做一层。
 
@@ -14,14 +16,14 @@
 
 | Blender 版本 | 下载安装包 | 在 Blender 里的操作 |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.8.1.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.1/nedo_cloth-1.8.1.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.8.1-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.8.1/nedo_cloth-1.8.1-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
+| 4.2 起 | [nedo_cloth-1.9.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
+| 3.6、4.0、4.1 | [nedo_cloth-1.9.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
 
 在文件选择器中选中 ZIP，安装后搜索 **Flexora** 并勾选。回到 3D 视图，把鼠标移到模型所在的区域，按 `N` 打开侧栏，右侧应有 **Flexora** 标签。
 
-安装包沿用了 `nedo_cloth` 文件名。拿到[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)时，先解压外层，里面的 ZIP 是 1.5.0 版。要用指尖逐针续撕，请安装上表的 1.8.1 版。GitHub 的 `Source code` 压缩包不适用于这个安装入口。
+安装包沿用了 `nedo_cloth` 文件名。拿到[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)时，先解压外层，里面的 ZIP 是 1.5.0 版。要重算双棒逐针撕裂，请安装上表的 1.9.0 版。GitHub 的 `Source code` 压缩包不适用于这个安装入口。
 
-**准备在现有袜面上开洞再撕开**，安装到这里即可。物体模式下选中独立袜面，按 **N → Flexora → 拱形破口与指尖挑起**，生成破口后给指尖位置和「勾住程度」插帧，点 **烘焙指尖续撕**。按[平面练习](Arch-tear.md)可以重现轻拉和重拉的差别。实时挑起、按拉距展开梯纹、烘焙指尖续撕都在 Blender 内运行，无需 CUDA。
+**在自己的布上开洞**　装好插件即可。物体模式下选中独立布面，按 **N → Flexora → 拱形破口与指尖挑起**。生成破口后，给两个空物体做向外拉开的动画。选中破口副本，指定「左棒抓点」和「右棒抓点」，点 **烘焙双棒逐针撕裂**。想单独挑起上缘，可给指尖目标位置和「勾住程度」插帧，点 **烘焙指尖续撕**。按[平面练习](Arch-tear.md)可以重现轻拉和重拉的差别。两项局部烘焙均在 Blender 内运行，无需 CUDA。
 
 ## 2. 配置 NeDO 烘焙环境
 
@@ -35,9 +37,9 @@
 
 ### 早先下载的安装包没有环境管理按钮怎么办？
 
-上表中的两个 v1.8.1 安装包都能在偏好设置中管理计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。
+上表中的两个 v1.9.0 安装包都能在偏好设置中管理计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。
 
-1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.8.1/setup_runtime.py)。记住保存的文件夹。
+1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py)。记住保存的文件夹。
 2. 用文件资源管理器打开该文件夹，在地址栏输入 `powershell` 并回车。这样终端就开在脚本所在位置。
 3. 运行下面的第一行。结果应包含上面列出的 Python 版本，末尾数字应为 `64`。确认后运行第二行。
 
@@ -86,4 +88,4 @@ python .\setup_runtime.py
 
 每次烘焙都会创建新物体和新缓存。**显示上次结果** 只切换显示，修改参数后需要重新烘焙才能看到变化。保存并重开工程，再拖动时间轴，确认缓存路径可用。
 
-下一步可以[自己做抓点和关键帧](Panel.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI.md)。在[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4)中，两根圆头木棒先向两侧撑开袜面，再由一根木棒挑起破口上缘。[只看第 49–96 帧的单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)。
+下一步可以[自己做抓点和关键帧](Panel.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI.md)。在[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0)中，两根圆头木棒先向两侧撑开袜面，再由一根木棒挑起破口上缘。[只看第 49–96 帧的单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)。

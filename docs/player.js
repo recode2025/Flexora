@@ -2,7 +2,7 @@
 const scenes = [
   {
     id: 'mizi', frames: 96, fps: 12, preview: 28, name: ['MIZI', '白丝袜'], note: ['Two wooden dowels', '双棒撑开 · 单棒续撕'],
-    description: ['Two beech dowels stretch the MIZI stocking until it tears. One slips back under the rim and pulls more stitches loose.', '两根榉木棒向两侧撑开 MIZI 白丝袜，布面从中间裂开。随后一根木棒伸进破口，挑起上缘，线圈逐针脱开。'],
+    description: ['Two dowels pull the MIZI stocking apart. Watch each vertical run grow as the loops let go, then follow one dowel under the rim.', '两根木棒撑开 MIZI 白丝袜。每一列线圈受力不同，竖纹也就长短不一。接着，一根木棒挑起破口上缘，继续撕开。'],
     moments: [[28, 'Spread', '双棒撑开'], [76, 'Lift', '单棒挑起'], [96, 'Withdraw', '退出留痕']]
   },
   {
@@ -56,12 +56,59 @@ const frameCount = () => selected.frames ?? 48;
 const clamp = n => Math.max(1, Math.min(frameCount(), Math.round(n)));
 const timeAt = n => (10 + (clamp(n) - 1) * 2 + 0.1) / 24;
 
+// The second clip has its own solver. Keep the last spread sample on
+// screen and label it explicitly once the single dowel takes over.
+const loads = byId('loads');
+let spread;
+function showLoads() {
+  if (!spread || loads.hidden || !loads.open) return;
+  const row = spread.frames[Math.min(frame, 48) - 1];
+  byId('forceFrame').textContent = frame > 48
+    ? tr('Frame 48 · End of first pull', '第 48 帧 · 双棒已撤离')
+    : tr('Frame ' + frame, '第 ' + frame + ' 帧');
+  byId('leftLoad').textContent = row.left_N.toFixed(3) + ' N';
+  byId('rightLoad').textContent = row.right_N.toFixed(3) + ' N';
+  byId('dropTotal').textContent = row.counts.reduce((a, b) => a + b, 0);
+  row.counts.forEach((count, index) => {
+    const bar = spread.columns[index];
+    bar.textContent = String(count);
+    bar.style.setProperty('--bar', (2 * count / spread.peak) + 'rem');
+  });
+}
+loads.ontoggle = showLoads;
+byId('inspectTear').onclick = () => { seek(18); updateURL(); scrub.focus(); };
+
+async function loadMeasurements() {
+  if (location.protocol === 'file:' || typeof fetch !== 'function') return;
+  // The optional report must never block playback, including on older mirrors.
+  let frames;
+  try {
+    const response = await fetch(byId('miziReport').href);
+    if (!response.ok) return;
+    frames = (await response.json()).spread?.frames;
+  } catch { return; }
+  if (!Array.isArray(frames) || frames.length !== 48 || !frames.every((row, index) =>
+    row?.frame === index + 1 && Number.isFinite(row.left_N) && Number.isFinite(row.right_N) &&
+    Array.isArray(row.counts) && row.counts.length === 9 && row.counts.every(n => Number.isInteger(n) && n >= 0)
+  )) return;
+  const peak = Math.max(1, ...frames.flatMap(row => row.counts));
+  const columns = frames[0].counts.map((_, index) => {
+    const bar = document.createElement('span');
+    byId(index === 0 ? 'ladder' : index <= 4 ? 'upperRuns' : 'lowerRuns').append(bar);
+    return bar;
+  });
+  spread = { frames, peak, columns };
+  loads.hidden = selected.id !== 'mizi';
+  showLoads();
+}
+
 function showFrame(n) {
   if (frame !== clamp(n)) {
     byId('manual').hidden = true;
     byId('message').textContent = '';
   }
   frame = clamp(n);
+  showLoads();
   scrub.value = frame;
   byId('current').textContent = String(frame).padStart(2, '0');
   scrub.setAttribute('aria-valuetext', tr('Frame ' + frame + ' of ' + frameCount(), '第 ' + frame + ' 帧，共 ' + frameCount() + ' 帧'));
@@ -118,6 +165,7 @@ function renderScene() {
     caption.append(detail);
   });
   byId('caption').textContent = text(selected.description);
+  loads.hidden = !spread || selected.id !== 'mizi';
   scrub.max = String(frameCount());
   byId('total').textContent = String(frameCount());
   // Each clip plays 12 Blender frames per second. Show speed relative to its own scene.
@@ -232,7 +280,7 @@ document.addEventListener('keydown', event => {
   if (event.target.matches('select,a,video,input:not(#scrub)') || document.fullscreenElement) return;
   if (event.key === ' ') {
     // A focused button already handles Space. Keep focus on the slider after a jump.
-    if (event.target.matches('button')) return;
+    if (event.target.matches('button,summary')) return;
     if (!event.repeat) toggle();
   } else {
     if (event.target === scrub || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -263,3 +311,4 @@ byId('share').onclick = async () => {
 translate();
 const initialFrame = Number(query.get('frame'));
 loadScene(Number.isInteger(initialFrame) && initialFrame >= 1 && initialFrame <= frameCount() ? initialFrame : 0);
+loadMeasurements();

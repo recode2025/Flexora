@@ -2,6 +2,7 @@
 import bpy
 
 from . import PROJECT_URL, operators, runtime_ui
+from .i18n import tr
 from .jobs import joint_objects
 from .properties import read_settings
 
@@ -17,7 +18,7 @@ def _fingers(layout, o):
     if o.finger_collision:
         box.prop(o, "finger_collection")
         if not o.finger_collection:
-            box.label(text="留空时读取样布手套", icon="INFO")
+            box.label(text="Use the sample gloves if left blank", icon="INFO")
         if o.fabric == "FISHNET" or (o.fabric == "STOCKING" and o.stitch):
             box.prop(o, "swept_contact")
         box.prop(o, "finger_margin_mm")
@@ -51,24 +52,24 @@ def _fibers(layout, o):
                     box.prop(o, "fiber_variation", slider=True)
         box.prop(o, "fiber_geometry")
         if o.fiber_geometry:
-            box.label(text="分股会增加显示与渲染开销", icon="INFO")
+            box.label(text="Showing each ply costs more to draw and render", icon="INFO")
         elif o.fiber_collision:
-            box.label(text="显示单股断头需开启分股几何" if o.tearing and o.fiber_breaks
-                      else "各股独立计算，仅显示整束", icon="INFO")
+            box.label(text="Enable ply geometry to see broken ends" if o.tearing and o.fiber_breaks
+                      else "Plies simulate separately and display as one yarn", icon="INFO")
 
 
 def _stitches(box, obj, o):
     box.prop(o, "stitch")
     if not o.stitch:
         return
-    box.label(text="需要规则四边面，无松散边", icon="INFO")
-    box.prop(o, "grain", text="纵行方向")
+    box.label(text="Use a regular quad grid with no loose edges", icon="INFO")
+    box.prop(o, "grain", text="Wale Direction")
     if o.grain in ("U", "V") and not obj.data.uv_layers.active:
-        box.label(text="没有 UV，沿物体 Z 轴", icon="INFO")
+        box.label(text="No UV map. Using local Z", icon="INFO")
     box.prop(o, "stitch_detail")
     estimate = len(obj.data.polygons) * o.stitch_detail ** 2
-    box.label(text=f"约 {estimate:,} 针 · {estimate*12:,} 个节点")
-    box.label(text="按修改器前的网格估算")
+    box.label(text=tr("≈ {stitches:,} stitches · {nodes:,} nodes").format(stitches=estimate, nodes=estimate * 12))
+    box.label(text="Based on the mesh before modifiers")
     box.prop(o, "stitch_lock")
     box.prop(o, "stitch_bend")
 
@@ -84,22 +85,22 @@ def _grip(layout, obj, o):
         col.prop(o, key)
     missing = (o.grip_left_group and not o.grip_left) or (o.grip_right_group and not o.grip_right)
     if not (o.grip_left_group or o.grip_right_group):
-        box.label(text="指定一组或两组抓握顶点", icon="INFO")
+        box.label(text="Choose one or two grip groups", icon="INFO")
     box.prop(o, "grip_strength", slider=True)
     box.prop(o, "grip_friction", slider=True)
     row = box.row(align=True)
-    row.prop(o, "grip_start", text="抓握")
-    row.prop(o, "grip_close", text="夹紧")
+    row.prop(o, "grip_start", text="Grab")
+    row.prop(o, "grip_close", text="Close Grip")
     row = box.row(align=True)
-    row.prop(o, "grip_release", text="松手")
+    row.prop(o, "grip_release", text="Release")
     if o.grip_release:
-        row.prop(o, "grip_end", text="放开")
+        row.prop(o, "grip_end", text="Let Go")
     else:
-        row.label(text="持续夹紧")
+        row.label(text="Hold Grip")
     if missing:
         box.operator("nedo_cloth.grip_controllers", icon="EMPTY_AXIS")
     else:
-        box.label(text="松手帧设为 0 可持续抓握", icon="INFO")
+        box.label(text="Set Release to 0 to keep holding", icon="INFO")
 
 
 class NEDO_PT_cloth(bpy.types.Panel):
@@ -112,75 +113,97 @@ class NEDO_PT_cloth(bpy.types.Panel):
     def draw(self, context):
         layout = self.layout
         header = layout.row(align=True)
-        header.label(text="NeDO 引擎")
+        header.label(text="NeDO Engine")
         header.operator("wm.url_open", text="Flexora GitHub", icon="URL").url = PROJECT_URL
         s = context.scene.nedo_bake
         job = operators.active_job
         if job:
             box = layout.box()
-            box.label(text=job.message, icon="TIME")
+            box.label(text=tr(job.message), icon="TIME")
             if hasattr(box, "progress"):
                 box.progress(factor=job.fraction, type="BAR")
-            box.operator("nedo_cloth.cancel", text="取消烘焙  Esc", icon="CANCEL")
+            box.operator("nedo_cloth.cancel", text="Cancel Bake  Esc", icon="CANCEL")
             return
         obj = context.active_object
         if obj and obj.get("nedo_rungs"):
             obj = obj.parent
         if obj and obj.get("flexora_arch"):
             box = layout.box()
-            box.label(text="拱形破口 · 实时挑起", icon="MOD_CLOTH")
+            box.label(text="Arch Tear · Live Lift", icon="MOD_CLOTH")
             finger = obj.get("flexora_finger")
             if finger:
-                box.label(text="移动接触点  " + finger.name)
-                box.prop(finger, "location", text="位置")
-                box.label(text="沿袜面滑动或向外抬起")
+                box.label(text=tr("Move contact  {name}").format(name=finger.name))
+                box.prop(finger, "location", text="Position")
+                box.label(text="Slide along the knit or lift away")
             controls = obj.nedo_cloth
             load = layout.box()
-            load.label(text="指尖续撕 · 逐针双向受力", icon="PHYSICS")
-            load.label(text="先给指尖目标的位置插入关键帧")
+            load.label(text="Rim Pull · Two-Way Stitch Forces", icon="PHYSICS")
+            load.label(text="Key the fingertip target position first")
             for key in ("hook_engage", "hook_radius_mm", "hook_strength", "hook_stiffness"):
                 load.prop(controls, key)
-            load.operator("nedo_cloth.bake_hook", text="烘焙指尖续撕", icon="ACTION")
+            load.operator("nedo_cloth.bake_hook", text="Bake Rim Pull", icon="ACTION")
             actual = obj.get("flexora_hook_tip")
             if actual:
-                load.label(text="手指模型跟随  " + actual.name)
-                load.label(text=f"脱开 {obj.get('flexora_hook_breaks', 0)} 针 · 峰值 {obj.get('flexora_hook_peak', 0):.3f} N")
-                load.label(text="目标或参数改变后需重新烘焙")
-                load.operator("nedo_cloth.clear_hook", text="清除续撕并恢复实时预览", icon="LOOP_BACK")
+                load.label(text=tr("Parent finger to  {name}").format(name=actual.name))
+                load.label(text=tr("{count} dropped · Peak {peak:.3f} N").format(
+                    count=obj.get("flexora_hook_breaks", 0), peak=obj.get("flexora_hook_peak", 0)))
+                load.label(text="Rebake after changing targets or settings")
+                load.operator("nedo_cloth.clear_hook", text="Clear Rim Bake and Restore Preview", icon="LOOP_BACK")
             grow = layout.box()
-            grow.label(text="用双手拉开下方梯纹")
+            grow.label(text="Two Dowels · Two-Way Stitch Forces", icon="PHYSICS")
+            grow.label(text="Start at both ends of the tear and key the grips")
             grow.prop(controls, "arch_pull_a")
             grow.prop(controls, "arch_pull_b")
-            grow.label(text="手距增加一个破口宽时完全展开")
+            grow.prop(controls, "arch_spread_engage")
+            grow.prop(controls, "arch_spread_strength")
             grow.operator("nedo_cloth.animate_run", icon="ACTION")
+            left, right = obj.get("flexora_spread_left"), obj.get("flexora_spread_right")
+            if left and right:
+                grow.label(text=tr("Reaction  L {left:.3f} N   R {right:.3f} N").format(
+                    left=left.get("force_N", 0), right=right.get("force_N", 0)))
+                counts = [str(left.get(f"broken_{i}", 0)) for i in range(9)]
+                grow.label(text=tr("{total} dropped · {main} in main run").format(
+                    total=left.get("broken", 0), main=counts[0]))
+                grow.label(text=tr("Upper, L to R  {counts}").format(counts="  /  ".join(counts[1:5])))
+                grow.label(text=tr("Lower, L to R  {counts}").format(
+                    counts="  /  ".join(counts[i] for i in (8, 5, 6, 7))))
+                grow.label(text="Parent dowels to the left and right contacts")
+                grow.label(text="Rebake after changing targets or strength")
             layout.operator("nedo_cloth.source", icon="LOOP_BACK")
             return
         if obj and obj.get("nedo_source"):
             box = layout.box()
             start, end = obj["nedo_frames"]
-            box.label(text=f"缓存就绪   {start} – {end} 帧", icon="CHECKMARK")
-            box.label(text=f"{obj['nedo_cuts']} 处断裂 · {obj['nedo_mean_ms']:.1f} ms/帧")
+            box.label(text=tr("Cache Ready · Frames {start}–{end}").format(start=start, end=end), icon="CHECKMARK")
+            box.label(text=tr("{cuts} breaks · {ms:.1f} ms/frame").format(
+                cuts=obj["nedo_cuts"], ms=obj["nedo_mean_ms"]))
             if obj.get("nedo_loops"):
-                box.label(text=f"{obj['nedo_loops']:,} 针 · {obj['nedo_released']} 处脱圈")
+                box.label(text=tr("{stitches:,} stitches · {count} dropped").format(
+                    stitches=obj["nedo_loops"], count=obj["nedo_released"]))
             if obj.get("nedo_fiber_count"):
-                box.label(text=f"{obj['nedo_fiber_count']} 股 · 最大滑移 {obj['nedo_slip_mm']:.4f} mm")
+                box.label(text=tr("{plies} plies · Max slip {slip:.4f} mm").format(
+                    plies=obj["nedo_fiber_count"], slip=obj["nedo_slip_mm"]))
             if obj.get("nedo_fiber_particles"):
-                box.label(text=f"全空间碰撞 · {obj['nedo_fiber_particles']:,} 粒子")
+                box.label(text=tr("3D collisions · {count:,} particles").format(count=obj['nedo_fiber_particles']))
                 if "nedo_plies_broken" in obj:
-                    box.label(text=f"断股 {obj['nedo_plies_broken']:,} 根 · 部分断开 {obj['nedo_partial']:,} 束")
+                    box.label(text=tr("{broken:,} broken plies · {partial:,} partial breaks").format(
+                        broken=obj["nedo_plies_broken"], partial=obj["nedo_partial"]))
                     if obj.get("nedo_staggered"):
-                        box.label(text=f"分次断股 {obj['nedo_staggered']:,} 束")
+                        box.label(text=tr("Staggered breaks in {count:,} bundles").format(
+                            count=obj["nedo_staggered"]))
                 if obj.get("nedo_objects"):
-                    box.label(text=f"联合烘焙 {obj['nedo_objects']} 件 · 耗时为整组")
-                    box.label(text=f"跨物体接触 {obj['nedo_between']} 次")
-                box.label(text=f"连续碰撞命中 {obj['nedo_fiber_swept']} 次")
+                    box.label(text=tr("Joint bake × {count} · Total time for group").format(
+                        count=obj["nedo_objects"]))
+                    box.label(text=tr("Cross-object contacts  {count}").format(count=obj['nedo_between']))
+                box.label(text=tr("Swept contacts  {count}").format(count=obj['nedo_fiber_swept']))
                 if obj.get("nedo_fiber_budget"):
-                    box.label(text="密集接触达到轮数上限", icon="INFO")
-                    box.label(text="检查交叠处，必要时增加碰撞轮数")
+                    box.label(text="Contact iteration limit reached", icon="INFO")
+                    box.label(text="Check overlaps and increase iterations if needed")
             if obj.get("nedo_digits"):
-                box.label(text=f"手指接触   {obj['nedo_contacts']} / {obj['nedo_digits']}")
-            box.label(text="播放时间轴查看，缓存随工程保留")
-            box.operator("nedo_cloth.source", text="切回整组源网格" if obj.get("nedo_group") else "切回源网格",
+                box.label(text=tr("Finger contacts  {contacts} / {fingers}").format(
+                    contacts=obj["nedo_contacts"], fingers=obj["nedo_digits"]))
+            box.label(text="Play the timeline. The cache stays with the project")
+            box.operator("nedo_cloth.source", text="Show All Source Meshes" if obj.get("nedo_group") else "Show Source Mesh",
                          icon="LOOP_BACK")
             return
 
@@ -188,30 +211,30 @@ class NEDO_PT_cloth(bpy.types.Panel):
             arch = obj.nedo_cloth
             if _fold(layout, arch, "arch_panel"):
                 box = layout.box()
-                box.label(text="将 3D 游标放在破口中心", icon="PIVOT_CURSOR")
-                box.label(text="复制当前姿势，无需 CUDA")
+                box.label(text="Place the 3D cursor at the tear center", icon="PIVOT_CURSOR")
+                box.label(text="Copy the current pose without CUDA")
                 for field in ("arch_width_mm", "arch_height", "arch_offset", "arch_length", "arch_roll",
                               "arch_finger", "arch_radius_mm", "arch_reach_mm"):
                     box.prop(arch, field)
                 if not arch.arch_finger:
-                    box.label(text="留空会生成可移动的指尖控制点")
+                    box.label(text="Leave blank to create a fingertip control")
                 box.operator("nedo_cloth.arch_tear", icon="MOD_CLOTH")
 
         if not runtime_ui.can_bake(context):
             box = layout.box()
             if runtime_ui.status.process:
-                box.label(text="正在管理计算环境", icon="TIME")
+                box.label(text="Managing the runtime", icon="TIME")
             else:
-                box.label(text="计算环境未就绪", icon="ERROR")
-            box.operator("preferences.addon_show", text="打开插件设置", icon="PREFERENCES").module = __package__
-        for op, title in (("hand_example", "手撕"), ("example", "拉伸")):
+                box.label(text="Runtime not ready", icon="ERROR")
+            box.operator("preferences.addon_show", text="Open Add-on Preferences", icon="PREFERENCES").module = __package__
+        for op, title in (("hand_example", "Hand Tear"), ("example", "Stretch")):
             demo = layout.row(align=True)
             demo.label(text=title)
-            for item, label in (("WOVEN", "衣料"), ("STOCKING", "丝袜"), ("FISHNET", "渔网袜")):
+            for item, label in (("WOVEN", "Woven"), ("STOCKING", "Hosiery"), ("FISHNET", "Fishnet")):
                 demo.operator("nedo_cloth." + op, text=label).fabric = item
-        layout.operator("nedo_cloth.stitch_example", text="手撕丝袜 · 逐针编织")
+        layout.operator("nedo_cloth.stitch_example", text="Hand Tear · Knit Loops")
         if not obj or obj.type != "MESH" or obj.mode != "OBJECT":
-            layout.label(text="在物体模式选择衣物网格", icon="INFO")
+            layout.label(text="Select a garment mesh in Object Mode", icon="INFO")
             return
 
         o = obj.nedo_cloth
@@ -228,12 +251,12 @@ class NEDO_PT_cloth(bpy.types.Panel):
         if net:
             box.prop(o, "net_source", text="")
             if o.net_source == "DIAMOND":
-                box.label(text="沿面连接边中点，推荐四边面", icon="INFO")
-                box.label(text="固定组需包含完整的边")
+                box.label(text="Join edge midpoints across faces. Use quads", icon="INFO")
+                box.label(text="Include full edges in the pin group")
             else:
-                box.label(text="每条网格边是一段线", icon="INFO")
+                box.label(text="Each edge forms one yarn segment", icon="INFO")
                 if len(obj.data.polygons):
-                    box.label(text="仅取实际边，忽略网面")
+                    box.label(text="Only edges are used. Faces are ignored")
         box.prop_search(o, "pin_group", obj, "vertex_groups")
         box.prop(o, "collider")
         box.prop(o, "tearing")
@@ -242,10 +265,10 @@ class NEDO_PT_cloth(bpy.types.Panel):
             if not (net or stitch):
                 box.prop(o, "grain")
                 if o.grain in ("U", "V") and not obj.data.uv_layers.active:
-                    box.label(text="没有 UV，沿物体 Z 轴", icon="INFO")
+                    box.label(text="No UV map. Using local Z", icon="INFO")
                 box.prop(o, "refine")
                 if o.refine and not o.weak_group:
-                    box.label(text="未指定易撕区，将细分整件", icon="INFO")
+                    box.label(text="No weak zone. Subdividing the whole mesh", icon="INFO")
             box.prop(o, "tear_ratio")
             if knit and not stitch:
                 box.prop(o, "ladders", slider=True)
@@ -284,42 +307,43 @@ class NEDO_PT_cloth(bpy.types.Panel):
         box.prop(s, "scene_range")
         if not s.scene_range:
             row = box.row(align=True)
-            row.prop(s, "start", text="起")
-            row.prop(s, "end", text="止")
+            row.prop(s, "start", text="Start")
+            row.prop(s, "end", text="End")
         if _fold(box, s, "advanced"):
             for key in ("clearance_mm", "gravity", "damping", "graph", "hide_source", "cache_directory"):
                 box.prop(s, key)
         try:
             cfg = read_settings(context.scene, obj)
-            layout.label(text=f"{cfg.frames} 帧 · {cfg.substeps} 子步 × {cfg.iterations} 次迭代")
+            layout.label(text=tr("{frames} frames · {steps} substeps × {iterations} iterations").format(
+                frames=cfg.frames, steps=cfg.substeps, iterations=cfg.iterations))
             if cfg.fiber_collision:
                 segments = _fiber_minimum(obj.data, cfg)
-                layout.label(text=f"原网格至少 {segments:,} 条分股线段")
+                layout.label(text=tr("Source mesh ≥ {count:,} ply segments").format(count=segments))
                 if cfg.fiber_geometry:
                     mib = (32 + 12 * segments * cfg.frames) / (1024 * 1024)
-                    layout.label(text=f"分股缓存估算下限 {mib:.1f} MiB")
+                    layout.label(text=tr("Ply cache ≥ {size:.1f} MiB").format(size=mib))
         except ValueError as error:
-            layout.label(text=str(error), icon="ERROR")
+            layout.label(text=tr(str(error)), icon="ERROR")
             return
         row = layout.row()
         row.scale_y = 1.45
-        row.operator("nedo_cloth.bake", text="烘焙到新物体", icon="REC").coupled = False
+        row.operator("nedo_cloth.bake", text="Bake to New Object", icon="REC").coupled = False
         if cfg.fiber_collision:
             count = sum(o.type == "MESH" for o in context.selected_objects)
             if count > 1:
                 box = layout.box()
-                box.label(text="跨物体微纤维碰撞")
+                box.label(text="Fiber Contacts Across Objects")
                 try:
                     items = joint_objects(context)
                     rounds = max(c.fiber_iterations for _, c in items)
-                    box.label(text=f"{rounds} 轮碰撞 · 分别保存每件衣物")
+                    box.label(text=tr("{rounds} iterations · Separate garment caches").format(rounds=rounds))
                     row = box.row()
-                    row.operator("nedo_cloth.bake", text=f"联合烘焙所选 {count} 件衣物",
+                    row.operator("nedo_cloth.bake", text=tr("Bake {count} Garments Together").format(count=count),
                                  icon="REC").coupled = True
                 except ValueError as error:
-                    box.label(text=str(error), icon="ERROR")
+                    box.label(text=tr(str(error)), icon="ERROR")
             else:
-                layout.label(text="多选衣物可联合烘焙跨物体碰撞", icon="INFO")
+                layout.label(text="Select multiple garments for a joint bake", icon="INFO")
         if operators.last_message:
             layout.label(text=operators.last_message[:65], icon="INFO")
 

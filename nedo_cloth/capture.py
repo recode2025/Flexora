@@ -7,6 +7,8 @@ import numpy as np
 from .runtime.settings import PROTOCOL
 from .runtime.mesh import diamond_graph
 
+from .i18n import tr
+
 
 def _array(collection, prop, shape, dtype=np.int32):
     result = np.empty(shape, dtype)
@@ -31,7 +33,7 @@ def _world(obj, unit, selection=None):
     mat = np.asarray(obj.matrix_world, dtype=np.float64)
     p = (local @ mat[:3, :3].T + mat[:3, 3]) * unit
     if not np.isfinite(p).all():
-        raise ValueError(f"{obj.name} 存在无效坐标")
+        raise ValueError(tr("Invalid coordinates on {obj_name}").format(obj_name=obj.name))
     # Blender Z-up -> NeDO Y-up. This is a rotation, so winding is preserved.
     return np.column_stack((p[:, 0], p[:, 2], -p[:, 1])).astype(np.float32)
 
@@ -53,14 +55,14 @@ def _weights(obj, name):
     if name:
         group = obj.vertex_groups.get(name)
         if group is None:
-            raise ValueError(f"未找到顶点组 {name}")
+            raise ValueError(tr("Vertex group {name} was not found").format(name=name))
         for vertex in obj.data.vertices:
             for g in vertex.groups:
                 if g.group == group.index:
                     values[vertex.index] = g.weight
                     break
         if not values.any():
-            raise ValueError(f"顶点组 {name} 没有有效权重")
+            raise ValueError(tr("Vertex group {name} has no usable weights").format(name=name))
     return values
 
 
@@ -74,7 +76,7 @@ def _hand_pose(obj, unit):
     pose[:, :3] = _Y_UP @ world[:3, :3] @ _Y_UP.T
     pose[:, 3] = (_Y_UP @ world[:3, 3]) * unit
     if not np.isfinite(pose).all() or abs(np.linalg.det(pose[:, :3])) < 1e-10:
-        raise ValueError(f"抓握控制器 {obj.name} 变换无效，请检查缩放")
+        raise ValueError(tr("Invalid transform on grip {obj_name}. Check its scale").format(obj_name=obj.name))
     return pose
 
 
@@ -82,13 +84,13 @@ def grip_weights(obj, groups, pin, parents=None):
     values = np.column_stack([_weights(obj, name) for name in groups])
     held = values > 0
     if held.all(axis=1).any():
-        raise ValueError("左右手抓握区重叠，请在两组之间留出空隙")
+        raise ValueError(tr("The two grip regions overlap. Leave space between them"))
     if held[pin].any():
-        raise ValueError("抓握区与固定组重叠，请移除重叠的顶点")
+        raise ValueError(tr("Remove vertices shared by the grip and pin groups"))
     if parents is not None:
         values = values[parents].mean(axis=1)
         if (values > 0).all(axis=1).any():
-            raise ValueError("菱形网眼抓握区重叠，请在两组之间留出空隙")
+            raise ValueError(tr("The diamond mesh grip regions overlap. Leave space between them"))
     return values
 
 
@@ -115,16 +117,16 @@ def _quad_input(obj):
     mesh = obj.data
     counts = _array(mesh.polygons, "loop_total", (len(mesh.polygons),))
     if not len(counts) or (counts != 4).any():
-        raise ValueError("逐针编织仅支持四边面，请先整理网格并关闭三角化修改器")
+        raise ValueError(tr("Individual stitches require quads. Clean the mesh and disable triangulation"))
     edges = _array(mesh.loops, "edge_index", (len(mesh.loops),))
     uses = np.bincount(edges, minlength=len(mesh.edges))
     if (uses == 0).any():
-        raise ValueError("逐针编织不支持松散边，请先清理网格")
+        raise ValueError(tr("Remove loose edges before simulating individual stitches"))
     if (uses > 2).any():
-        raise ValueError("逐针编织不支持三面或更多面共用一条边")
+        raise ValueError(tr("An edge cannot belong to more than two faces in stitch mode"))
     corners = _array(mesh.loops, "vertex_index", (len(mesh.polygons), 4))
     if not np.bincount(corners.ravel(), minlength=len(mesh.vertices)).all():
-        raise ValueError("逐针编织不支持孤立顶点，请先清理网格")
+        raise ValueError(tr("Remove isolated vertices before simulating individual stitches"))
     uv = mesh.uv_layers.active
     shape = (*corners.shape, 2)
     coords = (_array(*uv_storage(uv), shape, np.float32) if uv else np.zeros(shape, np.float32))
@@ -227,7 +229,7 @@ class Capture:
         cfg = self.settings
         obj = self.obj.evaluated_get(depsgraph)
         if not len(obj.data.vertices):
-            raise ValueError("衣物网格为空")
+            raise ValueError(tr("The garment mesh is empty"))
         rest = _world(obj, cfg.unit)
         extra = _quad_input(obj) if cfg.stitch else {}
         if cfg.net:
@@ -240,23 +242,23 @@ class Capture:
             else:
                 edges = _array(obj.data.edges, "vertices", (len(obj.data.edges), 2))
             if not len(edges):
-                raise ValueError("渔网模式需要网格边，每条边代表一段线")
+                raise ValueError(tr("Fishnet mode requires mesh edges, one per strand segment"))
         else:
             faces, loops, polys = _triangles(obj)
             edges = np.empty((0, 2), np.int32)
             if not len(faces):
-                raise ValueError("网格没有面，纯线网请使用渔网袜模式")
+                raise ValueError(tr("No faces found. Use Fishnet for an edge-only mesh"))
         self.appearance = look = Appearance(obj, loops, polys, cfg.net)
         pin = _weights(obj, self.pin_group) >= 0.5
         if self.pin_group and not pin.any():
-            raise ValueError("固定组没有权重达到 0.5 的顶点")
+            raise ValueError(tr("The pin group needs a vertex with weight 0.5 or higher"))
         if pin.all():
-            raise ValueError("全部顶点被固定，至少留出一个可移动顶点")
+            raise ValueError(tr("All vertices are pinned. Leave at least one free"))
         direct_edges = cfg.net and not cfg.diamond
         if pin.any() and self.driver != self.obj:
             driver = self.driver.evaluated_get(depsgraph)
             if _fingerprint(driver.data, direct_edges) != _fingerprint(obj.data, direct_edges):
-                raise ValueError("固定目标与衣物的顶点数、顺序或拓扑不一致")
+                raise ValueError(tr("The pin target must match the garment vertex count, ordering and topology"))
         weak = _weights(obj, self.weak_group if cfg.tearing else "")
         if cfg.grip:
             extra["grip"] = grip_weights(obj, self.groups, pin, parents if cfg.diamond else None)
@@ -265,7 +267,7 @@ class Capture:
             weak = weak[parents].mean(axis=1)
             pin = pin[parents].all(axis=1)
             if self.pin_group and not pin.any():
-                raise ValueError("菱形网眼的固定组需包含至少一条完整的边")
+                raise ValueError(tr("The diamond mesh pin group must include at least one complete edge"))
             self.pins = parents[pin]
         else:
             self.pins = pin
@@ -282,7 +284,7 @@ class Capture:
             body_faces = _triangles(body)[0]
             n_body = len(body.data.vertices)
             if not len(body_faces):
-                raise ValueError("碰撞体需要网格面")
+                raise ValueError(tr("The collider needs mesh faces"))
         if cfg.grip:
             self.arrays["hands"] = np.lib.format.open_memmap(
                 self.folder / "hands.npy", mode="w+", dtype=np.float32, shape=(cfg.frames, 2, 3, 4))
@@ -293,7 +295,7 @@ class Capture:
             from .finger_capture import FingerCapture
             self.fingers = FingerCapture(self.obj, cfg.unit)
             if not self.fingers.count:
-                raise ValueError("未找到手指碰撞代理，请指定手指集合或关闭逐指碰撞")
+                raise ValueError(tr("Select a finger proxy collection or disable finger collisions"))
             self.arrays["fingers"] = np.lib.format.open_memmap(
                 self.folder / "fingers.npy", mode="w+", dtype=np.float32,
                 shape=(cfg.frames, self.fingers.count, 3, 3))
@@ -307,7 +309,7 @@ class Capture:
     def advance(self, context):
         """Sample one frame, or finish immediately for static inputs."""
         if context.scene != self.scene:
-            raise ValueError("采样过程中场景发生变化")
+            raise ValueError(tr("The scene changed during sampling"))
         cfg = self.settings
         frame = cfg.start + self.index
         self.scene.frame_set(frame)
@@ -330,7 +332,7 @@ class Capture:
                 depsgraph = context.evaluated_depsgraph_get()
                 obj = item.evaluated_get(depsgraph)
                 if _fingerprint(obj.data, net) != self.signatures[key]:
-                    raise ValueError(f"第 {frame} 帧 {item.name} 的拓扑改变，无法跟踪顶点")
+                    raise ValueError(tr("Topology changed on {item_name} at frame {frame}. Cannot track vertices").format(frame=frame, item_name=item.name))
             self.arrays[key][self.index] = _world(obj, cfg.unit, self.pins if key == "pins" else None)
         if cfg.grip:
             for i, hand in enumerate(self.hands):
@@ -339,7 +341,7 @@ class Capture:
         if cfg.finger_collision:
             sample = self.fingers.sample(depsgraph)
             if sample.shape != self.arrays["fingers"].shape[1:] or not np.isfinite(sample).all():
-                raise ValueError(f"第 {frame} 帧手指碰撞代理数量或坐标无效")
+                raise ValueError(tr("Invalid finger proxy count or coordinates at frame {frame}").format(frame=frame))
             self.arrays["fingers"][self.index] = sample
         self.index += 1
         if self.index >= max((len(a) for a in self.arrays.values()), default=1):
@@ -379,7 +381,7 @@ class GroupCapture:
 
     def advance(self, context):
         if context.scene != self.scene:
-            raise ValueError("采样过程中场景发生变化")
+            raise ValueError(tr("The scene changed during sampling"))
         frame = self.settings.start + self.index
         self.scene.frame_set(frame)
         depsgraph = context.evaluated_depsgraph_get()

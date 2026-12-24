@@ -3,6 +3,8 @@ import re
 
 import numpy as np
 
+from .i18n import tr
+
 
 _Y_UP = np.array(((1, 0, 0), (0, 0, 1), (0, -1, 0)), dtype=np.float64)
 _DIGITS = (("thumb", "拇指"), ("index", "食指"), ("middle", "中指"),
@@ -11,7 +13,7 @@ _DIGITS = (("thumb", "拇指"), ("index", "食指"), ("middle", "中指"),
 
 def _id(value, name):
     if not isinstance(value, (int, float)) or not 0 <= value < 2**24 or value != int(value):
-        raise ValueError(f"{name} 的 nedo_finger_id 必须是非负且小于 2²⁴ 的整数")
+        raise ValueError(tr("The nedo_finger_id on {name} must be an integer from 0 to 2²⁴ − 1").format(name=name))
     return int(value)
 
 
@@ -84,16 +86,16 @@ class FingerCapture:
         self.count = (sum(len(base) for _, base, _ in self.gloves)
                       + len(self.rods) + sum(len(bones) for _, bones in self.rigs))
         if collection is not None and not self.count:
-            raise ValueError(f"集合 {collection.name} 中没有手指代理或匹配的变形骨")
+            raise ValueError(tr("No finger proxies or matching deform bones in {collection_name}").format(collection_name=collection.name))
 
     def _glove(self, ob):
         data = ob.data
         if ob.type != "MESH" or "nedo_pinch" not in data or "nedo_release" not in data:
-            raise ValueError(f"{ob.name} 缺少手指数据，请重新生成示例手套")
+            raise ValueError(tr("Missing finger data on {ob_name}. Regenerate the sample glove").format(ob_name=ob.name))
         base = np.asarray(data["nedo_pinch"], dtype=np.float64)
         opened = np.asarray(data["nedo_release"], dtype=np.float64)
         if not base.size or base.size % 9 or base.shape != opened.shape:
-            raise ValueError(f"{ob.name} 的指节数据不完整，请重新生成示例手套")
+            raise ValueError(tr("Incomplete joint data on {ob_name}. Regenerate the sample glove").format(ob_name=ob.name))
         base, opened = base.reshape(-1, 3, 3), opened.reshape(-1, 3, 3)
         self.gloves.append((ob, base, opened[:, :2] - base[:, :2]))
 
@@ -104,7 +106,7 @@ class FingerCapture:
             world = _world(ob.evaluated_get(depsgraph), self.unit)
             keys = ob.data.shape_keys
             if not keys or len(keys.key_blocks) < 2:
-                raise ValueError(f"{ob.name} 缺少手指形态键，请重新生成示例手套")
+                raise ValueError(tr("Missing finger shape keys on {ob_name}. Regenerate the sample glove").format(ob_name=ob.name))
             release = keys.evaluated_get(depsgraph).key_blocks[1]
             local = base[:, :2] + delta * (0. if release.mute else release.value)
             slab = out[row:row+len(base)]
@@ -118,9 +120,9 @@ class FingerCapture:
             half = rod.get("nedo_half_length", rod.empty_display_size)
             radius = rod.get("nedo_radius", .008 / self.unit)
             if not isinstance(half, (int, float)) or half <= 0:
-                raise ValueError(f"{ob.name} 的 nedo_half_length 必须大于零")
+                raise ValueError(tr("The nedo_half_length on {ob_name} must be positive").format(ob_name=ob.name))
             if not isinstance(radius, (int, float)) or radius <= 0:
-                raise ValueError(f"{ob.name} 的 nedo_radius 必须大于零")
+                raise ValueError(tr("The nedo_radius on {ob_name} must be positive").format(ob_name=ob.name))
             offset = half * world[:, 2]
             out[row, 0] = world[:, 3] - offset
             out[row, 1] = world[:, 3] + offset
@@ -132,7 +134,7 @@ class FingerCapture:
             for name, digit in bones:
                 bone = rig.pose.bones.get(name)
                 if bone is None:
-                    raise ValueError(f"找不到手指骨骼 {name}")
+                    raise ValueError(tr("Finger bone {name} was not found").format(name=name))
                 out[row, :2] = np.asarray((bone.head, bone.tail)) @ world[:, :3].T + world[:, 3]
                 radius = _pose_prop(bone, "nedo_radius")
                 if radius is None:
@@ -142,10 +144,10 @@ class FingerCapture:
                     radial = world[:, :3] @ np.asarray(bone.matrix)[:3, (0, 2)]
                     radius *= np.linalg.norm(radial, axis=0).max()
                 else:
-                    raise ValueError(f"{name} 的 nedo_radius 必须大于零")
+                    raise ValueError(tr("The nedo_radius on {name} must be positive").format(name=name))
                 out[row, 2, :2] = radius, digit
                 row += 1
         if (not np.isfinite(out).all() or np.any(out[:, 2, 0] <= 0) or
                 np.any(np.sum((out[:, 1] - out[:, 0]) ** 2, axis=1) < 1e-16)):
-            raise ValueError("手指胶囊半径、长度或坐标无效，请检查代理缩放与动画")
+            raise ValueError(tr("Invalid finger capsule dimensions or position. Check proxy scale and animation"))
         return out

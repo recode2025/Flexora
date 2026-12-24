@@ -1,20 +1,20 @@
 # WhiteStocking_MIZI 实作，两根木棒撑开袜面，一根木棒挑起破口
 
-[Wiki 首页](Home.md) · [面板和按键](Panel.md) · [示例脚本](https://github.com/recode2025/Flexora/tree/v1.8.1/examples/mizi) · [播放完整视频](https://recode2025.github.io/Flexora/media/mizi.mp4) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4)
+[Wiki 首页](Home.md) · [面板和按键](Panel.md) · [示例脚本](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) · [播放完整视频](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4)
 
-两根圆头榉木棒先提起袜面，再向两侧撑开。[第 18 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=18)中间出现小裂口。拖到[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，可以看到下沿几束尚未断开的细丝。
+两根圆头榉木棒先提起袜面，再向两侧撑开。[第 18 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=18)中间出现小裂口。展开播放器下方的「双棒反力与逐列脱圈数」，按 `→` 逐帧看。到[第 28 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)，上方四列从左到右已分别松开 **15、6、5、10 针**。留意各条竖纹停在哪里。
 
 ![第 28 帧，两根木棒撑开袜面，裂口下方仍有横丝连接](../docs/media/mizi-spread.png)
 
-对照[第 48 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48)和[第 96 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=96)。双棒撤离后和单棒退出后，下方的梯纹都还在。变化在左上方。原来平滑的弧边多出一小段缺口，几针松开的细线垂在边缘。回到[第 76 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=76)，可以看到木棒从破口内侧挑起这一段，旁边的纵纹绕着棒头弯曲。
+对照[第 48 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48)和[第 96 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)。双棒撤离后和单棒退出后，下方的梯纹都还在。变化在左上方。原来平滑的弧边多出一小段缺口，几针松开的细线垂在边缘。回到[第 76 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)，可以看到木棒从破口内侧挑起这一段，旁边的纵纹绕着棒头弯曲。
 
 ![从左到右是第 48 帧双棒撤离后、第 76 帧单棒续撕、第 96 帧木棒退出后保留的新破口](../docs/media/mizi-comparison.jpg)
 
-[单独打开或下载单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)。这段从完整演示的第 49 帧开始，保留木棒伸入、挑起、撕开和退出四个动作。
+[单独打开或下载单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)。这段从完整演示的第 49 帧开始，保留木棒伸入、挑起、撕开和退出四个动作。
 
-**想在独立样布里试试指尖的力道**，下载 [Flexora 1.8.1 独立样布](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend)，按空格播放。橙色环表示想把手指移到哪里，薄荷色小球表示受力后的指尖。装好插件，就能在 Blender 面板里重算这块样布。具体按键见[拱形破口与指尖挑起](Arch-tear.md)。
+**先试可下载的样布**　[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)用两个抓点拉开布面，[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)用橙环和薄荷色小球表示指尖目标与受力位置。打开后按空格播放。它们使用各自的时间轴和独立布面。想改力度和关键帧，见[双棒撕裂与指尖挑起](Arch-tear.md)。
 
-**要复现视频里的 MIZI 特写**，请自备下文的原工程。第 1–48 帧由 NeDO 在代理布上计算抓点拉扯和断裂，两根木棒跟随抓点移动。第 49–96 帧改用单棒，逐针计算棒头与上缘线圈之间的双向作用力。已有相同姿势、相同参数的 1.6.0 代理布缓存，可从第 6 节开始。已有新版 `render.py` 输出的双棒工程，只想改第二次拉扯，可以直接看第 8 节。
+**要复现视频里的 MIZI 特写**，请自备下文的角色工程。第 1–48 帧，NeDO 代理布提供抓点轨迹和主破口。插件在破口附近计算双棒反力和逐列脱圈，结果作用于木棒、局部布片和纱线，保留原来的代理布缓存。第 49–96 帧，单根木棒伸入上缘，另算棒头与上缘线圈的相互作用。已有同样姿势和设置的 1.6.0 代理布缓存，可从第 6 节开始。已有 1.9.0 版 `render.py` 输出的双棒工程，只想改第二次拉扯，可以直接看第 8 节。
 
 ## 1. 先分清腿、丝袜和模拟用的布
 
@@ -22,12 +22,12 @@
 
 如果直接撕开 `body_base`，腿和丝袜会一起裂。我们复制一段小腿曲面给 Flexora 计算，下面称为**代理布**。撑起时，用一小片带原织纹的动画网格表现布料的高度。两根木棒撤走后，裂口和横丝留在原材质的副本上。腿的轮廓、骨架和脚部都保留。
 
-原模型、贴图和带角色的渲染工程都只在本地使用。要复现双棒版本，下载 [v1.8.1 完整源码](https://github.com/recode2025/Flexora/archive/refs/tags/v1.8.1.zip)。解压后保留 `examples/mizi` 与 `nedo_cloth` 的目录关系。案例会调用插件里的破口排线与局部线圈求解代码。[完整命令](https://github.com/recode2025/Flexora/tree/v1.8.1/examples/mizi)从仓库根目录运行，每一步指定新的输出路径。
+原模型、贴图和带角色的渲染工程都只在本地使用。要复现双棒版本，下载 [v1.9.0 完整源码](https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip)。解压后保留 `examples/mizi` 与 `nedo_cloth` 的目录关系。案例会调用插件里的破口排线与局部线圈求解代码。[完整命令](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)从仓库根目录运行，每一步指定新的输出路径。
 
 | 步骤 | 输入与输出 | 什么时候重做 |
 | --- | --- | --- |
 | `bake.py` | 从原工程取出小腿曲面，在单独的 `MIZI-Take.blend` 中烘焙，缓存放在旁边的 `NeDO_Cache` | 改抓点、动作、断裂参数或每根横丝股数 |
-| `cover.py` | 读取同一份缓存，按帧记录裂口和细丝，输出一张遮罩图 | 选用新缓存、改动 `fit.py` 的回缩幅度或 `ladder.py` 的破口和梯纹形状 |
+| `cover.py` | 从同一份缓存读取抓点运动和断丝时机，求解双棒接触和逐列脱圈，输出 48 帧遮罩 | 换缓存、修改局部脱圈强度、`fit.py` 的回缩幅度或 `ladder.py` 的破口和梯纹形状 |
 | `render.py` | 读取原工程、同一份缓存和遮罩图，生成两根圆头木棒和局部布片，另存带特写相机的工程 | 更换缓存、遮罩、双棒摆放或相机 |
 | `hook.py` | 读取 `render.py` 另存的双棒工程与同一份缓存，调用 `needle.py` 计算上缘续撕，调用 `dowel.py` 生成圆头榉木棒，保存 96 帧完整版 | 前一步有改动，或调整了木棒轨迹、接触半径或脱圈强度 |
 
@@ -93,7 +93,7 @@
 
 **分辨根数和股数。** 先用 1 股看断在哪里，再把「每根横丝股数」调到 4 重烘焙。每根横丝的四股在中间稍微散开，两端仍固定在布边。插件只计算原横丝的受力，四股随它一起断开。想让各股独立受力、先后断开，见[逐针和渔网的微纤维设置](Recipes.md)。
 
-**先建抓点控制器。** 左右控制器留空，点 **生成猛拉控制器**。在大纲视图找到 `NeDO · 左手`、`NeDO · 右手` 两个空物体。这两个名字对应插件面板的左右手栏位。它们通过抓握组带动布面。前 48 帧的两根木棒根据缓存贴合两个抓点，棒身不会给布片额外施力。第 8 节的单棒特写会单独计算木棒受力。
+**先建抓点控制器。** 左右控制器留空，点 **生成猛拉控制器**。在大纲视图找到 `NeDO · 左手`、`NeDO · 右手` 两个空物体。这两个名字对应插件面板的左右手栏位。它们通过抓握组带动代理布。第 6 节会从烘焙结果采样左右抓点，再计算双棒与线圈之间的反力。第 8 节的单棒特写单独计算上缘接触。
 
 **设置抓点先提后拉。** 用脚本复现时，`bake.py` 已经替换了默认动作，可以直接看下面的表。手动练习时，先另存副本，记下两个空物体的起点。逐个选中空物体，在动画摄影表里只显示所选物体的通道，选中该控制器的默认变换关键帧，按 `X` 删除。回到 3D 视图，按 `N` →「项目」，按表填写位置、旋转、缩放。鼠标悬停在各字段上按 `I` 插入关键帧。每到表中一帧，两边都要插，保持不动的位置也要插。
 
@@ -122,48 +122,61 @@
 
 | 演示帧 | 渲染工程 | 看哪里 |
 | --- | ---: | --- |
-| [9 · 夹紧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=9) | 957 | 观察两个抓点附近的布片收窄 |
-| [16 · 提起](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=16) | 964 | 两侧布片抬高，中间仍然连着 |
-| [18 · 初裂](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=18) | 966 | 首次断开 3 条网格边，抓点之间出现小裂口 |
-| [19–21 · 主破口](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=19) | 967–969 | 按两次 `→`。中间的横丝依次断开 5 根、1 根、1 根 |
-| [26 · 止裂](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=26) | 974 | 最后一条网格边断开 |
-| [28 · 双棒撑开](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28) | 976 | 看横向张开的破口和贴着下沿的几束细丝 |
-| [31 · 卸力](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=31) | 979 | 夹持力开始减小 |
-| [36 · 放开](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=36) | 984 | 两个抓点放开，布面落回腿上 |
-| [48 · 留丝](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=48) | 996 | 看左下梯纹里的两道粗横档，以及右边较短的纵纹 |
-| [66 · 挑起](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=66) | 1014 | 棒头托住左上弧边，观察弧边与腿面之间的空隙 |
-| [69 · 开始脱圈](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=69) | 1017 | 上缘第一针脱开 |
-| [75 · 反力峰值](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=75) | 1023 | 棒头承受约 3.79 N 的反力，累计脱开 38 针 |
-| [76 · 续撕](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=76) | 1024 | 棒头撑住短线圈，累计脱开 46 针 |
-| [79 · 停止扩展](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=79) | 1027 | 累计脱开 59 针，反力降到约 1.95 N |
-| [96 · 退出](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=96) | 1044 | 回到第 48 帧的机位，木棒已退出，上缘新撕开的缺口仍在 |
+| [9 · 夹紧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=9) | 957 | 观察两个抓点附近的布片收窄 |
+| [16 · 提起](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=16) | 964 | 两侧布片抬高，中间仍然连着 |
+| [18 · 初裂](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=18) | 966 | 首次断开 3 条网格边，抓点之间出现小裂口 |
+| [19–21 · 主破口](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=19) | 967–969 | 按两次 `→`。中间的横丝依次断开 5 根、1 根、1 根 |
+| [26 · 网格止裂](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=26) | 974 | 代理布最后一条网格边断开，破口附近的线圈还会继续脱开 |
+| [28 · 双棒撑开](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28) | 976 | 累计脱开 92 针，左、右棒分别受到约 0.190、0.221 N 的反力 |
+| [31 · 卸力](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=31) | 979 | 双棒阶段共脱开 99 针，开始松手。第 33 帧双棒局部反力归零 |
+| [36 · 放开](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=36) | 984 | 两个抓点放开，布面落回腿上 |
+| [48 · 留丝](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48) | 996 | 主梯纹松开 26 针，上方和下方各有四道长短不一的细纹 |
+| [66 · 挑起](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=66) | 1014 | 棒头托住左上弧边，观察弧边与腿面之间的空隙 |
+| [69 · 开始脱圈](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=69) | 1017 | 上缘第一针脱开 |
+| [75 · 反力峰值](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=75) | 1023 | 棒头承受约 3.79 N 的反力，累计脱开 38 针 |
+| [76 · 续撕](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76) | 1024 | 棒头撑住短线圈，累计脱开 46 针 |
+| [79 · 停止扩展](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=79) | 1027 | 累计脱开 59 针，反力降到约 1.95 N |
+| [96 · 退出](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96) | 1044 | 回到第 48 帧的机位，木棒已退出，上缘新撕开的缺口仍在 |
 
-前半段代理布共断开 **22 条网格边**，求解顶点从 7,104 增至 7,125。形成的 **21 根横丝**中，中心连续 7 根断开，剩下 **14 根**。每根分成 4 股，**代理布的回放缓存里有 56 股**。特写里的横档和细纹由下一节的脚本重新排布。两组抓点共 42 个，其中 3 个滑脱。RTX 5070 Laptop 上第 2–48 帧的求解均值为 **50.20 ms/帧**，不含投影和渲染。[查看烘焙记录](https://github.com/recode2025/Flexora/blob/v1.8.1/docs/validation/mizi.json)
+前半段代理布共断开 **22 条网格边**，求解顶点从 7,104 增至 7,125。形成的 **21 根横丝**中，中心连续 7 根断开，剩下 **14 根**。每根分成 4 股，**代理布的回放缓存里有 56 股**。特写里的横档和细纹由下一节的脚本重新排布。两组抓点共 42 个，其中 3 个滑脱。RTX 5070 Laptop 上第 2–48 帧的求解均值为 **50.20 ms/帧**，不含投影和渲染。[查看烘焙记录](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json)
 
 - 整个袜筒跟着抓点跑，先检查 `Cuffs` 权重和固定组选择。
 - 抓点滑走，核对「夹紧」是否早于大幅横拉，再试着提高「指腹摩擦」。抓住了仍拉不开，可适当降低「断裂拉伸比」。
 - 中间仍然排满横丝，保留「横丝断裂跨度」28，把「主破口大小」从 0.52 试着调到 0.65。若上下也断得太多，反向调小。只想让每束看起来更细密，改「每根横丝股数」。点 **切回源网格**，每次只改一项，再烘焙比较。
 
-## 6. 做横向拱形破口和左下梯纹
+## 6. 双棒怎样把破口拉出竖纹
 
-**先分清两个动作。** 两根木棒撤离后，布要沿小腿半径落回去，裂口两边却不必完全合拢。只增加横丝数量，布边依然会把丝带回去。这个镜头在读取缓存时分别控制这两个方向。下面是案例脚本的做法，具体命令见[复现步骤](https://github.com/recode2025/Flexora/tree/v1.8.1/examples/mizi)。
+**先分清两个动作。** 两根木棒撤离后，布要沿小腿半径落回去，裂口两边却不必完全合拢。只增加横丝数量，布边依然会把丝带回去。这个镜头在读取缓存时分别控制这两个方向。下面是案例脚本的做法，具体命令见[复现步骤](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)。
 
 1. 保留同一份 `NeDO_Cache/take_…` 里的 `cloth.pc2`、`rungs.pc2`、`rung_fibers.pc2` 和 `topology.npz`。前两份 PC2 保存布片和承力横丝，第三份保存分股回放。`fit.py` 从第 31 帧起，在绕腿角度和沿腿高度上保留该帧的部分拉伸，让布面仍能沿半径落回去。它同时调整破口中段和两端的局部轮廓，布边与丝线一起移动。
-2. 运行 `cover.py`。它调用 `ladder.py` 读取横丝两端的位置和断裂帧，跟着布边的间距调整破口的宽度。纱线沿着拱形上缘收拢，下沿只留下几束绷紧的丝，左下方逐渐拉出一条窄梯纹。输出遮罩的红通道记录带细丝的开口，绿通道记录边缘、纵纹和接触阴影，蓝通道记录去掉细丝的开口。
-3. `render.py` 读取原工程、同一次烘焙和遮罩图，给 `body_base` 的网格副本写入 `FlexoraBind` 参考位置。材质用它找到裂口，原 UV 继续定位织纹。`pinch.py` 给撑起的局部生成带形态键的布片和横丝，布片沿用原 UV、顶点色和材质，并加了一层随局部拉伸而变疏的透光纹理。`dowel.py` 负责生成木棒几何和木纹。两根棒的圆头贴着左右抓点运动，沿用缓存中的布面形变。案例脚本放大两侧向外撑开的幅度，左侧拉得更远。两侧细丝的端点取自这片动画网格。原角色骨架和场景灯光保留。
+2. 运行 `cover.py`。`fit.py` 从原始缓存中追踪两片抓握区，以夹紧的第 9 帧为起点计算两个抓点的位移。`ladder.py` 调用插件的 `spread_physics.solve()` 算出棒头受力后的位移、反力和各列已脱开的针数。线圈脱开会改变织物对两根木棒的阻力。`cover.py` 输出的遮罩图里，红通道记录带细丝的开口，绿通道记录边缘、纵纹和接触阴影，蓝通道记录去掉细丝的开口。
+3. `render.py` 读取原工程、同一次烘焙和遮罩图，给 `body_base` 的网格副本写入 `FlexoraBind` 参考位置。材质用它找到裂口，原 UV 继续定位织纹。`pinch.py` 把接触点相对目标的偏移应用到两侧隆起的局部布片，圆头木棒跟着这片布移动。布片保留原 UV、顶点色和材质，拉伸时透光纹理变疏。棒头位置还会根据布面、纱线和腿部间隙调整。原角色骨架和场景灯光保留。
 
 ### 检查两根木棒和纱线
 
 在大纲视图展开 `Flexora · Spread`，两根棒分别是 `Flexora · Spreader.L` 和 `Flexora · Spreader.R`。选中其中一根后按小键盘 `.`，绕到侧面看圆头贴着布边的位置。小键盘 `0` 返回相机。
 
-- 转到 **957** 帧，两个棒头中心相距约 23 毫米。按住 `→` 到 **979** 帧，间距增至约 113 毫米。每侧有 26 根细纱沿半径 5.6 毫米的棒头弯曲。选中 `Flexora · Caught wales`，按 `H` 隐藏这层细纱即可对比，按 `Alt+H` 恢复。
+- 转到 **957** 帧，再逐帧走到 **979** 帧。选中一根木棒，在「物体属性 → 自定义属性」中读 `force_N` 和 `broken`。前者是这根棒的反力大小，后者是整片局部模型累计脱针数，两根棒显示的总数相同。每侧另有 26 根细纱沿半径 5.6 毫米的棒头弯曲。选中 `Flexora · Caught wales`，按 `H` 隐藏这层细纱即可对比，按 `Alt+H` 恢复。
 - 想改撕开时机或拉距，在代理布工程里调整第 4 节的抓点轨迹，重新烘焙，再生成两段镜头。只移动渲染工程中的木棒不会重算前 48 帧。想改的是棒头粗细，可调整 `pinch.py` 的 `spread()` 中的 `radius`，重新运行 `render.py` 和 `hook.py`，并复查木棒与腿面是否穿插。
 
-### 调整破口和梯纹
+### 哪一针会先松开？
 
-`ladder.py` 把已撕开处两端的最大间距除以 **36 mm**，得到每帧的相对拉距。中心横丝断开后，插件的 `run_history()` 才允许梯纹向下发展。持续拉紧时，脱圈前缘逐行推进。抓点放松时，已脱开的行保留。`courses()` 按这个进度排出逐渐变细的横丝和末端两根细尖。贴腿遮罩和立体纱线共用这套排线，前缘位置来自烘焙记录，画面上增加的细线不计入求解器的断裂次数。
+代理布上的第一根横丝在第 19 帧断开。这时主梯纹和八条候选竖纹开始按各自的受力计算。每列先检查靠近破口的一针。它扛不住时，下一针才接着承力。一针松开后，两根棒能继续向外移动，其他列的受力也随之改变。如果棒头停在拉开的位置，仍在受力的针有可能继续松脱。解除夹持后，已脱开的线圈不会重新扣上。可延伸的方向和上限仍由原始破口轮廓决定。
 
-在自己的布面上用[按拉距展开梯纹](Arch-tear.md)时，插件改用两个抓点相对起始帧增加的距离来控制脱圈进度。换了抓点动画，要再点一次这个按钮。要在独立袜面上模拟从上缘继续撕的动作，另用「烘焙指尖续撕」。
+打开[第 21 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=21)，展开「双棒反力与逐列脱圈数」。这一帧两棒反力达到峰值，左棒约 **0.250 N**，右棒约 **0.279 N**，累计脱开 **25 针**。按 `→` 到第 31 帧，反力已下降，累计脱针增至 **99 针**。其中主梯纹 26 针，上方四列依次为 17、6、6、10 针，下方四列为 8、5、14、7 针。第 33 帧后仍保留这些数。播放器进入单棒特写后，双棒表格停在第 48 帧，后段的单棒脱针数单独统计。
+
+**只改拉距会怎样？** 固定主破口起裂时机和夹持时序，按比例缩放局部模型收到的左右抓点位移。下表不改变 NeDO 的代理布缓存。反力和针数用于对比这次动画，材料常数未经实物标定。
+
+| 抓点位移 | 左棒峰值反力 | 右棒峰值反力 | 双棒阶段累计脱针 |
+| ---: | ---: | ---: | ---: |
+| 10% | 0.062 N | 0.063 N | 0 |
+| 30% | 0.156 N | 0.172 N | 10 |
+| 65% | 0.230 N | 0.258 N | 51 |
+| 100% | 0.250 N | 0.279 N | 99 |
+
+查看[逐帧数据](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json)中的 `spread.frames` 和 `spread.displacement_sweep`。要从自己的缓存生成同样的报告，在仓库根目录运行 `python examples/mizi/spread_report.py dist/mizi-take`，把最后一个参数换成实际缓存目录。
+
+想让同一段拉扯更难脱针，可以把 `ladder.py` 中 `spread_load()` 的 `strength` 默认值从 1.0 调到 1.5，再按相同设置生成遮罩、双棒镜头和后半段。用自己的独立网格时，直接在插件里调整「双棒脱圈强度」，点 **烘焙双棒逐针撕裂**。详见[第 6 节的抓点关键帧练习](Arch-tear.md)。
 
 下面的参数在 `examples/mizi/ladder.py`，以当前破口宽度为单位。每次先改一项，换新路径重跑 `cover.py` 和 `render.py`。把渲染命令末尾的 `all` 换成 `28 48`，先对照双棒撑开和撤离后的两个状态。确认后再运行 `hook.py` 更新第二段镜头，无需重烘焙前半段的代理布。
 
@@ -171,7 +184,7 @@
 | --- | --- |
 | 上缘的拱高 | 把 `ARCH_HEIGHT` 从 0.351 调到 0.30，上缘就会平一些。 |
 | 梯纹偏左的程度 | 把 `LADDER_OFFSET` 从 −0.265 往 0 调，梯纹会靠近中间。 |
-| 梯纹的长度和两道横档 | 将 `LADDER_LENGTH` 从 1.16 减到 1.0，梯纹会提前收尾。`BARS` 中每一对数值控制一道横档离下沿的距离和厚度。若梯纹过短，第二道横档可能不会出现。 |
+| 梯纹可用长度和两道横档 | `LADDER_LENGTH` 为 1.16，调小会减少主梯纹可供脱开的行数。`BARS` 每一对数值控制一道横档离下沿的距离和厚度。力道较小时，梯纹可能还没有延伸到第二道横档。 |
 
 ### 调整双棒撤离后的回弹
 
@@ -211,7 +224,7 @@
 
 ### 打开特写工程，找到木棒的接触点
 
-1. 用 Blender 5.2 读取第 6 节 `render.py` **另存的工程**，运行 `examples/mizi/hook.py`。参数依次是前半段使用的缓存目录、新输出目录和 `all`，会渲染第 49–96 帧。把 `all` 换成 `76 96` 可以先看两张图。两种方式都保存完整的 96 帧工程。[可复制的 PowerShell 命令](https://github.com/recode2025/Flexora/tree/v1.8.1/examples/mizi)
+1. 用 Blender 5.2 读取第 6 节 `render.py` **另存的工程**，运行 `examples/mizi/hook.py`。参数依次是前半段使用的缓存目录、新输出目录和 `all`，会渲染第 49–96 帧。把 `all` 换成 `76 96` 可以先看两张图。两种方式都保存完整的 96 帧工程。[可复制的 PowerShell 命令](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)
 2. 两个目录里都有 `WhiteStocking_MIZI-Flexora.blend`。打开 **`hook.py` 输出目录**中的文件。时间轴应停在 **976**，对应演示第 **28** 帧的双棒撑开。转到 **1024**，查看第 **76** 帧的单棒续撕。按 `F12` 查看这一帧的光照和织纹。
 3. 在大纲视图展开 `Flexora · Under the rim`。球形空物体 **Flexora · Rod contact** 是受力后的接触点，整根木棒网格 `Flexora · Beech dowel` 跟着它移动。坐标轴形的 `Flexora · Pull target` 记录输入轨迹。按 `Shift+Alt+Z` 可切换叠加层。按住中键转到侧面观察两个位置的差距，小键盘 `0` 回到相机。
 4. 选中 **Flexora · Rod contact**，打开「物体属性 → 自定义属性」。`force_N` 是当前袜面对棒头的反作用力大小，单位为牛顿。`broken` 是这次续撕累计脱开的针数。用 `←`、`→` 在工程第 **1023–1027** 帧来回看，随着更多线圈脱开，木棒受到的阻力开始减小。
@@ -224,7 +237,7 @@
 
 ### 在已有的 MIZI 工程里重算一次
 
-1. 把 1.8.1 版特写工程另存一份，保留完整的 Flexora 源码目录。转到 **1024** 帧，选中坐标轴形的 **Flexora · Pull target**。按 `G`、`Y`，输入 `-0.002`，回车。这个机位上，全局 Y 负方向大致朝向小腿。把鼠标放在「项目 → 位置」字段上按 `I` 插帧。这里只改一个关键帧。
+1. 把 1.9.0 版特写工程另存一份，保留完整的 Flexora 源码目录。转到 **1024** 帧，选中坐标轴形的 **Flexora · Pull target**。按 `G`、`Y`，输入 `-0.002`，回车。这个机位上，全局 Y 负方向大致朝向小腿。把鼠标放在「项目 → 位置」字段上按 `I` 插帧。这里只改一个关键帧。
 2. 切到「脚本编写」工作区，在**文本编辑器**选择「文本 → 打开」，从源码目录中打开 `examples/mizi/retake.py`。鼠标留在文本编辑器上，按 `Alt+P` 运行。脚本读取 49–96 帧的目标位置，重新计算脱圈、反力、木棒接触点的位置和上缘形态键。只移动目标不会触发这一步。如果提示找不到 `needle.py`，检查是否用「打开」载入了源码目录里的文件。
 3. 选回 **Flexora · Rod contact**。在发布镜头的副本上试这一步，**1024** 帧的 `broken` 从 46 变成 **44**，**1044** 帧从 59 变成 **55**。用侧视图检查棒头和棒身是否穿过布边。确认后按 `Ctrl+S` 保存。重算会改写木棒接触点的关键帧，此前对球形空物体的预览调整需要重新做。
 

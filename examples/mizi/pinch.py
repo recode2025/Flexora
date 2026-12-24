@@ -14,7 +14,7 @@ from dowel import dowel
 
 from bake import extract
 from fit import cartesian, ease, polar, take
-from ladder import layout
+from ladder import layout, spread_load
 
 
 def material(name, color, roughness):
@@ -131,7 +131,7 @@ def caught_wales(collection, first, coords, rods, radius, material):
             loops.keyframe_insert(name, frame=first + f - 1)
 
 
-def spread(collection, first, coords, body, patch, yarn):
+def spread(collection, first, coords, body, patch, yarn, contact):
     """Follow the two simulated grip regions with rounded beech spreaders."""
     radius = 0.0056
     scene = bpy.context.scene
@@ -151,7 +151,7 @@ def spread(collection, first, coords, body, patch, yarn):
             deps = bpy.context.evaluated_depsgraph_get()
             cloth = BVHTree.FromObject(patch, deps)
             threads = BVHTree.FromObject(yarn, deps)
-        for rod, side, path, poses in rods:
+        for index, (rod, side, path, poses) in enumerate(rods):
             load = ease(f, 14, 30)
             entry = 1 - ease(f, 1, 9)
             release = ease(f, 31, 40)
@@ -183,6 +183,15 @@ def spread(collection, first, coords, body, patch, yarn):
                     else path[30, 1] + 0.008 + 0.026 * release
                 )
             poses.append((center.copy(), along))
+            reaction = contact.force[f - 1, index]
+            rod["force_N"] = float(np.linalg.norm(reaction))
+            rod["broken"] = int(contact.broken[f - 1].sum())
+            counts = contact.broken[f - 1].sum(axis=1)
+            for col, count in enumerate(counts):
+                rod[f"broken_{col}"] = int(count)
+                rod.keyframe_insert(data_path=f'["broken_{col}"]', frame=first + f - 1)
+            for name in ("force_N", "broken"):
+                rod.keyframe_insert(data_path=f'["{name}"]', frame=first + f - 1)
             rod.location = center
             for key in ("location", "rotation_euler"):
                 rod.keyframe_insert(key, frame=first + f - 1)
@@ -301,6 +310,10 @@ def dragged_loops(rest, triangles, coords):
 
 def insert(path, first):
     data, cloth, yarns = take(path)
+    contact = spread_load(data)
+    # Move the tips AND the entrained local knit with the elastic recoil.
+    # The global NeDO result and its material indices remain unchanged.
+    recoil = (contact.tips - data["grips"])[:, :, [0, 2, 1]] * [-1, 1, 1]
     points, normals, quads, uv, colors = extract()
     source = data["original"]
     if not np.allclose(
@@ -378,6 +391,11 @@ def insert(path, first):
         out[:, :, 0] -= 0.014 * right
         out[:, :, 1] += 0.0035 * right
         out[:, :, 2] += 0.001 * right
+        # Compact support around each contact, fading into the fixed cuff.
+        for index, side in enumerate((1, -1)):
+            blend = ease(-side * theta, 0.05, 0.33) * zone * grip
+            blend *= np.exp(-(((z - 0.224) / 0.024) ** 2))
+            out += blend[..., None] * recoil[:, index, None, :]
         return out
 
     theta, _, z = polar(data["vertices"])
@@ -463,4 +481,4 @@ def insert(path, first):
             ob.hide_viewport = away
             for name in ("hide_render", "hide_viewport"):
                 ob.keyframe_insert(name, frame=first + frame - 1)
-    spread(collection, first, coords, surface, obj, run)
+    spread(collection, first, coords, surface, obj, run, contact)

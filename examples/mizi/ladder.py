@@ -10,17 +10,35 @@ import sys
 from pathlib import Path
 import numpy as np
 
-from fit import HOLD_FRAME, cartesian, ease, polar
+from fit import cartesian, ease, polar
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from nedo_cloth.arch import courses, run_history  # noqa: E402
+from nedo_cloth.arch import courses  # noqa: E402
+from nedo_cloth.spread_physics import solve  # noqa: E402
 
 # Edit in fractions of the current opening width. Rebuild both the atlas
 # and the raised yarn from the same settings. No new bake is required.
+SPREAD_STRENGTH = 1.0  # local interlock work multiplier
 ARCH_HEIGHT = 0.351
 LADDER_OFFSET = -0.265
 LADDER_LENGTH = 1.16
 BARS = ((0.118, 0.049), (0.532, 0.066))  # (distance from lip, thickness)
+
+
+def spread_load(data, gain=1.0, strength=SPREAD_STRENGTH):
+    """Local two-way contact from the original proxy, before rendering edits."""
+    frames = np.arange(1, 49)
+    engagement = ease(frames, 9, 12) * (1 - ease(frames, 31, 33))
+    return solve(
+        data["grips"] * gain,
+        0.036,
+        fps=24,
+        strength=strength,
+        engaged=engagement,
+        opened=frames >= np.min(data["died"]),
+        length=LADDER_LENGTH,
+        offset=LADDER_OFFSET,
+    )
 
 
 def layout(data, lines):
@@ -59,16 +77,21 @@ def layout(data, lines):
     live = np.any(opened, axis=1, keepdims=True)
     released = ease(frames, 30, 39)
     pitch = 0.135 * (1 - released) - 0.024 * released
-    center = ground + 0.061 * width
     snapped = (frames >= died).sum(axis=1)
     intact = (opened & (frames < died)).sum(axis=1)
-    extension = (split[:, 0] * scale) / 0.036
-    # Stop the drive when the two grips release. A jumping solver sample then
-    # cannot advance the dropped stitch after the grip has opened.
-    extension *= 1 - ease(frames[:, 0], HOLD_FRAME, HOLD_FRAME + 3)
-    progress = run_history(extension, snapped)
+    contact = spread_load(data)
+    separation = np.maximum(0, contact.tips[:, 1, 0] - contact.tips[:, 0, 0])
+    # Scale only the loaded mouth by the rodded contacts' compliance.
+    # The cached post-release fit stays shared with the single-rod shot.
+    commanded = data["grips"][:, 1, 0] - data["grips"][:, 0, 0]
+    width *= (
+        1 - np.clip((commanded - separation) / np.maximum(0.018, commanded), 0, 0.25)
+    )[:, None]
+    center = ground + 0.061 * width
+    opening_load = np.linalg.norm(contact.force, axis=-1).mean(axis=1)
+    tension = np.minimum(1, opening_load / 0.24)
     holes, yarn, active, sizes = courses(
-        progress,
+        contact.progress[:, 0],
         snapped,
         intact,
         height=ARCH_HEIGHT,
@@ -77,8 +100,9 @@ def layout(data, lines):
         plies=lines.shape[2],
         bars=BARS,
         live=live[:, 0],
-        tension=np.minimum(1, extension),
-        shear=0.064 * extension,
+        tension=tension,
+        shear=0.060 * tension,
+        spread=contact,
     )
 
     def point(p):

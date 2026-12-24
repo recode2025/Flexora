@@ -44,20 +44,34 @@ $b = "C:\Blender\blender.exe"
 
 `bpy.ops.nedo_cloth.hand_example(fabric="STOCKING")` 和 `bpy.ops.nedo_cloth.hand_example(fabric="FISHNET")` 创建可烘焙的源物体。`bpy.ops.nedo_cloth.grip_controllers()` 为当前衣物已指定组、未指定控制器的手创建关键帧。`grip_tools.py` 根据抓点中心和网格法线构造拉动方向，`runtime/grip_motion.py` 生成手势。手套网格和形态键由 `nedo_cloth/grip_hands.py` 提供，独立于求解器。调用 `bpy.ops.nedo_cloth.stitch_example()` 创建逐针丝袜样布。`hand_example(fabric="FISHNET", microfibers=True)` 和 `stitch_example(microfibers=True)` 创建 4 股的手撕样布。加上 `fiber_collision=True` 启用逐股三维接触。需要保存各股轨迹时，再对源物体设置 `obj.nedo_cloth.fiber_geometry = True`。两种操作默认启用逐指碰撞，传入 `fingers=False` 可关闭接触并保留演示手套，传入 `gloves=False` 可只创建样布与空物体控制器。
 
-## 1.8 拱形破口、梯纹与逐针续撕
+## 1.9 界面翻译
 
-[1.8.1 安装回放记录](validation/compatibility-1.8.1.json)覆盖 Blender 3.6.23、4.2.23、4.5.12 和 5.2.0。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后一条命令需要新的输出路径，发布的练习工程用 Blender 4.5.12 生成。
+Blender 的 RNA、菜单和操作符统一用英文。新增名称时，在 `property_zh.py`、`interface_zh.py` 或 `messages_zh.py` 中补齐中文。动态消息先用 `tr()` 选择模板，再填入路径和物体名称。已保存的工程可能包含任一语言的节点名称，重烘焙时需保留原引用。`tests/blender_languages.py` 会在同一个会话中切换语言、重烘焙和清空缓存。
+
+## 1.9 双棒逐针撕裂与指尖续撕
+
+[1.9.0 安装回放记录](validation/compatibility-1.9.json)覆盖 Blender 3.6、4.0、4.1、4.2、4.5 和 5.2。下列测试直接使用源码，独立于 NeDO 和 CUDA。最后两条命令各需一个新的输出路径，发布的练习工程用 Blender 4.5 生成。
 
 ```powershell
-python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py tests/test_hook_physics.py
+python -m pytest -q tests/test_arch.py tests/test_mizi_ladder.py tests/test_hook_physics.py tests/test_spread_physics.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_arch_tool.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_rim_lift.py
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_languages.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_run_motion.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_hook_bake.py
 & $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python examples/arch_demo.py -- dist/Flexora-Arch-Test.blend
+& $b --background --factory-startup --disable-autoexec --python-exit-code 1 --python examples/spread_demo.py -- dist/Flexora-Spread-Test.blend
 ```
 
-`nedo_cloth/arch.py` 在展开平面中定义破口、梯纹、横丝和脱圈进度。`arch_tool.py` 把轮廓切入当前姿势的衣物副本。`run_motion.py` 采样两处抓点的世界距离，把下方梯纹的发展写入形态键。`rim_lift.py` 为布面和纱线装上实时挑起的几何节点。[MIZI](../examples/mizi/) 复用轮廓和接触节点，在共用皮肤与袜面的模型上另做投影。
+`nedo_cloth/arch.py` 在展开平面中定义破口和纱线轮廓。`arch_tool.py` 把轮廓切入当前姿势的衣物副本。`rim_lift.py` 为布面和纱线装上实时挑起的几何节点。[MIZI](../examples/mizi/) 复用轮廓和接触节点，在共用皮肤与袜面的模型上另做投影。
+
+### 双棒反力与逐列脱圈
+
+`spread_physics.solve()` 读取左右抓点相对初始帧的位移 `(帧数, 2, 3)`，用米表示。沿破口弦向右为 X，沿纵纹向上为 Y，离开布面为 Z。以至少 480 Hz 插值目标，24 fps 下每帧 20 个子步。每个子步从各纵行末端递推剩余针脚的等效刚度，联立求解两处弹性抓点和受拉线圈的平衡。各列只有最前一针累计超过阈值的损伤。脱圈后，承力位置和两棒遇到的阻力随之更新。
+
+`tips` 与 `force` 分别给出受力后的接触位移和作用在左右棒上的反力向量。对 `broken` 的最后一维求和，得到各帧九列的累计脱针数。第一列为主梯纹，后八列按 `arch.COLUMNS` 排列。列的位置和可用长度由切口形状约束，材料常数用于动画。测试应覆盖零拉距、轻重拉、单侧加力、夹持解除、强度变化和重烘焙。
+
+`run_motion.py` 从 Blender 采样动画目标，将逐列变化写入布面和纱线副本的形态键，另存两侧接触点动画。[MIZI 特写](../examples/mizi/) 从已有 NeDO 布片缓存读取目标轨迹和起裂条件，在局部模型中求解双棒反力。这个步骤不改写 NeDO 的 PC2 缓存。
 
 ### 指尖反力与脱圈
 

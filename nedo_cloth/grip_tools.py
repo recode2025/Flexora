@@ -7,6 +7,8 @@ from .capture import _array, _weights, grip_weights
 from .properties import grip_groups
 from .runtime.grip_motion import pose, weights
 
+from .i18n import tr
+
 
 def _basis(evaluated, grip, centers):
     """Face the front of a garment and pull along the line between grips."""
@@ -14,7 +16,7 @@ def _basis(evaluated, grip, centers):
     if all(point is not None for point in centers):
         x = centers[1] - centers[0]
         if x.length < 1e-8:
-            raise ValueError("左右抓握区中心重合，请分开两组")
+            raise ValueError(tr("The grip centers coincide. Move them apart"))
         x.normalize()
     else:
         x = rotation.col[0].copy()
@@ -82,7 +84,7 @@ def _controllers(scene, o, centers, basis):
     timing = o.grip_start, o.grip_close, o.grip_release, o.grip_end
     last = max(bake.end if not bake.scene_range else scene.frame_end,
                o.grip_end if o.grip_release else o.grip_close)
-    for center, name, key, side in zip(centers, ("左手", "右手"), ("grip_left", "grip_right"), (-1, 1)):
+    for center, name, key, side in zip(centers, (tr("Left Hand"), tr("Right Hand")), ("grip_left", "grip_right"), (-1, 1)):
         if center is None or getattr(o, key) is not None:
             continue
         hand = bpy.data.objects.new("NeDO · " + name, None)
@@ -107,7 +109,7 @@ def generate_controllers(context, obj):
     groups = grip_groups(obj, require_controllers=False)
     o = obj.nedo_cloth
     if not any(group and not ctrl for group, ctrl in zip(groups, (o.grip_left, o.grip_right))):
-        raise ValueError("抓握组已有控制器，要重新生成请先清空对应的控制器栏")
+        raise ValueError(tr("Clear the existing grip controllers before generating new ones"))
     centers, basis = _anchors(context, obj, groups)
     _controllers(context.scene, o, centers, basis)
 
@@ -116,7 +118,7 @@ def setup_hand_sample(scene, obj, points):
     """Create weighted patches in local metres, independent of cursor and units."""
     rest = np.column_stack((points[:, 0], points[:, 2], -points[:, 1]))
     centers = []
-    for w, name, key in zip(weights(rest).T, ("左手", "右手"), ("grip_left_group", "grip_right_group")):
+    for w, name, key in zip(weights(rest).T, (tr("Left Hand"), tr("Right Hand")), ("grip_left_group", "grip_right_group")):
         group = obj.vertex_groups.new(name=name)
         for i in np.flatnonzero(w):
             group.add([int(i)], float(w[i]), "REPLACE")

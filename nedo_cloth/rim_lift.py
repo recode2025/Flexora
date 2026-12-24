@@ -5,6 +5,8 @@ from math import isfinite
 import bpy
 from mathutils import Vector
 
+from .i18n import tr
+
 
 def _input(tree, name, kind, direction="INPUT"):
     if hasattr(tree, "interface"):
@@ -54,7 +56,7 @@ def _build(tree, anchor, normal, along, width, radius, reach, mask):
     source = node("NodeGroupInput", -2, 3)
     info = node("GeometryNodeObjectInfo", -1, 2)
     info.transform_space = "RELATIVE"
-    connect(source.outputs["指尖"], info.inputs["Object"])
+    connect(source.outputs[tr("Fingertip")], info.inputs["Object"])
     point = node("GeometryNodeInputPosition", -1, 0).outputs[0]
     delta = vector("SUBTRACT", info.outputs["Location"], point, 0, 2)
     # Project against the same outward vector on yarn and cloth. Local tube
@@ -89,7 +91,7 @@ def _build(tree, anchor, normal, along, width, radius, reach, mask):
         value = next(socket for socket in patch.outputs if socket.enabled and socket.name == "Attribute")
         band = scalar("MULTIPLY", band, value, 7, -2)
     load = scalar("MULTIPLY", load, band, 7, 1)
-    load = scalar("MULTIPLY", load, source.outputs["挑起强度"], 8, 2)
+    load = scalar("MULTIPLY", load, source.outputs[tr("Lift Strength")], 8, 2)
     offset = vector("SCALE", normal, load, 9, 2)
     # A removed Object Info target has zero scale. Never let the world
     # origin take over as a contact point if the artist deletes the control.
@@ -113,27 +115,27 @@ def attach(obj, finger, anchor, normal, along, width, *, radius=None, reach=None
     radius = 0.40 * width if radius is None else radius
     reach = 0.85 * width if reach is None else reach
     if not all(map(isfinite, (*anchor, *normal, *along, width, radius, reach, strength))):
-        raise ValueError("破口位置与尺寸需要是有限数值")
+        raise ValueError(tr("Tear position and dimensions must be finite"))
     if min(width, radius, reach) <= 0 or not 0 <= strength <= 1:
-        raise ValueError("破口宽度和挑起范围必须为正值，挑起强度应在 0 到 1 之间")
+        raise ValueError(tr("Use positive width and radius, and a lift strength from 0 to 1"))
     if not finger or obj == finger:
-        raise ValueError("请指定独立的指尖物体")
+        raise ValueError(tr("Choose a separate fingertip object"))
     normal.normalize()
     along -= normal * along.dot(normal)
     if not normal.length or along.length < 1e-6:
-        raise ValueError("请指定有效的袜面法线和抽丝方向")
+        raise ValueError(tr("Provide a valid surface normal and run direction"))
     along.normalize()
-    tree = bpy.data.node_groups.new("Flexora · 挑起破口", "GeometryNodeTree")
+    tree = bpy.data.node_groups.new(tr("Flexora · Lift Rim"), "GeometryNodeTree")
     modifier = None
     try:
         _input(tree, "Geometry", "NodeSocketGeometry")
-        target = _input(tree, "指尖", "NodeSocketObject")
-        amount = _input(tree, "挑起强度", "NodeSocketFloat")
+        target = _input(tree, tr("Fingertip"), "NodeSocketObject")
+        amount = _input(tree, tr("Lift Strength"), "NodeSocketFloat")
         amount.min_value, amount.max_value, amount.default_value = 0., 1., strength
         _input(tree, "Geometry", "NodeSocketGeometry", "OUTPUT")
         mask = obj.data.attributes.get("flexora_tear_patch")
         _build(tree, anchor, normal, along, width, radius, reach, mask.name if mask else None)
-        modifier = obj.modifiers.new("Flexora · 挑起破口", "NODES")
+        modifier = obj.modifiers.new(tr("Flexora · Lift Rim"), "NODES")
         modifier.node_group = tree
         if hasattr(modifier, "properties") and hasattr(modifier.properties, "inputs"):
             # Blender 5.2 uses RNA socket properties rather than ID properties.

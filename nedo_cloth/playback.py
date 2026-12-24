@@ -8,6 +8,8 @@ import numpy as np
 
 from .runtime.cache import HEADER, pc2_header
 
+from .i18n import tr
+
 
 def _socket(group, direction):
     if hasattr(group, "interface"):
@@ -23,9 +25,9 @@ def _enabled(sockets, name):
 
 def _thread_nodes(obj, material, radius, ladder, stitch=False, detail=False, *, rollback):
     """Only render tubes after the simulation modifier. Their profile costs no solver DOFs."""
-    ng = bpy.data.node_groups.new("NeDO · 纱线", "GeometryNodeTree")
+    ng = bpy.data.node_groups.new(tr("NeDO · Yarn"), "GeometryNodeTree")
     rollback.callback(bpy.data.node_groups.remove, ng, do_unlink=True)
-    modifier = obj.modifiers.new("NeDO · 纱线", "NODES")
+    modifier = obj.modifiers.new(tr("NeDO · Yarn"), "NODES")
     modifier.node_group = ng
     _socket(ng, "INPUT")
     _socket(ng, "OUTPUT")
@@ -101,7 +103,7 @@ def _cache(obj, path, cfg):
     with path.open("rb") as handle:
         if (handle.read(HEADER.size) != pc2_header(count, cfg.frames)
                 or path.stat().st_size != HEADER.size + count * 12 * cfg.frames):
-            raise ValueError(f"缓存尺寸与网格不符 {path.name}")
+            raise ValueError(tr("Cache size does not match the mesh in {path_name}").format(path_name=path.name))
     mod = obj.modifiers.new("NeDO · PC2", "MESH_CACHE")
     mod.cache_format = "PC2"
     name = str(path.resolve())
@@ -145,9 +147,9 @@ def _weld_before_split(obj, data, cfg):
         source = data["original"]
         ids = np.flatnonzero(np.bincount(source)[source] > 1)
     if len(ids):
-        group = obj.vertex_groups.new(name="NeDO · 裂缝")
+        group = obj.vertex_groups.new(name=tr("NeDO · Tear"))
         group.add(ids.tolist(), 1.0, "REPLACE")
-        mod = obj.modifiers.new("NeDO · 未开裂处合并", "WELD")
+        mod = obj.modifiers.new(tr("NeDO · Weld Intact Edges"), "WELD")
         mod.vertex_group = group.name
         mod.merge_threshold = 1.0e-7 / cfg.unit
 
@@ -164,7 +166,7 @@ def _thread_lifetimes(mesh, pairs, born, died):
     order = original.argsort()
     indices = order[np.searchsorted(original[order], keys(edges))]
     if len(edges) != len(pairs) or not np.array_equal(original[indices], keys(edges)):
-        raise ValueError("横丝边索引不一致")
+        raise ValueError(tr("Cross-thread edge indices do not match"))
     for name, values in (("nedo_birth", born), ("nedo_break", died)):
         attr = mesh.attributes.new(name, "INT", "EDGE")
         attr.data.foreach_set("value", np.ascontiguousarray(values[indices], np.int32))
@@ -182,7 +184,7 @@ def reveal_source(context, result):
     items = _siblings(context, result)
     if any(not item.get("nedo_source") or item["nedo_source"].name not in context.view_layer.objects
            for item in items):
-        raise ValueError("源网格不在当前视图层")
+        raise ValueError(tr("Source mesh is outside the current view layer"))
     for item in items:
         _source(context, item)
 
@@ -190,7 +192,7 @@ def reveal_source(context, result):
 def _source(context, result):
     source = result.get("nedo_source")
     if not source or source.name not in context.view_layer.objects:
-        raise ValueError("源网格不在当前视图层")
+        raise ValueError(tr("Source mesh is outside the current view layer"))
     for obj in [result, *[c for c in result.children if c.get("nedo_rungs")]]:
         obj.hide_set(True)
         obj.hide_render = True
@@ -208,7 +210,7 @@ def reveal_result(context, source):
         # A user can rename either side or delete an old take.
         result = next((o for o in context.view_layer.objects if o.get("nedo_source") == source), None)
     if result is None:
-        raise ValueError("该视图层中找不到上次烘焙的结果")
+        raise ValueError(tr("Last bake not found in this view layer"))
     for sibling in _siblings(context, result):
         other = sibling.get("nedo_source")
         if other and other.name in context.view_layer.objects:
@@ -231,7 +233,7 @@ def _build(context, capture, rollback):
     source = capture.obj
     cfg = capture.settings
     if context.scene != capture.scene or source.name not in context.view_layer.objects:
-        raise ValueError("场景已切换或源网格已移除，保留磁盘缓存")
+        raise ValueError(tr("Scene changed or source removed. Disk cache kept"))
     report = json.loads((folder / "result.json").read_text(encoding="utf-8"))
     with np.load(folder / "topology.npz", allow_pickle=False) as data:
         detail = "fiber_vertices" in data
@@ -257,7 +259,7 @@ def _build(context, capture, rollback):
             prefix = "rung_fiber_" if split else "rung_"
             life = "rung_fiber_" if split else ""
             pairs = data[prefix + "edges"]
-            child = _make_mesh("NeDO · 抽丝", data[prefix + "vertices"], pairs,
+            child = _make_mesh(tr("NeDO · Runs"), data[prefix + "vertices"], pairs,
                                np.empty((0, 3), np.int32), rollback)
             _thread_lifetimes(child.data, pairs, data[life + "born"], data[life + "died"])
             _cache(child, folder / ("rung_fibers.pc2" if split else "rungs.pc2"), cfg)

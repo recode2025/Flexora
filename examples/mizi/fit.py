@@ -80,6 +80,18 @@ def take(folder):
         folder = takes[0].parent
     with np.load(folder / "topology.npz", allow_pickle=False) as stored:
         data = dict(stored)
+    # Track material, not the moving silhouette or the art-directed fold.
+    # A positive chart X points to screen right in this shot.
+    raw = np.fromfile(folder / "cloth.pc2", "<f4", offset=32).reshape(48, -1, 3)
+    x, y, z = raw[0].T
+    tracks = []
+    for side in (1, -1):
+        core = (np.hypot(x - 0.095 - side * 0.010, z - 0.224) < 0.0045) & (y > 0.234)
+        if not core.any():
+            raise ValueError("Expected both MIZI grip patches in the NeDO bake.")
+        path = raw[:, core].mean(axis=1)
+        tracks.append((path - path[8])[:, [0, 2, 1]] * [-1, 1, 1])
+    data["grips"] = np.stack(tracks, axis=1)
     cloth = read_cache(folder / "cloth.pc2")
     count = int(data.get("rung_fiber_count", 1))
     if count > 1:

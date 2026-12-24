@@ -8,6 +8,7 @@ import time
 import bpy
 
 from . import operators, runtime_manager as manager
+from .i18n import tr
 from .jobs import interpreter
 
 
@@ -39,7 +40,7 @@ class RuntimeStatus:
                                                 stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT,
                                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except (OSError, ValueError) as exc:
-            self.error = str(exc)
+            self.error = tr(str(exc))
             if action == "probe":
                 self.checked, self.ready = exe, False
             return
@@ -70,14 +71,16 @@ class RuntimeStatus:
             if Path(prefs.python_path.strip()) == manager.runtime_dir() / manager.EXE:
                 prefs.python_path = ""
             self.checked, self.ready = None, False
-            self.message = "已卸载计算环境，烘焙缓存已保留"
+            self.message = tr("Runtime removed. Baked caches preserved")
             return
         if code or not self.ready:
             reason = next((s for s in reversed(lines) if s.startswith(("ERROR: ", "ModuleNotFoundError: "))), None)
-            self.error = self.error or reason or (lines[-1] if lines else f"操作失败，退出码 {code}")
+            message = reason or (lines[-1] if lines else "")
+            self.error = self.error or (tr(message.removeprefix("ERROR: ")) if message else
+                                        tr("Operation failed with exit code {code}").format(code=code))
         else:
             device = next((s.split(" / ")[1] for s in lines if s.startswith("NeDO / ")), "")
-            self.message = f"计算环境已就绪  {device}".rstrip()
+            self.message = tr("Runtime ready  {device}").format(device=device).rstrip()
 
 
 status = RuntimeStatus()
@@ -93,9 +96,10 @@ def _poll():
     if code is None:
         if status.action == "probe" and time.monotonic() - status.started > 120:
             status.process.kill()
-            status.error = "检测超时，请检查 Python 和显卡驱动"
+            status.error = tr("Check timed out. Check Python and your graphics driver")
         elif status.action == "install":
-            stage = next((s for s in reversed(status.lines()) if s.startswith("正在")), "")
+            # The external setup script logs these stage markers in Chinese.
+            stage = next((tr(s) for s in reversed(status.lines()) if s.startswith("正在")), "")
             if stage and status.message != stage:
                 status.message = stage
                 operators.redraw(bpy.context)
@@ -125,8 +129,8 @@ def unregister():
 
 class NEDO_OT_runtime_check(bpy.types.Operator):
     bl_idname = "nedo_cloth.runtime_check"
-    bl_label = "重新检测"
-    bl_description = "在独立进程中检查依赖、CUDA 和模型权重"
+    bl_label = "Check Again"
+    bl_description = "Check dependencies, CUDA and model weights in a separate process"
 
     @classmethod
     def poll(cls, context):
@@ -139,8 +143,8 @@ class NEDO_OT_runtime_check(bpy.types.Operator):
 
 class NEDO_OT_runtime_install(bpy.types.Operator):
     bl_idname = "nedo_cloth.runtime_install"
-    bl_label = "安装计算环境"
-    bl_description = "联网下载 PyTorch 等依赖，验证成功后切换到共享 NeDO 环境"
+    bl_label = "Install Runtime"
+    bl_description = "Download PyTorch and other dependencies, then switch to the shared NeDO runtime after verification"
 
     @classmethod
     def poll(cls, context):
@@ -155,8 +159,8 @@ class NEDO_OT_runtime_install(bpy.types.Operator):
 
 class NEDO_OT_runtime_uninstall(bpy.types.Operator):
     bl_idname = "nedo_cloth.runtime_uninstall"
-    bl_label = "卸载计算环境"
-    bl_description = "卸载插件管理的共享环境，外部 Python 只解除关联。保留烘焙缓存"
+    bl_label = "Uninstall Runtime"
+    bl_description = "Remove the managed runtime or unlink an external Python installation. Keep all baked caches"
     bl_options = {"INTERNAL"}
 
     @classmethod
@@ -170,18 +174,18 @@ class NEDO_OT_runtime_uninstall(bpy.types.Operator):
 
     def draw(self, context):
         if self.remove:
-            self.layout.label(text="将删除下列共享环境。请先停止其他 Blender 中的烘焙。", icon="ERROR")
+            self.layout.label(text="Stop bakes in other Blender sessions before removing this shared runtime.", icon="ERROR")
             self.layout.label(text=str(manager.runtime_dir()))
         else:
-            self.layout.label(text="仅在本插件中解除外部环境关联，保留 Python 和全部文件。", icon="INFO")
+            self.layout.label(text="Unlink this external runtime. Python and all files will remain in place.", icon="INFO")
             self.layout.label(text=str(self.exe))
-        self.layout.label(text="已烘焙的缓存会保留。")
+        self.layout.label(text="Baked caches will be preserved.")
 
     def execute(self, context):
         exe = interpreter(context)
         if (operators.active_job or status.process or not hasattr(self, "remove")
                 or exe != self.exe or self.remove != _remove_managed(exe)):
-            self.report({"WARNING"}, "请重新确认卸载目标")
+            self.report({"WARNING"}, tr("Confirm which runtime to remove"))
             return {"CANCELLED"}
         if self.remove:
             status.start("uninstall")
@@ -191,7 +195,7 @@ class NEDO_OT_runtime_uninstall(bpy.types.Operator):
             prefs.managed_only = True
             status.checked = status.log = None
             status.ready, status.error = False, ""
-            status.message = "已解除外部环境关联，未删除任何文件"
+            status.message = tr("External runtime unlinked. All files preserved")
             operators.redraw(context)
         return {"FINISHED"}
 
@@ -213,13 +217,13 @@ def draw_preferences(prefs, context):
     if exe:
         col.label(text=str(exe), icon="FILE_FOLDER")
     if busy:
-        label = {"probe": "正在检测计算环境与 CUDA", "install": "正在安装计算环境",
-                 "uninstall": "正在卸载计算环境"}[status.action]
+        label = {"probe": "Detecting the runtime and CUDA", "install": "Installing the runtime",
+                 "uninstall": "Uninstalling the runtime"}[status.action]
         col.label(text=status.message or label, icon="TIME")
     elif operators.active_job:
-        col.label(text="请等待烘焙结束后再管理计算环境", icon="TIME")
+        col.label(text="Wait for the bake to finish before managing the runtime", icon="TIME")
     elif exe and exe != status.checked:
-        col.label(text="正在检测计算环境与 CUDA", icon="TIME")
+        col.label(text="Detecting the runtime and CUDA", icon="TIME")
         if not bpy.app.timers.is_registered(_auto_check):
             bpy.app.timers.register(_auto_check, first_interval=.15)
     else:
@@ -229,14 +233,14 @@ def draw_preferences(prefs, context):
             col.label(text=status.message, icon="CHECKMARK")
         if not exe or not status.ready:
             if prefs.python_path.strip() and not exe:
-                col.label(text="指定路径无效，请修正或清空「NeDO 引擎 Python」", icon="ERROR")
+                col.label(text="Invalid path. Correct or clear the NeDO Runtime Python field", icon="ERROR")
             elif not exe:
-                col.label(text="未检测到可用的计算环境", icon="INFO")
-            col.label(text="需独立的 64 位 Python 3.12–3.14，留空自动查找。")
+                col.label(text="No usable runtime found", icon="INFO")
+            col.label(text="Use standalone 64-bit Python 3.12–3.14. Leave blank to search automatically.")
             col.prop(prefs, "installer_python")
-            col.label(text="首次安装需联网下载 PyTorch 等大型依赖。安装成功后自动切换到共享环境。")
+            col.label(text="Setup downloads PyTorch and other large packages, then switches to the shared runtime.")
             if not getattr(bpy.app, "online_access", True):
-                col.label(text="安装前请在偏好设置 → 系统中允许联网", icon="INFO")
+                col.label(text="Enable online access in Preferences → System before installing", icon="INFO")
             col.operator("nedo_cloth.runtime_install", icon="IMPORT")
         row = col.row(align=True)
         if exe:
@@ -244,10 +248,10 @@ def draw_preferences(prefs, context):
         if _remove_managed(exe):
             row.operator("nedo_cloth.runtime_uninstall", icon="TRASH")
         elif exe:
-            row.operator("nedo_cloth.runtime_uninstall", text="卸载计算环境（仅解除关联）", icon="UNLINKED")
+            row.operator("nedo_cloth.runtime_uninstall", text="Unlink External Runtime", icon="UNLINKED")
     if (busy or current) and status.log and status.log.is_file():
-        col.operator("wm.path_open", text="查看日志", icon="TEXT").filepath = str(status.log)
-    col.label(text="新烘焙需要 NVIDIA 显卡和支持 CUDA 13 的驱动。播放已烘焙缓存无需 CUDA。")
+        col.operator("wm.path_open", text="View Log", icon="TEXT").filepath = str(status.log)
+    col.label(text="New NeDO bakes require an NVIDIA GPU and a CUDA 13 driver. Cache playback works without CUDA.")
 
 
 CLASSES = (NEDO_OT_runtime_check, NEDO_OT_runtime_install, NEDO_OT_runtime_uninstall)

@@ -162,7 +162,7 @@ def reject_topology_changes(module, context, folder):
         try:
             cap.advance(context)
         except ValueError as exc:
-            assert "拓扑" in str(exc), exc
+            assert "拓扑" in str(exc) or "topology" in str(exc).lower(), exc
         else:
             raise AssertionError("Animated topology change was not rejected")
     finally:

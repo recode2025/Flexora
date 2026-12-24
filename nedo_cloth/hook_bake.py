@@ -8,6 +8,8 @@ import numpy as np
 
 from . import playback, run_motion
 
+from .i18n import tr
+
 
 def _owner(context):
     obj = context.active_object
@@ -19,8 +21,8 @@ def _owner(context):
 
 class NEDO_OT_bake_hook(bpy.types.Operator):
     bl_idname = "nedo_cloth.bake_hook"
-    bl_label = "烘焙指尖续撕"
-    bl_description = "采样场景起止帧的指尖位置，求解线圈受力、脱圈和实际指尖运动"
+    bl_label = "Bake Rim Pull"
+    bl_description = "Sample the target across the scene frame range and solve stitch forces, release and fingertip motion"
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod
@@ -36,14 +38,14 @@ class NEDO_OT_bake_hook(bpy.types.Operator):
         except Exception as error:
             self.report({"ERROR"}, str(error))
             return {"CANCELLED"}
-        self.report({"INFO"}, f"指尖续撕已烘焙，脱开 {obj['flexora_hook_breaks']} 针")
+        self.report({"INFO"}, tr("Rim pull baked. Released {count} stitches").format(count=obj['flexora_hook_breaks']))
         return {"FINISHED"}
 
 
 class NEDO_OT_clear_hook(bpy.types.Operator):
     bl_idname = "nedo_cloth.clear_hook"
-    bl_label = "清除续撕并恢复实时预览"
-    bl_description = "移除逐针位移，恢复原有指尖预览，保留目标动画和下方梯纹"
+    bl_label = "Clear Rim Bake and Restore Preview"
+    bl_description = "Clear baked stitch motion and restore the live preview while keeping the target animation and lower run"
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod
@@ -173,7 +175,7 @@ def _patch(part, chart, width, yarn=False):
     if not yarn:
         layer = part.data.attributes.get("flexora_tear_patch")
         if not layer:
-            raise ValueError("缺少破口区域标记，请重新生成拱形破口")
+            raise ValueError(tr("Missing tear region. Create the arch tear again"))
         patch = np.empty(len(x), "f")
         layer.data.foreach_get("value", patch)
         active &= patch > 0
@@ -226,7 +228,7 @@ def _drop_cache(obj):
 def _cache(context, points, motion, rollback):
     # Keep the absolute ladder keys on the garment intact. Store only the
     # moving upper-edge offsets on a hidden, unconnected point cloud.
-    mesh = bpy.data.meshes.new("Flexora · 线圈位移")
+    mesh = bpy.data.meshes.new(tr("Flexora · Stitch Displacement"))
     helper = bpy.data.objects.new(mesh.name, mesh)
     helper["flexora_hook_cache"] = True
     rollback.callback(_drop_cache, helper)
@@ -253,7 +255,7 @@ def _offset(context, part, points, index, motion, rollback):
     layer = part.data.attributes.new("flexora_loop_sample", "INT", "POINT")
     rollback.callback(part.data.attributes.remove, layer)
     layer.data.foreach_set("value", index)
-    tree = bpy.data.node_groups.new("Flexora · 逐针续撕", "GeometryNodeTree")
+    tree = bpy.data.node_groups.new(tr("Flexora · Rim Pull"), "GeometryNodeTree")
     rollback.callback(bpy.data.node_groups.remove, tree, do_unlink=True)
     tree["flexora_hook_sample"] = layer.name
     playback._socket(tree, "INPUT")
@@ -300,7 +302,7 @@ def _components(part):
         if group.get("flexora_hook_sample"):
             baked = modifier
         elif any(
-            node.type == "GROUP_INPUT" and node.outputs.get("挑起强度")
+            node.type == "GROUP_INPUT" and (node.outputs.get("Lift Strength") or node.outputs.get("挑起强度"))
             for node in group.nodes
         ):
             live = modifier
@@ -337,7 +339,7 @@ def _drop_tip(tip):
 def _tip(context, obj, positions, result, rollback):
     # Key a fresh action and swap it onto the existing output, so changing
     # the pull never unparents a hand model or invalidates its constraints.
-    tip = bpy.data.objects.new("Flexora · 受力指尖", None)
+    tip = bpy.data.objects.new(tr("Flexora · Fingertip Contact"), None)
     rollback.callback(_drop_tip, tip)
     tip.parent = obj
     tip.empty_display_type = "SPHERE"
@@ -369,7 +371,7 @@ def _publish_tip(obj, candidate):
             anim.action_slot = candidate.animation_data.action_slot
         _drop_action(previous)
         _drop_tip(candidate)
-        constraint = target.constraints.get("Flexora · 目标预览")
+        constraint = target.constraints.get("Flexora · Target Preview") or target.constraints.get("Flexora · 目标预览")
         if constraint:
             target.constraints.remove(constraint)
         obj["flexora_hook_tip"] = target
@@ -408,7 +410,7 @@ def clear(context, obj):
             tip["force_N"] = 0.0
             tip["broken"] = 0
             follow = tip.constraints.new("COPY_LOCATION")
-            follow.name = "Flexora · 目标预览"
+            follow.name = tr("Flexora · Target Preview")
             follow.target = obj.get("flexora_finger")
             obj["flexora_hook_spare"] = tip
         else:
@@ -421,16 +423,16 @@ def bake(context, obj):
 
     finger = obj.get("flexora_finger")
     if not finger or finger.name not in context.view_layer.objects:
-        raise ValueError("找不到指尖接触点，请从源网格重新生成破口")
+        raise ValueError(tr("No fingertip contact found. Create the tear again from the source mesh"))
     scene = context.scene
     if scene.frame_end <= scene.frame_start:
-        raise ValueError("请设置场景起止帧，给指尖目标添加位置关键帧")
+        raise ValueError(tr("Set the scene frame range and keyframe the fingertip target"))
     parts = _parts(obj)
     components = [_components(part) for part in parts]
     if len(parts) != 2 or any(not live for live, old in components):
-        raise ValueError("需要完整的破口、纱线和指尖预览修改器")
+        raise ValueError(tr("The tear, yarn and fingertip preview modifiers are required"))
     if any(part.data.users > 1 for part in parts):
-        raise ValueError("请先将破口和横丝的网格数据各自独立化")
+        raise ValueError(tr("Make the fabric and thread meshes single-user before baking"))
     controls = obj.nedo_cloth
     anchor = np.asarray(obj["flexora_anchor"])
     normal = np.asarray(obj["flexora_normal"])
@@ -440,7 +442,7 @@ def bake(context, obj):
     unit = float(scene.unit_settings.scale_length)
     scales = np.array(obj.matrix_world.to_scale())
     if min(scales) <= 0 or not np.allclose(scales, scales[0]):
-        raise ValueError("请保持破口副本等比缩放，或缩放原物体后重新生成")
+        raise ValueError(tr("Use uniform scale on the tear copy or rescale the source and create it again"))
     unit *= scales[0]
     width = float(obj["flexora_width"]) * unit
 
@@ -449,7 +451,7 @@ def bake(context, obj):
 
     patches = [_patch(part, chart, width, part != obj) for part in parts]
     if any(len(points) < 3 for points, _ in patches):
-        raise ValueError("无法定位破口上缘")
+        raise ValueError(tr("Could not locate the upper rim"))
     depth = _surface(patches[0][0], width)
     targets, engage = _targets(context, obj, finger, chart, depth)
     result = simulate(

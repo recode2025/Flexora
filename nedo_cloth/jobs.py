@@ -12,6 +12,8 @@ from .playback import publish, publish_group
 from .properties import read_settings
 from .runtime_manager import interpreter_path, isolated_env, FLAGS
 
+from .i18n import tr
+
 
 def interpreter(context):
     """Use only a user preference, a machine setting, or this checkout's own environment."""
@@ -26,10 +28,10 @@ def _directory(scene):
     specified = scene.nedo_bake.cache_directory
     if specified:
         if not bpy.data.filepath and specified.startswith("//"):
-            raise ValueError("相对缓存路径需要先保存 .blend，或改用绝对路径")
+            raise ValueError(tr("Save the .blend file first or use an absolute cache path"))
         folder = Path(bpy.path.abspath(specified)).expanduser()
         if not folder.is_absolute():
-            raise ValueError("缓存目录应为绝对路径或以 // 开头的工程路径")
+            raise ValueError(tr("Use an absolute cache path or a project path starting with //"))
     elif bpy.data.filepath:
         folder = Path(bpy.data.filepath).parent / "NeDO_Cache"
     else:
@@ -53,19 +55,19 @@ def joint_objects(context):
     """Stable input order, independent of selection history and active layer."""
     selected = [obj for obj in context.selected_objects if obj.type == "MESH"]
     if len(selected) < 2 or context.active_object not in selected:
-        raise ValueError("请同时选中至少两件源衣物网格，活动物体也要选中")
+        raise ValueError(tr("Select at least two source garments including the active object"))
     items = []
     for obj in sorted(selected, key=lambda o: (o.name_full, o.library.filepath if o.library else "")):
         if obj.mode != "OBJECT" or obj.get("nedo_source") or obj.get("nedo_rungs"):
-            raise ValueError(f"{obj.name} 不是可参与联合烘焙的源衣物")
+            raise ValueError(tr("{obj_name} is not a source garment for a joint bake").format(obj_name=obj.name))
         try:
             cfg = read_settings(context.scene, obj)
         except ValueError as error:
-            raise ValueError(f"{obj.name} · {error}") from error
+            raise ValueError(f"{obj.name} · {tr(str(error))}") from error
         if not cfg.fiber_collision:
-            raise ValueError(f"{obj.name} 需要逐针丝袜或渔网模式，并开启微纤维和全空间独立碰撞")
+            raise ValueError(tr("For {obj_name}, use individual stitches or fishnet with microfibers and full 3D collisions").format(obj_name=obj.name))
         if obj.nedo_cloth.collider in selected:
-            raise ValueError(f"{obj.name} 的碰撞体也被选中，请取消选择身体网格或移除重复碰撞体")
+            raise ValueError(tr("Deselect the collider for {obj_name} or remove the duplicate collider").format(obj_name=obj.name))
         items.append((obj, cfg))
     return items
 
@@ -74,13 +76,13 @@ class BakeJob:
     def __init__(self, context, *, coupled=False):
         self.exe = interpreter(context)
         if not self.exe:
-            raise ValueError("找不到 NeDO 环境。请在插件偏好设置安装计算环境或指定已有环境")
+            raise ValueError(tr("Install the NeDO runtime in the add-on preferences or choose an existing one"))
         scene = context.scene
         obj = context.active_object
         if not obj or obj.type != "MESH" or obj.mode != "OBJECT" or obj.get("nedo_source"):
-            raise ValueError("请在物体模式选中源网格")
+            raise ValueError(tr("Select the source mesh in Object Mode"))
         if context.screen and context.screen.is_animation_playing:
-            raise ValueError("请先暂停时间轴播放")
+            raise ValueError(tr("Pause timeline playback first"))
         items = joint_objects(context) if coupled else None
         self.settings = cfg = read_settings(scene, obj)
         self.hide_source = scene.nedo_bake.hide_source
@@ -90,22 +92,22 @@ class BakeJob:
                         else Capture(scene, obj, cfg, self.folder))
         self.process = None
         self.timer = None
-        self.message = "采样动画"
+        self.message = tr("Sampling animation")
         self.fraction = 0.0
         self.cancelled = False
         self.result = None
 
     def step(self, context):
         if self.cancelled:
-            raise InterruptedError("已取消烘焙")
+            raise InterruptedError(tr("Bake cancelled"))
         if not self.capture.done:
             t0 = time.monotonic()
             while not self.capture.advance(context):
                 self.fraction = 0.15 * self.capture.index / self.settings.frames
-                self.message = f"采样动画  {self.capture.index} / {self.settings.frames}"
+                self.message = tr("Sampling animation  {self_capture_index} / {self_settings_frames}").format(self_capture_index=self.capture.index, self_settings_frames=self.settings.frames)
                 if time.monotonic() - t0 > .012:
                     return False
-            self.message = "启动 NeDO · 首次使用需编译"
+            self.message = tr("Starting NeDO · Compiling on first use")
             self.process = launch(self.exe, self.folder)
             return False
         code = self.process.poll()
@@ -115,17 +117,17 @@ class BakeJob:
                 if status["phase"] == "solving":
                     f = status["frame"]
                     self.fraction = 0.15 + 0.85 * f / self.settings.frames
-                    self.message = f"求解 {f}/{self.settings.frames} · 断裂 {status['cuts']}"
+                    self.message = tr("Solving {f}/{self_settings_frames} · {cuts} cuts").format(f=f, self_settings_frames=self.settings.frames, cuts=status['cuts'])
             except (OSError, json.JSONDecodeError):
                 pass
             return False
         if code or not (self.folder / "result.json").is_file():
-            reason = f"NeDO 进程退出 ({code})"
+            reason = tr("NeDO exited with code {code}").format(code=code)
             try:
                 reason = json.loads((self.folder / "error.json").read_text(encoding="utf-8"))["reason"]
             except (OSError, KeyError, json.JSONDecodeError):
                 pass
-            raise RuntimeError(f"{reason}  日志 {self.folder / 'worker.log'}")
+            raise RuntimeError(tr("{reason}  Log file {log}").format(reason=tr(reason), log=self.folder / 'worker.log'))
         self.result = (publish_group if self.coupled else publish)(context, self.capture, self.hide_source)
         # Some foreground dependency-graph refreshes snap the current
         # frame to its integer part when the PC2 modifier is activated.

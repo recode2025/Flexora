@@ -56,7 +56,7 @@ def check(context, folder):
         try:
             playback.publish_group(ctx, capture, hide)
         except ValueError as error:
-            assert "缓存尺寸" in str(error), str(error)
+            assert "缓存尺寸" in str(error) or "cache size" in str(error).lower(), str(error)
         else:
             raise AssertionError("Accepted an incomplete final PC2")
         finally:

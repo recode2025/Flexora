@@ -2,7 +2,7 @@
 """Build the standalone Flexora arch swatch from the source checkout.
 
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-    --python examples/arch_demo.py -- path/to/Flexora-Arch-1.8.1.blend
+    --python examples/arch_demo.py -- path/to/Flexora-Arch-1.9.0.blend
 
 Use Blender 4.5 for a file readable in 4.5 and later. No external assets,
 installed extension, CUDA runtime or cache is needed.
@@ -289,6 +289,14 @@ def make(path):
             view.shading.type = "SOLID"
             view.shading.color_type = "MATERIAL"
             view.shading.show_cavity = True
+    # Blender's factory Shading workspace remembers the builder's Documents
+    # folder. Clear the whole fixed-size directory field before shortening it.
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "FILE_BROWSER" and space.params:
+                    space.params.directory = b"." * len(space.params.directory)
+                    space.params.directory = b"//"
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
     nedo_cloth.unregister()
 
@@ -324,20 +332,29 @@ def verify(path):
         xyz = np.empty(len(mesh.vertices) * 3, "f")
         mesh.vertices.foreach_get("co", xyz)
         pts = xyz.reshape(-1, 3)
-        peak = Vector(pts[pts[:, 2].argmax()])
+        # During the two-grip pull the tallest point of the uncut sleeve
+        # can be outside the shot. Verify the active rim in camera space.
+        labels = np.empty(len(pts), dtype=np.int32)
+        mesh.attributes["flexora_contour"].data.foreach_get("value", labels)
+        rim = pts[labels == 1]
+        peak = Vector(rim[rim[:, 2].argmax()])
         peaks[frame] = peak
         drops[frame] = actual["broken"]
         screen = world_to_camera_view(scene, scene.camera, peak)
         assert 0 < screen.x < 1 and 0 < screen.y < 1
-        state = float(obj.data.shape_keys.eval_time)
+        grip = obj["flexora_spread_left"]
+        released = int(grip["broken"])
         if frame == 46:
             before = opening()
+            retained = released
         if frame == 96:
             after = opening()
         if frame >= 46:
-            assert state < 0.01
+            assert released == retained > 0 and grip["force_N"] < 1e-6
         elif frame == 1:
-            assert state > 1
+            assert released == 0
+        elif frame == 30:
+            assert released > 0 and grip["force_N"] > 0
         offset = (target.location - actual.location).length
         for marker, parent in ((ring, target), (bead, actual)):
             assert (

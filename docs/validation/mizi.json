@@ -1,6 +1,1672 @@
 {
-  "version": "1.8.0",
-  "published_in": "v1.8.1",
+  "version": "1.9.0",
+  "spread": {
+    "model": "spread_physics.solve",
+    "note": "Local spring reactions in N for an illustrative material. The two grips and the remaining loop chains equilibrate together. The NeDO proxy is fixed, not re-solved. The gain sweep scales the two displacements while keeping the first free loop and the grip schedule unchanged.",
+    "fps": 24,
+    "preview_fps": 12,
+    "width_mm": 36,
+    "first_free_loop": 19,
+    "column_order": "Main ladder, four upper, four lower. Both groups left to right.",
+    "column_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8,
+      5,
+      6,
+      7
+    ],
+    "available": [
+      37,
+      33,
+      34,
+      31,
+      21,
+      8,
+      15,
+      22,
+      24
+    ],
+    "displacement_sweep": [
+      {
+        "displacement_scale": 0.0,
+        "peak_N": [
+          0.0,
+          0.0
+        ],
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "displacement_scale": 0.1,
+        "peak_N": [
+          0.062169,
+          0.062863
+        ],
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "displacement_scale": 0.3,
+        "peak_N": [
+          0.155848,
+          0.171516
+        ],
+        "counts": [
+          6,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "displacement_scale": 0.65,
+        "peak_N": [
+          0.229803,
+          0.257769
+        ],
+        "counts": [
+          17,
+          8,
+          3,
+          3,
+          6,
+          3,
+          1,
+          7,
+          3
+        ]
+      },
+      {
+        "displacement_scale": 1.0,
+        "peak_N": [
+          0.250276,
+          0.279397
+        ],
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ]
+      },
+      {
+        "displacement_scale": 1.3,
+        "peak_N": [
+          0.262415,
+          0.289607
+        ],
+        "counts": [
+          37,
+          21,
+          10,
+          8,
+          18,
+          8,
+          8,
+          22,
+          9
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "frame": 1,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 2,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 3,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 4,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 5,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 6,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 7,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 8,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 9,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 10,
+        "left_N": 0.002365,
+        "right_N": 0.002609,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.01278,
+          0.0141
+        ],
+        "lock_load_N": [
+          0.000335,
+          0.000238,
+          0.000237,
+          0.000227,
+          0.000226,
+          0.000334,
+          0.00033,
+          0.000327,
+          0.000326
+        ]
+      },
+      {
+        "frame": 11,
+        "left_N": 0.013378,
+        "right_N": 0.014964,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.07231,
+          0.08089
+        ],
+        "lock_load_N": [
+          0.00191,
+          0.001299,
+          0.001297,
+          0.00128,
+          0.001279,
+          0.001922,
+          0.001905,
+          0.001901,
+          0.001899
+        ]
+      },
+      {
+        "frame": 12,
+        "left_N": 0.027923,
+        "right_N": 0.031284,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.15093,
+          0.1691
+        ],
+        "lock_load_N": [
+          0.004011,
+          0.002686,
+          0.002685,
+          0.002681,
+          0.002681,
+          0.004026,
+          0.003987,
+          0.00397,
+          0.003964
+        ]
+      },
+      {
+        "frame": 13,
+        "left_N": 0.037494,
+        "right_N": 0.042592,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.20267,
+          0.23023
+        ],
+        "lock_load_N": [
+          0.005548,
+          0.003392,
+          0.00342,
+          0.00365,
+          0.003665,
+          0.005539,
+          0.00547,
+          0.005413,
+          0.005395
+        ]
+      },
+      {
+        "frame": 14,
+        "left_N": 0.046206,
+        "right_N": 0.051906,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.24976,
+          0.28058
+        ],
+        "lock_load_N": [
+          0.006695,
+          0.004374,
+          0.004394,
+          0.004558,
+          0.004568,
+          0.006679,
+          0.006592,
+          0.006517,
+          0.006492
+        ]
+      },
+      {
+        "frame": 15,
+        "left_N": 0.053983,
+        "right_N": 0.05944,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.2918,
+          0.3213
+        ],
+        "lock_load_N": [
+          0.00779,
+          0.005343,
+          0.00533,
+          0.005224,
+          0.005218,
+          0.00769,
+          0.007547,
+          0.007374,
+          0.007316
+        ]
+      },
+      {
+        "frame": 16,
+        "left_N": 0.071301,
+        "right_N": 0.071816,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.38541,
+          0.3882
+        ],
+        "lock_load_N": [
+          0.010175,
+          0.008294,
+          0.008087,
+          0.006377,
+          0.006271,
+          0.009551,
+          0.009113,
+          0.008367,
+          0.008116
+        ]
+      },
+      {
+        "frame": 17,
+        "left_N": 0.102927,
+        "right_N": 0.097421,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.55636,
+          0.5266
+        ],
+        "lock_load_N": [
+          0.014263,
+          0.013308,
+          0.012835,
+          0.008916,
+          0.008673,
+          0.013004,
+          0.012195,
+          0.010743,
+          0.010253
+        ]
+      },
+      {
+        "frame": 18,
+        "left_N": 0.153244,
+        "right_N": 0.141558,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_deflection_mm": [
+          0.82834,
+          0.76518
+        ],
+        "lock_load_N": [
+          0.020519,
+          0.020844,
+          0.020046,
+          0.013443,
+          0.013033,
+          0.018587,
+          0.017363,
+          0.015147,
+          0.0144
+        ]
+      },
+      {
+        "frame": 19,
+        "left_N": 0.19208,
+        "right_N": 0.195788,
+        "counts": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "tip_deflection_mm": [
+          1.03827,
+          1.05832
+        ],
+        "lock_load_N": [
+          0.015582,
+          0.021612,
+          0.030422,
+          0.020923,
+          0.020332,
+          0.027349,
+          0.025677,
+          0.018436,
+          0.021675
+        ]
+      },
+      {
+        "frame": 20,
+        "left_N": 0.224665,
+        "right_N": 0.250011,
+        "counts": [
+          8,
+          4,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "tip_deflection_mm": [
+          1.2144,
+          1.35141
+        ],
+        "lock_load_N": [
+          0.013926,
+          0.022211,
+          0.033488,
+          0.02899,
+          0.022945,
+          0.036494,
+          0.03445,
+          0.025064,
+          0.02962
+        ]
+      },
+      {
+        "frame": 21,
+        "left_N": 0.250276,
+        "right_N": 0.279397,
+        "counts": [
+          11,
+          6,
+          1,
+          1,
+          2,
+          1,
+          0,
+          3,
+          0
+        ],
+        "tip_deflection_mm": [
+          1.35284,
+          1.51025
+        ],
+        "lock_load_N": [
+          0.013905,
+          0.022438,
+          0.042043,
+          0.030442,
+          0.025035,
+          0.037706,
+          0.043464,
+          0.023342,
+          0.038128
+        ]
+      },
+      {
+        "frame": 22,
+        "left_N": 0.23928,
+        "right_N": 0.272662,
+        "counts": [
+          14,
+          8,
+          3,
+          2,
+          4,
+          2,
+          1,
+          5,
+          1
+        ],
+        "tip_deflection_mm": [
+          1.29341,
+          1.47385
+        ],
+        "lock_load_N": [
+          0.013769,
+          0.022318,
+          0.036386,
+          0.031265,
+          0.023259,
+          0.038906,
+          0.04252,
+          0.022385,
+          0.038012
+        ]
+      },
+      {
+        "frame": 23,
+        "left_N": 0.235163,
+        "right_N": 0.267341,
+        "counts": [
+          17,
+          10,
+          4,
+          3,
+          5,
+          3,
+          2,
+          5,
+          3
+        ],
+        "tip_deflection_mm": [
+          1.27115,
+          1.44509
+        ],
+        "lock_load_N": [
+          0.013376,
+          0.02167,
+          0.03622,
+          0.031401,
+          0.024209,
+          0.040019,
+          0.041185,
+          0.026085,
+          0.032394
+        ]
+      },
+      {
+        "frame": 24,
+        "left_N": 0.232076,
+        "right_N": 0.264895,
+        "counts": [
+          19,
+          11,
+          4,
+          3,
+          7,
+          5,
+          3,
+          7,
+          3
+        ],
+        "tip_deflection_mm": [
+          1.25447,
+          1.43186
+        ],
+        "lock_load_N": [
+          0.01331,
+          0.021929,
+          0.039305,
+          0.035006,
+          0.022294,
+          0.041778,
+          0.039363,
+          0.024056,
+          0.036422
+        ]
+      },
+      {
+        "frame": 25,
+        "left_N": 0.190674,
+        "right_N": 0.229019,
+        "counts": [
+          21,
+          13,
+          6,
+          5,
+          8,
+          8,
+          3,
+          9,
+          4
+        ],
+        "tip_deflection_mm": [
+          1.03067,
+          1.23794
+        ],
+        "lock_load_N": [
+          0.012919,
+          0.020248,
+          0.033185,
+          0.02971,
+          0.022197,
+          0.0,
+          0.0422,
+          0.022254,
+          0.035014
+        ]
+      },
+      {
+        "frame": 26,
+        "left_N": 0.191501,
+        "right_N": 0.227103,
+        "counts": [
+          23,
+          13,
+          6,
+          5,
+          9,
+          8,
+          3,
+          10,
+          5
+        ],
+        "tip_deflection_mm": [
+          1.03514,
+          1.22758
+        ],
+        "lock_load_N": [
+          0.012211,
+          0.020516,
+          0.033707,
+          0.030951,
+          0.021463,
+          0.0,
+          0.043719,
+          0.021752,
+          0.032954
+        ]
+      },
+      {
+        "frame": 27,
+        "left_N": 0.190742,
+        "right_N": 0.223468,
+        "counts": [
+          24,
+          14,
+          6,
+          5,
+          10,
+          8,
+          3,
+          11,
+          6
+        ],
+        "tip_deflection_mm": [
+          1.03104,
+          1.20794
+        ],
+        "lock_load_N": [
+          0.011991,
+          0.019783,
+          0.034395,
+          0.031759,
+          0.020543,
+          0.0,
+          0.044844,
+          0.02104,
+          0.030798
+        ]
+      },
+      {
+        "frame": 28,
+        "left_N": 0.189993,
+        "right_N": 0.220932,
+        "counts": [
+          26,
+          15,
+          6,
+          5,
+          10,
+          8,
+          3,
+          12,
+          7
+        ],
+        "tip_deflection_mm": [
+          1.02699,
+          1.19423
+        ],
+        "lock_load_N": [
+          0.011408,
+          0.019147,
+          0.035091,
+          0.032307,
+          0.020893,
+          0.0,
+          0.045716,
+          0.020295,
+          0.028777
+        ]
+      },
+      {
+        "frame": 29,
+        "left_N": 0.18963,
+        "right_N": 0.219144,
+        "counts": [
+          26,
+          16,
+          6,
+          6,
+          10,
+          8,
+          3,
+          13,
+          7
+        ],
+        "tip_deflection_mm": [
+          1.02502,
+          1.18456
+        ],
+        "lock_load_N": [
+          0.011574,
+          0.018594,
+          0.035825,
+          0.029699,
+          0.021258,
+          0.0,
+          0.046583,
+          0.019685,
+          0.029448
+        ]
+      },
+      {
+        "frame": 30,
+        "left_N": 0.192224,
+        "right_N": 0.222146,
+        "counts": [
+          26,
+          16,
+          6,
+          6,
+          10,
+          8,
+          3,
+          13,
+          7
+        ],
+        "tip_deflection_mm": [
+          1.03905,
+          1.20079
+        ],
+        "lock_load_N": [
+          0.011688,
+          0.018872,
+          0.036351,
+          0.030047,
+          0.021502,
+          0.0,
+          0.047194,
+          0.019989,
+          0.029928
+        ]
+      },
+      {
+        "frame": 31,
+        "left_N": 0.183286,
+        "right_N": 0.21114,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.99073,
+          1.1413
+        ],
+        "lock_load_N": [
+          0.011774,
+          0.018144,
+          0.036658,
+          0.030289,
+          0.021675,
+          0.0,
+          0.037622,
+          0.019311,
+          0.030235
+        ]
+      },
+      {
+        "frame": 32,
+        "left_N": 0.093377,
+        "right_N": 0.107768,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.50474,
+          0.58253
+        ],
+        "lock_load_N": [
+          0.005994,
+          0.009223,
+          0.018643,
+          0.015484,
+          0.011084,
+          0.0,
+          0.019182,
+          0.009857,
+          0.015439
+        ]
+      },
+      {
+        "frame": 33,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 34,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 35,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 36,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 37,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 38,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 39,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 40,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 41,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 42,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 43,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 44,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 45,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 46,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 47,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 48,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "tip_deflection_mm": [
+          0.0,
+          0.0
+        ],
+        "lock_load_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "strength_comparison": [
+      {
+        "release_strength": 1,
+        "frame": 48,
+        "counts": [
+          26,
+          17,
+          6,
+          6,
+          10,
+          8,
+          5,
+          14,
+          7
+        ],
+        "dropped": 99,
+        "image": "docs/media/mizi-detail.png"
+      },
+      {
+        "release_strength": 2,
+        "frame": 48,
+        "counts": [
+          17,
+          10,
+          4,
+          3,
+          7,
+          5,
+          3,
+          7,
+          3
+        ],
+        "dropped": 59,
+        "image": "docs/media/mizi-resistant.png"
+      }
+    ]
+  },
   "source": "WhiteStocking_MIZI.blend",
   "pose": 996,
   "source_vertices": 7104,
@@ -33,39 +1699,40 @@
     ],
     "held_atlas_tile": 48,
     "material": "StockingWhite",
-    "projection": "Two beech spreaders follow the simulated grip patches. Extra visible yarn wraps around the dowel tips without a second force solve. The first 48 frames project the arch and dropped stitches on the fitted material. During release, the shot retains part of the circumferential and axial displacement while the radius relaxes. The final 48 frames couple a compliant rod tip to the knit with nedo_cloth/hook_physics.py. The inset follows the release front via examples/mizi/needle.py and the rod tip via rim_lift.py.",
+    "projection": "Grip displacement from the cached proxy drives a local two-way solution. Contact recoil feeds the visible rod tips and the raised patch. Each of nine column fronts unlocks under its own load. The extra wrap filaments follow the resulting fold. The first 48 frames project the arch and dropped stitches on the fitted material. During release, the shot retains part of the circumferential and axial displacement while the radius relaxes. The final 48 frames couple a compliant rod tip to the knit with nedo_cloth/hook_physics.py. The inset follows the release front via examples/mizi/needle.py and the rod tip via rim_lift.py.",
     "release_reference_frame": 31,
     "retained_tangential_fraction": 0.7,
     "comparison": "The dowels spread the knit at frame 28. Compare the tear after the spreaders withdraw (48), a second lift (76), and release (96).",
     "sha256": {
-      "docs/media/mizi-comparison.jpg": "26f19c5f72105a4af0badd20cacbbd58f97842b5b86dea216f54cef2998fa154",
-      "docs/media/mizi.mp4": "56059f9aeabe6fcd0c87bf0c90fcfe96fbf37ef7900fca92434a1b216494e576",
-      "docs/media/mizi-rod.mp4": "abaed81213d38fc998fbdc0a6dbc3b752d3075a6a7f54e5705f2508682b0318d",
-      "assets/MIZI.gif": "614ac428b5a8c9ffb3cc0f42e802bb4f86bfcf206a294a7f752a08057551f348",
-      "docs/media/mizi.jpg": "e41b4cb7c58349c641c38f5dbd02a8b062a49712118667d03641663715817347",
-      "docs/media/mizi-detail.png": "f6bd8d378464bb1c50bd923f73a96bcebafe08e91d5f664113fc8cc1271a6d0d",
-      "docs/media/mizi-spread.png": "a8a78807161226a2878c710cdad94b76d79b1aa2f520d343544a70a3883c1785",
-      "docs/media/mizi-lift.png": "ec667462c4856a1fb84c140209d7252c52d8e08104072843688bdd2c9d7bd6f1",
-      "docs/media/mizi-after.png": "b8b134a1590c3e0da8a96a54a748af4c2979af6126972da8a4a46a46d7e2dc34",
+      "docs/media/mizi-comparison.jpg": "4de8445aa018ad550e48c6bb3822e003ce87527a50c4531b38b3c87dd3b5aaf7",
+      "docs/media/mizi.mp4": "31ab4b845e5622bdcbe3be6a03c432eff2dc827ae2f7e0e91c64cfa7b7a1f89e",
+      "docs/media/mizi-rod.mp4": "7a505906682fff47080026b2f28a294881740eb0872e295ae245de8aaf8ffd48",
+      "assets/MIZI.gif": "a7a7266165e4dcba1a14986279d49e1f2813ac8a888d741bc81e45dd066efde3",
+      "docs/media/mizi.jpg": "ba87119bcd44d29117142d8012632d86db913b16ca1b1a9c13fcc6a7da23674a",
+      "docs/media/mizi-detail.png": "c3a346b54cf57c406501900250389aaccbfeb27991c38995622150d78853989b",
+      "docs/media/mizi-spread.png": "133fad299c85b354a2f42b60f0e468f502ec51e97e42aed9939b6ef89f8ca936",
+      "docs/media/mizi-lift.png": "25fde8f35eb4f56e7e06fe116e16460fce3f6b847aefd28866f67fdeca5ece66",
+      "docs/media/mizi-after.png": "de9a5b48a066ade4a1af06991d53df93a7fce7e1a64e5f3b7b719610a0055733",
       "docs/media/mizi-panel.png": "2ff5a82f2657536a7f3950c9acc6dd857c9662ba8fbbf54178dc80c025c19da2",
-      "docs/media/share.jpg": "75bbd5a3f090e940a0ac8d404376428c1c22970d36402d4f3004fdca2c875d3d",
-      "docs/media/mizi-recoil.jpg": "59e476de16f034300696ed0a4db4fd222493bdd3f02863f07b1d79081a47b30e"
+      "docs/media/share.jpg": "8a7c238207210cf44a776821eb0ea5658703201f313a35b3b2f14a166f62ad2d",
+      "docs/media/mizi-recoil.jpg": "17b656f2932047ee6de1169ce9e4a2cbe05c170727e5593a6124dcd8e72bf5b2",
+      "docs/media/mizi-resistant.png": "99625d620b757e73caf716ed43e38b13ffc036297131d446820f0a2884b642bb"
     },
     "frame_48_pixel_differences": {
       "intact_vs_opening_only": {
         "max_abs_channel_difference_8bit": 30,
-        "mean_abs_channel_difference_8bit": 0.6735462,
-        "fraction_identical_pixels": 0.8989577
+        "mean_abs_channel_difference_8bit": 0.5541075,
+        "fraction_identical_pixels": 0.9213684
       },
       "opening_only_vs_threads": {
         "max_abs_channel_difference_8bit": 50,
-        "mean_abs_channel_difference_8bit": 0.4137343,
-        "fraction_identical_pixels": 0.9173289
+        "mean_abs_channel_difference_8bit": 0.2865418,
+        "fraction_identical_pixels": 0.9375215
       },
       "intact_vs_threads": {
         "max_abs_channel_difference_8bit": 75,
-        "mean_abs_channel_difference_8bit": 0.8590239,
-        "fraction_identical_pixels": 0.8851917
+        "mean_abs_channel_difference_8bit": 0.6570912,
+        "fraction_identical_pixels": 0.911728
       }
     }
   },
@@ -195,8 +1862,8 @@
     "spreader_contact": {
       "method": "World-space BVH triangle intersections for both spreaders at 48 integer frames. Distances between tips use the two local origins transformed into world space. Unsigned gaps use the minimum of vertex-to-triangle distances in both directions between each hemispherical end and the evaluated Fold mesh, zero on intersection. This approximation can miss a closer edge pair. Hidden Fold or Filaments give null values. No interpolation between frames was tested.",
       "spreaders": [
-        "Flexora \u00b7 Spreader.L",
-        "Flexora \u00b7 Spreader.R"
+        "Flexora · Spreader.L",
+        "Flexora · Spreader.R"
       ],
       "removed_objects": [
         "Index.L",
@@ -377,9 +2044,9 @@
         ],
         [
           10,
-          25.61651,
-          0.09163,
-          0.09432,
+          25.59352,
+          0.09166,
+          0.09428,
           0,
           0,
           0,
@@ -392,9 +2059,9 @@
         ],
         [
           11,
-          26.02392,
-          0.0844,
-          0.08985,
+          25.89484,
+          0.0874,
+          0.09035,
           0,
           0,
           0,
@@ -407,9 +2074,9 @@
         ],
         [
           12,
-          26.48281,
-          0.08744,
-          0.08354,
+          26.2166,
+          0.08813,
+          0.08383,
           0,
           0,
           0,
@@ -422,8 +2089,8 @@
         ],
         [
           13,
-          26.93372,
-          0.08889,
+          26.57782,
+          0.0886,
           0.08212,
           0,
           0,
@@ -437,9 +2104,9 @@
         ],
         [
           14,
-          27.29428,
+          26.86288,
           0.08656,
-          0.09694,
+          0.09727,
           0,
           0,
           0,
@@ -452,9 +2119,9 @@
         ],
         [
           15,
-          27.67545,
-          0.08708,
-          0.09121,
+          27.17908,
+          0.08727,
+          0.09161,
           0,
           0,
           0,
@@ -467,9 +2134,9 @@
         ],
         [
           16,
-          28.91397,
-          0.09153,
-          0.08924,
+          28.26874,
+          0.09019,
+          0.0897,
           0,
           0,
           0,
@@ -482,9 +2149,9 @@
         ],
         [
           17,
-          31.42607,
-          0.1133,
-          0.08581,
+          30.47061,
+          0.09297,
+          0.08612,
           0,
           0,
           0,
@@ -497,9 +2164,9 @@
         ],
         [
           18,
-          35.26552,
-          0.37685,
-          0.08749,
+          33.78312,
+          0.37707,
+          0.087,
           0,
           0,
           0,
@@ -512,9 +2179,9 @@
         ],
         [
           19,
-          41.05427,
-          0.33133,
-          0.08915,
+          39.02626,
+          0.33087,
+          0.08751,
           0,
           0,
           0,
@@ -527,9 +2194,9 @@
         ],
         [
           20,
-          49.29496,
-          0.31747,
-          0.09326,
+          46.78334,
+          0.3175,
+          0.09386,
           0,
           0,
           0,
@@ -542,9 +2209,9 @@
         ],
         [
           21,
-          60.4343,
-          0.32168,
-          0.08354,
+          57.63528,
+          0.32143,
+          0.08377,
           0,
           0,
           0,
@@ -557,9 +2224,9 @@
         ],
         [
           22,
-          72.55795,
-          0.32414,
-          0.09702,
+          69.86733,
+          0.3245,
+          0.09765,
           0,
           0,
           0,
@@ -572,9 +2239,9 @@
         ],
         [
           23,
-          83.80404,
-          0.2586,
-          0.0859,
+          81.17578,
+          0.25644,
+          0.08548,
           0,
           0,
           0,
@@ -587,9 +2254,9 @@
         ],
         [
           24,
-          93.08024,
-          0.30005,
-          0.08345,
+          90.49089,
+          0.30404,
+          0.08357,
           0,
           0,
           0,
@@ -602,9 +2269,9 @@
         ],
         [
           25,
-          100.01286,
-          0.33418,
-          0.08545,
+          97.83191,
+          0.33203,
+          0.08572,
           0,
           0,
           0,
@@ -617,9 +2284,9 @@
         ],
         [
           26,
-          105.31622,
-          0.32628,
-          0.08551,
+          103.14918,
+          0.32978,
+          0.08586,
           0,
           0,
           0,
@@ -632,9 +2299,9 @@
         ],
         [
           27,
-          109.16572,
-          0.35644,
-          0.08698,
+          107.0341,
+          0.33393,
+          0.08661,
           0,
           0,
           0,
@@ -647,9 +2314,9 @@
         ],
         [
           28,
-          111.19215,
-          0.34248,
-          0.08904,
+          109.09643,
+          0.34026,
+          0.08863,
           0,
           0,
           0,
@@ -662,9 +2329,9 @@
         ],
         [
           29,
-          112.17636,
-          0.33831,
-          0.08939,
+          110.11009,
+          0.33922,
+          0.08909,
           0,
           0,
           0,
@@ -677,9 +2344,9 @@
         ],
         [
           30,
-          112.86237,
-          0.32948,
-          0.08952,
+          110.78364,
+          0.33873,
+          0.08916,
           0,
           0,
           0,
@@ -692,9 +2359,9 @@
         ],
         [
           31,
-          113.1314,
-          0.32238,
-          0.09034,
+          111.15944,
+          0.32762,
+          0.08983,
           0,
           0,
           0,
@@ -707,9 +2374,9 @@
         ],
         [
           32,
-          119.34268,
-          8.26295,
-          6.28294,
+          117.36713,
+          7.96151,
+          6.09015,
           0,
           0,
           0,
@@ -722,9 +2389,9 @@
         ],
         [
           33,
-          136.1046,
-          28.28297,
-          20.70601,
+          134.12648,
+          27.53334,
+          19.95439,
           0,
           0,
           0,
@@ -737,9 +2404,9 @@
         ],
         [
           34,
-          160.42726,
-          58.21618,
-          45.034,
+          158.44707,
+          57.38429,
+          44.13209,
           0,
           0,
           0,
@@ -752,9 +2419,9 @@
         ],
         [
           35,
-          189.31691,
-          86.73687,
-          67.6192,
+          187.33554,
+          85.87652,
+          66.6832,
           0,
           0,
           0,
@@ -767,9 +2434,9 @@
         ],
         [
           36,
-          219.75267,
-          103.18468,
-          82.96888,
+          217.77074,
+          102.34348,
+          82.07257,
           0,
           0,
           0,
@@ -782,7 +2449,7 @@
         ],
         [
           37,
-          248.703,
+          246.72087,
           null,
           null,
           0,
@@ -797,7 +2464,7 @@
         ],
         [
           38,
-          273.13447,
+          271.15229,
           null,
           null,
           0,
@@ -812,7 +2479,7 @@
         ],
         [
           39,
-          290.01489,
+          288.03268,
           null,
           null,
           0,
@@ -827,7 +2494,7 @@
         ],
         [
           40,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -842,7 +2509,7 @@
         ],
         [
           41,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -857,7 +2524,7 @@
         ],
         [
           42,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -872,7 +2539,7 @@
         ],
         [
           43,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -887,7 +2554,7 @@
         ],
         [
           44,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -902,7 +2569,7 @@
         ],
         [
           45,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -917,7 +2584,7 @@
         ],
         [
           46,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -932,7 +2599,7 @@
         ],
         [
           47,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -947,7 +2614,7 @@
         ],
         [
           48,
-          296.31442,
+          294.33227,
           null,
           null,
           0,
@@ -963,7 +2630,7 @@
       ]
     },
     "dowel_lift": {
-      "method": "Evaluated BVH triangle intersections at display frames 49\u201396. Relative to the pre-hook frame 49, measure the maximum in-plane XY motion and the peak rise in Z of the first row of rim vertices. Force is the magnitude of the simulated pad reaction, not a calibrated measurement.",
+      "method": "Evaluated BVH triangle intersections at display frames 49–96. Relative to the pre-hook frame 49, measure the maximum in-plane XY motion and the peak rise in Z of the first row of rim vertices. Force is the magnitude of the simulated pad reaction, not a calibrated measurement.",
       "dowel_vs_body_cloth_yarn_hits": [
         0,
         0,
@@ -1317,9 +2984,9 @@
     }
   },
   "projected_coverage": {
-    "method": "In each cylindrical mask tile, sum B/255 for opening area including ladder strips and max(B-R, 0)/255 for yarn inside the opening. Area retention is the mean of frames 43\u201348 divided by that variant's peak area. Yarn share is total yarn coverage divided by opening area over those six frames.",
+    "method": "In each cylindrical mask tile, sum B/255 for opening area including ladder strips and max(B-R, 0)/255 for yarn inside the opening. Area retention is the mean of frames 43–48 divided by that variant's peak area. Yarn share is total yarn coverage divided by opening area over those six frames.",
     "profile_method": "In frame 48, find the topmost row with the maximum sum of B/255. Count yarn below that row, plus half the yarn on it, as a percentage of all yarn within the opening. Rows run from the top of the unwrapped mask to the bottom.",
-    "scope": "The 48 cylindrical tiles describe mask coverage in frames 1\u201348, including the ladder and narrow runs. The main_aperture section measures the arch alone. In frames 49\u201396 the fitted material holds tile 48 while the rod tip lifts separate geometry. Mask coverage does not measure that lift.",
+    "scope": "The 48 cylindrical tiles describe mask coverage in frames 1–48, including the ladder and narrow runs. The main_aperture section measures the arch alone. In frames 49–96 the fitted material holds tile 48 while the rod tip lifts separate geometry. Mask coverage does not measure that lift.",
     "previous_commit": "6be261d402b75766ddaf9e9c1a351c097139b368",
     "previous": {
       "atlas_sha256": "fb3ccc47f7194675a99de96d26cf3f7e2ae647edd3dd7386c81d7f16dd786ddf",
@@ -1390,7 +3057,7 @@
       ]
     },
     "current": {
-      "atlas_sha256": "cf4fd3d0da2e35f2a49960291e4b3f41ddca8d6b6229ed553d5f25346d5ea788",
+      "atlas_sha256": "8b677abd831f976a9531963e95442a1a9a794f17895003e0f8cde801bc96b3c2",
       "tile_size_px": [
         960,
         1200
@@ -1398,14 +3065,14 @@
       "frame_48_mask_profile": {
         "widest_row_from_top_1based": 580,
         "max_width_px": 379.004,
-        "yarn_below_widest_row_pct": 81.2725
+        "yarn_below_widest_row_pct": 88.3662
       },
       "first_open_frame": 18,
       "peak_frame": 34,
-      "peak_projected_area_px": 106914.172,
-      "last_six_mean_projected_area_px": 92109.164,
-      "last_six_area_retained_pct": 86.1524,
-      "last_six_yarn_share_of_opening_pct": 18.9333,
+      "peak_projected_area_px": 85499.734,
+      "last_six_mean_projected_area_px": 73570.0,
+      "last_six_area_retained_pct": 86.0471,
+      "last_six_yarn_share_of_opening_pct": 18.3422,
       "projected_area_px_by_frame": [
         0.0,
         0.0,
@@ -1424,41 +3091,41 @@
         0.0,
         0.0,
         0.0,
-        206.584,
-        4741.627,
-        11178.403,
-        23536.375,
-        34164.855,
-        44760.258,
-        61179.336,
-        75350.766,
-        85226.359,
-        92739.633,
-        96216.0,
-        99385.562,
-        100063.141,
-        102577.984,
-        104301.836,
-        105873.453,
-        106914.172,
-        106429.172,
-        102677.297,
-        99126.641,
-        95908.07,
-        92907.758,
-        91704.391,
-        92107.375,
-        92330.719,
-        92226.188,
-        92131.922,
-        91969.836,
-        92068.297,
-        92042.688,
-        92216.094
+        172.588,
+        3829.094,
+        9078.098,
+        18298.447,
+        25744.816,
+        32552.91,
+        43323.352,
+        53825.078,
+        60190.844,
+        66177.328,
+        70377.719,
+        72996.0,
+        73590.594,
+        75973.641,
+        80083.273,
+        84364.094,
+        85499.734,
+        85045.344,
+        81991.594,
+        79153.422,
+        76559.766,
+        74244.039,
+        73248.883,
+        73584.102,
+        73767.766,
+        73690.484,
+        73549.594,
+        73505.641,
+        73536.648,
+        73556.062,
+        73581.547
       ]
     },
     "same_bake_set_0": {
-      "atlas_sha256": "f64f0944fba7e73f59a6f9693221d54cd62d42c85c86d63a1e7d6b96c1244e8e",
+      "atlas_sha256": "cb3dac916f0d63bb9b3541227ddf3e48a8250ccb8988ddd066e9384eceb24062",
       "tile_size_px": [
         960,
         1200
@@ -1466,14 +3133,14 @@
       "frame_48_mask_profile": {
         "widest_row_from_top_1based": 607,
         "max_width_px": 16.0,
-        "yarn_below_widest_row_pct": 62.2731
+        "yarn_below_widest_row_pct": 71.5405
       },
       "first_open_frame": 18,
       "peak_frame": 31,
-      "peak_projected_area_px": 100844.609,
-      "last_six_mean_projected_area_px": 215.903,
-      "last_six_area_retained_pct": 0.2141,
-      "last_six_yarn_share_of_opening_pct": 83.1148,
+      "peak_projected_area_px": 74698.289,
+      "last_six_mean_projected_area_px": 158.791,
+      "last_six_area_retained_pct": 0.2126,
+      "last_six_yarn_share_of_opening_pct": 77.0418,
       "projected_area_px_by_frame": [
         0.0,
         0.0,
@@ -1492,41 +3159,41 @@
         0.0,
         0.0,
         0.0,
-        206.584,
-        4741.627,
-        11178.403,
-        23536.375,
-        34164.855,
-        44760.258,
-        61179.336,
-        75350.766,
-        85226.359,
-        92739.633,
-        96216.0,
-        99385.562,
-        99059.336,
-        100844.609,
-        95609.039,
-        84861.828,
-        68353.617,
-        47200.844,
-        24450.285,
-        11043.177,
-        4009.729,
-        1252.922,
-        425.867,
-        351.8,
-        295.039,
-        259.459,
-        214.996,
-        198.212,
-        203.404,
-        205.918,
-        213.427
+        172.588,
+        3829.094,
+        9078.098,
+        18298.447,
+        25744.816,
+        32552.91,
+        43323.352,
+        53825.078,
+        60190.844,
+        66177.328,
+        70377.719,
+        72996.0,
+        72930.492,
+        74698.289,
+        73369.914,
+        67615.117,
+        54542.332,
+        37619.898,
+        19431.961,
+        8724.604,
+        3157.192,
+        967.584,
+        317.443,
+        264.933,
+        213.91,
+        186.878,
+        162.133,
+        145.878,
+        149.365,
+        154.612,
+        153.878
       ]
     },
     "main_aperture": {
-      "method": "cover.aperture_area computes the shoelace area of the primary contour from nedo_cloth/arch.py via ladder.layout, in 960 x 1200 cylindrical tile pixels. The measurement excludes yarn subtraction and narrow columns. Mean of frames 43\u201348 divided by each variant\u2019s maximum. Both use the same bake and camera.",
+      "method": "cover.aperture_area computes the shoelace area of the primary contour from nedo_cloth/arch.py via ladder.layout, in 960 x 1200 cylindrical tile pixels. The measurement excludes yarn subtraction and narrow columns. Mean of frames 43–48 divided by each variant’s maximum. Both use the same bake and camera.",
       "current": {
         "set": 0.7,
         "peak_frame": 34,
@@ -1549,22 +3216,22 @@
           0.0,
           0.0,
           0.0,
-          185.573,
-          4686.143,
-          10597.406,
-          19672.563,
-          25109.442,
-          29494.89,
-          37459.66,
-          43779.297,
-          47633.874,
-          51504.893,
-          53432.394,
-          55142.854,
-          55553.129,
-          56973.925,
-          58052.125,
-          59172.247,
+          154.487,
+          3667.757,
+          8118.602,
+          15622.13,
+          20869.312,
+          25179.078,
+          32508.208,
+          39115.909,
+          42724.76,
+          46379.813,
+          48261.884,
+          49942.797,
+          50324.502,
+          51899.204,
+          55376.888,
+          59172.252,
           59918.706,
           59615.784,
           57493.421,
@@ -1585,7 +3252,7 @@
       "same_bake_set_0": {
         "set": 0.0,
         "peak_frame": 31,
-        "last_six_area_retained_pct": 0.1601,
+        "last_six_area_retained_pct": 0.1758,
         "projected_area_px_by_frame": [
           0.0,
           0.0,
@@ -1604,22 +3271,22 @@
           0.0,
           0.0,
           0.0,
-          185.573,
-          4686.143,
-          10597.406,
-          19672.563,
-          25109.442,
-          29494.89,
-          37459.66,
-          43779.297,
-          47633.874,
-          51504.893,
-          53432.394,
-          55142.854,
-          55048.708,
-          56013.984,
-          53185.232,
-          47388.237,
+          154.487,
+          3667.757,
+          8118.602,
+          15622.13,
+          20869.312,
+          25179.078,
+          32508.208,
+          39115.909,
+          42724.76,
+          46379.813,
+          48261.884,
+          49942.797,
+          49867.557,
+          51024.766,
+          50734.277,
+          47388.24,
           38171.651,
           26279.188,
           13511.89,
@@ -1784,7 +3451,7 @@
       },
       "surviving_rungs": 14,
       "playback_filaments": 56,
-      "notes": "Frames 1\u201348 reuse the original 1.6.0 NeDO simulation. Flexora 1.8.0 uses nedo_cloth/arch.py to shape the arch and strands and advance the ladder from measured stretch and snapped cross threads. Presentation curves add no solver degrees of freedom. Frames 49\u201396 use the local 17 by 33 knit and compliant pad in hook_physics.py. Surviving loop rows move the lip. Geometry Nodes use the solved rod tip position to carry the surface and yarn."
+      "notes": "Frames 1–48 reuse the original 1.6.0 NeDO simulation. Flexora 1.9.0 uses nedo_cloth/arch.py to shape the arch and strands and solves two compliant contacts against nine interlock chains with spread_physics.py. The first cross-thread break exposes the crowns. Decorative wraps are not additional load-bearing degrees of freedom. Frames 49–96 use the local 17 by 33 knit and compliant pad in hook_physics.py. Surviving loop rows move the lip. Geometry Nodes use the solved rod tip position to carry the surface and yarn."
     }
   }
 }

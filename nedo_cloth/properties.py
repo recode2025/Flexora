@@ -6,9 +6,9 @@ from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, Po
 from .runtime.settings import FABRICS, QUALITY, Settings
 
 MATERIAL_ITEMS = [
-    ("WOVEN", "普通衣料", "沿局部张力开裂，保留裂缝两侧的面"),
-    ("STOCKING", "丝袜 · 抽丝", "沿针织纵行扩展，残余横丝拉紧后再断开"),
-    ("FISHNET", "渔网袜 · 逐线", "每条原始网格边都是纱线，断开后生成两个可回弹的线头"),
+    ("WOVEN", "Woven Cloth", "Split along local tension and keep the faces on both sides of the tear"),
+    ("STOCKING", "Hosiery · Laddering", "Run along the knitted columns and let the remaining cross threads snap as they tighten"),
+    ("FISHNET", "Fishnet · Individual Strands", "Treat each mesh edge as yarn. A break leaves two free ends that can recoil"),
 ]
 
 
@@ -32,14 +32,14 @@ class NEDO_Preferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
     python_path: StringProperty(
-        name="NeDO 引擎 Python", subtype="FILE_PATH",
-        description="独立环境的 python.exe 或 python。留空时使用已登记的本机环境")
+        name="NeDO Runtime Python", subtype="FILE_PATH",
+        description="Select python.exe or python from a separate environment. Leave blank to use the registered local runtime")
     installer_python: StringProperty(
-        name="安装用 Python", subtype="FILE_PATH",
-        description="独立的 64 位 Python 3.12–3.14，留空时自动查找。只用于创建环境")
+        name="Installer Python", subtype="FILE_PATH",
+        description="Use a standalone 64-bit Python 3.12–3.14 to create the runtime. Leave blank to search automatically")
     managed_only: BoolProperty(
-        name="仅使用插件管理的环境", default=False,
-        description="关闭后恢复自动查找外部环境，手动选择的 Python 始终优先")
+        name="Managed Runtime Only", default=False,
+        description="Disable to find external runtimes automatically. A manually selected Python always takes priority")
 
     def draw(self, context):
         from .runtime_ui import draw_preferences
@@ -47,193 +47,203 @@ class NEDO_Preferences(bpy.types.AddonPreferences):
 
 
 class NEDO_PG_cloth(bpy.types.PropertyGroup):
-    arch_panel: BoolProperty(name="拱形破口与指尖挑起", default=False)
-    arch_width_mm: FloatProperty(name="破口宽 (毫米)", min=2, max=500, default=36)
-    arch_height: FloatProperty(name="拱高 / 宽", min=.15, max=.55, default=.351, precision=3)
-    arch_offset: FloatProperty(name="梯纹左右偏移", min=-.33, max=.33, default=-.265, precision=3,
-                               description="相对宽度，负值向左，正值向右")
-    arch_length: FloatProperty(name="梯纹长 / 宽", min=.30, max=1.8, default=1.425, precision=3)
-    arch_roll: FloatProperty(name="绕法线旋转", default=0, subtype="ANGLE")
-    arch_radius_mm: FloatProperty(name="指腹影响半径 (毫米)", default=14, min=1, max=500)
-    arch_reach_mm: FloatProperty(name="松脱高度 (毫米)", default=28, min=1, max=500,
-                                description="指尖抬得太远时让布边平顺滑脱")
-    arch_finger: PointerProperty(name="指尖接触点", type=bpy.types.Object,
-                                 description="原点对准指腹接触处。留空时自动创建空物体")
-    hook_engage: FloatProperty(name="勾住程度", default=1.0, min=0, max=1, subtype="FACTOR",
-                                description="给进入、退出动作插帧。0 时松开，1 时指腹完全勾住布边")
-    hook_radius_mm: FloatProperty(name="指腹半径 (毫米)", default=7, min=0.5, max=60,
-                                  description="参与局部线圈接触的指腹尺寸")
-    hook_strength: FloatProperty(name="断裂载荷倍率", default=1.0, min=0.1, max=8.0,
-                                 description="调低时线圈更容易脱开，调高时可以承受更大的拉力")
-    hook_stiffness: FloatProperty(name="指尖刚度倍率", default=1.0, min=0.1, max=5.0,
-                                  description="越低越容易被纱线拉住，越高越接近目标位置")
-    arch_pull_a: PointerProperty(name="左手抓点", type=bpy.types.Object)
-    arch_pull_b: PointerProperty(name="右手抓点", type=bpy.types.Object)
-    last_take: StringProperty(name="上次结果", options={"HIDDEN"})
-    fabric: EnumProperty(name="织物", items=MATERIAL_ITEMS, default="WOVEN", update=_material)
-    net_source: EnumProperty(name="网眼来源", default="EDGES", items=[
-        ("EDGES", "原始网格边", "一条网格边对应一段真实纱线，包括无面的线网"),
-        ("DIAMOND", "面转菱形网眼", "连接每个面相邻边的中点。适合规则四边面，继承固定组和易撕区")])
-    stitch: BoolProperty(name="逐针编织", default=False,
-                         description="由规则四边面生成针织线圈，按纱线求解。关闭时使用布面和残留横丝")
-    stitch_detail: IntProperty(name="每边针数", min=1, max=3, default=1,
-                               description="每个四边面沿两轴分别细分，1、2、3 对应每面 1、4、9 针")
-    stitch_lock: FloatProperty(name="线圈咬合", min=.05, max=2, default=.65,
-                               description="相邻线圈的咬合强度")
-    stitch_bend: FloatProperty(name="纱线抗弯", min=0, max=1, default=.12,
-                               description="弯折线圈时的阻力")
-    microfibers: BoolProperty(name="微纤维", default=False,
-                              description="对逐针丝袜和渔网袜中的纱线启用多股纤维模拟")
-    fiber_count: IntProperty(name="每束股数", min=2, max=8, default=4,
-                             description="一束纱线中的纤维股数")
-    fiber_friction: FloatProperty(name="纤维间摩擦", min=0, max=2, default=.35,
-                                   description="纤维之间相对滑动时的摩擦")
-    fiber_twist: FloatProperty(name="捻度 (捻/米)", min=0, max=500, default=24.,
-                               description="纱线每米的加捻圈数，设为 0 时不加捻")
-    fiber_collision: BoolProperty(name="全空间独立碰撞", default=False,
-                                  description="连续检测同束、跨束与断头接触。多选后可联合烘焙物体间碰撞")
-    fiber_iterations: IntProperty(name="纤维碰撞轮数", min=1, max=16, default=3,
-                                  description="每子步重新搜索接触的轮数。预览可用 1–2 轮，密集交叠建议 4–6 轮")
-    fiber_breaks: BoolProperty(name="逐股独立断裂", default=True,
-                               description="按各股实际伸长、摩擦和疲劳分别断裂，余股继续受力，最后一股断开后释放整束")
-    fiber_variation: FloatProperty(name="股间强度差异", min=0., max=.6, default=.16, subtype="FACTOR",
-                                   description="按随机种子分配各股强度浮动范围。设为 0 时仍按各股受力分别断裂")
-    fiber_geometry: BoolProperty(name="近景分股几何", default=False,
-                                 description="单独显示各股纤维。仅在微纤维模式下生效，近景使用时会增加几何量")
-    pin_group: StringProperty(name="固定组", description="权重至少为 0.5 的顶点跟随动画")
-    pin_driver: PointerProperty(name="固定目标", type=bpy.types.Object, poll=_mesh,
-                                description="可选。同拓扑动画网格，留空则读取衣物自身的动画")
-    weak_group: StringProperty(name="易撕区", description="权重从 0 到 1，最大可将断裂应变降低 72%，同时限定局部细分区域")
-    collider: PointerProperty(name="碰撞体", type=bpy.types.Object, poll=_mesh,
-                              description="可带骨骼和形态键的网格物体，模拟期间需保持拓扑一致")
-    finger_collision: BoolProperty(name="逐指碰撞", default=False,
-                                   description="用随指节运动的胶囊体计算接触，可独立于局部抓握启用")
-    swept_contact: BoolProperty(name="高速扫掠", default=True,
-                                description="额外检查指节与整段纱线的相对运动，减少高速穿插。关闭后仍保留逐点扫掠")
-    finger_collection: PointerProperty(name="手指集合", type=bpy.types.Collection,
-                                       description="含手指骨架或指节空物体的集合。留空时读取手撕样布自带的手套")
-    finger_margin_mm: FloatProperty(name="指面间距 (毫米)", min=0, max=10, default=.4, precision=3,
-                                    description="手指碰撞代理与织物之间的额外间距，与身体碰撞间距独立")
-    finger_friction: FloatProperty(name="接触摩擦", min=0, max=2, default=.45,
-                                   description="手指与织物接触时的摩擦，单独调整局部抓握的指腹摩擦可控制滑脱")
-    grip: BoolProperty(name="手撕 · 局部抓握", default=False,
-                       description="按控制器动作拉扯局部顶点，支持单手、双手和松手回弹")
-    grip_left_group: StringProperty(name="左手组", description="左指抓住的顶点，权重决定夹持程度")
-    grip_right_group: StringProperty(name="右手组", description="右指抓住的顶点，不能与左手或固定组的有效顶点重叠")
-    grip_left: PointerProperty(name="左手控制器", type=bpy.types.Object, poll=_hand,
-                               description="跟随物体的世界变换。可选绑定到手指骨骼的空物体")
-    grip_right: PointerProperty(name="右手控制器", type=bpy.types.Object, poll=_hand,
-                                description="跟随物体的世界变换。可选绑定到手指骨骼的空物体")
-    grip_strength: FloatProperty(name="夹持力", min=0, max=2, default=1.0,
-                                  description="抓握时的夹持强度，0 表示不施力")
-    grip_friction: FloatProperty(name="指腹摩擦", min=0, max=2, default=.8,
-                                  description="数值越小越容易滑脱，0 表示完全滑脱")
-    grip_start: IntProperty(name="开始抓握帧", default=1, min=-1048574, max=1048574)
-    grip_close: IntProperty(name="夹紧帧", default=7, min=-1048574, max=1048574)
-    grip_release: IntProperty(name="开始松手帧", default=27, min=-1048574, max=1048574,
-                                description="设为 0 则保持抓握到烘焙结束")
-    grip_end: IntProperty(name="完全松开帧", default=31, min=-1048574, max=1048574)
-    tearing: BoolProperty(name="允许撕裂", default=True)
-    tear_ratio: FloatProperty(name="断裂拉伸比", min=1.01, max=10, default=1.42, precision=3,
-                              description="1.42 表示相对静长拉长 42%，另受方向、易撕区和疲劳影响")
-    fatigue: FloatProperty(name="疲劳时间 (秒)", min=0, max=60, default=.32, precision=3,
-                           description="接近断裂强度时累计损伤。0 仅按即时拉伸判断")
-    anisotropy: FloatProperty(name="方向性", min=0, max=1, default=.12,
-                              description="增大后更倾向沿选定织纹开裂，降低横向扩散")
-    grain: EnumProperty(name="抽丝方向", default="V", items=[
-        ("V", "UV · V 方向", "沿活动 UV 的 V 轴，无有效 UV 时回退到物体 Z 轴"),
-        ("U", "UV · U 方向", "沿活动 UV 的 U 轴，无有效 UV 时回退到物体 Z 轴"),
-        ("Z", "物体 Z 轴", "按起始帧局部 Z 轴"), ("X", "物体 X 轴", "按起始帧局部 X 轴"),
-        ("Y", "物体 Y 轴", "按起始帧局部 Y 轴")])
-    propagation: FloatProperty(name="裂尖扩展", min=0, max=.90, default=.30,
-                               description="裂尖附近的强度折减，卸载后不再自动扩展")
-    scatter: FloatProperty(name="强度差异", min=0, max=.6, default=.055, precision=3)
-    seed: IntProperty(name="随机种子", min=0, default=17)
-    limit: IntProperty(name="每帧断裂上限", min=1, max=4096, default=12,
-                       description="限制每帧新断开的边数。过低可能使快速撕裂延后")
-    protect_pins: BoolProperty(name="保护固定点", default=True,
-                               description="保护含固定点的三角形或纱线段，并允许无自碰撞时复用 GPU 缓冲")
-    refine: IntProperty(name="局部细分", min=0, max=2, default=0,
-                        description="只细分易撕区及其过渡三角形。未指定易撕区时细分整件衣物")
-    ladders: FloatProperty(name="残留横丝比例", min=0, max=1, default=0,
-                           description="分离点之间保留细丝的概率，细丝会受力、回弹和断裂")
-    ladder_span: FloatProperty(name="横丝断裂跨度", min=.1, max=40, default=6.0,
-                               description="横丝完全拉断时的平均长度，以裂缝处的原始边长为单位")
-    run_opening: FloatProperty(name="主破口大小", min=0, max=1, default=0., subtype="FACTOR",
-                              description="增大后，起裂点附近更大范围的横丝在拉伸时优先断开。0 保留原断裂跨度")
-    rung_fibers: IntProperty(name="每根横丝股数", min=1, max=6, default=1,
-                             description="烘焙回放时将每根残留横丝展开为 1–6 股细丝。各股共用横丝的受力与断裂时间")
-    radius_mm: FloatProperty(name="线半径 (毫米)", min=.01, max=10, default=.35, precision=3)
-    knot_shear: FloatProperty(name="网结抗剪", min=0, max=1, soft_max=.10, default=0., precision=3,
-                              description="网结角度张开的阻力，相对拉伸刚度。0 允许网眼自由收窄")
-    density: FloatProperty(name="面密度 (kg/m²)", min=.002, max=10, default=.20, precision=3)
-    stretch: FloatProperty(name="拉伸刚度", min=.01, max=1000, default=16)
-    area: FloatProperty(name="面积刚度", min=0, max=2000, default=32)
-    bending: FloatProperty(name="弯曲刚度", min=0, max=1, default=.0008, precision=6)
-    friction: FloatProperty(name="摩擦", min=0, max=2, default=.55)
-    detailed: BoolProperty(name="材质与断裂参数", default=False)
+    arch_panel: BoolProperty(name="Arch Tear & Rim Pull", default=False)
+    arch_width_mm: FloatProperty(name="Opening Width (mm)", min=2, max=500, default=36)
+    arch_height: FloatProperty(name="Arch Height / Width", min=.15, max=.55, default=.351, precision=3)
+    arch_offset: FloatProperty(name="Ladder Offset", min=-.33, max=.33, default=-.265, precision=3,
+                               description="Offset as a fraction of the opening width. Negative moves left, positive moves right")
+    arch_length: FloatProperty(name="Ladder Length / Width", min=.30, max=1.8, default=1.425, precision=3)
+    arch_roll: FloatProperty(name="Rotate About Normal", default=0, subtype="ANGLE")
+    arch_radius_mm: FloatProperty(name="Fingertip Influence (mm)", default=14, min=1, max=500)
+    arch_reach_mm: FloatProperty(name="Release Height (mm)", default=28, min=1, max=500,
+                                description="Let the fabric slide off smoothly when the fingertip rises too far")
+    arch_finger: PointerProperty(name="Fingertip Contact", type=bpy.types.Object,
+                                 description="Place the object origin at the contact point. Leave blank to create an empty")
+    hook_engage: FloatProperty(name="Hook Engagement", default=1.0, min=0, max=1, subtype="FACTOR",
+                                description="Keyframe entry and withdrawal. Use 0 for release or 1 to fully catch the rim")
+    hook_radius_mm: FloatProperty(name="Fingertip Radius (mm)", default=7, min=0.5, max=60,
+                                  description="Radius of the fingertip in contact with the stitches")
+    hook_strength: FloatProperty(name="Break Load Multiplier", default=1.0, min=0.1, max=8.0,
+                                 description="Lower values release stitches more easily. Higher values resist a stronger pull")
+    hook_stiffness: FloatProperty(name="Fingertip Stiffness", default=1.0, min=0.1, max=5.0,
+                                  description="Lower values let the yarn hold the fingertip back. Higher values keep it closer to its target")
+    arch_pull_a: PointerProperty(name="Left Grip", type=bpy.types.Object,
+                                 description="Align with the left end of the opening at the start frame and keyframe the outward pull")
+    arch_pull_b: PointerProperty(name="Right Grip", type=bpy.types.Object,
+                                 description="Align with the right end of the opening at the start frame and keyframe the outward pull")
+    arch_spread_engage: FloatProperty(name="Grip Engagement", default=1.0, min=0, max=1, subtype="FACTOR",
+                                       description="Keyframe the release. Use 1 for a firm grip with both rods or 0 to let go")
+    arch_spread_strength: FloatProperty(name="Release Strength", default=1.0, min=0.1, max=5.0,
+                                         description="Scale the release threshold of each column. Higher values resist slipping. Baking uses the current value")
+    last_take: StringProperty(name="Last Result", options={"HIDDEN"})
+    fabric: EnumProperty(name="Fabric", items=MATERIAL_ITEMS, default="WOVEN", update=_material)
+    net_source: EnumProperty(name="Net Source", default="EDGES", items=[
+        ("EDGES", "Original Mesh Edges", "Use one yarn segment per mesh edge, including meshes without faces"),
+        ("DIAMOND", "Diamond Net from Faces", "Connect adjacent edge midpoints on each face. Best on regular quads. Inherits pin and weak groups")])
+    stitch: BoolProperty(name="Individual Stitches", default=False,
+                         description="Build loops from regular quads and simulate the yarn. Disable to use a cloth surface with cross threads")
+    stitch_detail: IntProperty(name="Stitches per Edge", min=1, max=3, default=1,
+                               description="Subdivide each quad along both axes. Values of 1, 2 and 3 give 1, 4 and 9 stitches per face")
+    stitch_lock: FloatProperty(name="Loop Interlock", min=.05, max=2, default=.65,
+                               description="How strongly adjacent loops lock together")
+    stitch_bend: FloatProperty(name="Yarn Bend Resistance", min=0, max=1, default=.12,
+                               description="Resistance to bending each loop")
+    microfibers: BoolProperty(name="Microfibers", default=False,
+                              description="Simulate individual plies in fishnet and knitted yarns with individual stitches")
+    fiber_count: IntProperty(name="Plies per Yarn", min=2, max=8, default=4,
+                             description="Number of fiber plies in each yarn")
+    fiber_friction: FloatProperty(name="Interfiber Friction", min=0, max=2, default=.35,
+                                   description="Friction as plies slide past each other")
+    fiber_twist: FloatProperty(name="Twist (turns/m)", min=0, max=500, default=24.,
+                               description="Turns per meter of yarn. Set to 0 for untwisted plies")
+    fiber_collision: BoolProperty(name="Full 3D Ply Collisions", default=False,
+                                  description="Continuously check contacts within and between yarns and at broken ends. Select multiple objects to bake collisions between them")
+    fiber_iterations: IntProperty(name="Fiber Collision Passes", min=1, max=16, default=3,
+                                  description="Contact searches per substep. Try 1–2 for previews or 4–6 for dense overlaps")
+    fiber_breaks: BoolProperty(name="Independent Ply Breaks", default=True,
+                               description="Each ply fails under its own stretch, friction and fatigue. The rest keep carrying load until the last ply breaks")
+    fiber_variation: FloatProperty(name="Ply Strength Variation", min=0., max=.6, default=.16, subtype="FACTOR",
+                                   description="Vary ply strength using the random seed. At 0 each ply can still break independently under load")
+    fiber_geometry: BoolProperty(name="Separate Ply Geometry", default=False,
+                                 description="Show individual plies for close-ups. Requires microfibers and adds geometry")
+    pin_group: StringProperty(name="Pin Group", description="Vertices with a weight of at least 0.5 follow the animation")
+    pin_driver: PointerProperty(name="Pin Target", type=bpy.types.Object, poll=_mesh,
+                                description="Optional animated mesh with matching topology. Leave blank to use the garment animation")
+    weak_group: StringProperty(name="Weak Region", description="Weights from 0 to 1 reduce breaking strain by up to 72% and define the local refinement region")
+    collider: PointerProperty(name="Collider", type=bpy.types.Object, poll=_mesh,
+                              description="Use a mesh with constant topology throughout the simulation. Armatures and shape keys are supported")
+    finger_collision: BoolProperty(name="Finger Collisions", default=False,
+                                   description="Use capsules following the finger joints to detect contact, even without a local grip")
+    swept_contact: BoolProperty(name="High-Speed Sweeps", default=True,
+                                description="Check relative motion between finger joints and entire yarn segments at high speeds. Point sweeps remain active when disabled")
+    finger_collection: PointerProperty(name="Finger Collection", type=bpy.types.Collection,
+                                       description="Collection of hand rigs or joint empties. Leave blank to use the gloves in the hand-tearing demo")
+    finger_margin_mm: FloatProperty(name="Finger Clearance (mm)", min=0, max=10, default=.4, precision=3,
+                                    description="Extra gap between finger proxies and the fabric, independent of body clearance")
+    finger_friction: FloatProperty(name="Contact Friction", min=0, max=2, default=.45,
+                                   description="Friction between the fingers and fabric. Adjust pad friction separately to control slipping in a grip")
+    grip: BoolProperty(name="Hand Tearing · Local Grip", default=False,
+                       description="Use one or two controllers to pull selected vertices and let the fabric recoil on release")
+    grip_left_group: StringProperty(name="Left Hand Group", description="Vertices held by the left fingers. Weights control how firmly each vertex is held")
+    grip_right_group: StringProperty(name="Right Hand Group", description="Vertices held by the right fingers. Exclude vertices held by the left hand or pin group")
+    grip_left: PointerProperty(name="Left Hand Controller", type=bpy.types.Object, poll=_hand,
+                               description="Follow the world transform of an object, such as an empty parented to a finger bone")
+    grip_right: PointerProperty(name="Right Hand Controller", type=bpy.types.Object, poll=_hand,
+                                description="Follow the world transform of an object, such as an empty parented to a finger bone")
+    grip_strength: FloatProperty(name="Grip Strength", min=0, max=2, default=1.0,
+                                  description="How firmly the hand grips the fabric. Set to 0 to apply no force")
+    grip_friction: FloatProperty(name="Pad Friction", min=0, max=2, default=.8,
+                                  description="Lower values allow more slip. At 0 the fabric slides freely")
+    grip_start: IntProperty(name="Grip Start Frame", default=1, min=-1048574, max=1048574)
+    grip_close: IntProperty(name="Grip Closed Frame", default=7, min=-1048574, max=1048574)
+    grip_release: IntProperty(name="Release Start Frame", default=27, min=-1048574, max=1048574,
+                                description="Set to 0 to keep gripping until the end of the bake")
+    grip_end: IntProperty(name="Fully Released Frame", default=31, min=-1048574, max=1048574)
+    tearing: BoolProperty(name="Allow Tearing", default=True)
+    tear_ratio: FloatProperty(name="Break Stretch Ratio", min=1.01, max=10, default=1.42, precision=3,
+                              description="A ratio of 1.42 means 42% extension beyond rest length. Grain direction, weak regions and fatigue also affect tearing")
+    fatigue: FloatProperty(name="Fatigue Time (s)", min=0, max=60, default=.32, precision=3,
+                           description="Accumulate damage near the breaking threshold. At 0 only the current stretch counts")
+    anisotropy: FloatProperty(name="Anisotropy", min=0, max=1, default=.12,
+                              description="Higher values favor tears along the selected grain and limit sideways propagation")
+    grain: EnumProperty(name="Run Direction", default="V", items=[
+        ("V", "UV · V Axis", "Follow V in the active UV map. Fall back to the local Z axis if no valid UVs are available"),
+        ("U", "UV · U Axis", "Follow U in the active UV map. Fall back to the local Z axis if no valid UVs are available"),
+        ("Z", "Object Z Axis", "Use the local Z axis at the start frame"), ("X", "Object X Axis", "Use the local X axis at the start frame"),
+        ("Y", "Object Y Axis", "Use the local Y axis at the start frame")])
+    propagation: FloatProperty(name="Crack Tip Propagation", min=0, max=.90, default=.30,
+                               description="Reduce strength near crack tips. Propagation stops when the load is removed")
+    scatter: FloatProperty(name="Strength Variation", min=0, max=.6, default=.055, precision=3)
+    seed: IntProperty(name="Random Seed", min=0, default=17)
+    limit: IntProperty(name="Breaks per Frame", min=1, max=4096, default=12,
+                       description="Limit the number of new edge breaks per frame. Low values can delay fast tears")
+    protect_pins: BoolProperty(name="Protect Pins", default=True,
+                               description="Preserve triangles and yarn segments containing pins. Allows GPU buffer reuse with self-collision off")
+    refine: IntProperty(name="Local Refinement", min=0, max=2, default=0,
+                        description="Subdivide the weak region and transition triangles. Without a weak region, subdivide the entire garment")
+    ladders: FloatProperty(name="Cross Thread Retention", min=0, max=1, default=0,
+                           description="Probability of leaving a thread across each split. These threads can carry load, recoil and break")
+    ladder_span: FloatProperty(name="Cross Thread Break Span", min=.1, max=40, default=6.0,
+                               description="Average span at break, in units of the original edge length at the tear")
+    run_opening: FloatProperty(name="Main Opening Size", min=0, max=1, default=0., subtype="FACTOR",
+                              description="Raise to let more cross threads near the first break fail early under tension. Use 0 to keep the original span")
+    rung_fibers: IntProperty(name="Plies per Cross Thread", min=1, max=6, default=1,
+                             description="Display each cross thread as 1–6 plies during playback. They share one load and break together")
+    radius_mm: FloatProperty(name="Yarn Radius (mm)", min=.01, max=10, default=.35, precision=3)
+    knot_shear: FloatProperty(name="Knot Shear Resistance", min=0, max=1, soft_max=.10, default=0., precision=3,
+                              description="Resistance to opening the knot angle, relative to stretch stiffness. At 0 the net narrows freely")
+    density: FloatProperty(name="Areal Density (kg/m²)", min=.002, max=10, default=.20, precision=3)
+    stretch: FloatProperty(name="Stretch Stiffness", min=.01, max=1000, default=16)
+    area: FloatProperty(name="Area Stiffness", min=0, max=2000, default=32)
+    bending: FloatProperty(name="Bending Stiffness", min=0, max=1, default=.0008, precision=6)
+    friction: FloatProperty(name="Friction", min=0, max=2, default=.55)
+    detailed: BoolProperty(name="Material and Fracture", default=False)
 
 
 class NEDO_PG_scene(bpy.types.PropertyGroup):
-    quality: EnumProperty(name="质量", items=[
-        ("PREVIEW", "快速预览", "24 fps 时每帧 4 子步、6 次迭代、1 次断裂检测"),
-        ("BALANCED", "均衡", "24 fps 时每帧 7 子步、12 次迭代、2 次断裂检测"),
-        ("FINE", "精细烘焙", "24 fps 时每帧 12 子步、24 次迭代、4 次断裂检测"),
-        ("CUSTOM", "自定义", "直接设置子步、迭代和检测次数")], default="BALANCED")
-    scene_range: BoolProperty(name="使用场景帧范围", default=True)
-    start: IntProperty(name="起始帧", default=1, min=-1048574, max=1048574)
-    end: IntProperty(name="结束帧", default=48, min=-1048574, max=1048574)
-    substeps: IntProperty(name="每帧子步", default=7, min=1, max=120)
-    iterations: IntProperty(name="每子步迭代", default=12, min=1, max=100)
-    checks: IntProperty(name="每帧断裂检测", default=2, min=1, max=120)
-    gravity: FloatProperty(name="向下重力 (m/s²)", default=9.81, min=0, max=100)
-    damping: FloatProperty(name="空气阻尼", default=1.4, min=0, max=50)
-    self_collision: BoolProperty(name="自碰撞 · DAT", default=False,
-                                 description="启用官方自接触与步长截断，适合叠层和近景，断裂时需重建碰撞表")
-    clearance_mm: FloatProperty(name="碰撞间距 (毫米)", min=.05, max=100, default=2, precision=2)
-    cache_directory: StringProperty(name="缓存目录", subtype="DIR_PATH",
-                                    description="默认保存在工程旁的 NeDO_Cache，未保存工程使用本机数据目录")
-    hide_source: BoolProperty(name="完成时隐藏源物体", default=True)
-    graph: BoolProperty(name="复用 CUDA Graph", default=True,
-                        description="减少内核启动开销。驱动不支持时可关闭，仍需 CUDA")
-    advanced: BoolProperty(name="求解与缓存设置", default=False)
+    quality: EnumProperty(name="Quality", items=[
+        ("PREVIEW", "Quick Preview", "At 24 fps use 4 substeps, 6 iterations and 1 fracture check per frame"),
+        ("BALANCED", "Balanced", "At 24 fps use 7 substeps, 12 iterations and 2 fracture checks per frame"),
+        ("FINE", "Fine Bake", "At 24 fps use 12 substeps, 24 iterations and 4 fracture checks per frame"),
+        ("CUSTOM", "Custom", "Set substeps, iterations and fracture checks manually")], default="BALANCED")
+    scene_range: BoolProperty(name="Use Scene Frame Range", default=True)
+    start: IntProperty(name="Start Frame", default=1, min=-1048574, max=1048574)
+    end: IntProperty(name="End Frame", default=48, min=-1048574, max=1048574)
+    substeps: IntProperty(name="Substeps per Frame", default=7, min=1, max=120)
+    iterations: IntProperty(name="Iterations per Substep", default=12, min=1, max=100)
+    checks: IntProperty(name="Fracture Checks per Frame", default=2, min=1, max=120)
+    gravity: FloatProperty(name="Gravity (m/s²)", default=9.81, min=0, max=100)
+    damping: FloatProperty(name="Air Damping", default=1.4, min=0, max=50)
+    self_collision: BoolProperty(name="Self-Collision · DAT", default=False,
+                                 description="Use NeDO self-contact and step truncation for layers and close-ups. Rebuild the collision table after a tear")
+    clearance_mm: FloatProperty(name="Collision Clearance (mm)", min=.05, max=100, default=2, precision=2)
+    cache_directory: StringProperty(name="Cache Directory", subtype="DIR_PATH",
+                                    description="Defaults to NeDO_Cache next to the project. Unsaved projects use the local data directory")
+    hide_source: BoolProperty(name="Hide Source After Bake", default=True)
+    graph: BoolProperty(name="Reuse CUDA Graph", default=True,
+                        description="Reduce kernel launch overhead. Disable for drivers without CUDA Graph support. CUDA is still required")
+    advanced: BoolProperty(name="Solver and Cache", default=False)
 
 
 def grip_groups(obj, require_controllers=True):
     """Validate references without evaluating a mesh while drawing the panel."""
+    from .i18n import tr
+
     o = obj.nedo_cloth
     if o.grip_close < o.grip_start:
-        raise ValueError("夹紧帧不能早于开始抓握帧")
+        raise ValueError(tr("Grip Closed Frame must be at or after Grip Start Frame"))
     if o.grip_release and not o.grip_close <= o.grip_release <= o.grip_end:
-        raise ValueError("松手帧应在夹紧帧和完全松开帧之间")
+        raise ValueError(tr("Release must start between the closed grip and full release frames"))
     groups = (o.grip_left_group, o.grip_right_group)
     if not any(groups):
-        raise ValueError("请先指定左手组或右手组")
+        raise ValueError(tr("Assign a left or right hand group first"))
     if groups[0] == groups[1]:
-        raise ValueError("左右手不能使用相同的抓握组")
-    for label, name, controller in zip(("左手", "右手"), groups, (o.grip_left, o.grip_right)):
+        raise ValueError(tr("The left and right hands must use different vertex groups"))
+    for label, name, controller in zip((tr("left hand"), tr("right hand")), groups, (o.grip_left, o.grip_right)):
         if name and name not in obj.vertex_groups:
-            raise ValueError(f"未找到{label}组 {name}")
+            raise ValueError(tr("The {label} group {name} was not found").format(label=label, name=name))
         if name and name == o.pin_group:
-            raise ValueError(f"{label}组不能使用固定组")
+            raise ValueError(tr("The {label} group cannot also be the pin group").format(label=label))
         if name and controller is None and require_controllers:
-            raise ValueError(f"请指定或生成{label}控制器")
+            raise ValueError(tr("Select or create a {label} controller").format(label=label))
         if controller and not name:
-            raise ValueError(f"请指定{label}组或清除{label}控制器")
+            raise ValueError(tr("Select the {label} group or clear the {label} controller").format(label=label))
         if controller == obj:
-            raise ValueError("抓握控制器不能是衣物本身")
+            raise ValueError(tr("The garment cannot be its own grip controller"))
     return groups
 
 
 def read_settings(scene, obj):
+    from .i18n import tr
+
     s, o = scene.nedo_bake, obj.nedo_cloth
     start, end = (scene.frame_start, scene.frame_end) if s.scene_range else (s.start, s.end)
     if end <= start:
-        raise ValueError("结束帧必须晚于起始帧")
+        raise ValueError(tr("End Frame must be later than Start Frame"))
     if o.grip:
         grip_groups(obj)
         if o.grip_start >= end or (o.grip_release and o.grip_end <= start):
-            raise ValueError("抓握时段与烘焙范围没有交集")
+            raise ValueError(tr("The grip interval falls outside the bake range"))
     fps = scene.render.fps / scene.render.fps_base
     if s.quality == "CUSTOM":
         substeps, iterations, checks = s.substeps, s.iterations, s.checks

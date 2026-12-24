@@ -68,7 +68,7 @@ def curved_case(context):
     try:
         arch_tool.create(context, source)
     except ValueError as exc:
-        assert "破口" in str(exc)
+        assert "破口" in str(exc) or "tear" in str(exc).lower()
     else:
         raise AssertionError("Oversized tear should fail")
     assert counts() == before and not source.hide_get() and not source.hide_render

@@ -11,6 +11,19 @@ import numpy as np
 BARS = ((0.118, 0.049), (0.532, 0.066))
 
 
+# Static cut envelope, in opening widths. Negative extent points up.
+COLUMNS = (
+    (-0.412, -1.02, 0.019),
+    (-0.342, -1.07, 0.034),
+    (0.237, -0.98, 0.021),
+    (0.273, -0.66, 0.006),
+    (0.065, 0.454, 0.009),
+    (0.296, 0.693, 0.017),
+    (0.374, 0.739, 0.013),
+    (-0.048, 0.257, 0.005),
+)
+
+
 def ease(value, start, end):
     x = np.clip((value - start) / (end - start), 0, 1)
     return x * x * (3 - 2 * x)
@@ -61,6 +74,7 @@ def courses(
     tension=0.0,
     shear=0.0,
     live=True,
+    spread=None,
 ):
     """Return polygons, yarns, visibility and nominal diameters for each sample."""
     if not (
@@ -75,6 +89,10 @@ def courses(
         for a in np.broadcast_arrays(progress, broken, intact, tension, shear, live)
     )
     live = live.astype(bool)
+    if spread is not None:
+        if spread.progress.shape != (len(trail), 1 + len(COLUMNS)):
+            raise ValueError("Expected one dual-grip solution per frame")
+        trail = spread.progress[:, :1]
     count = int(plies)
     breach = 0.10 + 0.90 * ease(snapped, 0, 7)
     reach = length * trail
@@ -168,6 +186,8 @@ def courses(
 
     d = reach * np.linspace(0, 1, 111)[None, :]
     left, right = strip(-1, d), strip(1, d)
+    if spread is not None:
+        right = tuple(np.where(trail > 0, b, a) for a, b in zip(left, right))
     holes.append(np.concatenate([point(*left), point(*right)[:, ::-1]], axis=1))
     for s in (-1, 1):
         for k in range(3):
@@ -213,20 +233,12 @@ def courses(
             )
     # Short, incomplete columns alongside the full ladder. These give way at
     # different heights. Do not mirror them on the opposite side of the run.
-    for i, (start, extent, thick) in enumerate(
-        (
-            (-0.412, -1.02, 0.019),
-            (-0.342, -1.07, 0.034),
-            (0.237, -0.98, 0.021),
-            (0.273, -0.66, 0.006),
-            (0.065, 0.454, 0.009),
-            (0.296, 0.693, 0.017),
-            (0.374, 0.739, 0.013),
-            (-0.048, 0.257, 0.005),
-        )
-    ):
+    for i, (start, extent, thick) in enumerate(COLUMNS):
         begin = arch(start, extent < 0)
-        progress = ease(trail, (i % 4) * 0.056, 0.61 + (i % 3) * 0.14)
+        if spread is None:
+            progress = ease(trail, (i % 4) * 0.056, 0.61 + (i % 3) * 0.14)
+        else:
+            progress = spread.progress[:, i + 1, None]
         y = begin + t * extent * progress
         x = (
             start
@@ -235,6 +247,19 @@ def courses(
             + 0.004 * wave * np.sin(t * 15 + i)
         )
         half = 0.5 * thick * (0.96 + 0.11 * np.sin(11 * t + i)) * (1.0 - 0.80 * t**12)
+        if spread is not None:
+            # The free rails fan towards the loaded grip but merge back
+            # into unbroken knit at the instantaneously exposed stitch.
+            loads = spread.loads[:, i + 1, None]
+            pull = np.clip(loads / 0.038, 0, 1.2)
+            direction = np.sign(start)
+            rows = abs(extent) * progress * t * 32
+            x = start + 0.012 * y + 0.005 * np.sin(3 * t + i) * progress
+            arc = progress**0.75 * t * (1 - t)
+            x += direction * arc * (0.075 + 0.120 * pull)
+            x += wave * np.sin(rows * 1.71 + i) * 0.0018
+            half = half * (progress > 0) * (0.62 + 0.62 * pull)
+            half *= (1 - 0.90 * t**3) * (1 + 0.14 * np.sin(rows * 3.9 + i))
         # A narrow column of slipped loops lets the base show through
         # between the paired vertical threads.
         holes.append(
@@ -248,4 +273,23 @@ def courses(
                 0.156 if k == 0 else 0.107,
                 progress > 0,
             )
+        if spread is not None and thick > 0.012:
+            # Unlocked crowns leave small, slack bridges inside the wider
+            # slits. Attach both ends to the very same deformed rails.
+            for j in range(1, spread.rows[i + 1], 2):
+                steps = progress * spread.rows[i + 1]
+                index = (j - 0.35) / np.maximum(1, steps)
+                u = np.minimum(index, 0.999) * 12
+                a = u.astype(int)
+
+                def at(values):
+                    row = np.arange(len(values))[:, None]
+                    return (a + 1 - u) * values[row, a] + (u - a) * values[row, a + 1]
+
+                strand(
+                    at(x) + at(half) * (2 * t - 1),
+                    at(y) + 0.006 * wave * (1.1 - pull * 0.6),
+                    0.069,
+                    steps >= j,
+                )
     return holes, np.stack(yarn, axis=1), np.column_stack(active), np.array(sizes)

@@ -205,9 +205,16 @@ def main(folder):
         right.keyframe_insert("location", frame=f)
     assert bpy.ops.nedo_cloth.animate_run() == {"FINISHED"}
     both = verts(result, 21)
-    np.testing.assert_allclose(both, loaded, atol=1.0e-6)
+    # The spreaders now contribute an in-plane stretch as well as opening
+    # the ladder. The simultaneous fingertip lift must still play on top.
+    assert (both[:, 0] - loaded[:, 0]).max() > 0.015
+    np.testing.assert_allclose(both[:, 2], loaded[:, 2], atol=3.0e-4)
+    relaxed = verts(result, 44)
+    assert result["flexora_spread_left"]["broken"] > 0
+    assert result["flexora_spread_left"]["force_N"] == 0
     closed = verts(result, 3)
     assert np.max(abs(closed - initial)) > 0.002
+    assert np.max(abs(relaxed[base[:, 1] < 0] - closed[base[:, 1] < 0])) > 0.001
     bake()
     np.testing.assert_allclose(verts(result, 21), both, atol=1.0e-6)
     np.testing.assert_allclose(verts(result, 3), closed, atol=1.0e-6)
@@ -217,7 +224,7 @@ def main(folder):
     nedo_cloth.unregister()
     bpy.ops.wm.open_mainfile(filepath=str(filename), use_scripts=False)
     result = bpy.data.objects[name]
-    for f, geometry in ((44, final), (3, closed), (21, loaded)):
+    for f, geometry in ((44, relaxed), (3, closed), (21, both)):
         np.testing.assert_allclose(verts(result, f), geometry, atol=1.0e-6)
     print("FLEXORA_HOOK_PASS", bpy.app.version_string, flush=True)
 

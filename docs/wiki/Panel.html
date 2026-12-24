@@ -6,27 +6,27 @@
 <title>面板与按键 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Panel.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.8.1 中文指南 · 面板与按键。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.9.0 中文指南 · 面板与按键。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.8.1&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+<a href="../?v=1.9.0&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
 </nav></header>
 <div class="layout">
 <aside>
-<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">拱形破口与指尖挑起</a><a href="Panel.html" aria-current="page">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">双棒撕裂与指尖挑起</a><a href="Panel.html" aria-current="page">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
 <li><a href="#section">读懂 Flexora 面板，给自己的网格做一次拉扯</a><ul>
 <li><a href="#section_1">快捷键速查</a></li>
 <li><a href="#section_2">拱形破口与指尖挑起</a></li>
-<li><a href="#section_4">样布按钮</a></li>
-<li><a href="#section_5">物体设置，从顶点组做起</a></li>
-<li><a href="#section_7">调整物理烘焙中的破口和横丝</a></li>
-<li><a href="#section_8">让布跟着控制器走</a></li>
-<li><a href="#section_11">材质与断裂参数</a></li>
-<li><a href="#section_12">NeDO 场景设置和烘焙</a></li>
+<li><a href="#section_5">样布按钮</a></li>
+<li><a href="#section_6">物体设置，从顶点组做起</a></li>
+<li><a href="#section_8">调整物理烘焙中的破口和横丝</a></li>
+<li><a href="#section_9">让布跟着控制器走</a></li>
+<li><a href="#section_12">材质与断裂参数</a></li>
+<li><a href="#section_13">NeDO 场景设置和烘焙</a></li>
 </ul>
 </li>
 </ul>
@@ -35,16 +35,16 @@
 </aside>
 <main>
 <article><h1 id="section">读懂 Flexora 面板，给自己的网格做一次拉扯</h1>
-<p>以下按 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.8.1">Flexora 1.8.1</a> 中文界面和 Blender 默认键位说明。先把鼠标放进 <strong>3D 视图</strong>，按 <code>N</code>，点右侧的 <strong>Flexora</strong>。面板随活动物体变化。</p>
+<p>以下按 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">Flexora 1.9.0</a> 中文界面和 Blender 默认键位说明。先把鼠标放进 <strong>3D 视图</strong>，按 <code>N</code>，点右侧的 <strong>Flexora</strong>。面板随活动物体变化。</p>
 <ul>
 <li><strong>选中衣物源网格</strong>，可改织物、顶点组、抓握和求解设置。多选时，最后选中的网格通常是活动物体，先核对面板显示的物体名。</li>
-<li><strong>选中拱形破口副本</strong>，上缘由「指尖续撕 · 逐针双向受力」控制。要让下方梯纹随双手拉开，另用「按拉距展开梯纹」。</li>
+<li><strong>选中拱形破口副本</strong>，在「双棒拉开 · 逐针双向受力」里指定两个抓点，模拟破口上下的抽丝。想单独挑起上缘，使用「指尖续撕 · 逐针双向受力」。</li>
 <li><strong>选中 NeDO 烘焙结果</strong>，会看到「缓存就绪」、断裂数和毫秒数。点 <strong>切回源网格</strong> 才能修改参数。联合结果的按钮是 <strong>切回整组源网格</strong>。</li>
 <li><strong>选中了空物体、手套或骨架</strong>，可以直接移动控制点。要设置布面参数，请在大纲视图重新点衣物。手套也是网格，很容易误把手套当作模拟对象。</li>
 <li><strong>正在进行 NeDO 烘焙</strong>，面板显示进度和 <strong>取消烘焙</strong>。可以用 <code>Esc</code> 停止本次计算。</li>
 </ul>
-<p><a href="../media/mizi-panel.png?v=1.8.1" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png?v=1.8.1" /></a></p>
-<p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。为了看清顶点组，我们给代理布加了分区颜色。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧，两个控制器带动抓点，渲染时两根圆头木棒跟随抓点向两侧撑开袜面。第 49–96 帧，单根木棒挑起上缘，另算棒头受力和线圈脱开。要对照双棒撤离后的裂口和横丝，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
+<p><a href="../media/mizi-panel.png?v=1.9.0" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png?v=1.9.0" /></a></p>
+<p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧，代理布给出抓点轨迹和起裂位置，双棒与破口边缘的线圈再互相施力。第 49–96 帧，单棒从里面挑起上缘。若要检查贴合效果，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
 <h2 id="section_1">快捷键速查</h2>
 <p>Flexora 没有为烘焙注册全局快捷键。以下是操作插件时常用的 Blender 键位，行业兼容键位和自定义键位可能不同。</p>
 <div class="table" tabindex="0"><table>
@@ -144,9 +144,39 @@
 </tbody>
 </table></div>
 <p><strong>结果怎么看</strong>　侧栏列出手指模型应跟随的输出物体、整段脱开的针数与峰值反力。选中 <strong>Flexora · 受力指尖</strong>，在「物体属性 → 自定义属性」查看当前帧的 <code>force_N</code>（合反力大小）与 <code>broken</code>（累计脱针数）。这是动画中简化指腹和线圈的计算值。手指网格或 IK 控制器可跟随这个输出。要编辑动作，请继续改原来的 <strong>Flexora · 指尖</strong>，再点烘焙。</p>
-<p><strong>回到拖动预览</strong>　点 <strong>清除续撕并恢复实时预览</strong>，目标动画和已展开的梯纹会保留。下方梯纹另由「左手抓点」「右手抓点」控制。给两个抓点做位置动画，点 <strong>按拉距展开梯纹</strong>。详见<a href="Arch-tear.html">平面练习、手指绑定和双手关键帧</a>。</p>
+<p><strong>回到拖动预览</strong>　点 <strong>清除续撕并恢复实时预览</strong>，目标动画和已展开的梯纹会保留。</p>
+<h3 id="section_4">双棒拉开 · 逐针双向受力</h3>
+<p>选中生成的拱形破口网格，在指尖续撕设置下面找这一栏。用两个空物体表示木棒想去的位置。改动目标后，在破口网格上点 <strong>烘焙双棒逐针撕裂</strong>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>面板项</th>
+<th>怎么设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左棒抓点、右棒抓点</td>
+<td>分别选破口两侧的空物体。以起始帧位置为准，向两边拉开后再收回。输入只需要位置关键帧</td>
+</tr>
+<tr>
+<td>夹持程度</td>
+<td>默认 1，表示夹住布料。对该字段按 <code>I</code> 插帧。松手时降到 0，反力随之消失，已脱开的针保留</td>
+</tr>
+<tr>
+<td>双棒脱圈强度</td>
+<td>默认 1。调高后，线圈在同一动作下更难脱开。比较两次烘焙时，固定抓点轨迹和帧率</td>
+</tr>
+<tr>
+<td>烘焙双棒逐针撕裂</td>
+<td>按场景起止帧采样，更新布片、纱线和两根棒的接触点。局部计算无需 CUDA</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结果怎么看</strong>　暂停在木棒拉开的位置。侧栏列出左右棒的反力和各列累计脱圈数。也可以选择 <code>Flexora · 左棒接触点</code> 或 <code>Flexora · 右棒接触点</code>，展开「物体属性 → 自定义属性」。<code>force_N</code> 是这根棒的模拟反力大小。两侧的 <code>broken</code> 都是同一块布的累计脱圈数，读任意一侧即可。<code>broken_0</code> 是主梯纹，<code>broken_1</code> 至 <code>broken_4</code> 是上方四列，下方四列从左到右依次为 <code>broken_8</code>、<code>broken_5</code>、<code>broken_6</code>、<code>broken_7</code>。松手后反力可以降到零，已脱针数保留。</p>
+<p>让木棒模型跟随接触点，改动作时仍给原来的两个抓点插帧。详见<a href="Arch-tear.html">平面练习和双棒关键帧</a>第 6 节。</p>
 <p><strong>对照 MIZI 后半段的单棒续撕</strong>　手指和木棒可以共用同一种接触模型。<a href="WhiteStocking-MIZI.html">MIZI 特写工程</a>里的输入是 <code>Flexora · Pull target</code>，受力结果是 <code>Flexora · Rod contact</code>，它带动整根 <code>Flexora · Beech dowel</code>。该工程用专门的 <code>retake.py</code> 重算。上面的面板操作适用于插件生成的破口和独立样布。</p>
-<h2 id="section_4">样布按钮</h2>
+<h2 id="section_5">样布按钮</h2>
 <p>这些按钮会在 <strong>3D 游标处创建新物体</strong>。手头已有衣服时直接跳到下面的物体设置。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -175,9 +205,9 @@
 </tbody>
 </table></div>
 <p><strong>样布会改场景设置。</strong> 手撕练习把插件的帧范围改为 1–48、重力改为 1.5。拉伸练习从场景起始帧算 48 帧。它们都沿用场景帧率。回到自己的镜头前检查面板底部的帧范围和重力。</p>
-<h2 id="section_5">物体设置，从顶点组做起</h2>
+<h2 id="section_6">物体设置，从顶点组做起</h2>
 <p>举例用一块竖直、正面朝向前视图的薄布，横向为世界 X 轴，向上为 Z 轴。用自己的曲面时，先看<a href="Recipes.html">按镜头选择模拟方式</a>。<strong>先选织物预设，再调参数</strong>。重新选择预设会重填该材质的一组数值。</p>
-<h3 id="section_6">建立四个顶点组</h3>
+<h3 id="section_7">建立四个顶点组</h3>
 <ol>
 <li>选布，<code>Tab</code> 进编辑模式，按主键盘 <code>1</code>。在属性编辑器打开「物体数据属性」的绿色三角图标，找到「顶点组」。</li>
 <li><code>Alt+A</code> 取消全选，<code>B</code> 框住最上面一行。点顶点组旁的 <code>+</code>，重命名为 <code>Pin</code>，权重填 <code>1.000</code>，点「指定」（Assign）。每建下一组前先取消全选。</li>
@@ -216,7 +246,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_7">调整物理烘焙中的破口和横丝</h2>
+<h2 id="section_8">调整物理烘焙中的破口和横丝</h2>
 <p>在物体名下面选 <strong>丝袜 · 抽丝</strong>，关闭「逐针编织」，勾选「允许撕裂」。把「残留横丝比例」设为大于 0 的值，就能看到横丝的细节设置。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -255,7 +285,7 @@
 </tbody>
 </table></div>
 <p>调整这些参数后重新烘焙。主破口会影响横丝何时失效，分股只改变回放形状。想让同一束里的各股先后断开，请转到<a href="Recipes.html">逐针编织或渔网的微纤维设置</a>。如果只想改变松手后裂口收回的幅度，参考 <a href="WhiteStocking-MIZI.html">MIZI 第 6 节</a>的镜头处理。</p>
-<h2 id="section_8">让布跟着控制器走</h2>
+<h2 id="section_9">让布跟着控制器走</h2>
 <p>勾选 <strong>手撕 · 局部抓握</strong>，把 <code>Grip_L</code>、<code>Grip_R</code> 填入 <strong>左手组</strong>、<strong>右手组</strong>。一只手时把另一边的组和控制器一起留空。两组里任意大于 0 的权重都算抓点，左右不能重叠，抓点也不能落在有效固定点上。</p>
 <p><strong>先填时间。</strong> 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的平面样布练习。<a href="WhiteStocking-MIZI.html">MIZI 双棒撑开袜面的案例</a>另用第 2、9、31、36 帧。</p>
 <div class="table" tabindex="0"><table>
@@ -277,10 +307,10 @@
 </tbody>
 </table></div>
 <p>镜头从 101 帧开始，可把四项改为 101、107、127、131，并把控制器关键帧一起平移 100 帧。要一直拉住，设「松手」为 0。「放开」一栏随之隐藏。</p>
-<h3 id="section_9">方法一，生成带动作的控制器</h3>
+<h3 id="section_10">方法一，生成带动作的控制器</h3>
 <p>有抓握组且缺少相应控制器时会出现 <strong>生成猛拉控制器</strong>。点一次，插件会在抓点附近创建带动画的空物体。双手沿两组中心的连线向两侧拉开。先拖动时间轴看动作，布的形变在烘焙后出现。</p>
 <p>它只填空栏。生成后改变四个帧号会改变夹持时段，已有动作曲线仍保留。重做时可直接编辑曲线，或先清空对应控制器栏再生成。旧空物体仍留在场景中，已有手套也仍跟随旧物体。</p>
-<h3 id="section_10">方法二，自己给两只手打关键帧</h3>
+<h3 id="section_11">方法二，自己给两只手打关键帧</h3>
 <ol>
 <li>回到第 1 帧，选布进编辑模式，只选 <code>Grip_L</code> 的点。按 <code>Shift+S</code> →「游标到所选」。回物体模式，按 <code>Shift+A</code> →「空物体」→「球形」，命名为 <code>Pull_L</code>。同样做出 <code>Pull_R</code>。控制器太大时可改空物体的显示尺寸。</li>
 <li>选中 <code>Pull_L</code>，在「物体属性 → 变换」里给 <strong>位置</strong> 插关键帧。第 7 帧保持原位再插一次，避免夹紧前就拉开。右手同样操作。</li>
@@ -289,7 +319,7 @@
 <li>重新选中布，把两个空物体分别填入 <strong>左手控制器</strong>、<strong>右手控制器</strong>。普通空物体只负责抓握，先关「逐指碰撞」。点「烘焙到新物体」，观察夹紧后抓点是否跟着走。</li>
 </ol>
 <p>旋转和缩放也会影响抓点。用它们扭转或收拢布料时，记得给对应字段打关键帧，缩放不能为 0。夹不住时，先检查顶点权重与时序，再试着提高 <strong>夹持力</strong>（默认 1.0）或 <strong>指腹摩擦</strong>（默认 0.8）。任意一项为 0 都会失去抓力。</p>
-<h2 id="section_11">材质与断裂参数</h2>
+<h2 id="section_12">材质与断裂参数</h2>
 <p>先盯住一个现象，只改一项。材质预设是动画起点，没有按实物断裂试验标定。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -329,7 +359,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_12">NeDO 场景设置和烘焙</h2>
+<h2 id="section_13">NeDO 场景设置和烘焙</h2>
 <p>「质量」以下的设置由场景共享。24 fps 下的预设如下，换帧率后插件会换算预设子步数。以烘焙按钮上方的实际值为准。</p>
 <div class="table" tabindex="0"><table>
 <thead>

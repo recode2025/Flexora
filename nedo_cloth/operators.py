@@ -5,6 +5,7 @@ import numpy as np
 from bpy.app.handlers import persistent
 
 from .capture import uv_storage
+from .i18n import tr
 from .jobs import BakeJob
 from .playback import reveal_result, reveal_source
 from .properties import MATERIAL_ITEMS
@@ -43,15 +44,15 @@ def stop_job(_):
 
 class NEDO_OT_bake(bpy.types.Operator):
     bl_idname = "nedo_cloth.bake"
-    bl_label = "烘焙 Flexora 布料"
-    bl_description = "读取起始帧的可见网格，在独立进程中求解，生成带 PC2 缓存的结果副本"
-    coupled: bpy.props.BoolProperty(name="联合烘焙", default=False, options={"SKIP_SAVE"})
+    bl_label = "Bake Flexora Cloth"
+    bl_description = "Simulate the visible mesh at the start frame in a separate process and create a copy with a PC2 cache"
+    coupled: bpy.props.BoolProperty(name="Joint Bake", default=False, options={"SKIP_SAVE"})
 
     @classmethod
     def description(cls, context, properties):
         if properties.coupled:
-            return "将所选衣物放在同一时间步计算跨物体微纤维碰撞，分别生成缓存，使用最高碰撞轮数"
-        return cls.bl_description
+            return tr("Simulate fiber collisions between selected garments together using the highest iteration count. Save a cache per garment")
+        return tr(cls.bl_description)
 
     @classmethod
     def poll(cls, context):
@@ -82,7 +83,7 @@ class NEDO_OT_bake(bpy.types.Operator):
             return {"CANCELLED"}
         if self.job.cancelled or (event.type == "ESC" and event.value == "PRESS" and
                                   not getattr(event, "is_repeat", False)):
-            return self._end(context, InterruptedError("已取消烘焙"))
+            return self._end(context, InterruptedError(tr("Bake cancelled")))
         if event.type != "TIMER" or getattr(event, "timer", self.job.timer) != self.job.timer:
             return {"PASS_THROUGH"}
         try:
@@ -103,22 +104,22 @@ class NEDO_OT_bake(bpy.types.Operator):
         if job:
             _finish(context, job)
         if error is not None:
-            last_message = str(error)
+            last_message = tr(str(error))
             self.report({"WARNING"} if isinstance(error, InterruptedError) else {"ERROR"}, last_message)
             return {"CANCELLED"}
         obj, result = job.result
         if job.coupled:
-            last_message = (f"{len(result['objects'])} 件 · {result['frames']} 帧 · "
-                            f"跨物体接触 {result['cross_object_contacts']:,} 次")
+            last_message = tr("{count} objects · {frames} frames · {contacts:,} cross-object contacts").format(
+                count=len(result["objects"]), frames=result["frames"], contacts=result["cross_object_contacts"])
         else:
-            last_message = f"{result['frames']} 帧 · {result['cuts']} 处断裂"
-        self.report({"INFO"}, f"{obj.name}　{last_message}")
+            last_message = tr("{frames} frames · {cuts} breaks").format(frames=result["frames"], cuts=result["cuts"])
+        self.report({"INFO"}, tr("{name}  {message}").format(name=obj.name, message=last_message))
         return {"FINISHED"}
 
 
 class NEDO_OT_cancel(bpy.types.Operator):
     bl_idname = "nedo_cloth.cancel"
-    bl_label = "取消烘焙"
+    bl_label = "Cancel Bake"
 
     def execute(self, context):
         if active_job:
@@ -128,8 +129,8 @@ class NEDO_OT_cancel(bpy.types.Operator):
 
 class NEDO_OT_source(bpy.types.Operator):
     bl_idname = "nedo_cloth.source"
-    bl_label = "切回源网格"
-    bl_description = "恢复源物体的可见性，隐藏本次结果并保留缓存"
+    bl_label = "Show Source Mesh"
+    bl_description = "Show the source mesh, hide this result and keep its cache"
     bl_options = {"UNDO"}
 
     def execute(self, context):
@@ -141,15 +142,15 @@ class NEDO_OT_source(bpy.types.Operator):
         try:
             reveal_source(context, result)
         except ValueError as e:
-            self.report({"ERROR"}, str(e))
+            self.report({"ERROR"}, tr(str(e)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class NEDO_OT_result(bpy.types.Operator):
     bl_idname = "nedo_cloth.result"
-    bl_label = "显示上次结果"
-    bl_description = "切回已烘焙的物体和横丝，无需重新计算"
+    bl_label = "Show Last Result"
+    bl_description = "Show the baked mesh and cross threads without recalculating"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -161,20 +162,20 @@ class NEDO_OT_result(bpy.types.Operator):
         try:
             reveal_result(context, context.active_object)
         except ValueError as error:
-            self.report({"WARNING"}, str(error))
+            self.report({"WARNING"}, tr(str(error)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class NEDO_OT_example(bpy.types.Operator):
     bl_idname = "nedo_cloth.example"
-    bl_label = "添加拉伸样布"
-    bl_description = "在 3D 游标处新建测试样布，含 48 帧拉伸动作、固定组和易撕区"
+    bl_label = "Add Stretch Sample"
+    bl_description = "Create a swatch at the 3D cursor with pins, a weak zone and a 48-frame stretch animation"
     bl_options = {"REGISTER", "UNDO"}
 
-    fabric: bpy.props.EnumProperty(name="样布", items=MATERIAL_ITEMS, default="STOCKING")
-    columns: bpy.props.IntProperty(name="横向格数", default=24, min=6, max=256)
-    rows: bpy.props.IntProperty(name="纵向格数", default=32, min=6, max=256)
+    fabric: bpy.props.EnumProperty(name="Sample Fabric", items=MATERIAL_ITEMS, default="STOCKING")
+    columns: bpy.props.IntProperty(name="Columns", default=24, min=6, max=256)
+    rows: bpy.props.IntProperty(name="Rows", default=32, min=6, max=256)
 
     @classmethod
     def poll(cls, context):
@@ -182,19 +183,19 @@ class NEDO_OT_example(bpy.types.Operator):
 
     def execute(self, context):
         _sample(context, self.fabric, self.columns, self.rows, handheld=False)
-        self.report({"INFO"}, "样布已就绪，点击烘焙后播放时间轴")
+        self.report({"INFO"}, tr("Swatch ready. Bake it, then play the timeline"))
         return {"FINISHED"}
 
 
 class _HandSample:
-    gloves: bpy.props.BoolProperty(name="显示演示手套", default=True,
-                                   description="添加随控制器开合的手套，关闭时不启用样布的逐指碰撞")
-    fingers: bpy.props.BoolProperty(name="逐指碰撞", default=True,
-                                    description="为手套的每根手指生成随指节运动的碰撞代理")
-    microfibers: bpy.props.BoolProperty(name="微纤维", default=False,
-                                        description="为逐针丝袜或渔网袜样布启用多股纱线")
-    fiber_collision: bpy.props.BoolProperty(name="全空间独立碰撞", default=False,
-                                           description="计算各股之间的连续碰撞并缓存分股轨迹")
+    gloves: bpy.props.BoolProperty(name="Show Sample Gloves", default=True,
+                                   description="Animate gloves with the grips. Turning gloves off disables finger collisions for this sample")
+    fingers: bpy.props.BoolProperty(name="Finger Collisions", default=True,
+                                    description="Create collision proxies that follow each finger joint")
+    microfibers: bpy.props.BoolProperty(name="Microfibers", default=False,
+                                        description="Enable multi-ply yarn in knit and fishnet samples")
+    fiber_collision: bpy.props.BoolProperty(name="Full 3D Ply Collisions", default=False,
+                                           description="Check continuous contact between plies and cache their paths")
 
     @classmethod
     def poll(cls, context):
@@ -229,19 +230,19 @@ class _HandSample:
             for side, ctrl in ((-1, o.grip_left), (1, o.grip_right)):
                 build_hand(scene.collection, side, ctrl, timing, scene.unit_settings.scale_length)
             scene.frame_set(scene.frame_current)
-        self.report({"INFO"}, "手撕样布已就绪，烘焙后播放 1–48 帧")
+        self.report({"INFO"}, tr("Hand tear sample ready. Bake and play frames 1–48"))
         return {"FINISHED"}
 
 
 class NEDO_OT_hand_example(_HandSample, bpy.types.Operator):
     bl_idname = "nedo_cloth.hand_example"
-    bl_label = "添加手撕样布"
-    bl_description = "在游标处创建样布和双手控制器，设置烘焙 1–48 帧与重力 1.5，建议 24 fps"
+    bl_label = "Add Hand Tear Sample"
+    bl_description = "Create a swatch and two hand controls at the cursor. Bake frames 1–48 with gravity 1.5, preferably at 24 fps"
     bl_options = {"REGISTER", "UNDO"}
 
-    fabric: bpy.props.EnumProperty(name="样布", items=MATERIAL_ITEMS, default="STOCKING")
-    columns: bpy.props.IntProperty(name="横向格数", default=48, min=12, max=256)
-    rows: bpy.props.IntProperty(name="纵向格数", default=64, min=12, max=256)
+    fabric: bpy.props.EnumProperty(name="Sample Fabric", items=MATERIAL_ITEMS, default="STOCKING")
+    columns: bpy.props.IntProperty(name="Columns", default=48, min=12, max=256)
+    rows: bpy.props.IntProperty(name="Rows", default=64, min=12, max=256)
 
     def execute(self, context):
         return self.create(context, self.fabric)
@@ -249,12 +250,12 @@ class NEDO_OT_hand_example(_HandSample, bpy.types.Operator):
 
 class NEDO_OT_stitch_example(_HandSample, bpy.types.Operator):
     bl_idname = "nedo_cloth.stitch_example"
-    bl_label = "添加逐针编织手撕样布"
-    bl_description = "生成上下沿固定的丝袜样布，逐针编织并用两手撕扯。烘焙 1–48 帧，重力 1.5，建议 24 fps"
+    bl_label = "Add Knit Hand Tear Sample"
+    bl_description = "Pin the top and bottom edges of a knit swatch and pull with two hands. Bake frames 1–48 with gravity 1.5, preferably at 24 fps"
     bl_options = {"REGISTER", "UNDO"}
 
-    columns: bpy.props.IntProperty(name="横向格数", default=36, min=12, max=256)
-    rows: bpy.props.IntProperty(name="纵向格数", default=48, min=12, max=256)
+    columns: bpy.props.IntProperty(name="Columns", default=36, min=12, max=256)
+    rows: bpy.props.IntProperty(name="Rows", default=48, min=12, max=256)
 
     def execute(self, context):
         return self.create(context, "STOCKING", stitch=True)
@@ -262,8 +263,8 @@ class NEDO_OT_stitch_example(_HandSample, bpy.types.Operator):
 
 class NEDO_OT_grip_controllers(bpy.types.Operator):
     bl_idname = "nedo_cloth.grip_controllers"
-    bl_label = "生成猛拉控制器"
-    bl_description = "在指定抓握区生成带关键帧的空物体，沿两组中心连线拉开。保留已指定的控制器"
+    bl_label = "Create Pull Controllers"
+    bl_description = "Create keyed empties that pull the two grip regions apart along their shared axis. Keep existing controls"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -277,9 +278,9 @@ class NEDO_OT_grip_controllers(bpy.types.Operator):
         try:
             generate_controllers(context, context.active_object)
         except ValueError as error:
-            self.report({"ERROR"}, str(error))
+            self.report({"ERROR"}, tr(str(error)))
             return {"CANCELLED"}
-        self.report({"INFO"}, "已创建控制器，可调整其关键帧后烘焙")
+        self.report({"INFO"}, tr("Controllers created. Adjust their keyframes before baking"))
         return {"FINISHED"}
 
 
@@ -287,9 +288,9 @@ def _sample(context, fabric, columns, rows, handheld, stitch=False):
     scene = context.scene
     unit = scene.unit_settings.scale_length
     p, e, q, uv, pins, weak, end = swatch(fabric, columns, rows)
-    name = {"WOVEN": "衣料", "STOCKING": "丝袜", "FISHNET": "渔网袜"}[fabric]
+    name = tr({"WOVEN": "Woven", "STOCKING": "Hosiery", "FISHNET": "Fishnet"}[fabric])
     if handheld:
-        name += " · 逐针手撕" if stitch else " · 手撕"
+        name += tr(" · Knit Hand Tear") if stitch else tr(" · Hand Tear")
         pins = uv[:, 1] == 1.0
         if stitch:
             pins |= uv[:, 1] == 0.0
@@ -313,17 +314,17 @@ def _sample(context, fabric, columns, rows, handheld, stitch=False):
     mesh.materials.append(mat)
     o = obj.nedo_cloth
     o.fabric = fabric
-    fixed = obj.vertex_groups.new(name="固定")
+    fixed = obj.vertex_groups.new(name=tr("Pinned"))
     fixed.add(np.flatnonzero(pins).tolist(), 1.0, "REPLACE")
     o.pin_group = fixed.name
-    weak_group = obj.vertex_groups.new(name="易撕区")
+    weak_group = obj.vertex_groups.new(name=tr("Weak Region"))
     for i in np.flatnonzero(weak):
         weak_group.add([int(i)], float(weak[i]), "REPLACE")
     o.weak_group = weak_group.name
     start = 1 if handheld else scene.frame_start
     if not handheld:
         obj.shape_key_add(name="Basis")
-        key = obj.shape_key_add(name="双向拉伸", from_mix=False)
+        key = obj.shape_key_add(name=tr("Two-Way Stretch"), from_mix=False)
         key.data.foreach_set("co", (end / unit).ravel())
         for frame, value in ((start, 0.0), (start + 35, 1.0)):
             key.value = value

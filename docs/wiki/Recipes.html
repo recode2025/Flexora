@@ -6,16 +6,16 @@
 <title>按效果选模拟方式 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Recipes.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.8.1 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.9.0 中文指南 · 按效果选模拟方式。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.8.1&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+<a href="../?v=1.9.0&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
 </nav></header>
 <div class="layout">
 <aside>
-<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">拱形破口与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html" aria-current="page">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">双棒撕裂与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html" aria-current="page">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
 <li><a href="#section">从布面裂口到两层纱线，怎么选模拟方法</a><ul>
@@ -23,9 +23,9 @@
 <li><a href="#section_2">2. 面片丝袜，保留原来的图案和顶点色</a></li>
 <li><a href="#section_3">3. 逐针编织，看一根纱线怎样脱圈</a></li>
 <li><a href="#section_4">4. 渔网，两种建模方式</a></li>
-<li><a href="#section_5">5. 让指尖碰到布料</a></li>
-<li><a href="#section_8">6. 让同一束纱线里的几股先后断开</a></li>
-<li><a href="#section_9">7. 两层联合烘焙，让网眼压在针织层上</a></li>
+<li><a href="#section_5">5. 用木棒或手指拉扯破口</a></li>
+<li><a href="#section_9">6. 让同一束纱线里的几股先后断开</a></li>
+<li><a href="#section_10">7. 两层联合烘焙，让网眼压在针织层上</a></li>
 </ul>
 </li>
 </ul>
@@ -45,8 +45,13 @@
 </thead>
 <tbody>
 <tr>
-<td>在指定位置开出横向破口，挑起弧边，让梯纹随拉距展开</td>
-<td><a href="Arch-tear.html">拱形破口与指尖挑起</a></td>
+<td>两根木棒撑开一个已有破口，逐列拉出竖纹</td>
+<td><a href="Arch-tear.html">双棒撕裂与指尖挑起</a>第 6 节</td>
+<td>先生成拱形破口，再指定两个动画抓点，无需 CUDA</td>
+</tr>
+<tr>
+<td>从破口内侧挑起弧边，继续撕开上缘</td>
+<td><a href="Arch-tear.html">指尖续撕</a>第 3 节</td>
 <td>独立的有面网格和 3D 游标。可自动创建指尖控制点，无需 CUDA</td>
 </tr>
 <tr>
@@ -86,9 +91,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>以下设置适用于 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.8.1">Flexora 1.8.1</a>。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
-<p><a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=fabrics&amp;lang=zh&amp;frame=27"><img alt="机织布、针织面片和菱形渔网在相同方向拉伸下的表现" src="../media/fabrics.jpg" /></a></p>
-<p><a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=fabrics&amp;lang=zh&amp;frame=27">逐帧比较三种样布</a>，留意斜向裂口、残余横丝与逐根断线的区别。</p>
+<p>以下设置适用于 <a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">Flexora 1.9.0</a>。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。</p>
+<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=fabrics&amp;lang=zh&amp;frame=27"><img alt="机织布、针织面片和菱形渔网在相同方向拉伸下的表现" src="../media/fabrics.jpg" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=fabrics&amp;lang=zh&amp;frame=27">逐帧比较三种样布</a>，留意斜向裂口、残余横丝与逐根断线的区别。</p>
 <h2 id="section_1">1. 普通衣料，把第一道裂口放在指定位置</h2>
 <p><strong>练习</strong>。先点「拉伸 → 衣料」，用均衡档烘焙。左右边缘会逐渐分开，中央有一条偏斜的弱区。暂停在第一道裂口出现时，看看它是否从那一带起裂。</p>
 <p><strong>换成自己的网格</strong>。选「普通衣料」，勾选「允许撕裂」。固定一端，另一端用控制器拉动，或让两端固定点随形态键向相反方向运动。给预期断点画一小条 <code>Weak</code> 顶点组，中心 0.8、边缘 0.4，指定给「易撕区」。先用断裂拉伸比 <strong>1.42</strong>，裂尖扩展 <strong>0.30</strong>，方向性 <strong>0.12</strong>。</p>
@@ -157,7 +162,7 @@
 </table></div>
 <p>「手撕 → 丝袜」样布为了突出横丝，用的是比例 <strong>0.92</strong>、跨度 <strong>9</strong>。面片结果会保留材质槽、UV 和常用颜色属性，横丝由独立子物体显示。若横丝颜色不对，检查第一个非空材质是否依赖原表面 UV。</p>
 <p><strong>想要中间破开、上下两段还挂着细丝？</strong> 保持抓握动作不变，把残留横丝比例提到 1，先用单股、主破口大小 0 烘焙。切回源网格，主破口大小改为 0.52 再烘焙，看第一道裂口附近有多少横丝被拉断。如果整段都断光，增大「横丝断裂跨度」给两端多留一点长度。最后改成 4 股再烘焙，检查近景。</p>
-<p><a href="WhiteStocking-MIZI.html">MIZI 镜头</a>用 28 倍边长的跨度和 0.52 的主破口大小。生成的 21 根横丝中，中心 7 根拉断，余下 14 根在代理缓存里分成 56 股显示。特写脚本把几束细丝聚在拱形破口的下沿，从左下角延伸出梯纹。自己的模型要根据实际网格密度和拉开的距离调跨度。</p>
+<p><a href="WhiteStocking-MIZI.html">MIZI 镜头</a>用 28 倍边长的跨度和 0.52 的主破口大小。生成的 21 根横丝中，中心 7 根拉断，余下 14 根在代理缓存里分成 56 股显示。特写里两根棒向外撑开时，还会在破口附近单独计算纵向脱圈。代理布上的断丝数与这些局部脱针数分开记录。</p>
 <p><strong>松手后有细丝，裂口却快合上了？</strong> 先看最后一帧，区分横丝已经断掉和两侧布边靠拢。前者试着加大横丝断裂跨度。后者可参考 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>第 6 节，在显示时保留部分横向拉伸，让布面照常落回腿上。</p>
 <h2 id="section_3">3. 逐针编织，看一根纱线怎样脱圈</h2>
 <p>先用「手撕丝袜 · 逐针编织」做参照。自己的模型要用连续四边面，不能留三角面、孤点、松散边或三面共边。检查修改器求值后的网格，尤其是三角化。袜筒可以整圈闭合，脚尖和脚跟有很多极点时，建议单独做一块规则的近景区域。分开的面片不会自动缝合。</p>
@@ -172,17 +177,24 @@
 <p><strong>已有真实线网</strong>，选「渔网袜 · 逐线 → 原始网格边」。允许没有面。每条边都会成为一段线，三角化产生的对角线也算。烘焙后放大观察，网线断开时会形成两个独立的线头。</p>
 <p><strong>已有规则四边面袜筒</strong>，选「渔网袜 · 逐线 → 面转菱形网眼」。插件连接相邻边的中点。固定组要包含完整的边，抓握组之间要留空隙。网眼大小由原网格疏密决定。仅在材质里用透明贴图画菱形，无法让每根线独立承力。</p>
 <p>先试断裂拉伸比 <strong>1.65</strong>、线半径 <strong>0.48 毫米</strong>。如果拉扯时网眼几乎挤成一条线，逐渐增加「网结抗剪」，可从内置手撕样布的 <strong>0.025</strong> 开始，再在 0.01–0.05 之间试。0 允许网眼自由收窄。</p>
-<h2 id="section_5">5. 让指尖碰到布料</h2>
-<h3 id="section_6">一根手指勾住现有破口，再向外撕</h3>
+<h2 id="section_5">5. 用木棒或手指拉扯破口</h2>
+<h3 id="section_6">两根木棒撑开破口，让竖纹逐针展开</h3>
+<p>先在<a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">双棒样布</a>上试。选中 <code>03 · 双棒样布</code>，在「双棒拉开 · 逐针双向受力」里读左右反力和每列脱圈数。换成自己的布面时按<a href="Arch-tear.html">拱形破口练习</a>第 6 节设置抓点。</p>
+<ol>
+<li>让两个目标从破口两侧向外拉。给一侧多加一点位移，比较先脱开的竖纹在哪里。</li>
+<li>拉开时保持「夹持程度」为 1，松手前降至 0。若希望同样的动作留下更短的竖纹，调高「双棒脱圈强度」。</li>
+<li>点 <strong>烘焙双棒逐针撕裂</strong>，按 <code>→</code> 逐帧观察。一个线圈脱开后，下一针继续承力。各列能延伸的距离受生成破口时的形状限制。</li>
+</ol>
+<h3 id="section_7">一根手指勾住现有破口，再向外撕</h3>
 <p>针对固定姿势的特写，先做<a href="Arch-tear.html">拱形破口</a>。移动「指尖」可即时预览隆起位置。要让布料对手指产生阻力，并在松手后保留新缺口，请在破口副本上烘焙。</p>
 <ol>
 <li>给指腹接触点做位置动画。让它从破口里靠近上缘，再沿布面外法线抬高，向上方仍完好的线圈带一点。</li>
 <li>在「勾住程度」上按 <code>I</code> 插帧。伸入前设 0，勾住时设 1，退出前降回 0。点 <strong>烘焙指尖续撕</strong>。</li>
 <li>让可见手指跟随输出的 <strong>Flexora · 受力指尖</strong>。如果只想撑起，同样的动作可以先缩短抬起距离或提高「断裂载荷倍率」。需要继续撕开，可以改为勾住新边缘再拉一次，重新烘焙整段。</li>
 </ol>
-<p><a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=mizi&amp;lang=zh&amp;frame=76">第 76 帧</a>的圆头木棒正在向上带动线圈，到<a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=mizi&amp;lang=zh&amp;frame=96">第 96 帧</a>可以检查木棒退出后的轮廓。木棒的圆头使用与指尖相同的局部接触模型，位置受线圈反力影响。这个方法只计算上缘的局部线圈，下方梯纹仍按两个抓点的间距展开。要从一张完好布面开始计算整件衣物上每一针的运动，见第 3 节。</p>
-<p><a href="https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.8.1">完整动画</a> · <a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.8.1">只看单棒续撕</a> · <a href="WhiteStocking-MIZI.html">查看 MIZI 木棒的控制点和重算步骤</a></p>
-<h3 id="section_7">多根手指与整件衣物接触</h3>
+<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=76">第 76 帧</a>的圆头木棒正在向上带动线圈，到<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=96">第 96 帧</a>可以检查木棒退出后的轮廓。这个方法只计算上缘的局部线圈。要从一张完好布面开始计算整件衣物上每一针的运动，见第 3 节。</p>
+<p><a href="https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0">完整动画</a> · <a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0">只看单棒续撕</a> · <a href="WhiteStocking-MIZI.html">查看 MIZI 木棒的控制点和重算步骤</a></p>
+<h3 id="section_8">多根手指与整件衣物接触</h3>
 <p><strong>局部抓握</strong> 让指定的顶点跟着控制器走，<strong>逐指碰撞</strong> 让旁边的布碰到手指时绕开。只做手指扫过布面的镜头，可单独开逐指碰撞。要捏住并持续拉扯，还要设抓握组。</p>
 <p>在衣物上勾选 <strong>逐指碰撞</strong>，按手部来源选一种做法。</p>
 <div class="table" tabindex="0"><table>
@@ -209,7 +221,7 @@
 </table></div>
 <p>空物体的半长默认等于显示尺寸。建议到「物体属性 → 自定义属性」明确填写 <code>nedo_half_length</code> 和 <code>nedo_radius</code>。例如场景单位比例 1、物体缩放 1 时，填 0.012 和 0.006，轴线长 24 毫米、半径 6 毫米。让同一根手指上的几段使用相同的非负整数 <code>nedo_finger_id</code>，各指编号分开。指定集合后也会读到子集合里的空物体，避免混入抓握控制器。</p>
 <p>先用指面间距 <strong>0.4 毫米</strong>、接触摩擦 <strong>0.45</strong>。逐针和渔网还有「高速扫掠」，建议保留。烘焙后检查侧栏「手指接触」的分子。若是 0，先看代理在镜头中有没有真正碰到布。面片按顶点检查，稀疏的大三角形中间仍可能被指尖穿过。</p>
-<h2 id="section_8">6. 让同一束纱线里的几股先后断开</h2>
+<h2 id="section_9">6. 让同一束纱线里的几股先后断开</h2>
 <p>先选逐针或渔网源网格，再按顺序调。普通面片没有这一组控件。</p>
 <ol>
 <li>打开 <strong>微纤维</strong>。每束 <strong>4 股</strong>、纤维间摩擦 <strong>0.35</strong>、捻度 <strong>24 捻/米</strong>。此时可以观察沿纱线方向的滑移。捻度设为 0 时不加捻。</li>
@@ -218,7 +230,7 @@
 <li>勾选 <strong>近景分股几何</strong> 再烘焙，才能在回放里看到单股和断头。关闭它可减少缓存及显示开销，仍然会算分股运动。</li>
 </ol>
 <p>读结果时把几个数分开。「断股」按单股累计。「部分断开」只数最后一帧还有其他股承力的束。「分次断股」数发生过至少两批断裂的束。最后一股失效，才计一次整束断开。</p>
-<h2 id="section_9">7. 两层联合烘焙，让网眼压在针织层上</h2>
+<h2 id="section_10">7. 两层联合烘焙，让网眼压在针织层上</h2>
 <p>可以先下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">1.5.0 双层成品和缓存</a>，完整解压，打开 <code>Flexora_Layers/Flexora_Layers.blend</code>。如需自己搭建，下面按发行版双层样片的设置走一遍。</p>
 <ol>
 <li>在新的空场景中把 3D 游标放到世界原点，单位比例 1，时间轴 1–48 帧，24 fps。先保存工程。点「手撕丝袜 · 逐针编织」，保留手套、逐指碰撞和 36 × 48 格。把网格命名为 <code>01 · 针织内层</code>，物体位置 Y 设为 <strong>0.002 米</strong>。记下「左手控制器」「右手控制器」的物体名。</li>
@@ -258,8 +270,8 @@
 </tbody>
 </table></div>
 <p><strong>如何确认联合生效</strong>。选中任一结果，侧栏应有「联合烘焙 2 件」和「跨物体接触」。若两件在运动中相遇，后者应有计数。接触次数包含同一对线段在不同时刻的反复接触。每件的断裂统计单独显示，耗时按整组显示。不同衣物的碰撞轮数可以不同，联合计算取最高值。</p>
-<p><a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=layers&amp;lang=zh&amp;frame=16"><img alt="里层针织和外层渔网的联合烘焙" src="../media/layers.jpg" /></a></p>
-<p><a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=layers&amp;lang=zh&amp;frame=16">前往双层演示第 16 帧</a>，按一次右箭头看下一帧。</p>
+<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=layers&amp;lang=zh&amp;frame=16"><img alt="里层针织和外层渔网的联合烘焙" src="../media/layers.jpg" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=layers&amp;lang=zh&amp;frame=16">前往双层演示第 16 帧</a>，按一次右箭头看下一帧。</p>
 <p><strong>对照发行版缓存</strong>。在<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip">1.5.0 完整工具包</a>解压后的 <code>Flexora.html</code> 中查看单束特写。第 16 帧外层第 913 号网线的第 4 股已经断开，另外三股仍连着。第 17 帧余下三股也断开了。这个帧号属于随包提供的烘焙，自己改动作、网格或环境后以自己的缓存为准。</p>
 <p><a href="Troubleshooting.html">排查穿插和缓存问题，输出渲染动画</a> · <a href="index.html">返回 Wiki 首页</a></p></article>
 <footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Recipes.md">查看 Markdown</a>

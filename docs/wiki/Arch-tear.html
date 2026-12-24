@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>拱形破口与指尖挑起 · Flexora Wiki</title>
+<title>双棒撕裂与指尖挑起 · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Arch-tear.html">
 <link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.8.1 中文指南 · 拱形破口与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<meta name="description" content="Flexora 1.9.0 中文指南 · 双棒撕裂与指尖挑起。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
 </head>
 <body>
 <header><nav aria-label="项目">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.8.1&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+<a href="../?v=1.9.0&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
 </nav></header>
 <div class="layout">
 <aside>
-<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html" aria-current="page">拱形破口与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
+<nav aria-label="指南"><a href="index.html">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html" aria-current="page">双棒撕裂与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
 <details open><summary>本页目录</summary><div class="toc">
 <ul>
-<li><a href="#section">从指尖挑起，到沿着破口继续撕</a><ul>
+<li><a href="#section">双棒撑开破口与指尖续撕</a><ul>
 <li><a href="#section_1">1. 用平面试一次</a></li>
 <li><a href="#section_2">2. 从左侧挑起，再滑到右侧</a></li>
 <li><a href="#section_3">3. 用同一个破口试轻拉和重拉</a></li>
 <li><a href="#section_5">4. 换成自己的丝袜</a></li>
 <li><a href="#section_6">5. 把控制点放在真实手指上</a></li>
-<li><a href="#section_7">6. 可选，让双手拉出下方梯纹</a></li>
-<li><a href="#section_8">7. 保存与局限</a></li>
+<li><a href="#section_7">6. 用两根木棒拉出竖纹</a></li>
+<li><a href="#section_11">7. 保存与局限</a></li>
 </ul>
 </li>
 </ul>
@@ -33,18 +33,20 @@
 </details>
 </aside>
 <main>
-<article><h1 id="section">从指尖挑起，到沿着破口继续撕</h1>
-<p>看 MIZI <a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=mizi&amp;lang=zh&amp;frame=28">第 28 帧</a>，两根圆头木棒向两侧撑开了袜面。等它们撤走，记住<a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=mizi&amp;lang=zh&amp;frame=48">第 48 帧的上缘</a>。接下来，一根木棒伸到弧边下面，往外挑，再向上带。到<a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=mizi&amp;lang=zh&amp;frame=76">第 76 帧</a>，棒头附近的线圈正在脱开。到<a href="https://recode2025.github.io/Flexora/?v=1.8.1&amp;scene=mizi&amp;lang=zh&amp;frame=96">第 96 帧</a>，袜面落回腿上，左上方多了一块缺口。</p>
-<p><a href="../media/mizi-lift.png?v=1.8.1"><img alt="第 76 帧，木棒托起上缘，线圈继续脱开" src="../media/mizi-lift.png?v=1.8.1" /></a></p>
-<p><a href="../media/mizi-after.png?v=1.8.1"><img alt="第 96 帧，木棒退出，左上缘保留新撕开的缺口" src="../media/mizi-after.png?v=1.8.1" /></a></p>
-<p><a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.8.1">打开单棒续撕特写</a>，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。</p>
-<p><strong>先试成品</strong>　用 Blender 4.5 或 5.2 打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend">独立样布工程</a>，按空格播放。这份样布用橙色环和薄荷色珠演示指尖受力，有独立的动作和帧号。</p>
+<article><h1 id="section">双棒撑开破口与指尖续撕</h1>
+<p>看 MIZI <a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=28">第 28 帧</a>，两根圆头木棒向两侧撑开了袜面。等它们撤走，记住<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=48">第 48 帧的上缘</a>。接下来，一根木棒伸到弧边下面，往外挑，再向上带。到<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=76">第 76 帧</a>，棒头附近的线圈正在脱开。到<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=96">第 96 帧</a>，袜面落回腿上，左上方多了一块缺口。</p>
+<p><a href="../media/mizi-spread.png?v=1.9.0"><img alt="第 28 帧，圆头木棒向外拉，破口上下的各列线圈分别松脱" src="../media/mizi-spread.png?v=1.9.0" /></a></p>
+<p><strong>先试双棒</strong>　下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">双棒样布</a>，用 Blender 4.5 或 5.2 打开，按空格播放。想改抓点或读每列的脱圈数，直接看第 6 节。想在自己的布面上从头操作，先做第 1 节，再选第 6 节的双棒或第 2–3 节的指尖动作。</p>
+<p><a href="../media/mizi-lift.png?v=1.9.0"><img alt="第 76 帧，木棒托起上缘，线圈继续脱开" src="../media/mizi-lift.png?v=1.9.0" /></a></p>
+<p><a href="../media/mizi-after.png?v=1.9.0"><img alt="第 96 帧，木棒退出，左上缘保留新撕开的缺口" src="../media/mizi-after.png?v=1.9.0" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0">打开单棒续撕特写</a>，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。</p>
+<p><strong>再试指尖</strong>　打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend">指尖样布</a>，按空格播放。橙色环和薄荷色珠演示指尖受力。两个练习工程和 MIZI 特写各用自己的时间轴。</p>
 <ul>
 <li>第 1–46 帧，两个金色抓点拉开下方梯纹。松手后，梯纹保留。</li>
 <li>第 66 帧，橙色环是手指想去的位置，薄荷色珠是受力后到达的位置。目标抬高 12 毫米，实际抬高约 10.2 毫米，线圈还连着。</li>
 <li>第 80 帧，目标向右移了 8 毫米，抬高到 26 毫米，实际抬高约 23.6 毫米。到第 96 帧手指已退出，共脱开 46 针。</li>
 </ul>
-<p>回放无需插件。想改动作，安装 <a href="First-bake.html">Flexora 1.8.1</a>，给 <code>Tip · 指尖目标</code> 的「位置」重新插帧，在 <code>03 · 拱形破口</code> 上点 <strong>烘焙指尖续撕</strong>。观察 <code>Response · 受力指尖</code> 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。</p>
+<p>回放无需插件。想改动作，安装 <a href="First-bake.html">Flexora 1.9.0</a>，给 <code>Tip · 指尖目标</code> 的「位置」重新插帧，在 <code>03 · 拱形破口</code> 上点 <strong>烘焙指尖续撕</strong>。观察 <code>Response · 受力指尖</code> 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。</p>
 <h2 id="section_1">1. 用平面试一次</h2>
 <ol>
 <li>在新场景里选中默认立方体，按 <code>X</code> 确认删除。保持默认单位比例 <strong>1</strong>。按 <code>Shift+S</code> → <strong>游标到世界原点</strong>。</li>
@@ -247,57 +249,92 @@
 </ol>
 <p><strong>让画面里的手指也受到阻力</strong>　以上三步让插件读到手的目标动作。要显示烘焙后的手指位置，请让渲染用的手指跟随 <strong>Flexora · 受力指尖</strong>。例如另用一根无位置动画的独立手指，在没有受力的起始帧把指腹对齐受力指尖，先选手指，再按住 <code>Shift</code> 选受力指尖，按 <code>Ctrl+P</code> → <strong>物体（保持变换）</strong>。检查一下手指抬起后的角度。</p>
 <p>用骨架时，可以让独立的手指 IK 目标跟随受力指尖。保留原目标动作，避免把输入用的 <code>Index.Contact</code> 再绑回这个输出，否则下次采样会读到上次的结果。插件给出指腹接触位置，弯曲指节、旋转手腕和核对指甲穿插仍由动画师处理。要处理多根手指和多层布的接触，请看<a href="Recipes.html">逐指碰撞与物理烘焙</a>。</p>
-<h2 id="section_7">6. 可选，让双手拉出下方梯纹</h2>
-<p>单独生成时梯纹已经展开。想让它从破口下方逐行出现，可以另建两个抓点。这个动作只控制下方的梯纹，主破口始终存在。指尖挑起仍然可以独立调整。</p>
-<p>用前面的水平平面练习，场景起始帧设为 1，结束帧至少为 32。可沿用第 3 节的 1–48 帧。在物体模式添加两个空物体，分别命名为 <code>Pull.L</code> 和 <code>Pull.R</code>。在「物体属性 → 变换」里设置下列<strong>绝对位置</strong>，Y 和 Z 均为 0，每次设置后给两个物体的位置都插入关键帧。</p>
+<h2 id="section_7">6. 用两根木棒拉出竖纹</h2>
+<h3 id="section_8">在现成的样布上试不同力度</h3>
+<p>用 <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">Flexora-Spread-1.9.0.blend</a> 练习。回放无需插件。想改力度或关键帧，先<a href="First-bake.html">安装 1.9.0</a>，打开工程后另存一份。</p>
+<ol>
+<li>暂停在第 <strong>16</strong> 帧，看轻拉时线圈是否还扣在一起。第 <strong>32</strong> 帧左棒拉得更远，累计脱开 31 针。第 <strong>44–52</strong> 帧，左棒目标向外移了 21 毫米，右棒目标移了 16 毫米。两边目标保持静止，累计脱针数从 73 增到 83。第 <strong>62</strong> 帧夹持程度降到 0。到第 <strong>72</strong> 帧，木棒已退出，仍保留 83 针。</li>
+<li>在大纲视图选 <code>03 · 双棒样布</code>。进入 3D 视图，按 <strong>N → Flexora → 双棒拉开 · 逐针双向受力</strong>。记下第 52 帧左右棒的反力和各列脱圈数。</li>
+<li>把「双棒脱圈强度」从 1 调到 2，点 <strong>烘焙双棒逐针撕裂</strong>。保持抓点动画不变，再到末帧比较。强度越高，线圈越难脱开。在这份练习工程里，累计脱针数从 <strong>83 降为 42</strong>。</li>
+<li>把强度恢复到 1。试着只改左棒。转到第 44 帧，选 <code>Pull.L · 左棒目标</code>，在「项目 → 位置」中把 X 往中心移 3 毫米，鼠标停在位置字段上按 <code>I</code> 插帧。在第 52 帧做同样的改动。保留 <code>Pull.R · 右棒目标</code> 原有动画。重新选样布，点烘焙，检查两侧反力与逐列记录。</li>
+</ol>
+<h3 id="section_9">在自己的破口上绑定双棒</h3>
+<p>用第 1 节的水平平面练习，保持默认的 <strong>36 毫米</strong> 宽拱口。主破口已由工具生成，双棒负责让主梯纹和周围八道短竖纹按各自受力逐针脱开。</p>
+<ol>
+<li>场景设为第 1–48 帧、24 fps。把 3D 游标移到世界原点。物体模式下按 <code>Shift+A</code> → <strong>空物体 → 球体</strong>，在「物体数据属性」里把显示尺寸减小到 0.002 m。建立两个这样的空物体，分别命名为 <code>Pull.L</code> 和 <code>Pull.R</code>。</li>
+<li>按下表给左右抓点插入<strong>位置</strong>关键帧。表里是绝对位置，Y、Z 都为 0。每到一行对应的帧，设置好一个目标的位置后，在「项目 → 位置」上按 <code>I</code>，另一侧同样操作。</li>
+<li>选中拱形破口副本，在双棒面板的「左棒抓点」和「右棒抓点」中分别选 <code>Pull.L</code> 和 <code>Pull.R</code>。把鼠标放在「夹持程度」上按 <code>I</code>，按表中最后一列给它插帧。</li>
+</ol>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>帧</th>
-<th>左手抓点 X</th>
-<th>右手抓点 X</th>
-<th>两点间距</th>
+<th>时间轴</th>
+<th style="text-align: right;">左棒 X</th>
+<th style="text-align: right;">右棒 X</th>
+<th style="text-align: right;">夹持程度</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>−0.010 m</td>
-<td>0.010 m</td>
-<td>20 毫米</td>
+<td style="text-align: right;">−0.018 m</td>
+<td style="text-align: right;">0.018 m</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>12</td>
-<td>−0.028 m</td>
-<td>0.028 m</td>
-<td>56 毫米</td>
+<td style="text-align: right;">−0.021 m</td>
+<td style="text-align: right;">0.021 m</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>22</td>
-<td>−0.028 m</td>
-<td>0.028 m</td>
-<td>56 毫米</td>
+<td style="text-align: right;">−0.021 m</td>
+<td style="text-align: right;">0.021 m</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>32</td>
-<td>−0.010 m</td>
-<td>0.010 m</td>
-<td>20 毫米</td>
+<td style="text-align: right;">−0.039 m</td>
+<td style="text-align: right;">0.034 m</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>40</td>
+<td style="text-align: right;">−0.039 m</td>
+<td style="text-align: right;">0.034 m</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>44</td>
+<td style="text-align: right;">−0.039 m</td>
+<td style="text-align: right;">0.034 m</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>48</td>
+<td style="text-align: right;">−0.018 m</td>
+<td style="text-align: right;">0.018 m</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table></div>
-<p>选中<strong>破口网格</strong>，在「用双手拉开下方梯纹」中分别指定「左手抓点」和「右手抓点」，点 <strong>按拉距展开梯纹</strong>。拖到第 1、12、22、32 帧查看。两个抓点的间距增加了 36 毫米，刚好等于这里的破口宽度。保持一段时间后梯纹完全展开，两手收回时已松脱的部分仍会保留。</p>
-<p>插件逐帧采样两个物体原点之间的世界距离，以场景起始帧为基准。增量超过破口宽度约 27% 才开始展开，继续拉至一个破口宽并保持至少 8 帧。结果写入破口和纱线副本的形态键。改过双手动作、起止帧或帧率后，重新点一次按钮。下方梯纹按拉距展开，可以和第 3 节的上缘续撕同时播放。要让整块布从完好到断纱都按线圈计算，选<a href="Recipes.html">逐针编织</a>。</p>
-<h2 id="section_8">7. 保存与局限</h2>
+<p>点 <strong>烘焙双棒逐针撕裂</strong>。按 <code>Shift+←</code> 回到开头，再按空格。先看轻拉，再看左右不对称的重拉。要重复拉扯，在后面的帧重新夹紧并再次拉开，延长场景结束帧，再烘焙整段。</p>
+<p><strong>核对平面练习</strong>　保持默认插值和「双棒脱圈强度」1。在 Blender 4.5.12 和 5.2.0 按上表烘焙，轻拉到第 22 帧时两棒已有反力，仍然 0 针脱开。第 32 帧累计 58 针，第 40 帧升至 71 针。第 44 帧已松手，两棒反力归零，仍保留 71 针。这个平面练习与下载的 72 帧样布使用不同的动作。</p>
+<p><strong>为什么各条竖纹长度不同？</strong> 目标给出手想把木棒移到哪里。布的反力会让棒头偏离目标。每列都有自己的承力线圈，当前一针脱开后，下一针才会接着受力。拉得不够时，某些列始终闭合。新一针脱开后，左右两棒遇到的阻力也会改变。结果用来调动画，材料参数未经实物标定。</p>
+<h3 id="section_10">读反力和逐列记录</h3>
+<ul>
+<li>展开「物体属性 → 自定义属性」，在 <code>Flexora · 左棒接触点</code> 或 <code>Flexora · 右棒接触点</code> 上读 <code>force_N</code>，单位是牛顿。两个接触点可以有不同的反力大小。</li>
+<li><code>broken</code> 是同一块布的累计脱针数，两侧读数相同。主梯纹看 <code>broken_0</code>，上方四列看 <code>broken_1</code> 至 <code>broken_4</code>，下方四列从左到右依次为 <code>broken_8</code>、<code>broken_5</code>、<code>broken_6</code>、<code>broken_7</code>。逐帧按 <code>→</code>，可以分辨哪列先松、哪列先停。</li>
+<li>要让可见木棒跟随受力结果，在初始帧把棒头对齐同侧接触点，先选木棒，按住 <code>Shift</code> 再选接触点，按 <code>Ctrl+P</code> → <strong>物体（保持变换）</strong>。给输入抓点保留独立的原动画。改过轨迹、夹持程度、强度、帧率或起止帧后，重新烘焙。</li>
+<li>这个工具从已生成的拱形破口开始。既要形成第一道裂口，又要计算整片布与碰撞体的运动，可参考 <a href="WhiteStocking-MIZI.html">MIZI 的代理布流程</a>。要从完好布面开始跟踪整片针织物的纱线，见<a href="Recipes.html">逐针编织</a>。</li>
+</ul>
+<h2 id="section_11">7. 保存与局限</h2>
 <p>用「文件 → 另存为」保存工程，重开后拖动时间轴核对松手前后。上缘位移保存在隐藏的「Flexora · 线圈位移」对象里。保留它们和破口上的几何节点修改器，回放无需运行插件。外部贴图或原工程已有的缓存仍要随工程保留。</p>
 <ul>
-<li>续撕只计算破口上缘 <strong>17 行 × 33 列</strong> 的局部线圈。指腹施加压力和摩擦，线圈把反力传回指尖。边缘线圈受力脱开后，开口移到下一排仍然咬合的线圈。范围受这片局部网格限制。</li>
-<li>
-<p>每次求解一个指腹接触点。插件用简化的线圈和弹性指腹近似接触，不会自动检测整个手指网格、指甲或腿部碰撞。</p>
-</li>
-<li>
-<p>副本取自生成那一帧的可见网格，保留原有材质槽、UV 和常用颜色属性。源衣物、骨架和已有 NeDO 缓存均保留。</p>
-</li>
+<li>双棒只在主梯纹和八条候选纵纹内计算每针是否脱开。可用的长度受初始切口形状约束。物体原点提供抓点目标，木棒外形和腿面碰撞需另外核对。</li>
+<li>指尖续撕只计算破口上缘 <strong>17 行 × 33 列</strong> 的局部线圈。指腹施加压力和摩擦，线圈把反力传回指尖。边缘线圈受力脱开后，开口移到下一排仍然咬合的线圈。范围受这片局部网格限制。</li>
+<li>副本取自生成那一帧的可见网格，保留原有材质槽、UV 和常用颜色属性。源衣物、骨架和已有 NeDO 缓存均保留。</li>
 <li>角色后续动作不会自动传到这份姿势副本。持续弯腿或换姿势时，需另外处理布片的绑定或改走模拟流程。</li>
 <li>光照、织纹和皮肤透出取决于自己的材质与底层模型。空场景练习里透过破口看到的是背景。</li>
 </ul>
