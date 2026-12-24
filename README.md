@@ -2,15 +2,15 @@
 
 Cloth tearing for Blender. Pull on the edge of a hole to see the knit stretch, resist and come apart one stitch at a time.
 
-[Download 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) · [Watch the demos](https://recode2025.github.io/Flexora/?lang=en) · [GitHub Wiki (中文)](https://github.com/recode2025/Flexora/wiki) · [Guide (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
+[Download 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) · [Watch the demos](https://recode2025.github.io/Flexora/?v=1.8.1&lang=en) · [GitHub Wiki (中文)](https://github.com/recode2025/Flexora/wiki) · [Guide (中文)](https://recode2025.github.io/Flexora/wiki/) · [中文 README](README_zh.md)
 
-[![Two rounded beech dowels spread the stocking apart. One dowel slips under the rim and pulls more stitches loose.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4)
+[![Two rounded beech dowels spread the stocking apart. One dowel slips under the rim and pulls more stitches loose.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.8.1)
 
-**WhiteStocking_MIZI** · [Download MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Two dowels](docs/media/mizi-spread.png) · [Rim close-up](docs/media/mizi-lift.png) · [Reproduce the shot](examples/mizi/)
+**WhiteStocking_MIZI** · [Download MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.8.1) · [Two dowels](docs/media/mizi-spread.png) · [Rim close-up](docs/media/mizi-lift.png) · [Reproduce the shot](examples/mizi/)
 
-Two beech dowels stretch the knit. It starts to tear at [frame 18](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=18). By [frame 28](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28), the left dowel has pulled the fabric past the outline of the calf. Fine strands still span the opening. When the dowels withdraw, the stocking settles back against the leg and a ladder remains on the left.
+Two beech dowels stretch the knit. It starts to tear at [frame 18](https://recode2025.github.io/Flexora/?v=1.8.1&scene=mizi&lang=en&frame=18). By [frame 28](https://recode2025.github.io/Flexora/?v=1.8.1&scene=mizi&lang=en&frame=28), the left dowel has pulled the fabric past the outline of the calf. Fine strands still span the opening. When the dowels withdraw, the stocking settles back against the leg and a ladder remains on the left.
 
-For the [second pull](https://recode2025.github.io/Flexora/media/mizi-rod.mp4), one dowel slips under the upper rim. Compare [frame 48](docs/media/mizi-detail.png) with [frame 96](docs/media/mizi-after.png). The ladder stays put. The upper left edge of the opening sits **6.1 mm higher**.
+For the [second pull](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.8.1), one dowel slips under the upper rim. Compare [frame 48](docs/media/mizi-detail.png) with [frame 96](docs/media/mizi-after.png). The ladder stays put. The upper left edge of the opening sits **6.1 mm higher**.
 
 ![The same tear before the lift, supported by a beech dowel and after the dowel slides out.](docs/media/mizi-comparison.jpg)
 

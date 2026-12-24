@@ -2,15 +2,15 @@
 
 在 Blender 里做布料撕裂动画。可以从完整布料开始拉扯，也可以在现有衣物上开洞，挑起边缘，让绷紧的线圈逐针脱开。
 
-[下载 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) · [在线演示](https://recode2025.github.io/Flexora/?lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
+[下载 1.8.1](https://github.com/recode2025/Flexora/releases/tag/v1.8.1) · [在线演示](https://recode2025.github.io/Flexora/?v=1.8.1&lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
 
-[![两根圆头木棒向两侧撑开白丝袜，随后一根木棒挑起上缘，破口逐针扩大。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4)
+[![两根圆头木棒向两侧撑开白丝袜，随后一根木棒挑起上缘，破口逐针扩大。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.8.1)
 
-**WhiteStocking_MIZI** · [下载视频](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4) · [双棒撑开原图](docs/media/mizi-spread.png) · [单棒挑起原图](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**WhiteStocking_MIZI** · [下载视频](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.8.1) · [双棒撑开原图](docs/media/mizi-spread.png) · [单棒挑起原图](docs/media/mizi-lift.png) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
 
-两根榉木棒向两侧撑开袜面。[第 18 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=18)出现第一道裂口。到[第 28 帧](https://recode2025.github.io/Flexora/?scene=mizi&lang=zh&frame=28)，左边的木棒已经拉过小腿轮廓，几根细丝还连着破口下沿。两根木棒撤离后，袜面重新贴住小腿，左下方留下梯纹。
+两根榉木棒向两侧撑开袜面。[第 18 帧](https://recode2025.github.io/Flexora/?v=1.8.1&scene=mizi&lang=zh&frame=18)出现第一道裂口。到[第 28 帧](https://recode2025.github.io/Flexora/?v=1.8.1&scene=mizi&lang=zh&frame=28)，左边的木棒已经拉过小腿轮廓，几根细丝还连着破口下沿。两根木棒撤离后，袜面重新贴住小腿，左下方留下梯纹。
 
-[第二次拉扯](https://recode2025.github.io/Flexora/media/mizi-rod.mp4)只用一根木棒，从破口内侧挑起上缘。对比[第 48 帧](docs/media/mizi-detail.png)和[第 96 帧](docs/media/mizi-after.png)，下方的梯纹还在原处，左上缘又裂开了约 **6.1 毫米**。
+[第二次拉扯](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.8.1)只用一根木棒，从破口内侧挑起上缘。对比[第 48 帧](docs/media/mizi-detail.png)和[第 96 帧](docs/media/mizi-after.png)，下方的梯纹还在原处，左上缘又裂开了约 **6.1 毫米**。
 
 ![从左到右为第 48 帧的原破口、第 76 帧木棒挑起上缘、第 96 帧木棒抽出后的破口。](docs/media/mizi-comparison.jpg)
 

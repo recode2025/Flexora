@@ -1,12 +1,12 @@
 # Spread the knit with two wooden dowels, then extend the tear with one
 
-[Watch the full animation](https://recode2025.github.io/Flexora/media/mizi.mp4) · [Download the full MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [Single-dowel close-up (MP4)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4) · [Download the practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend) · [Arch tool guide](https://recode2025.github.io/Flexora/wiki/Arch-tear.html) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Bake and verification data](../../docs/validation/mizi.json)
+[Watch the full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.8.1) · [Download the full MP4](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-MIZI-1.8.1.mp4) · [Single-dowel close-up (MP4)](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.8.1) · [Download the practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.8.1/Flexora-Arch-1.8.1.blend) · [Arch tool guide](https://recode2025.github.io/Flexora/wiki/Arch-tear.html) · [中文操作步骤](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Bake and verification data](../../docs/validation/mizi.json)
 
-[![Frame 28. Two rounded beech dowels spread the knit apart. Fine strands still connect the lower edges.](../../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=28)
+[![Frame 28. Two rounded beech dowels spread the knit apart. Fine strands still connect the lower edges.](../../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?v=1.8.1&scene=mizi&lang=en&frame=28)
 
 ![Frames 48, 76 and 96. A fitted stocking after the first pull, a rounded wooden dowel lifting the rim, and the larger opening after release.](../../docs/media/mizi-comparison.jpg)
 
-Compare [frame 48](../../docs/media/mizi-detail.png) with [frame 96](../../docs/media/mizi-after.png). The same ladder hangs below the opening in both. Look at the upper left edge. A cluster of loose loops marks the place where the rounded end caught the rim at [frame 76](https://recode2025.github.io/Flexora/?scene=mizi&lang=en&frame=76).
+Compare [frame 48](../../docs/media/mizi-detail.png) with [frame 96](../../docs/media/mizi-after.png). The same ladder hangs below the opening in both. Look at the upper left edge. A cluster of loose loops marks the place where the rounded end caught the rim at [frame 76](https://recode2025.github.io/Flexora/?v=1.8.1&scene=mizi&lang=en&frame=76).
 
 MIZI uses one surface for the leg and stocking. In frames 1–48, two grips pull a separate NeDO sheet apart. Each beech dowel follows one of the baked grip regions. In frames 49–96, a single dowel slides under the upper edge. Flexora’s local stitch solver models pressure and friction at its rounded end. The fabric pushes back against the rod and each released loop exposes the next row. The close-up maps the result back onto the original weave, keeping the leg and rig intact.
 
@@ -153,7 +153,7 @@ Render both steps with `all`. The command below joins the two numbered PNG seque
 ffmpeg -framerate 12 -start_number 1 -i "dist/mizi-fitted/%03d.png" -framerate 12 -start_number 49 -i "dist/mizi-hook/%03d.png" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,fps=24,tpad=start=10:start_mode=clone:stop=24:stop_mode=clone,format=yuv420p" -c:v libx264 -preset slow -crf 13 -g 24 -movflags +faststart dist/mizi.mp4
 ```
 
-For the [single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4), use the second sequence alone. The command below covers the original frames 49–96.
+For the [single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.8.1), use the second sequence alone. The command below covers the original frames 49–96.
 
 ```powershell
 ffmpeg -framerate 12 -start_number 49 -i "dist/mizi-hook/%03d.png" -frames:v 48 -pix_fmt yuv420p -c:v libx264 -crf 13 -movflags +faststart dist/mizi-rod.mp4

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-release="1.8.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,7 +9,7 @@
 <meta property="og:title" content="Flexora — Cloth tearing in Blender">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://recode2025.github.io/Flexora/">
-<meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg">
+<meta property="og:image" content="https://recode2025.github.io/Flexora/media/share.jpg?v=1.8.1">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Two rounded beech dowels pull the white knit apart, leaving fine yarn across the opening">
@@ -131,6 +131,8 @@ nav a {color:inherit}
 .brand svg {width:1.85rem;height:1.85rem}
 .pill {padding:0}
 .pill span {background:var(--accent-fill);border-radius:99px;padding:8px 19px;color:#fff;font-size:.9375rem;line-height:1.25rem;font-weight:600}
+.pill b {font-weight:inherit}
+.pill svg {display:none}
 .brand:hover,.pill:hover,.downloads a:hover {text-decoration:none}
 .pill:hover span {filter:brightness(.92)}
 .intro {text-align:center;margin:clamp(32px,5vh,64px) auto clamp(30px,4vh,52px);max-width:62rem;text-wrap:balance}
@@ -240,7 +242,9 @@ footer a {padding:0}
 @media(max-width:28rem) {
   nav {gap:3px}
   nav a,nav button {padding:0 4px}
-  .star svg {display:none}
+  .star svg,.pill b {display:none}
+  .pill svg {display:inline-block;vertical-align:-.17em;width:1em;height:1em;margin-right:.18em}
+  .pill span {padding-inline:10px}
 }
 @media(max-width:24rem) {
   .wrap {padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
@@ -280,23 +284,23 @@ footer a {padding:0}
   <nav class="wrap">
     <a class="brand" href="#top" aria-label="Flexora"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 35 10 5H39L36.8 12.5H16L9.3 35ZM14 35 19.5 17H35.5L33.1 24.5H25.6L22.5 35Z"/></svg>Flexora</a>
     <button id="language" lang="zh-CN">中文</button>
-    <a href="wiki/">Wiki</a>
+    <a href="wiki/?v=1.8.1">Wiki</a>
     <a class="star" href="https://github.com/recode2025/Flexora"><svg class="star" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-star"/></svg><span>GitHub</span></a>
-    <a href="#download" class="pill"><span data-zh="下载">Download</span></a>
+    <a href="#download" class="pill" aria-label="Download Flexora 1.8.1" data-label="下载 Flexora 1.8.1"><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><b data-zh="下载">Download</b> 1.8.1</span></a>
   </nav>
 </header>
 <main id="top">
   <section class="wrap" aria-labelledby="title">
     <div class="intro">
       <h1 id="title" data-zh="在 Blender 里撕开布料。">Cloth tearing in Blender.</h1>
-      <p id="caption" aria-live="polite">A rounded beech dowel lifts the torn edge of the MIZI stocking. The knit resists, then the loops slip free one by one.</p>
+      <p id="caption" aria-live="polite">Two beech dowels stretch the MIZI stocking until it tears. One slips back under the rim and pulls more stitches loose.</p>
     </div>
     <div class="viewer">
       <div id="scenes" role="group" aria-label="Scenes" data-label="示例场景"></div>
       <div id="player">
         <div class="screen">
-          <video id="film" width="1152" height="612" controls playsinline muted loop preload="none" poster="media/mizi.jpg" aria-labelledby="caption" src="media/mizi.mp4"></video>
-          <div id="fallback" hidden><a href="media/mizi.mp4" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
+          <video id="film" width="1152" height="612" controls playsinline muted loop preload="none" poster="media/mizi.jpg?v=1.8.1" aria-labelledby="caption" src="media/mizi.mp4?v=1.8.1"></video>
+          <div id="fallback" hidden><a href="media/mizi.mp4?v=1.8.1" data-zh="在新窗口打开视频" target="_blank" rel="noopener">Open Video in a New Window</a></div>
         </div>
         <div id="transport" hidden>
           <div class="controls">
@@ -322,17 +326,17 @@ footer a {padding:0}
       <a class="guide" href="wiki/Arch-tear.html"><span data-zh="在自己的网格上做指尖续撕">Fingertip Tear Guide (中文)</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
       <div class="compare">
         <figure>
-          <a href="media/mizi-spread.png" aria-label="Open frame 28 at full size, showing the first tear between two dowels" data-label="查看第 28 帧原图，两根木棒向外撑开袜面"><img src="media/mizi-spread.png" alt="" width="1536" height="816" loading="lazy"></a>
+          <a href="media/mizi-spread.png?v=1.8.1" aria-label="Open frame 28 at full size, showing the first tear between two dowels" data-label="查看第 28 帧原图，两根木棒向外撑开袜面"><img src="media/mizi-spread.png?v=1.8.1" alt="" width="1536" height="816" loading="lazy"></a>
           <figcaption><strong data-zh="第 28 帧 · 双棒撑开">Frame 28 · Two Dowels Spread the Knit</strong><span data-zh="两根木棒向外撑，左边拉得更远。破口下沿还连着几根细丝，左下方一排线圈松开，留下梯纹。">The left dowel travels farther. Fine strands still bridge the lower edge as a ladder forms below the opening.</span></figcaption>
         </figure>
         <figure>
-          <a href="media/mizi-lift.png" aria-label="Open frame 76 at full size, showing a single dowel lifting the upper edge" data-label="查看第 76 帧原图，单根木棒从内侧挑起上缘"><img src="media/mizi-lift.png" alt="" width="1536" height="816" loading="lazy"></a>
+          <a href="media/mizi-lift.png?v=1.8.1" aria-label="Open frame 76 at full size, showing a single dowel lifting the upper edge" data-label="查看第 76 帧原图，单根木棒从内侧挑起上缘"><img src="media/mizi-lift.png?v=1.8.1" alt="" width="1536" height="816" loading="lazy"></a>
           <figcaption><strong data-zh="第 76 帧 · 单棒挑起">Frame 76 · One Dowel Lifts the Rim</strong><span data-zh="木棒从破口内侧挑起上缘，纵纹沿着棒头弯曲。到第 79 帧，14 列里共有 59 针脱开。木棒退出后，左上缘多裂开了约 6 毫米。">The vertical runs bend around the tip. By frame 79, 59 stitches across 14 columns have slipped free. The tear stays about 6 mm longer after the dowel slides out.</span></figcaption>
         </figure>
       </div>
-      <a class="guide" href="media/mizi-detail.png"><span data-zh="第 48 帧 · 双棒撤离后">Frame 48 · After the First Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <a class="guide" href="media/mizi-after.png"><span data-zh="第 96 帧 · 单棒退出后">Frame 96 · After the Second Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
-      <a class="guide" href="media/mizi-rod.mp4"><span data-zh="单棒续撕特写 · MP4">Single-Dowel Close-Up · MP4</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-detail.png?v=1.8.1"><span data-zh="第 48 帧 · 双棒撤离后">Frame 48 · After the First Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-after.png?v=1.8.1"><span data-zh="第 96 帧 · 单棒退出后">Frame 96 · After the Second Pull</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
+      <a class="guide" href="media/mizi-rod.mp4?v=1.8.1"><span data-zh="单棒续撕特写 · MP4">Single-Dowel Close-Up · MP4</span><svg class="arrow-up-right" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#ico-arrow-up-right"/></svg></a>
     </div>
     <p class="samples" data-resource="layers" hidden>
       <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip"><svg class="download" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-download"/></svg><span data-zh="下载双层工程与缓存">Download the Two-Layer Scene</span></a>
@@ -376,9 +380,9 @@ footer a {padding:0}
   <span><span data-zh="独立开源插件，基于">An independent open-source add-on powered by</span> <a href="https://github.com/zhojyu/nedo">NeDO</a></span>
   <a href="https://github.com/recode2025/Flexora/releases/tag/v1.8.1">Flexora v1.8.1</a>
   <a href="validation/compatibility-1.8.1.json" data-zh="1.8.1 兼容性报告">1.8.1 Compatibility Report</a>
-  <a href="validation/mizi.json" data-zh="MIZI 验证报告">MIZI Test Results</a>
+  <a href="validation/mizi.json?v=1.8.1" data-zh="MIZI 验证报告">MIZI Test Results</a>
   <a href="https://github.com/recode2025/Flexora/issues" data-zh="反馈问题">Report an Issue</a>
 </footer>
-<script src="player.js"></script>
+<script src="player.js?v=1.8.1"></script>
 </body>
 </html>

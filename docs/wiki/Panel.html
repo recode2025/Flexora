@@ -11,7 +11,7 @@
 <body>
 <header><nav aria-label="项目">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+<a href="../?v=1.8.1&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
 </nav></header>
 <div class="layout">
 <aside>
@@ -43,7 +43,7 @@
 <li><strong>选中了空物体、手套或骨架</strong>，可以直接移动控制点。要设置布面参数，请在大纲视图重新点衣物。手套也是网格，很容易误把手套当作模拟对象。</li>
 <li><strong>正在进行 NeDO 烘焙</strong>，面板显示进度和 <strong>取消烘焙</strong>。可以用 <code>Esc</code> 停止本次计算。</li>
 </ul>
-<p><a href="../media/mizi-panel.png" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png" /></a></p>
+<p><a href="../media/mizi-panel.png?v=1.8.1" aria-label="查看面板原图"><img alt="在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区" src="../media/mizi-panel.png?v=1.8.1" /></a></p>
 <p>截图来自 <a href="WhiteStocking-MIZI.html">MIZI 案例</a>的模拟工程。为了看清顶点组，我们给代理布加了分区颜色。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧，两个控制器带动抓点，渲染时两根圆头木棒跟随抓点向两侧撑开袜面。第 49–96 帧，单根木棒挑起上缘，另算棒头受力和线圈脱开。要对照双棒撤离后的裂口和横丝，打开渲染工程，停在第 996 帧，选中 <code>body_base</code>，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。</p>
 <h2 id="section_1">快捷键速查</h2>
 <p>Flexora 没有为烘焙注册全局快捷键。以下是操作插件时常用的 Blender 键位，行业兼容键位和自定义键位可能不同。</p>

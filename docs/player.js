@@ -1,7 +1,7 @@
 // Each original MP4 has ten lead-in frames, then two samples per Blender frame at 24 fps.
 const scenes = [
   {
-    id: 'mizi', frames: 96, fps: 12, name: ['MIZI', '白丝袜'], note: ['White stocking', 'MIZI 案例'],
+    id: 'mizi', frames: 96, fps: 12, preview: 28, name: ['MIZI', '白丝袜'], note: ['Two wooden dowels', '双棒撑开 · 单棒续撕'],
     description: ['Two beech dowels stretch the MIZI stocking until it tears. One slips back under the rim and pulls more stitches loose.', '两根榉木棒向两侧撑开 MIZI 白丝袜，布面从中间裂开。随后一根木棒伸进破口，挑起上缘，线圈逐针脱开。'],
     moments: [[28, 'Spread', '双棒撑开'], [76, 'Lift', '单棒挑起'], [96, 'Withdraw', '退出留痕']]
   },
@@ -39,6 +39,11 @@ const scenes = [
 
 const byId = id => document.getElementById(id);
 const film = byId('film'), scrub = byId('scrub'), play = byId('play');
+// Capture the same release-specific files used by the static player before
+// switching scenes. Returning to MIZI must not load the old unversioned clip.
+const release = document.documentElement.dataset.release;
+const mizi = { poster: film.getAttribute('poster'), video: film.getAttribute('src') };
+const posterFor = item => item.id === 'mizi' ? mizi.poster : 'media/' + item.id + '.jpg';
 const query = new URLSearchParams(location.search);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let zh = query.has('lang') ? query.get('lang') === 'zh' : /^zh/i.test(navigator.language);
@@ -81,7 +86,7 @@ function toggle() {
 }
 function updateURL() {
   const url = new URL(location.href);
-  url.search = new URLSearchParams({ scene: selected.id, lang: tr('en', 'zh') });
+  url.search = new URLSearchParams({ v: release, scene: selected.id, lang: tr('en', 'zh') });
   if (film.paused) url.searchParams.set('frame', frame);
   if (location.protocol !== 'file:' && location.href !== url.href) history.replaceState(null, '', url);
   return url;
@@ -94,7 +99,7 @@ function renderScene() {
       button = document.createElement('button');
       button.className = 'scene';
       const image = new Image();
-      image.src = 'media/' + item.id + '.jpg';
+      image.src = posterFor(item);
       image.alt = '';
       button.append(image, document.createElement('span'));
       list.append(button);
@@ -148,24 +153,32 @@ function translate() {
   }
 }
 function loadScene(start = 0) {
-  const src = 'media/' + selected.id;
+  const src = selected.id === 'mizi' ? mizi.video : 'media/' + selected.id + '.mp4';
+  const preview = selected.preview ?? selected.moments[1][0];
   film.pause();
   byId('fallback').hidden = true;
-  byId('fallback').firstChild.href = src + '.mp4';
+  byId('fallback').firstChild.href = src;
   byId('manual').hidden = true;
   byId('message').textContent = '';
-  film.poster = src + '.jpg';
+  film.poster = posterFor(selected);
   renderScene();
-  showFrame(start || (reduced.matches ? selected.moments[1][0] : 1));
+  showFrame(start || (reduced.matches ? preview : 1));
   updatePlay();
   film.onloadedmetadata = () => {
     film.playbackRate = Number(byId('speed').value);
     if (film.paused) seek(frame);
   };
   film.preload = 'auto';
-  film.src = src + '.mp4';
+  film.src = src;
   film.load();
-  if (!start && !reduced.matches) resume();
+  if (!start && !reduced.matches) {
+    film.play().catch(error => {
+      if (error.name === 'NotAllowedError' && film.paused && film.getAttribute('src') === src) {
+        seek(preview);
+      }
+      updatePlay();
+    });
+  }
 }
 function syncFrame() {
   const n = clamp(1 + Math.floor((film.currentTime * 24 - 10) / 2));

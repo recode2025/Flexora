@@ -64,6 +64,22 @@ def sample_tree(tmp_path, monkeypatch):
     return tmp_path
 
 
+def test_pages_matches_the_addon_release():
+    version = tomllib.loads((build_addon.SOURCE / "blender_manifest.toml").read_text(encoding="utf-8"))["version"]
+    docs = build_addon.ROOT / "docs"
+    page = (docs / "index.html").read_text(encoding="utf-8")
+    assert f'data-release="{version}"' in page
+    for asset in ("player.js", "media/mizi.jpg", "media/mizi.mp4", "media/mizi-spread.png", "media/mizi-lift.png"):
+        assert (docs / asset).is_file()
+        assert f'"{asset}?v={version}"' in page
+        assert f'"{asset}"' not in page
+    for download in (f"nedo_cloth-{version}.zip", f"nedo_cloth-{version}-legacy.zip", f"Flexora-MIZI-{version}.mp4"):
+        assert f"/releases/download/v{version}/{download}" in page
+    guide = (docs / "wiki/WhiteStocking-MIZI.html").read_text(encoding="utf-8")
+    assert f"?v={version}&amp;scene=mizi" in guide
+    assert f"media/mizi-spread.png?v={version}" in guide
+
+
 def test_historical_downloads_only_change_in_rebuilt_bundles():
     doc = b"1.5.0 [demo](../dist/Flexora-Samples-1.5.0.zip) Flexora-1.5.0-Bundle.zip"
     assert build_addon.offline_readme(doc, "1.6.0") == doc.replace(b"../dist/", b"")

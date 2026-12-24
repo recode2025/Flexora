@@ -2,10 +2,12 @@
 
 from pathlib import Path
 import re
+import tomllib
 
 from markdown import Markdown
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = tomllib.loads((ROOT / "nedo_cloth/blender_manifest.toml").read_text(encoding="utf8"))["version"]
 SITE = "https://recode2025.github.io/Flexora/"
 REPO = "https://github.com/recode2025/Flexora"
 PAGES = {
@@ -49,6 +51,13 @@ def build(key):
         r'<a href="\2" aria-label="查看面板原图"><img \1/></a>',
         body,
     )
+    # The player links and rendered examples must use the same cache keys as the homepage.
+    body = body.replace(SITE + "?scene=", SITE + f"?v={VERSION}&amp;scene=")
+    body = re.sub(
+        r'((?:src|href)="(?:\.\./|' + re.escape(SITE) + r')media/mizi[\w.-]*)(?=")',
+        rf'\1?v={VERSION}',
+        body,
+    )
     idx = list(PAGES).index(key)
     next_page = list(PAGES)[(idx + 1) % len(PAGES)]
     canonical = SITE + "wiki/" + (filename(key) if key != "Home" else "")
@@ -65,7 +74,7 @@ def build(key):
 <body>
 <header><nav aria-label="项目">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?lang=zh">看演示</a><a href="{REPO}">GitHub</a>
+<a href="../?v={VERSION}&amp;lang=zh">看演示</a><a href="{REPO}">GitHub</a>
 </nav></header>
 <div class="layout">
 <aside>
