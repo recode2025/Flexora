@@ -23,15 +23,16 @@ body { margin: 0; font: 1.0625rem/1.8 var(--font); color: var(--label); backgrou
 a { color: var(--accent-text); text-underline-offset: .19em; text-decoration-thickness: 1px }
 a:hover { text-decoration: underline }
 :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px }
-header { border-bottom: 1px solid var(--separator) }
+header { position: sticky; z-index: 1; top: 0; background: var(--bg); border-bottom: 1px solid var(--separator) }
 header nav, .layout { width: min(1120px, 92%); margin: auto }
 header nav, footer { display: flex; align-items: center; gap: 1.25rem; font-size: .9375rem }
 header a, aside a, footer a { text-decoration: none; display: flex; align-items: center; min-height: 44px }
 header a { color: inherit }
+#language { color: var(--accent-text); font-weight: 500; justify-content: center; min-width: 44px }
 .brand { min-height: 64px; margin-right: auto; font-size: 1.25rem; font-weight: 650; letter-spacing: -.03em }
 .brand span { margin-left: .35em; color: var(--label-2); font-weight: 400 }
 .layout { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); padding-top: 44px }
-aside { position: sticky; align-self: start; top: 18px; max-height: calc(100vh - 36px); overflow: auto; font-size: .9375rem; line-height: 1.45 }
+aside { position: sticky; align-self: start; top: 80px; max-height: calc(100vh - 96px); overflow: auto; font-size: .9375rem; line-height: 1.45 }
 aside a { padding: 4px 12px; color: var(--label); border-radius: 10px }
 aside a[aria-current] { color: var(--accent-text); background: var(--bg-2); font-weight: 600 }
 aside details { margin-top: 20px; border-top: 1px solid var(--separator); padding-top: 12px }
@@ -39,12 +40,13 @@ summary { padding: 12px; cursor: pointer; font-weight: 600 }
 aside ul { list-style: none; margin: 0; padding: 0 }
 .toc a { font-size: .875rem; color: var(--label-2) }
 main { min-width: 0; overflow-wrap: anywhere }
-h1, h2, h3 { line-height: 1.32; text-wrap: balance; letter-spacing: -.025em; scroll-margin-top: 24px }
+h1, h2, h3 { line-height: 1.32; text-wrap: balance; letter-spacing: -.025em; scroll-margin-top: 80px }
 h1 { margin: 0 0 24px; font-size: clamp(2rem, 3.6vw, 2.75rem) }
 h2 { font-size: 1.6rem; margin: 2em 0 .65em; padding-top: 1em; border-top: 1px solid var(--separator) }
 h3 { font-size: 1.25rem; margin: 1.8em 0 .5em }
 article img { display: block; width: 100%; height: auto; margin: 1.5em auto; border-radius: 14px }
-article img[src$="panel.png"] { max-width: 660px }
+article img[src*="mizi-panel"] { max-width: 660px }
+html:lang(en) article { line-height: 1.68 }
 article li { margin-bottom: .7em; padding-left: .3em }
 article ul, article ol { padding-left: 1.4em }
 article li::marker { color: var(--label-2); font-weight: 600 }
@@ -60,14 +62,25 @@ footer { justify-content: space-between; margin: 48px 0 80px; padding-top: 20px;
 @media (max-width: 840px) {
   .layout { display: block; padding-top: 0 }
   aside { position: static; max-height: none; margin: 14px 0 28px }
-  aside nav { display: flex; flex-wrap: wrap }
-  aside details { display: none }
+  aside nav { display: flex; flex-wrap: wrap; column-gap: .5rem }
+  aside details { margin-top: .5rem; padding-top: 0 }
   aside a { padding: 4px 10px }
   .brand { min-height: 56px }
   header nav, footer { gap: .75rem; flex-wrap: wrap }
   h2 { font-size: 1.375rem }
   td, th { padding: 8px }
   body { font-size: 1rem }
+}
+@media (max-width: 560px) {
+  header nav { gap: .65rem; font-size: .875rem }
+  .brand { font-size: 1.1rem }
+  aside nav { display: grid; grid-template-columns: 1fr 1fr; font-size: .875rem }
+  aside a { padding: 5px 8px }
+  footer a { flex: 1 }
+  footer a:last-child { justify-content: end; text-align: right }
+}
+@media (max-width: 375px) {
+  .brand span { display: none }
 }
 @media print {
   header, aside, footer { display: none }

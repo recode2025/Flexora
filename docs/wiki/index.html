@@ -1,26 +1,32 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>使用指南 · Flexora Wiki</title>
+<title>User guide · Flexora Wiki</title>
 <link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/">
-<link rel="stylesheet" href="wiki.css">
-<meta name="description" content="Flexora 1.9.0 中文指南 · 使用指南。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+<link rel="alternate" hreflang="en" href="https://recode2025.github.io/Flexora/wiki/">
+<link rel="alternate" hreflang="zh-CN" href="https://recode2025.github.io/Flexora/wiki/index-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://recode2025.github.io/Flexora/wiki/">
+<link rel="stylesheet" href="wiki.css?v=2">
+<script defer src="wiki.js?v=1"></script>
+<meta name="description" content="User guide for Flexora 1.9.0. Learn to animate grips, tear cloth and unravel knitwear in Blender.">
 </head>
 <body>
-<header><nav aria-label="项目">
+<header><nav aria-label="Project">
 <a class="brand" href="index.html">Flexora <span>Wiki</span></a>
-<a href="../?v=1.9.0&amp;lang=zh">看演示</a><a href="https://github.com/recode2025/Flexora">GitHub</a>
+<a href="../?v=1.9.0&amp;lang=en">Demos</a>
+<a href="https://github.com/recode2025/Flexora/wiki/Home">GitHub</a>
+<a id="language" lang="zh-CN" hreflang="zh-CN" href="index-zh.html">简体中文</a>
 </nav></header>
 <div class="layout">
 <aside>
-<nav aria-label="指南"><a href="index.html" aria-current="page">使用指南</a><a href="First-bake.html">安装与首次烘焙</a><a href="Arch-tear.html">双棒撕裂与指尖挑起</a><a href="Panel.html">面板与按键</a><a href="Recipes.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI.html">MIZI 白丝袜实作</a><a href="Troubleshooting.html">常见问题</a></nav>
-<details open><summary>本页目录</summary><div class="toc">
+<nav aria-label="Guides"><a href="index.html" aria-current="page">User guide</a><a href="First-bake.html">Install and bake</a><a href="Arch-tear.html">Two dowels and a rim pull</a><a href="Panel.html">Panel and shortcuts</a><a href="Recipes.html">Simulation recipes</a><a href="WhiteStocking-MIZI.html">MIZI walkthrough</a><a href="Troubleshooting.html">Troubleshooting</a></nav>
+<details open><summary>On this page</summary><div class="toc">
 <ul>
-<li><a href="#section">Flexora 使用指南</a><ul>
-<li><a href="#section_1">你现在做到哪一步了？</a></li>
-<li><a href="#section_2">先看成品</a></li>
+<li><a href="#section">Flexora user guide</a><ul>
+<li><a href="#section_1">What would you like to do?</a></li>
+<li><a href="#section_2">Inspect a finished shot</a></li>
 </ul>
 </li>
 </ul>
@@ -28,55 +34,56 @@
 </details>
 </aside>
 <main>
-<article><h1 id="section">Flexora 使用指南</h1>
-<p>想看看拉得轻和拉得重有什么差别？用 Blender 4.5 或 5.2 打开 <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">Flexora 1.9.0 双棒样布</a>，按空格播放。看破口上下的竖纹，有的线圈会停住，有的会继续脱开。木棒收回后，已经松脱的部分会留下。回放无需安装插件。</p>
-<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=28"><img alt="MIZI 第 28 帧，两根圆头榉木棒向两侧撑开袜面" src="../media/mizi-spread.png?v=1.9.0" /></a></p>
-<p><a href="https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0">播放完整动画</a> · <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4">下载完整 MP4</a> · <a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0">单棒续撕特写</a> · <a href="Arch-tear.html">用平面试指尖挑起</a> · <a href="WhiteStocking-MIZI.html">跟做 MIZI 案例</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">下载 1.9.0 插件</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">1.5.0 示例与完整工具包</a> · <a href="https://github.com/recode2025/Flexora">项目源码</a></p>
-<h2 id="section_1">你现在做到哪一步了？</h2>
+<article><h1 id="section">Flexora user guide</h1>
+<p>Start with the <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">two-dowel swatch for Flexora 1.9.0</a>. Open it in Blender 4.5 or 5.2 and press <strong>Space</strong>. Watch the narrow runs above and below the opening. Some stop after a few stitches. Others keep growing while the dowels hold still. When the dowels withdraw, the dropped stitches stay open. Playback works without the add-on.</p>
+<p><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=en&amp;frame=28"><img alt="Frame 28 of the MIZI shot. Two rounded beech dowels stretch the knit on either side of the opening." src="../media/mizi-spread.png?v=1.9.0" /></a></p>
+<p><a href="https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0">Watch the full shot</a> · <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4">Download the MP4</a> · <a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0">Watch the second pull</a> · <a href="Arch-tear.html">Try a rim pull</a> · <a href="WhiteStocking-MIZI.html">Recreate the MIZI shot</a></p>
+<p><a href="https://github.com/recode2025/Flexora/releases/tag/v1.9.0">Install Flexora 1.9.0</a> · <a href="https://github.com/recode2025/Flexora/releases/tag/v1.5.0">Older samples and full toolkit</a> · <a href="https://github.com/recode2025/Flexora">Source code</a></p>
+<h2 id="section_1">What would you like to do?</h2>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>想做的事</th>
-<th>从这里开始</th>
+<th>Goal</th>
+<th>Start here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>用两根木棒撑开破口，控制每条竖纹脱开多少针</td>
-<td><a href="Arch-tear.html">双棒撕裂与指尖挑起</a>第 6 节，给左右抓点插帧，烘焙后查看反力和逐列脱圈数</td>
+<td>Spread a tear with two grips and control the length of each run</td>
+<td><a href="Arch-tear.html">Two dowels and a rim pull</a>, section 6. Keyframe both grips, bake and read the reaction forces and the number of dropped stitches per column.</td>
 </tr>
 <tr>
-<td>指定破口形状，用手指从里面挑起布边</td>
-<td><a href="Arch-tear.html">用平面做练习</a>第 1–5 节，放控制点、给指尖插帧，再绑到指骨</td>
+<td>Hook a fingertip under the rim of a hole</td>
+<td><a href="Arch-tear.html">Practice on a plane</a>, sections 1–5. Place the opening, animate the fingertip and attach it to a finger bone.</td>
 </tr>
 <tr>
-<td>刚装好 Blender，想看布真的动起来</td>
-<td><a href="First-bake.html">第一次烘焙</a>带你从安装到回放。先用自带手套和 36 × 48 的样布</td>
+<td>Bake a knit for the first time</td>
+<td><a href="First-bake.html">Your first bake</a> walks through installation, a 36 × 48 swatch with animated gloves and playback.</td>
 </tr>
 <tr>
-<td>已经有衣服和动作，想让手抓住一小片布</td>
-<td><a href="Panel.html">面板与按键</a>讲固定、抓握、权重、关键帧和缓存</td>
+<td>Make a hand pull a small patch of an animated garment</td>
+<td><a href="Panel.html">Panel and shortcuts</a> covers pins, grip weights, keyframes and caches.</td>
 </tr>
 <tr>
-<td>要做拉伸、破洞、抽丝、逐针脱圈、断股或两层衣物</td>
-<td><a href="Recipes.html">按效果选模拟方式</a>列出网格要求、设置顺序和判断结果的方法</td>
+<td>Pick a model for stretching, runs, broken plies or layers</td>
+<td><a href="Recipes.html">Simulation recipes</a> explains which mesh to use, which settings to change and how to check the result.</td>
 </tr>
 <tr>
-<td>想重现仓库首页那段动画</td>
-<td><a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI 实作</a>讲解前 48 帧两根木棒向两侧撑开袜面、后 48 帧一根木棒挑起上缘的做法，保留贴腿的织纹和裂口间的细丝</td>
+<td>Recreate the opening shot</td>
+<td><a href="WhiteStocking-MIZI.html">WhiteStocking_MIZI walkthrough</a> covers the two-dowel spread in frames 1–48 and the rim pull in frames 49–96, including how to keep the original weave and the threads across the hole.</td>
 </tr>
 <tr>
-<td>找不到插件、布没有动、穿模或换电脑后缓存丢了</td>
-<td><a href="Troubleshooting.html">常见问题</a>按屏幕上看到的现象逐项检查</td>
+<td>Find a missing button, fix intersections or move a cache</td>
+<td><a href="Troubleshooting.html">Troubleshooting</a> starts with what you see in Blender.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section_2">先看成品</h2>
-<p>白丝袜演示可直接看<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=16">提起袜面</a>、<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=28">双棒撑开</a>、<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=48">双棒撤离后</a>、<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=76">单棒续撕</a>和<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=96">木棒退出后</a>五个阶段。要复现这段特写，请自备同版 MIZI 模型。要在自己的独立袜面上开洞，可以直接使用插件里的拱形破口工具。</p>
-<p>没有 NVIDIA 显卡也可以看烘焙结果。下载<a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">1.5.0 双层工程</a>，解压整个目录，保留 <code>NeDO_Cache</code>，用 Blender 打开里面的 <code>.blend</code>。在时间轴输入 <code>16</code>，朝渔网断头处放大，按一次 <code>→</code> 比较下一帧。</p>
-<p>如果要做 NeDO 整片布料的受力、撕裂和碰撞模拟，请按<a href="First-bake.html">首次烘焙</a>配置求解环境。建议第一次只改一个参数，每次烘焙保留一个独立结果。这样切换前后两个物体，就能看出改动影响的是开裂时间、裂口走向，还是剩下的纱线。</p></article>
-<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Home.md">查看 Markdown</a>
-<a href="First-bake.html">安装与首次烘焙 →</a></footer>
+<h2 id="section_2">Inspect a finished shot</h2>
+<p>Jump to five points in the MIZI player. Watch the knit <a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=en&amp;frame=16">lift away from the leg</a>, <a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=en&amp;frame=28">open between the dowels</a> and <a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=en&amp;frame=48">settle after release</a>. Then inspect <a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=en&amp;frame=76">the second pull</a> and <a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=en&amp;frame=96">the final opening</a>. Reproducing that shot requires your own copy of the same MIZI model. For a separate garment mesh, start with <strong>Create Arch Tear</strong>.</p>
+<p>You can play a baked result without an NVIDIA GPU. Download the <a href="https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip">two-layer scene from 1.5.0</a> and extract the entire folder. Keep <code>NeDO_Cache</code> beside the <code>.blend</code> file. Open the file, go to frame <strong>16</strong> and zoom in on a broken end in the net. Press <strong>Right Arrow</strong> to compare the next frame.</p>
+<p>To simulate forces, tears and collisions across a whole garment, follow <a href="First-bake.html">the runtime setup</a>. Change one setting per bake and keep each result. Switching between the objects lets you see whether the change affects when the tear starts, where it travels or how much yarn survives.</p></article>
+<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Home.md">View source</a>
+<a href="First-bake.html">Install and bake →</a></footer>
 </main>
 </div>
 </body></html>

@@ -2,7 +2,7 @@
 
 An open-source cloth tearing add-on for Blender. Spread knitted fabric with two grips and watch each run stop at a different row. Hook the rim to pull more loops free.
 
-[Download 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [Watch the demos](https://recode2025.github.io/Flexora/?v=1.9.0&lang=en) · [GitHub Wiki (Chinese)](https://github.com/recode2025/Flexora/wiki) · [Chinese guide](https://recode2025.github.io/Flexora/wiki/) · [Chinese README](README_zh.md)
+[Download 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [Watch the demos](https://recode2025.github.io/Flexora/?v=1.9.0&lang=en) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [User guide](https://recode2025.github.io/Flexora/wiki/) · [Chinese README](README_zh.md)
 
 [![Two rounded beech dowels spread the stocking apart. One dowel slips under the rim and pulls more stitches loose.](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0)
 
@@ -24,7 +24,7 @@ In the two-dowel sample, the targets hold still between frames 44 and 52 while t
 2. Add two empties at opposite ends of the opening and animate them moving apart. Select the torn mesh. Under **Two Dowels · Two-Way Stitch Forces**, assign the empties to **Left Grip** and **Right Grip**.
 3. Keyframe **Grip Engagement** at 1 while pulling and 0 when letting go. Click **Bake Two-Dowel Tear** and scrub through the result. Bake again after editing the targets.
 
-For a single contact, start from step 1, animate the fingertip target lifting the upper rim, select the torn mesh and click **Bake Rim Pull**. [Step-by-step guide (Chinese)](https://github.com/recode2025/Flexora/wiki/Arch-tear)
+For a single contact, start from step 1, animate the fingertip target lifting the upper rim, select the torn mesh and click **Bake Rim Pull**. [Step-by-step guide](https://github.com/recode2025/Flexora/wiki/Arch-tear)
 
 **How the shot works.** A NeDO sheet bake supplies the grip paths and first tear. The local solver computes reaction forces and stitch release around the hole. It leaves the sheet cache intact. Keep the first break and grip timing fixed, then scale the local input displacements to 10%, 30%, 65% and 100%. The two-dowel phase releases **0, 10, 51 and 99 stitches** in those runs. The material settings are approximations for animation. MIZI shares one surface between skin and stocking, so the [shot scripts](examples/mizi/) preserve its original weave and add a separate patch for the raised fabric. [Recoil comparison](docs/media/mizi-recoil.jpg) · [Frame data](docs/validation/mizi.json)
 
@@ -65,7 +65,7 @@ Flexora follows Blender’s interface language. To use English, go to **Edit →
 
 To reuse an existing environment, leave **NeDO Runtime Python** blank for automatic detection or choose its `Scripts\python.exe`. To remove the shared runtime, click **Uninstall Runtime** in the add-on preferences and confirm the path. This affects every Blender version using it. **Unlink External Runtime** leaves the external environment in place. Both actions preserve baked caches.
 
-**Guides in Chinese** · [First bake](https://recode2025.github.io/Flexora/wiki/First-bake.html) · [Panel and keys](https://recode2025.github.io/Flexora/wiki/Panel.html) · [Simulation recipes](https://recode2025.github.io/Flexora/wiki/Recipes.html) · [MIZI walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Troubleshooting](https://recode2025.github.io/Flexora/wiki/Troubleshooting.html)
+**Blender guides** · [First bake](https://recode2025.github.io/Flexora/wiki/First-bake.html) · [Panel and keys](https://recode2025.github.io/Flexora/wiki/Panel.html) · [Simulation recipes](https://recode2025.github.io/Flexora/wiki/Recipes.html) · [MIZI walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Troubleshooting](https://recode2025.github.io/Flexora/wiki/Troubleshooting.html)
 
 ## How long does a frame take?
 

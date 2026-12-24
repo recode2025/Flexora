@@ -46,7 +46,7 @@ const mizi = { poster: film.getAttribute('poster'), video: film.getAttribute('sr
 const posterFor = item => item.id === 'mizi' ? mizi.poster : 'media/' + item.id + '.jpg';
 const query = new URLSearchParams(location.search);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let zh = query.has('lang') ? query.get('lang') === 'zh' : /^zh/i.test(navigator.language);
+let zh = query.get('lang') === 'zh';
 let selected = scenes.find(scene => scene.id === query.get('scene')) || scenes[0];
 let frame = 1;
 let messageTimer, animation;
@@ -194,6 +194,10 @@ function translate() {
   for (const el of document.querySelectorAll('[data-zh]')) {
     el.dataset.en ??= el.textContent;
     el.textContent = tr(el.dataset.en, el.dataset.zh);
+  }
+  for (const link of document.querySelectorAll('[data-zh-href]')) {
+    link.dataset.enHref ??= link.getAttribute('href');
+    link.setAttribute('href', tr(link.dataset.enHref, link.dataset.zhHref));
   }
   for (const el of document.querySelectorAll('[data-label]')) {
     el.dataset.original ??= el.getAttribute('aria-label');

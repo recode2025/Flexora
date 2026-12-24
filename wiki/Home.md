@@ -1,27 +1,31 @@
-# Flexora 使用指南
+# Flexora user guide
 
-想看看拉得轻和拉得重有什么差别？用 Blender 4.5 或 5.2 打开 [Flexora 1.9.0 双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)，按空格播放。看破口上下的竖纹，有的线圈会停住，有的会继续脱开。木棒收回后，已经松脱的部分会留下。回放无需安装插件。
+[简体中文](Home-zh.md)
 
-[![MIZI 第 28 帧，两根圆头榉木棒向两侧撑开袜面](../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)
+Start with the [two-dowel swatch for Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend). Open it in Blender 4.5 or 5.2 and press **Space**. Watch the narrow runs above and below the opening. Some stop after a few stitches. Others keep growing while the dowels hold still. When the dowels withdraw, the dropped stitches stay open. Playback works without the add-on.
 
-[播放完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [用平面试指尖挑起](Arch-tear.md) · [跟做 MIZI 案例](WhiteStocking-MIZI.md) · [下载 1.9.0 插件](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [1.5.0 示例与完整工具包](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [项目源码](https://github.com/recode2025/Flexora)
+[![Frame 28 of the MIZI shot. Two rounded beech dowels stretch the knit on either side of the opening.](../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28)
 
-## 你现在做到哪一步了？
+[Watch the full shot](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Download the MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [Watch the second pull](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [Try a rim pull](Arch-tear.md) · [Recreate the MIZI shot](WhiteStocking-MIZI.md)
 
-| 想做的事 | 从这里开始 |
+[Install Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [Older samples and full toolkit](https://github.com/recode2025/Flexora/releases/tag/v1.5.0) · [Source code](https://github.com/recode2025/Flexora)
+
+## What would you like to do?
+
+| Goal | Start here |
 | --- | --- |
-| 用两根木棒撑开破口，控制每条竖纹脱开多少针 | [双棒撕裂与指尖挑起](Arch-tear.md)第 6 节，给左右抓点插帧，烘焙后查看反力和逐列脱圈数 |
-| 指定破口形状，用手指从里面挑起布边 | [用平面做练习](Arch-tear.md)第 1–5 节，放控制点、给指尖插帧，再绑到指骨 |
-| 刚装好 Blender，想看布真的动起来 | [第一次烘焙](First-bake.md)带你从安装到回放。先用自带手套和 36 × 48 的样布 |
-| 已经有衣服和动作，想让手抓住一小片布 | [面板与按键](Panel.md)讲固定、抓握、权重、关键帧和缓存 |
-| 要做拉伸、破洞、抽丝、逐针脱圈、断股或两层衣物 | [按效果选模拟方式](Recipes.md)列出网格要求、设置顺序和判断结果的方法 |
-| 想重现仓库首页那段动画 | [WhiteStocking_MIZI 实作](WhiteStocking-MIZI.md)讲解前 48 帧两根木棒向两侧撑开袜面、后 48 帧一根木棒挑起上缘的做法，保留贴腿的织纹和裂口间的细丝 |
-| 找不到插件、布没有动、穿模或换电脑后缓存丢了 | [常见问题](Troubleshooting.md)按屏幕上看到的现象逐项检查 |
+| Spread a tear with two grips and control the length of each run | [Two dowels and a rim pull](Arch-tear.md), section 6. Keyframe both grips, bake and read the reaction forces and the number of dropped stitches per column. |
+| Hook a fingertip under the rim of a hole | [Practice on a plane](Arch-tear.md), sections 1–5. Place the opening, animate the fingertip and attach it to a finger bone. |
+| Bake a knit for the first time | [Your first bake](First-bake.md) walks through installation, a 36 × 48 swatch with animated gloves and playback. |
+| Make a hand pull a small patch of an animated garment | [Panel and shortcuts](Panel.md) covers pins, grip weights, keyframes and caches. |
+| Pick a model for stretching, runs, broken plies or layers | [Simulation recipes](Recipes.md) explains which mesh to use, which settings to change and how to check the result. |
+| Recreate the opening shot | [WhiteStocking_MIZI walkthrough](WhiteStocking-MIZI.md) covers the two-dowel spread in frames 1–48 and the rim pull in frames 49–96, including how to keep the original weave and the threads across the hole. |
+| Find a missing button, fix intersections or move a cache | [Troubleshooting](Troubleshooting.md) starts with what you see in Blender. |
 
-## 先看成品
+## Inspect a finished shot
 
-白丝袜演示可直接看[提起袜面](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=16)、[双棒撑开](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)、[双棒撤离后](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48)、[单棒续撕](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)和[木棒退出后](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)五个阶段。要复现这段特写，请自备同版 MIZI 模型。要在自己的独立袜面上开洞，可以直接使用插件里的拱形破口工具。
+Jump to five points in the MIZI player. Watch the knit [lift away from the leg](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=16), [open between the dowels](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28) and [settle after release](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=48). Then inspect [the second pull](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76) and [the final opening](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96). Reproducing that shot requires your own copy of the same MIZI model. For a separate garment mesh, start with **Create Arch Tear**.
 
-没有 NVIDIA 显卡也可以看烘焙结果。下载[1.5.0 双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)，解压整个目录，保留 `NeDO_Cache`，用 Blender 打开里面的 `.blend`。在时间轴输入 `16`，朝渔网断头处放大，按一次 `→` 比较下一帧。
+You can play a baked result without an NVIDIA GPU. Download the [two-layer scene from 1.5.0](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip) and extract the entire folder. Keep `NeDO_Cache` beside the `.blend` file. Open the file, go to frame **16** and zoom in on a broken end in the net. Press **Right Arrow** to compare the next frame.
 
-如果要做 NeDO 整片布料的受力、撕裂和碰撞模拟，请按[首次烘焙](First-bake.md)配置求解环境。建议第一次只改一个参数，每次烘焙保留一个独立结果。这样切换前后两个物体，就能看出改动影响的是开裂时间、裂口走向，还是剩下的纱线。
+To simulate forces, tears and collisions across a whole garment, follow [the runtime setup](First-bake.md). Change one setting per bake and keep each result. Switching between the objects lets you see whether the change affects when the tear starts, where it travels or how much yarn survives.

@@ -2,11 +2,11 @@
 
 在 Blender 里模拟布料撕裂。用两个抓点撑开针织物，观察每条纵纹在哪一针停下。再从破口内侧挑起上缘，让线圈继续脱开。
 
-[下载 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [在线演示](https://recode2025.github.io/Flexora/?v=1.9.0&lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki) · [图文指南](https://recode2025.github.io/Flexora/wiki/) · [English](README.md)
+[下载 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) · [在线演示](https://recode2025.github.io/Flexora/?v=1.9.0&lang=zh) · [GitHub Wiki](https://github.com/recode2025/Flexora/wiki/Home-zh) · [图文指南](https://recode2025.github.io/Flexora/wiki/index-zh.html) · [English](README.md)
 
 [![两根圆头木棒向两侧撑开白丝袜，随后一根木棒挑起上缘，破口逐针扩大。](assets/MIZI.gif)](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0)
 
-**试试双棒撕裂** · [下载练习工程](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) · [下载 MIZI 视频](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html)
+**试试双棒撕裂** · [下载练习工程](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) · [下载 MIZI 视频](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [制作过程](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI-zh.html)
 
 MIZI 白丝袜在[第 18 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=18)裂开。从这里逐帧走到[第 28 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)，留意破口上下的细竖纹。**1.9 版会分别计算每一列线圈的受力。** 一针脱开后，下一针接着承力，两根木棒受到的阻力也随之改变。木棒撤离后，脱开的线圈仍然敞着。展开播放器下方的「双棒反力与逐列脱圈数」可查看每帧数据。
 
@@ -16,7 +16,7 @@ MIZI 白丝袜在[第 18 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scen
 
 **先看样布**　下载[双棒撕裂工程](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)或[指尖续撕工程](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)，用 Blender 4.5 或 5.2 打开，按空格播放。在双棒样布的第 44–52 帧，两个目标已经停住，累计脱针数仍从 **73 增至 83**。两份工程均使用独立样布，回放无需安装插件。MIZI 角色工程只保留在本地。
 
-**换成自己的衣物**　安装插件，在独立布面上放好 3D 游标，按 **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**。工具会在当前姿势的副本上开洞。给两个空物体做向外拉开的动画。选中破口副本，指定「左棒抓点」和「右棒抓点」，点 **烘焙双棒逐针撕裂**。在双棒练习工程里，把「双棒脱圈强度」从 1 调到 2，按相同动作再烘焙，最终脱针数从 **83 降到 42**。想单独挑起上缘，改用 **烘焙指尖续撕**。两项局部计算均无需 CUDA。[按键和分步教程](https://github.com/recode2025/Flexora/wiki/Arch-tear)
+**换成自己的衣物**　安装插件，在独立布面上放好 3D 游标，按 **N → Flexora → 拱形破口与指尖挑起 → 生成拱形破口**。工具会在当前姿势的副本上开洞。给两个空物体做向外拉开的动画。选中破口副本，指定「左棒抓点」和「右棒抓点」，点 **烘焙双棒逐针撕裂**。在双棒练习工程里，把「双棒脱圈强度」从 1 调到 2，按相同动作再烘焙，最终脱针数从 **83 降到 42**。想单独挑起上缘，改用 **烘焙指尖续撕**。两项局部计算均无需 CUDA。[按键和分步教程](https://github.com/recode2025/Flexora/wiki/Arch-tear-zh)
 
 **镜头怎么做的**　NeDO 代理布先给出抓点轨迹和初始裂口，局部模型再计算破口附近的反力和脱圈。保留代理布缓存、起裂时机和夹持时序，将局部抓点位移分别设为原动作的 10%、30%、65%、100%，双棒阶段累计脱开 **0、10、51、99 针**。受力参数供动画调节参考。MIZI 的丝袜和腿共用曲面，[案例脚本](examples/mizi/)保留原织纹，另用一片可变形的布和细纱表现抬起的部分。[同一次烘焙的回弹对照](docs/media/mizi-recoil.jpg) · [逐帧记录](docs/validation/mizi.json)
 
@@ -57,7 +57,7 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 
 已有环境时，「NeDO 引擎 Python」留空即可自动查找，也可手动选择已有环境的 `Scripts\python.exe`。要移除共享环境，点 **卸载计算环境**，核对路径再确认。删除共享环境会影响使用它的其他 Blender 版本。外部环境只解除关联，已烘焙的缓存会保留。
 
-[安装图文与首次烘焙](https://recode2025.github.io/Flexora/wiki/First-bake.html) · [操作面板和按键](https://recode2025.github.io/Flexora/wiki/Panel.html) · [按效果选模拟方式](https://recode2025.github.io/Flexora/wiki/Recipes.html) · [MIZI 实作](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [常见问题](https://recode2025.github.io/Flexora/wiki/Troubleshooting.html)
+[安装图文与首次烘焙](https://recode2025.github.io/Flexora/wiki/First-bake-zh.html) · [操作面板和按键](https://recode2025.github.io/Flexora/wiki/Panel-zh.html) · [按效果选模拟方式](https://recode2025.github.io/Flexora/wiki/Recipes-zh.html) · [MIZI 实作](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI-zh.html) · [常见问题](https://recode2025.github.io/Flexora/wiki/Troubleshooting-zh.html)
 
 ## 算一帧要多久？
 
@@ -79,7 +79,7 @@ Flexora 沿用 [NeDO 的推理权重](docs/DEVELOPMENT.md)。做动画时，可�
 ## 开发与反馈
 
 - [构建与测试](docs/DEVELOPMENT.md) · [1.9.0 在 3.6、4.0、4.1、4.2、4.5 和 5.2 的安装与回放测试](docs/validation/compatibility-1.9.json) · [1.5 在 14 个 Blender 版本上的验证结果](docs/validation/compatibility.json) · [下载文件校验值](https://github.com/recode2025/Flexora/releases/download/v1.9.0/SHA256SUMS.txt)
-- [NeDO 推理、训练与论文引用](docs/NeDO.md) · [Wiki 源文档](wiki/Home.md)
+- [NeDO 推理、训练与论文引用](docs/NeDO.md) · [Wiki 源文档](wiki/Home-zh.md)
 - [反馈问题](https://github.com/recode2025/Flexora/issues)时，请附上 Blender 和插件版本、显卡、织物模式，以及最早出现异常的帧号。
 
 ## 致谢与许可

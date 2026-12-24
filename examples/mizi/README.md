@@ -1,6 +1,6 @@
 # Spread the knit with two wooden dowels, then extend the tear with one
 
-[Watch the full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Download MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [Single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [Two-dowel practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) · [Fingertip swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend) · [Chinese walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Frame data](../../docs/validation/mizi.json)
+[Watch the full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Download MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4) · [Single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [Two-dowel practice swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) · [Fingertip swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend) · [MIZI walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) · [Frame data](../../docs/validation/mizi.json)
 
 [![Frame 28. Two rounded beech dowels spread the knit apart. Fine strands still connect the lower edges.](../../docs/media/mizi-spread.png)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28)
 
@@ -34,7 +34,7 @@ $py = ".\.cache\mizi-tools\Scripts\python.exe"
 
 The script samples `body_base` at frame 996. It builds a separate scene with a 254 mm section of the calf as a collider. The simulation sheet starts 2.4 mm above it to allow room for contact. Two 21-vertex grips close on either side of a weak strip, lift it, then pull apart. Keep the resulting `MIZI-Take.blend` and its `NeDO_Cache` directory together to inspect the raw simulation.
 
-Select **Hosiery · Laddering** and switch **Individual Stitches** off for this proxy. The [Chinese walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) lists the grip positions and keyframes. These settings control the shape of the run.
+Select **Hosiery · Laddering** and switch **Individual Stitches** off for this proxy. The [MIZI walkthrough](https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html) lists the grip positions and keyframes. These settings control the shape of the run.
 
 | Setting | MIZI value | What it changes |
 | --- | ---: | --- |

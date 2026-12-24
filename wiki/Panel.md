@@ -1,175 +1,186 @@
-# 读懂 Flexora 面板，给自己的网格做一次拉扯
+# Flexora panel guide and keyboard shortcuts
 
-[Wiki 首页](Home.md) · [首次烘焙](First-bake.md) · [模拟配方](Recipes.md) · [WhiteStocking_MIZI 案例](WhiteStocking-MIZI.md)
+[简体中文](Panel-zh.md) · [Wiki home](Home.md) · [First bake](First-bake.md) · [Simulation recipes](Recipes.md) · [WhiteStocking_MIZI walkthrough](WhiteStocking-MIZI.md)
 
-以下按 [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) 中文界面和 Blender 默认键位说明。先把鼠标放进 **3D 视图**，按 `N`，点右侧的 **Flexora**。面板随活动物体变化。
+This guide uses the English interface in [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0) and Blender’s default keymap. Move the pointer into the **3D Viewport**, press `N` and click **Flexora** in the sidebar. The controls depend on the active object.
 
-- **选中衣物源网格**，可改织物、顶点组、抓握和求解设置。多选时，最后选中的网格通常是活动物体，先核对面板显示的物体名。
-- **选中拱形破口副本**，在「双棒拉开 · 逐针双向受力」里指定两个抓点，模拟破口上下的抽丝。想单独挑起上缘，使用「指尖续撕 · 逐针双向受力」。
-- **选中 NeDO 烘焙结果**，会看到「缓存就绪」、断裂数和毫秒数。点 **切回源网格** 才能修改参数。联合结果的按钮是 **切回整组源网格**。
-- **选中了空物体、手套或骨架**，可以直接移动控制点。要设置布面参数，请在大纲视图重新点衣物。手套也是网格，很容易误把手套当作模拟对象。
-- **正在进行 NeDO 烘焙**，面板显示进度和 **取消烘焙**。可以用 `Esc` 停止本次计算。
+- **Source garment.** Adjust the fabric, vertex groups, grips and solver settings. If you select several meshes, the last one you select is usually active. Check the name in the panel.
+- **Arch tear copy.** Assign two grips under **Two Dowels · Two-Way Stitch Forces** to pull runs above and below the hole. To lift just the upper edge, use **Rim Pull · Two-Way Stitch Forces**.
+- **NeDO bake result.** The panel shows **Cache Ready**, a break count and milliseconds per frame. Click **Show Source Mesh** to edit the settings. For a joint bake, click **Show All Source Meshes**.
+- **Empty, glove or armature.** Move the controls directly. To edit the cloth settings, reselect the garment in the Outliner. A glove is also a mesh, so check which object you are about to bake.
+- **NeDO bake in progress.** The panel shows progress. Click **Cancel Bake** or press `Esc` to stop.
 
-![在模拟工程中选中代理布 MIZI.White 时的侧栏。橙色为左右抓点，红色为易撕区，蓝色为固定区](../docs/media/mizi-panel.png)
+![Flexora sidebar with the MIZI.White proxy selected. Orange marks the grips, red the weak region and blue the pinned area.](../docs/media/mizi-panel-en.png)
 
-截图来自 [MIZI 案例](WhiteStocking-MIZI.md)的模拟工程。蓝色是固定组，橙色是左右手组，红色是易撕区。第 1–48 帧，代理布给出抓点轨迹和起裂位置，双棒与破口边缘的线圈再互相施力。第 49–96 帧，单棒从里面挑起上缘。若要检查贴合效果，打开渲染工程，停在第 996 帧，选中 `body_base`，在着色器编辑器里找到「Flexora · 贴合抽丝」节点组。角色原有的顶点色不用重画。
+The [MIZI simulation scene](WhiteStocking-MIZI.md) uses blue for pins, orange for the two hand groups and red for the weak region. In frames 1–48, the proxy supplies the grip paths and the first break. The two dowels and the loops around the tear then exert forces on each other. In frames 49–96, one dowel lifts the top edge from inside.
 
-## 快捷键速查
+To check the fit, open the render project, go to **Blender frame 996** and select `body_base`. In the Shader Editor, open `StockingWhite · Flexora` and find the node group named `Flexora`. The second input controls the opening and the third controls the cross threads. Keep the character’s original vertex colors.
 
-Flexora 没有为烘焙注册全局快捷键。以下是操作插件时常用的 Blender 键位，行业兼容键位和自定义键位可能不同。
+## Keyboard shortcuts
 
-| 在哪里操作 | 按键 | 用途 |
+Flexora leaves the global keymap unchanged. Use the panel buttons to bake. The following Blender shortcuts may differ if you use the Industry Compatible keymap or have customized your own.
+
+| Context | Keys | Action |
 | --- | --- | --- |
-| 3D 视图 | `N`、`Tab` | 开关侧栏，在物体模式和编辑模式间切换。烘焙要回到物体模式 |
-| 网格编辑模式 | 主键盘 `1`、`B`、`Alt+A` | 切到顶点选择、框选、取消全选。选贴身衣料前检查背面的点有没有被选中 |
-| 3D 视图 | `Alt+Z` | 切换透显（X-Ray）。选整圈袜口时可打开，选正面抓点时建议关闭 |
-| 3D 视图 | 小键盘 `1`、`3`、`.` | 前视图、右视图、框显所选。侧视图适合检查抓点是否钻进碰撞体 |
-| 刚生成样布 | `F9` | 调整上一步操作，例如更改格数、关闭手套或开启微纤维。执行别的操作后内容会变 |
-| 3D 视图 | `Shift+S`、`Shift+A` | 将 3D 游标移到所选点，再在物体模式添加抓握用的空物体 |
-| 选中控制器 | `G`、`R`、`S` | 移动、旋转、缩放。随后按 `X`、`Y` 或 `Z` 可限定轴向 |
-| 鼠标悬停在数值字段 | `I` | 给该属性插关键帧，例如「物体属性 → 变换 → 位置」。也可右键属性选「插入关键帧」 |
-| 时间轴 | 空格、`←`、`→` | 播放或暂停、后退一帧、前进一帧。若空格被设为搜索，用时间轴的播放按钮 |
-| 工程与渲染 | `Ctrl+S`、`F12`、`Ctrl+F12` | 保存工程、渲染当前帧、渲染动画。渲染前先检查相机和输出目录 |
+| 3D Viewport | `N`, `Tab` | Toggle the sidebar, or switch between Object Mode and Edit Mode. Return to Object Mode before baking. |
+| Mesh Edit Mode | Top-row `1`, `B`, `Alt+A` | Switch to vertex selection, box select, deselect all. On fitted cloth, check whether you also selected the back. |
+| 3D Viewport | `Alt+Z` | Toggle X-Ray. Turn it on to select a full ring around a cuff. Turn it off to select a grip on the front. |
+| 3D Viewport | Numpad `1`, `3`, `.` | Front view, right view, frame selected. In side view, check whether a grip enters the collider. |
+| Immediately after creating a sample | `F9` | Adjust Last Operation. Change the grid size, hide the gloves or enable microfibers before another operation replaces these options. |
+| 3D Viewport | `Shift+S`, `Shift+A` | Snap the 3D cursor to the selection, then add a grip empty in Object Mode. |
+| Controller selected | `G`, `R`, `S` | Move, rotate or scale. Press `X`, `Y` or `Z` next to constrain the transform to one axis. |
+| Pointer over a value | `I` | Keyframe a property such as **Object Properties → Transform → Location**. You can also right-click the field and choose **Insert Keyframe**. |
+| Timeline | `Space`, `←`, `→` | Play or pause, step back, step forward. If Space opens Search, use the timeline’s Play button. |
+| Project and rendering | `Ctrl+S`, `F12`, `Ctrl+F12` | Save, render the current frame, render the animation. Check the camera and output folder first. |
 
-## 拱形破口与指尖挑起
+## Arch Tear & Rim Pull
 
-物体模式下选中独立布面，在 **拱形破口与指尖挑起** 设置破口宽度、拱高、梯纹偏移和长度。把 3D 游标放在要开洞的位置，留空「指尖接触点」，点 **生成拱形破口**。从结果的子物体中选 **Flexora · 指尖**，用 `G` 沿外法线轻轻抬起。拉得太高，布会滑脱。要改形状，先切回源网格。
+Select a separate cloth surface in Object Mode. Expand **Arch Tear & Rim Pull** and set **Opening Width (mm)**, **Arch Height / Width**, **Ladder Offset** and **Ladder Length / Width**. Place the 3D cursor at the center of the opening. Leave **Fingertip Contact** blank and click **Create Arch Tear**.
 
-### 指尖续撕 · 逐针双向受力
+Expand the result in the Outliner. Select `Flexora · Fingertip` and press `G` to lift it slightly along the outward surface normal. If you lift too far, the fabric slips off. To change the shape of the cut, click **Show Source Mesh** first.
 
-把破口副本设为活动物体。上方的「位置」控制指尖**目标**。给该位置和以下「勾住程度」分别插帧，点 **烘焙指尖续撕**。这一步按场景起止帧和帧率采样，可以直接在 Blender 里计算。
+### Rim Pull · Two-Way Stitch Forces
 
-| 面板项 | 初始值 | 调整效果 |
-| --- | --- | --- |
-| 勾住程度 | 1 | 鼠标放在字段上按 `I` 插帧。接近时用 0，勾住后逐渐拉到 1，退出前降到 0 |
-| 指腹半径 (毫米) | 7 | 控制续撕时与线圈接触的范围。生成破口时的「指腹影响半径」和「松脱高度」只影响拖动预览 |
-| 断裂载荷倍率 | 1 | 调低后线圈更容易脱开，调高后同一手势会留住更多线圈 |
-| 指尖刚度倍率 | 1 | 调低后指腹更容易被布拉住，调高后实际位置更接近目标 |
+Make the torn copy active. Under **Arch Tear · Live Lift**, **Position** sets the fingertip’s target. Keyframe both **Position** and **Hook Engagement**. Click **Bake Rim Pull** to sample the scene’s frame range at its current frame rate. This runs inside Blender.
 
-**结果怎么看**　侧栏列出手指模型应跟随的输出物体、整段脱开的针数与峰值反力。选中 **Flexora · 受力指尖**，在「物体属性 → 自定义属性」查看当前帧的 `force_N`（合反力大小）与 `broken`（累计脱针数）。这是动画中简化指腹和线圈的计算值。手指网格或 IK 控制器可跟随这个输出。要编辑动作，请继续改原来的 **Flexora · 指尖**，再点烘焙。
+| Control | Default | How to adjust it |
+| --- | ---: | --- |
+| Hook Engagement | 1 | Hover over the field and press `I`. Use 0 on approach, ramp up to 1 as the fingertip catches the edge, then return to 0 before withdrawal. |
+| Fingertip Radius (mm) | 7 | Sets the area touching the loops during the bake. **Fingertip Influence (mm)** and **Release Height (mm)** on the source affect only the live preview. |
+| Break Load Multiplier | 1 | Lower it to release loops more easily. Raise it to keep more loops intact for the same gesture. |
+| Fingertip Stiffness | 1 | Lower it to let the fabric hold the fingertip back. Raise it to keep the contact closer to the target. |
 
-**回到拖动预览**　点 **清除续撕并恢复实时预览**，目标动画和已展开的梯纹会保留。
+**Read the result.** The sidebar names the output object for the visible finger and reports total dropped stitches and peak reaction force. Select `Flexora · Fingertip Contact` and open **Object Properties → Custom Properties**. At the current frame, `force_N` gives the reaction force magnitude and `broken` gives the cumulative dropped stitches. These are estimates from a simplified fingertip and stitch model for animation.
 
-### 双棒拉开 · 逐针双向受力
+Have the finger mesh or IK control follow that contact. Edit the motion on the original `Flexora · Fingertip` target and bake again.
 
-选中生成的拱形破口网格，在指尖续撕设置下面找这一栏。用两个空物体表示木棒想去的位置。改动目标后，在破口网格上点 **烘焙双棒逐针撕裂**。
+**Return to the live preview.** Click **Clear Rim Bake and Restore Preview**. This preserves the target animation and the existing ladder.
 
-| 面板项 | 怎么设置 |
+### Two Dowels · Two-Way Stitch Forces
+
+Select the generated arch tear mesh. Below the rim pull controls, assign two empties as targets for the dowels. After you edit either path, select the torn mesh again and click **Bake Two-Dowel Tear**.
+
+| Control | What to do |
 | --- | --- |
-| 左棒抓点、右棒抓点 | 分别选破口两侧的空物体。以起始帧位置为准，向两边拉开后再收回。输入只需要位置关键帧 |
-| 夹持程度 | 默认 1，表示夹住布料。对该字段按 `I` 插帧。松手时降到 0，反力随之消失，已脱开的针保留 |
-| 双棒脱圈强度 | 默认 1。调高后，线圈在同一动作下更难脱开。比较两次烘焙时，固定抓点轨迹和帧率 |
-| 烘焙双棒逐针撕裂 | 按场景起止帧采样，更新布片、纱线和两根棒的接触点。局部计算无需 CUDA |
+| Left Grip, Right Grip | Choose an empty at each end of the hole. Their positions on the first frame set the reference. Keyframe Location to pull them apart and bring them back. |
+| Grip Engagement | The default of 1 holds the fabric. Hover over the field and press `I`. Key it down to 0 on release. The force falls away and dropped stitches stay open. |
+| Release Strength | Start at 1. Raise it to make loops harder to pull free. Keep both paths and the frame rate fixed when comparing takes. |
+| Bake Two-Dowel Tear | Sample the scene’s frame range and update the cloth patch, yarn and two contact objects. The local solve runs without CUDA. |
 
-**结果怎么看**　暂停在木棒拉开的位置。侧栏列出左右棒的反力和各列累计脱圈数。也可以选择 `Flexora · 左棒接触点` 或 `Flexora · 右棒接触点`，展开「物体属性 → 自定义属性」。`force_N` 是这根棒的模拟反力大小。两侧的 `broken` 都是同一块布的累计脱圈数，读任意一侧即可。`broken_0` 是主梯纹，`broken_1` 至 `broken_4` 是上方四列，下方四列从左到右依次为 `broken_8`、`broken_5`、`broken_6`、`broken_7`。松手后反力可以降到零，已脱针数保留。
+**Read the result.** Pause with the dowels apart. The sidebar shows both reaction forces and the cumulative number of stitches released in each column. To inspect the data, select `Flexora · Left Dowel Contact` or `Flexora · Right Dowel Contact` and open **Object Properties → Custom Properties**.
 
-让木棒模型跟随接触点，改动作时仍给原来的两个抓点插帧。详见[平面练习和双棒关键帧](Arch-tear.md)第 6 节。
+- `force_N` gives the reaction force magnitude on the selected dowel.
+- `broken` gives the same cumulative total for the cloth on both contacts. Read either one.
+- `broken_0` counts the main ladder. The upper columns run left to right from `broken_1` to `broken_4`. Below the opening, the order from left to right is `broken_8`, `broken_5`, `broken_6`, `broken_7`.
 
-**对照 MIZI 后半段的单棒续撕**　手指和木棒可以共用同一种接触模型。[MIZI 特写工程](WhiteStocking-MIZI.md)里的输入是 `Flexora · Pull target`，受力结果是 `Flexora · Rod contact`，它带动整根 `Flexora · Beech dowel`。该工程用专门的 `retake.py` 重算。上面的面板操作适用于插件生成的破口和独立样布。
+The force can drop to zero after release while the stitch counts remain. Parent the visible dowels to the contacts. Continue to key the two original grip targets when editing the motion. See section 6 of the [arch tear exercise](Arch-tear.md) for example keyframes.
 
-## 样布按钮
+**Compare the single dowel in the second half of MIZI.** A fingertip and a dowel can use the same contact model. In the [MIZI close-up](WhiteStocking-MIZI.md), `Flexora · Pull target` drives the calculation. The output `Flexora · Rod contact` moves the entire `Flexora · Beech dowel`. Recalculate this shot with its dedicated `retake.py` script. The panel workflow above applies to the add-on’s arch tears and standalone samples.
 
-这些按钮会在 **3D 游标处创建新物体**。手头已有衣服时直接跳到下面的物体设置。
+## Sample buttons
 
-| 按钮 | 生成内容 | 适合检查 |
+These buttons **create new objects at the 3D cursor**. If you have a garment ready, skip to the vertex groups below.
+
+| Button | What it creates | What to inspect |
 | --- | --- | --- |
-| 手撕 → 衣料 / 丝袜 / 渔网袜 | 顶边固定的样布、双手控制器，默认有手套和逐指碰撞 | 抓点打滑、松手、回弹。这里的「丝袜」用面片加横丝 |
-| 拉伸 → 衣料 / 丝袜 / 渔网袜 | 带「双向拉伸」形态键、固定点和易撕区的样布 | 不受手部动作干扰，比较材料和断裂阈值 |
-| 手撕丝袜 · 逐针编织 | 上下沿固定的规则网格，默认 36 × 48 格 | 近看纱线断头和相邻线圈的脱圈 |
+| Hand Tear → Woven / Hosiery / Fishnet | A swatch pinned along the top, two hand controllers and, by default, gloves with finger collisions. Hosiery uses a sheet with cross threads. | Slip, release and recoil |
+| Stretch → Woven / Hosiery / Fishnet | A swatch with the `Two-Way Stretch` shape key, pins and a weak region | Compare fabric presets and break thresholds with a repeatable stretch |
+| Hand Tear · Knit Loops | A regular grid pinned at the top and bottom, 36 × 48 cells by default | Broken yarn ends and neighboring loops dropping in a close-up |
 
-**样布会改场景设置。** 手撕练习把插件的帧范围改为 1–48、重力改为 1.5。拉伸练习从场景起始帧算 48 帧。它们都沿用场景帧率。回到自己的镜头前检查面板底部的帧范围和重力。
+**Check your scene settings after trying a sample.** Hand Tear sets the add-on’s frame range to 1–48 and gravity to 1.5. Stretch runs for 48 frames from the scene start. Both use the scene frame rate. Check the frame range and gravity near the bottom of the panel before returning to your shot.
 
-## 物体设置，从顶点组做起
+## Set up vertex groups on your garment
 
-举例用一块竖直、正面朝向前视图的薄布，横向为世界 X 轴，向上为 Z 轴。用自己的曲面时，先看[按镜头选择模拟方式](Recipes.md)。**先选织物预设，再调参数**。重新选择预设会重填该材质的一组数值。
+This exercise uses a thin, upright sheet facing front view, with world X across the fabric and Z up. For a curved surface, start with the [simulation recipes](Recipes.md). **Choose the fabric preset before tuning the settings.** Selecting a preset again resets its material values.
 
-### 建立四个顶点组
+### Create four vertex groups
 
-1. 选布，`Tab` 进编辑模式，按主键盘 `1`。在属性编辑器打开「物体数据属性」的绿色三角图标，找到「顶点组」。
-2. `Alt+A` 取消全选，`B` 框住最上面一行。点顶点组旁的 `+`，重命名为 `Pin`，权重填 `1.000`，点「指定」（Assign）。每建下一组前先取消全选。
-3. 在布的中间高度、中心线左侧选一小片连续的点。按同样方式建 `Grip_L`。指腹中心权重 1，边缘一圈可单独选中再指定 0.4。右侧建 `Grip_R`，中间留几排未抓取的点。这两组都不要碰到 `Pin`。
-4. 在左右抓点之间选一条短的竖向区域，建 `Weak`。中间权重可试 0.8，边缘试 0.4。先留一部分完好的布，方便观察裂口从哪儿起。
-5. 验证每一组时先取消全选，点组名再点「选择」。若发现多选了背面或另一只手的点，只选错的点，在错误组点「移除」。组名可以自定，下面要分别指定到面板。
-6. `Tab` 回物体模式。在 Flexora 中把 **固定组** 指向 `Pin`，勾选 **允许撕裂**，把 **易撕区** 指向 `Weak`。抓握组稍后填写。
+1. Select the cloth, press `Tab` for Edit Mode, then press the top-row `1`. In the Properties editor, click the green triangle for Object Data Properties and find **Vertex Groups**.
+2. Press `Alt+A` to deselect all and `B` to box select the top row. Click `+` next to the group list, name the new group `Pin`, set Weight to `1.000` and click **Assign**. Deselect everything before creating each new group.
+3. At mid-height, select a small connected patch just left of center. Create `Grip_L`. Assign weight 1 at the center of the fingertip patch, then select the outer ring and assign 0.4. Repeat on the right for `Grip_R`. Leave several columns free between the grips. Keep both groups clear of `Pin`.
+4. Select a short vertical strip between the two grips. Create `Weak`. Try weight 0.8 down the center and 0.4 along the edges. Leave some fabric intact so you can see where the tear starts.
+5. Check each group. Deselect all, click its name and click **Select**. If the group includes vertices on the back or under the other hand, select just those vertices and click **Remove** on the incorrect group. You can use your own names if you assign them consistently in the panel.
+6. Press `Tab` for Object Mode. In Flexora, set **Pin Group** to `Pin`, enable **Allow Tearing** and set **Weak Region** to `Weak`. Assign the grip groups later.
 
-| 控件 | 实际作用 |
+| Control | How it works |
 | --- | --- |
-| 固定组 | 权重 ≥ 0.5 的点跟随动画。低于 0.5 的点自由运动。不能把整件布固定 |
-| 材质与断裂参数 → 固定目标 | 留空时跟随源网格自身的动画。也能指定另一件有动画的网格，顶点数量、顺序和拓扑要一致 |
-| 碰撞体 | 选身体或简化模型，让布在它的表面滑动。用带面的网格，整个动作期间拓扑和顶点顺序保持一致 |
-| 易撕区 | 权重 0–1。权重越高越容易断，区域外受力足够大也会断。仅绘制权重不会自动开口 |
-| 局部细分 | 面片模式可选 0–2。指定易撕区后先试 1 级。若组留空，会细分整件衣物 |
+| Pin Group | Vertices with weight ≥ 0.5 follow the animation. Vertices below 0.5 move freely. Leave some vertices unpinned. |
+| Material and Fracture → Pin Target | Leave blank to follow the source garment’s animation. Another animated mesh can drive the pins if its vertex count, order and topology match. |
+| Collider | Choose a body or simplified mesh for the cloth to slide over. It needs faces, with stable topology and vertex order throughout the shot. |
+| Weak Region | Weights run from 0 to 1. Higher weights make tearing easier. A strong pull can also tear the surrounding cloth. Painting weights alone leaves the surface intact. |
+| Local Refinement | Sheet mode supports levels 0–2. Start at 1 with a weak region assigned. An empty group field means the entire garment gets subdivided. |
 
-## 调整物理烘焙中的破口和横丝
+## Shape the opening and cross threads in a sheet bake
 
-在物体名下面选 **丝袜 · 抽丝**，关闭「逐针编织」，勾选「允许撕裂」。把「残留横丝比例」设为大于 0 的值，就能看到横丝的细节设置。
+Below the object name, choose **Hosiery · Laddering**, turn off **Individual Stitches** and enable **Allow Tearing**. Set **Cross Thread Retention** above 0 to reveal the other thread settings.
 
-| 控件 | 影响什么 | 怎么试 |
+| Control | What changes | First test |
 | --- | --- | --- |
-| 残留横丝比例 | 布边分离时生成横丝的概率 | 先用 1，观察每个分离点的横丝如何受力 |
-| 横丝断裂跨度 | 横丝拉到多长会断，以当地原始边长为单位 | 默认 6。两端也断光了，先调大再试 |
-| 主破口大小 | 第一条断边附近，有多大范围的横丝在拉伸时更早断开 | 默认 0。先试 0.52，比较中心和两端。数值 0.52 不代表孔洞面积占 52% |
-| 每根横丝股数 | 每根承力横丝在回放中显示几股细丝 | 默认 1，可设 1–6。近景试 4 股，股数越多，回放几何和缓存越大 |
-| 线半径 | 单股显示时的基础粗细，单位毫米 | 多股回放时每股会相应变细 |
+| Cross Thread Retention | Probability that a thread bridges a split | Try 1 to watch the load on the thread at each split. |
+| Cross Thread Break Span | Average length at failure in multiples of the local edge’s original length | Start at the default of 6. Raise it if the threads near both ends break too. |
+| Main Opening Size | How far around the first broken edge the threads fail early under tension | The default is 0. Try 0.52 and compare the center with both ends. This value does not measure the percentage of open area. |
+| Plies per Cross Thread | Visible strands per load-bearing thread during playback | The default is 1 and the range is 1–6. Try 4 for a close-up. More plies increase playback geometry and cache size. |
+| Yarn Radius (mm) | Base thickness for a single ply | With multiple plies, each visible strand gets thinner. |
 
-调整这些参数后重新烘焙。主破口会影响横丝何时失效，分股只改变回放形状。想让同一束里的各股先后断开，请转到[逐针编织或渔网的微纤维设置](Recipes.md)。如果只想改变松手后裂口收回的幅度，参考 [MIZI 第 6 节](WhiteStocking-MIZI.md)的镜头处理。
+Bake again after changing these values. **Main Opening Size** changes when threads fail. **Plies per Cross Thread** changes playback geometry only. For plies that break at different times, see the [microfiber settings for knit and fishnet](Recipes.md). To tune how far a hole closes after release, see section 6 of the [MIZI walkthrough](WhiteStocking-MIZI.md).
 
-## 让布跟着控制器走
+## Pull the cloth with controllers
 
-勾选 **手撕 · 局部抓握**，把 `Grip_L`、`Grip_R` 填入 **左手组**、**右手组**。一只手时把另一边的组和控制器一起留空。两组里任意大于 0 的权重都算抓点，左右不能重叠，抓点也不能落在有效固定点上。
+Enable **Hand Tearing · Local Grip**. Set **Left Hand Group** to `Grip_L` and **Right Hand Group** to `Grip_R`. For one hand, leave both the other group and its controller blank. Every positive weight in either group counts as a grip. Keep the grips separate from each other and from all pinned vertices.
 
-**先填时间。** 四项都是时间轴上的绝对帧号。下面是一段 24 fps 的平面样布练习。[MIZI 双棒撑开袜面的案例](WhiteStocking-MIZI.md)另用第 2、9、31、36 帧。
+**Set the timing first.** All four fields use absolute timeline frames. Try this sequence on a flat swatch at 24 fps. The [MIZI two-dowel shot](WhiteStocking-MIZI.md) uses frames 2, 9, 31 and 36.
 
-| 抓握 | 夹紧 | 松手 | 放开 |
+| Grab | Close Grip | Release | Let Go |
 | --- | --- | --- | --- |
-| 1 帧开始接触 | 7 帧达到设定夹持力 | 27 帧开始减力 | 31 帧完全脱手 |
+| Frame 1, contact starts | Frame 7, full grip strength | Frame 27, grip starts to ease | Frame 31, fully released |
 
-镜头从 101 帧开始，可把四项改为 101、107、127、131，并把控制器关键帧一起平移 100 帧。要一直拉住，设「松手」为 0。「放开」一栏随之隐藏。
+If the shot starts at frame 101, use 101, 107, 127 and 131, then shift all controller keys forward 100 frames. To hold the cloth throughout, set **Release** to 0. **Let Go** disappears.
 
-### 方法一，生成带动作的控制器
+### Generate animated controllers
 
-有抓握组且缺少相应控制器时会出现 **生成猛拉控制器**。点一次，插件会在抓点附近创建带动画的空物体。双手沿两组中心的连线向两侧拉开。先拖动时间轴看动作，布的形变在烘焙后出现。
+When a grip group has no matching controller, click **Create Pull Controllers**. Flexora places animated empties near the grips. For two hands, the empties move apart along the line between the two grip centers. Scrub the timeline to preview the motion. Bake to see the cloth deform.
 
-它只填空栏。生成后改变四个帧号会改变夹持时段，已有动作曲线仍保留。重做时可直接编辑曲线，或先清空对应控制器栏再生成。旧空物体仍留在场景中，已有手套也仍跟随旧物体。
+The button fills only empty controller fields. Changing the four frame numbers afterward updates the grip timing while keeping existing animation curves. Edit those curves directly or clear a controller field and generate a new one. The old empty stays in the scene and existing gloves still follow it.
 
-### 方法二，自己给两只手打关键帧
+### Keyframe both hands yourself
 
-1. 回到第 1 帧，选布进编辑模式，只选 `Grip_L` 的点。按 `Shift+S` →「游标到所选」。回物体模式，按 `Shift+A` →「空物体」→「球形」，命名为 `Pull_L`。同样做出 `Pull_R`。控制器太大时可改空物体的显示尺寸。
-2. 选中 `Pull_L`，在「物体属性 → 变换」里给 **位置** 插关键帧。第 7 帧保持原位再插一次，避免夹紧前就拉开。右手同样操作。
-3. 对正面朝世界 −Y 的、约 30 厘米宽的平面，试着在第 11 帧将两边都朝外提 1 厘米。单位比例为 1 米时，按 `G`、`Y`、输入 `-0.01`、回车，然后插位置关键帧。
-4. 第 18 帧让左手沿 X 移动 −0.04 米，右手移动 +0.04 米，各插位置关键帧。第 27 帧保持当前位置再插一次。第 31 帧以后把空物体移离布料，插入新位置。这里的距离只适合练习平面，贴身衣物应先沿局部表面朝外提起，避免穿过身体。
-5. 重新选中布，把两个空物体分别填入 **左手控制器**、**右手控制器**。普通空物体只负责抓握，先关「逐指碰撞」。点「烘焙到新物体」，观察夹紧后抓点是否跟着走。
+1. At frame 1, select the cloth and enter Edit Mode. Select only the vertices in `Grip_L`. Choose `Shift+S` → **Cursor to Selected**. Return to Object Mode, choose `Shift+A` → **Empty → Sphere** and name it `Pull_L`. Repeat for `Pull_R`. If the spheres get in the way, reduce their display size.
+2. Select `Pull_L`. In **Object Properties → Transform**, hover over **Location** and press `I`. Insert another key at the same position on frame 7 so the hand stays put while closing. Repeat for the right hand.
+3. For a sheet about 30 cm wide facing world −Y, lift both grips 1 cm away from the surface on frame 11. At unit scale 1 with meters, press `G`, `Y`, type `-0.01` and press `Enter`. Key both locations.
+4. At frame 18, move the left hand −0.04 m on X and the right hand +0.04 m on X. Key both locations. Keep them there and key again at frame 27. After frame 31, move the empties away from the fabric and insert new keys. These distances suit the flat exercise. On fitted clothing, lift along the local outward normal first to clear the body.
+5. Reselect the cloth. Assign the two empties to **Left Hand Controller** and **Right Hand Controller**. Plain empties drive the grip alone, so turn off **Finger Collisions** for now. Click **Bake to New Object**. Check that the held vertices follow the controllers after the grip closes.
 
-旋转和缩放也会影响抓点。用它们扭转或收拢布料时，记得给对应字段打关键帧，缩放不能为 0。夹不住时，先检查顶点权重与时序，再试着提高 **夹持力**（默认 1.0）或 **指腹摩擦**（默认 0.8）。任意一项为 0 都会失去抓力。
+Rotation and scale also affect the grip. To twist or gather cloth, key those fields as well. Keep scale away from zero. If the grip slips, check vertex weights and timing first. Then try increasing **Grip Strength** (default 1.0) or **Pad Friction** (default 0.8). Setting either one to 0 removes the grip.
 
-## 材质与断裂参数
+## Material and Fracture
 
-先盯住一个现象，只改一项。材质预设是动画起点，没有按实物断裂试验标定。
+Pick one behavior to watch and vary one setting at a time. The presets are starting points for animation. They have no calibration against physical tear tests.
 
-| 参数 | 建议怎么调 |
+| Parameter | How to tune it |
 | --- | --- |
-| 断裂拉伸比 | 1.42 表示相对原长伸长 42% 的基准。实际断点还受方向、弱区和疲劳影响。拉不开可逐次降低 0.05 试算 |
-| 疲劳时间 | 持续受拉后才慢慢裂开，可调这一项。0 表示仅按即时拉伸判断 |
-| 裂尖扩展、方向性 | 前者降低裂口附近的强度，后者让面片裂纹更偏向所选织纹。若裂口横向乱跑，先核对抽丝方向 |
-| 强度差异、随机种子 | 控制材料局部的强弱分布。对照试验先保持种子不变 |
-| 每帧断裂上限、保护固定点 | 上限太小会推迟快速撕裂。优先保留固定点保护，把弱区画离固定边 |
-| 面密度、拉伸刚度、面积刚度、弯曲刚度 | 分别影响单位面积质量、伸长、面积变化和折弯。逐针与网线使用各自的纱线设置，部分字段会隐藏 |
-| 摩擦 | 调节布与碰撞面的滑动。手指接触用「接触摩擦」，抓点用「指腹摩擦」，分股间用「纤维间摩擦」 |
+| Break Stretch Ratio | 1.42 gives a baseline of 42% extension beyond rest length. Direction, weak regions and fatigue also affect the break. If the cloth stays intact, try lowering the value by 0.05 per test. |
+| Fatigue Time (s) | Tune this for gradual failure under sustained stretch. At 0, only the current stretch counts. |
+| Crack Tip Propagation, Anisotropy | The first weakens material near a crack tip. The second guides a sheet tear along the selected grain. If a run veers sideways, check **Run Direction** first. |
+| Strength Variation, Random Seed | Set the distribution of stronger and weaker patches. Keep the seed fixed between comparisons. |
+| Breaks per Frame, Protect Pins | A low limit can delay a fast tear. Keep pin protection on at first and paint the weak region away from the pinned edge. |
+| Areal Density (kg/m²), Stretch Stiffness, Area Stiffness, Bending Stiffness | Control mass per unit area, extension, area change and bending respectively. Individual stitches and net strands have their own yarn settings, so some fields disappear. |
+| Friction | Controls slip against a collider. Use **Contact Friction** for fingers, **Pad Friction** for grips and **Interfiber Friction** between plies. |
 
-## NeDO 场景设置和烘焙
+## NeDO scene settings and baking
 
-「质量」以下的设置由场景共享。24 fps 下的预设如下，换帧率后插件会换算预设子步数。以烘焙按钮上方的实际值为准。
+The scene shares **Quality** and the settings below it across garments. These preset values apply at 24 fps. Flexora adjusts preset substeps when the frame rate changes. Check the actual values above the bake button.
 
-| 质量 | 每帧子步 | 每子步迭代 | 每帧断裂检测 | 使用时机 |
+| Quality | Substeps per frame | Iterations per substep | Fracture checks per frame | When to use it |
 | --- | ---: | ---: | ---: | --- |
-| 快速预览 | 4 | 6 | 1 | 检查动作方向和节奏 |
-| 均衡 | 7 | 12 | 2 | 比较弱区和材料 |
-| 精细烘焙 | 12 | 24 | 4 | 定稿前检查快速拉扯 |
-| 自定义 | 手填 | 手填 | 不超过子步数 | 保留其他值，只加子步看穿插是否改善 |
+| Quick Preview | 4 | 6 | 1 | Check direction and timing. |
+| Balanced | 7 | 12 | 2 | Compare weak regions and fabrics. |
+| Fine Bake | 12 | 24 | 4 | Check a fast pull before the final render. |
+| Custom | Manual | Manual | At most the substep count | Hold the other values fixed and increase substeps to test for less clipping. |
 
-- **自碰撞 · DAT** 用于衣料自身折叠接触。身体碰撞、手指碰撞、微纤维碰撞有各自的入口。
-- **使用场景帧范围** 关闭后可独立填「起」「止」。先覆盖抓握前到松手后的十几帧，确认后再烘焙长镜头。
-- **求解与缓存设置** 里能调碰撞间距、向下重力和空气阻尼。布悬空先核对间距和场景单位，松手后抖得太久可适当加阻尼。通常保留「复用 CUDA Graph」与「完成时隐藏源物体」。缓存目录留空时，已保存工程会在旁边生成 `NeDO_Cache`。面片丝袜设多股回放时，保留同一目录里的 `rung_fibers.pc2` 和 `rungs.pc2`。
-- **烘焙到新物体** 计算活动衣物。需要两层纱线相互碰撞时，另用 [联合烘焙](Recipes.md)。结果页的毫秒数是预热后的求解耗时，联合结果显示整组耗时。
+- **Self-Collision · DAT** handles folds touching the cloth itself. Body, finger and microfiber contacts have separate controls.
+- Turn off **Use Scene Frame Range** to set **Start** and **End** independently. Test a short interval from just before contact to just after release, then bake the longer shot.
+- Under **Solver and Cache**, adjust **Collision Clearance (mm)**, downward **Gravity (m/s²)** and **Air Damping**. If the cloth floats, check clearance and scene units. If it keeps vibrating after release, add a little damping. Usually you can leave **Reuse CUDA Graph** and **Hide Source After Bake** enabled.
+- Leave **Cache Directory** blank to create `NeDO_Cache` beside a saved project. When a hosiery sheet uses multiple visible plies, keep `rung_fibers.pc2` and `rungs.pc2` together in the same folder.
+- **Bake to New Object** computes the active garment. For two interacting layers of yarn, use a [joint bake](Recipes.md). The reported milliseconds per frame measure solver time after warm-up. For a joint bake, this is the time for the whole group.
 
-下一步看[如何烘焙线圈、网眼、断股和多层布料](Recipes.md)，或[处理报错、迁移缓存、输出动画](Troubleshooting.md)。
+Next, try [knit loops, fishnet, broken plies and layered cloth](Recipes.md) or learn how to [fix errors, move caches and render an animation](Troubleshooting.md).

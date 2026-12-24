@@ -1,145 +1,145 @@
-# 双棒撑开破口与指尖续撕
+# Spread a tear with two dowels and lift the rim with a fingertip
 
-[Wiki 首页](Home.md) · [安装](First-bake.md) · [面板与按键](Panel.md) · [MIZI 案例](WhiteStocking-MIZI.md)
+[简体中文](Arch-tear-zh.md) · [Wiki home](Home.md) · [Installation](First-bake.md) · [Panel and shortcuts](Panel.md) · [MIZI walkthrough](WhiteStocking-MIZI.md)
 
-看 MIZI [第 28 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)，两根圆头木棒向两侧撑开了袜面。等它们撤走，记住[第 48 帧的上缘](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48)。接下来，一根木棒伸到弧边下面，往外挑，再向上带。到[第 76 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)，棒头附近的线圈正在脱开。到[第 96 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)，袜面落回腿上，左上方多了一块缺口。
+In the MIZI shot at [frame 28](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28), two rounded wooden dowels stretch the knit apart. Watch the upper rim after they withdraw at [frame 48](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=48). One dowel slips under the curve, pulls outward and moves up. By [frame 76](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76), loops beside the tip are coming loose. At [frame 96](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96), the fabric settles against the leg with a new notch in the upper left edge.
 
-[![第 28 帧，圆头木棒向外拉，破口上下的各列线圈分别松脱](../docs/media/mizi-spread.png)](../docs/media/mizi-spread.png)
+[![At frame 28 the two dowels pull outward. Runs above and below the opening grow to different lengths.](../docs/media/mizi-spread.png)](../docs/media/mizi-spread.png)
 
-**先试双棒**　下载[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)，用 Blender 4.5 或 5.2 打开，按空格播放。想改抓点或读每列的脱圈数，直接看第 6 节。想在自己的布面上从头操作，先做第 1 节，再选第 6 节的双棒或第 2–3 节的指尖动作。
+**Start with the dowels.** Download the [two-dowel swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend), open it in Blender 4.5 or 5.2 and press Space. Skip to section 6 to edit the grips or read the stitch counts for each column. To start from a clean mesh, follow section 1, then choose section 6 for two dowels or sections 2–3 for a fingertip.
 
-[![第 76 帧，木棒托起上缘，线圈继续脱开](../docs/media/mizi-lift.png)](../docs/media/mizi-lift.png)
+[![At frame 76 a single dowel lifts the upper rim and more stitches drop.](../docs/media/mizi-lift.png)](../docs/media/mizi-lift.png)
 
-[![第 96 帧，木棒退出，左上缘保留新撕开的缺口](../docs/media/mizi-after.png)](../docs/media/mizi-after.png)
+[![At frame 96 the dowel has withdrawn and the new notch remains in the upper left rim.](../docs/media/mizi-after.png)](../docs/media/mizi-after.png)
 
-[打开单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)，只看 MIZI 第 49–96 帧。这个镜头把圆头木棒的接触半径设为 6.8 毫米，使用插件里的指腹模型，受力时整根木棒跟着移动。面板中的「指尖」指控制这个接触位置的物体。
+The [single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) covers MIZI frames 49–96. The rounded tip uses Flexora’s fingertip model with a contact radius of 6.8 mm. The entire dowel moves as the yarn resists the pull. In the panel, *fingertip* refers to the object controlling this contact point.
 
-**再试指尖**　打开[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)，按空格播放。橙色环和薄荷色珠演示指尖受力。两个练习工程和 MIZI 特写各用自己的时间轴。
+**Try the fingertip next.** Open the [fingertip swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend) and press Space. The orange ring and mint bead show how the knit resists the fingertip. Each practice file and the MIZI shot has its own timeline. These frames belong to the fingertip swatch.
 
-- 第 1–46 帧，两个金色抓点拉开下方梯纹。松手后，梯纹保留。
-- 第 66 帧，橙色环是手指想去的位置，薄荷色珠是受力后到达的位置。目标抬高 12 毫米，实际抬高约 10.2 毫米，线圈还连着。
-- 第 80 帧，目标向右移了 8 毫米，抬高到 26 毫米，实际抬高约 23.6 毫米。到第 96 帧手指已退出，共脱开 46 针。
+- **Frames 1–46.** The two gold grips open up the ladder below the hole. The ladder remains when the grips let go.
+- **Frame 66.** The orange ring marks the target position. The mint bead marks the position the fingertip reaches under load. The target rises 12 mm and the bead rises about 10.2 mm. The loops still hold.
+- **Frame 80.** The target has moved 8 mm to the right and lifted 26 mm. The bead has risen about 23.6 mm. By frame 96 the fingertip has withdrawn and 46 stitches have dropped.
 
-回放无需插件。想改动作，安装 [Flexora 1.9.0](First-bake.md)，给 `Tip · 指尖目标` 的「位置」重新插帧，在 `03 · 拱形破口` 上点 **烘焙指尖续撕**。观察 `Response · 受力指尖` 和破口有没有变化。以下练习用 Blender 自带的平面，全程无需 CUDA、独立 Python 或 MIZI 模型。
+Both practice files play without the add-on. To change the fingertip motion, [install Flexora 1.9.0](First-bake.md). In the Outliner, find the object whose name starts with `Tip ·` and edit its **Location** keyframes. Select the torn mesh starting with `03 ·` and click **Bake Rim Pull**. Check how the `Response ·` object and the opening change. The exercises below use Blender’s built-in plane and run without CUDA, standalone Python or the MIZI character.
 
-## 1. 用平面试一次
+## 1. Cut an opening in a plane
 
-1. 在新场景里选中默认立方体，按 `X` 确认删除。保持默认单位比例 **1**。按 `Shift+S` → **游标到世界原点**。
-2. 在物体模式按 `Shift+A` → **网格 → 平面**。平面默认边长 2 米，立即按 `S`、输入 `0.1`、回车，得到边长 **200 毫米** 的布面。保持平面水平，法线朝世界 +Z。
-3. 按小键盘 `7` 从上面看，按小键盘 `.` 框显平面。鼠标留在 3D 视图里，按 `N` → **Flexora**，展开 **拱形破口与指尖挑起**。即使下面显示「计算环境未就绪」，这一栏仍可用。
-4. 保留默认值，让「指尖接触点」留空，点 **生成拱形破口**。源平面会隐藏。放大游标附近，应看到一个横向破口、左下方带两道粗横档的梯纹和右侧几条短纵纹。
-5. 在大纲视图展开名称带「拱形破口」的结果，找到 **Flexora · 指尖**。这个球形空物体位于左上弧边。它表示指腹与袜面接触的那个点，渲染画面里看不到球。
+1. In a new scene, select the default cube, press `X` and confirm deletion. Keep the default **Unit Scale** of **1**. Press `Shift+S` and choose **Cursor to World Origin**.
+2. In Object Mode, press `Shift+A` and choose **Mesh → Plane**. The plane starts 2 m across. Press `S`, type `0.1` and press Enter for a square **200 mm** across. Leave the plane horizontal with the normal pointing along world +Z.
+3. Press Numpad `7` for the top view and Numpad `.` to frame the plane. With the pointer over the 3D Viewport, press `N`, choose **Flexora** and expand **Arch Tear & Rim Pull**. This section works even if the panel below says **Runtime not ready**.
+4. Keep the defaults and leave **Fingertip Contact** empty. Click **Create Arch Tear**. The source plane disappears. Zoom in near the cursor. Look for a horizontal opening, a ladder with two thick crossbars below it on the left and several short vertical runs on the right.
+5. In the Outliner, expand the result with **Arch Tear** in its name and find **Flexora · Fingertip**. This sphere-shaped empty marks the point where the finger pad touches the upper left rim. The sphere is invisible in renders.
 
-如果从上方分不清高度，按住鼠标中键旋转到斜上方。不要选中整片布移动，下一步只移动「指尖」。
+If it’s hard to judge height from above, hold the middle mouse button and orbit to an oblique view. For the next step, move only the fingertip control.
 
-## 2. 从左侧挑起，再滑到右侧
+## 2. Lift the left side and slide to the right
 
-下面的方向只适用于第 1 步的水平平面。使用默认的全局变换坐标系。每次按 `G` 后接轴名、输入数值，再按回车。数值是相对上一步的位移，单位为米。
+These directions assume the horizontal plane from section 1 and the default **Global** transform orientation. Press `G`, press the axis key, type the value and confirm with Enter. Each move is **relative to the previous position**, in meters.
 
-| 操作 | 你应该看到什么 |
+| Action | What to look for |
 | --- | --- |
-| 选中 **Flexora · 指尖**，按 `G` `Z` `0.010` | 指尖向外抬 10 毫米，左上缘和旁边的几股线一起升起 |
-| 按 `G` `X` `0.020` | 指尖往右滑 20 毫米，最高点移到右上缘，左侧落回 |
-| 按 `G` `Z` `-0.010` | 接触点降回布面，拱形破口和梯纹仍在 |
-| 按 `G` `X` `-0.020` | 指尖回到初始位置 |
+| Select **Flexora · Fingertip** and press `G` `Z` `0.010` | The fingertip rises 10 mm. The upper left rim and nearby strands lift with it. |
+| Press `G` `X` `0.020` | The fingertip slides 20 mm to the right. The highest point moves to the upper right and the left side settles. |
+| Press `G` `Z` `-0.010` | The contact point returns to the surface. The opening and ladder remain. |
+| Press `G` `X` `-0.020` | The fingertip returns to its starting position. |
 
-**要让它动起来**，先停在第 1 帧，把鼠标悬停在指尖的「位置」字段，按 `I` 给位置插入关键帧。依次转到第 9、17、25 帧，各执行表中前三步之一，每次移动后再给位置插帧。回到第 1 帧按空格播放，或用左右方向键逐帧看。选中破口网格时，也可以在 **拱形破口 · 实时挑起** 下调整同一接触点的位置。
+**Animate the lift.** At frame 1, hover over the fingertip’s **Location** field and press `I` to insert a keyframe. Repeat the first three moves at frames 9, 17 and 25 respectively. Keyframe **Location** after each move. Return to frame 1 and press Space, or step through with the arrow keys. With the torn mesh selected, you can also edit the same point under **Arch Tear · Live Lift → Position**.
 
-**试一下滑脱**，从贴着布面的位置沿 +Z 抬起 30 毫米。按默认松脱高度，抬到约 20 毫米之后影响开始减弱，到 28 毫米时布边回落。把控制点移回边缘附近就会再次接触。这一步依赖当前位置，支持拖动时间轴和倒放。
+**Let the fabric slip off.** Starting at the surface, raise the control 30 mm along +Z. At the default release height, the pull starts to weaken after about 20 mm. At 28 mm the rim drops back. Move the control close to the edge again to pick it back up. The live preview uses the current position, so you can scrub or play backward.
 
-## 3. 用同一个破口试轻拉和重拉
+## 3. Compare a gentle lift and a hard pull
 
-上一步拖动的是**目标**，几何节点只预览挑起的位置。在这里给这个目标做动画，再由插件逐针计算布对手的反力。请从第 1 节生成的平面开始，保留默认破口宽度 **36 毫米**。如果第 2 节已给指尖插过帧，先用「切回源网格」再生成一个新副本，避免混入旧的关键帧。
+In section 2 you moved the **target** and Geometry Nodes previewed where the fabric would lift. Now you’ll keyframe that target and bake the force that each stitch exerts on the finger. Start with the plane in section 1 and the default opening width of **36 mm**. If you keyed the fingertip in section 2, click **Show Source Mesh** and create a fresh copy to keep the earlier keyframes out of this test.
 
-1. 确认指尖已经回到布面。在「输出属性」把帧率设为 **24 fps**，**场景**起止帧改为 **1–48**。烘焙会读取整个场景帧范围。
-2. 选中破口副本。在 **N → Flexora** 的「位置」中把指尖 X 设为 **−0.007 m**，Y 设为 **0.011 m**。这两个数只适用于第 1 节位于原点的水平平面。
-3. 逐行跳到下表的帧，设置 Z 的**绝对位置**。每次把鼠标放在「位置」字段上按 `I`。再到 **指尖续撕 · 逐针双向受力**，设好「勾住程度」，鼠标悬停在该字段上按 `I`。即使与上一帧数值相同也要插帧，才能保持这一段动作。保留默认的贝塞尔插值。
+1. Return the fingertip to the fabric surface. In **Output Properties**, set the frame rate to **24 fps** and the **scene** frame range to **1–48**. The bake samples the entire scene range.
+2. Select the torn copy. In **N → Flexora → Position**, set the fingertip’s X to **−0.007 m** and Y to **0.011 m**. These coordinates are specific to the horizontal plane centered at the origin in section 1.
+3. For each frame below, set Z to the **absolute position** in the table. Hover over **Position** and press `I`. Under **Rim Pull · Two-Way Stitch Forces**, set **Hook Engagement** and press `I` over that field too. Key both fields at every listed frame, even when a value stays the same. This holds the pose between keys. Keep the default Bézier interpolation.
 
-| 帧 | 指尖目标 Z | 勾住程度 | 这一步的动作 |
+| Frame | Fingertip target Z | Hook Engagement | Motion |
 | --- | --- | --- | --- |
-| 1 | 0 m | 0 | 指腹贴近布面 |
-| 5 | 0 m | 1 | 从内侧勾住上缘 |
-| 11 | 0.007 m | 1 | 向外挑起 |
-| 21 | 0.025 m | 1 | 继续拉到 25 毫米 |
-| 26 | 0.025 m | 1 | 停一下，观察哪些针还在脱开 |
-| 34 | 0 m | 0 | 收回指尖，松开布边 |
-| 48 | 0 m | 0 | 留时间让袜面回落 |
+| 1 | 0 m | 0 | Bring the pad to the surface. |
+| 5 | 0 m | 1 | Catch the upper rim from inside. |
+| 11 | 0.007 m | 1 | Lift away from the surface. |
+| 21 | 0.025 m | 1 | Continue pulling to 25 mm. |
+| 26 | 0.025 m | 1 | Hold the target still and watch which stitches keep slipping. |
+| 34 | 0 m | 0 | Withdraw the fingertip and let go. |
+| 48 | 0 m | 0 | Allow the fabric to settle. |
 
-回到破口副本，保留 **指腹半径 7 毫米**、**断裂载荷倍率 1**、**指尖刚度倍率 1**。暂停播放，点 **烘焙指尖续撕**。用 `←` 和 `→` 查看两枚空物体。原来的 **Flexora · 指尖** 保存目标动作，新生成的 **Flexora · 受力指尖** 记录实际接触位置。
+On the torn copy, keep **Fingertip Radius** at **7 mm**, **Break Load Multiplier** at **1** and **Fingertip Stiffness** at **1**. Pause playback and click **Bake Rim Pull**. Step through with `←` and `→` and compare the two empties. **Flexora · Fingertip** holds the original target animation. The new **Flexora · Fingertip Contact** records the position under load.
 
-**检查结果**　用 Blender 4.5.12 和 5.2.0 按表烘焙，第 21 帧指尖实际抬高约 **22.7 毫米**，已脱开 **34 针**。第 26 帧目标保持原位，指尖又往外走了约 1.2 毫米，累计脱开 **39 针**。这时线圈给手指的阻力减小了。第 48 帧反力归零，缺口保留。
+**Check the result.** With these keys in Blender 4.5.12 and 5.2.0, the contact rises about **22.7 mm** by frame 21 and **34 stitches** have dropped. By frame 26, the target is still in the same place, yet the contact has moved another 1.2 mm outward and the count has risen to **39 stitches**. The remaining loops offer less resistance. At frame 48 the reaction force falls to zero and the notch stays open.
 
-**做一次轻拉**　只把第 21、26 帧的目标 Z 都改成 **0.008 m**，在这两帧各自更新位置关键帧。再点一次 **烘焙指尖续撕**。同一平面只有隆起，脱开 **0 针**。如果结果不同，先对比位置插值、单位比例、场景帧率和「勾住程度」曲线。
+**Try a gentler lift.** Change only the target Z at frames 21 and 26 to **0.008 m** and replace the position keyframe at each frame. Click **Bake Rim Pull** again. The same plane bulges but drops **0 stitches**. If you get different results, check the location interpolation, unit scale, frame rate and **Hook Engagement** curve.
 
-**让手指回来再撕一次**　第一次松手后，把场景结束帧延长。在新缺口的上缘附近调整目标 X、Y，靠近时将「勾住程度」设为 0，贴住后插到 1，再抬高。保留第一次的关键帧，从同一个场景起始帧重新烘焙。每次烘焙会从初始破口重算整段，直接重复点按钮不会叠加损伤。
+**Return for a second pull.** Extend the scene end frame past the first release. Adjust the target X and Y near the upper edge of the new notch. Key **Hook Engagement** at 0 on approach and 1 once the fingertip catches the rim, then lift again. Keep the first pull’s keys and rebake from the same scene start frame. Every bake starts from the original opening, so pressing the button twice with identical keys gives the same damage.
 
-### 怎么调力和读结果
+### Tune resistance and read the result
 
-| 参数 | 用法 |
+| Control | How to use it |
 | --- | --- |
-| 勾住程度 | 0 松开，1 完全勾住。在进入、退出时给 0，靠近边缘后逐渐升到 1。可逐帧调整 |
-| 指腹半径 (毫米) | 默认 7。覆盖线圈太少时稍增大。接触区、受力和断针位置都可能改变 |
-| 断裂载荷倍率 | 默认 1。想让同样的动作更容易撕开，先试 0.8。要多留几针，先试 1.3 |
-| 指尖刚度倍率 | 默认 1。降低后，手指更容易被纱线牵住，实际位置离目标更远。提高后，指尖更接近目标 |
+| Hook Engagement | 0 releases the edge and 1 holds it fully. Use 0 on entry and exit. Ramp up to 1 as the fingertip catches the rim. You can key this value on any frame. |
+| Fingertip Radius (mm) | The default is 7. Increase it a little if the pad covers too few loops. This can change the contact area, forces and which stitches give way. |
+| Break Load Multiplier | The default is 1. Try 0.8 for an easier tear or 1.3 to keep more loops intact with the same motion. |
+| Fingertip Stiffness | The default is 1. Lower values let the yarn pull the contact farther from its target. Higher values keep it closer. |
 
-侧栏显示**整段**累计脱开针数和峰值反力。想知道某一帧的值，选中 **Flexora · 受力指尖**，打开「物体属性 → 自定义属性」。`force_N` 是该帧的合反力大小，单位牛顿，`broken` 是到该帧为止累计脱开的针数。上述平面的重拉峰值约 3.63 N，轻拉约 1.11 N。它们用于对照动作，材料参数未经实物标定。
+The sidebar shows the total dropped stitch count and peak force for the **whole bake**. For a specific frame, select **Flexora · Fingertip Contact** and expand **Object Properties → Custom Properties**. Read `force_N` for the magnitude of the reaction force in newtons and `broken` for the cumulative count up to that frame. The hard pull on this plane peaks at about 3.63 N and the gentle lift at about 1.11 N. Use these estimates to compare animations. The material settings have yet to be calibrated against physical samples.
 
-修改目标动画、勾住程度、物理参数、帧范围或帧率后，需要重新烘焙。只想拖动预览，点 **清除续撕并恢复实时预览**。原目标动画和下方梯纹会保留。
+Rebake after changing the target motion, engagement, physics settings, frame range or frame rate. To drag the target freely again, click **Clear Rim Bake and Restore Preview**. This keeps the target animation and lower ladder.
 
-## 4. 换成自己的丝袜
+## 4. Use your own stocking
 
-**先检查袜面是不是独立的。** 在大纲视图暂时隐藏丝袜。如果腿也消失，先检查网格和材质。工具会在选中的布面副本上真正开洞。袜子和皮肤共用一片曲面时，请先准备独立的袜面和完整的腿部底层，或参考 [MIZI 的材质与布片做法](WhiteStocking-MIZI.md)。
+**Check that the stocking has its own surface.** Temporarily hide it in the Outliner. If the leg disappears too, inspect the mesh and materials first. Flexora cuts a real hole in a copy of the selected surface. If the stocking and skin share a surface, prepare a separate stocking and an intact leg underneath, or follow the [MIZI material and fabric patch workflow](WhiteStocking-MIZI.md).
 
-1. 暂停在要使用的姿势。选中有面的外层袜子，按 `Tab` 进入编辑模式，用主键盘 `3` 切到面选择，按 `Alt+A` 取消全选，只选一个朝向镜头的面。按 `Shift+S` → **游标到所选**，再按 `Tab` 返回物体模式。游标落点对应破口左右两角连线的中点。带变形修改器的网格要核对游标与当前可见袜面的距离。
-2. 检查模型的实际尺寸。插件按「场景属性 → 单位 → 单位比例」换算毫米。贴身衣物较窄时，先试 20 毫米的破口，留出向上和向下跑线的空间。避免游标正好落在袜口、接缝、急折或前后布层交叠处。
-3. 检查外侧法线。打开视图叠加层中的「面朝向」，外面应为蓝色。竖直的袜筒默认沿世界 Z 轴投影确定上方，水平平面沿世界 Y 轴。若袜筒倾斜，用「绕法线旋转」对齐织纹。
-4. 调好下表参数，再点 **生成拱形破口**。检查结果时切到材质预览，沿不同方向移动指尖。曲面上请沿当地外法线抬起，用斜侧视图检查接触点，世界 Z 轴可能只是袜筒的长度方向。
+1. Pause at the pose you want. Select the outer stocking mesh with faces, press `Tab` for Edit Mode and press `3` on the main keyboard for face selection. Press `Alt+A` to deselect everything and select one face pointing toward the camera. Press `Shift+S`, choose **Cursor to Selected** and press `Tab` to return to Object Mode. The cursor marks the midpoint between the left and right corners of the tear. If modifiers deform the mesh, check that the cursor lies close to the visible surface.
+2. Check the real size of the model. Flexora converts millimeters using **Scene Properties → Units → Unit Scale**. On a narrow garment, start with a 20 mm opening and allow room for the runs above and below it. Keep the cursor clear of cuffs, seams, sharp folds and places where front and back layers overlap.
+3. Check the outward normals. Enable **Face Orientation** under **Viewport Overlays**. The outside should appear blue. On a vertical stocking the tool projects world Z onto the fabric to find the up direction. On a horizontal plane it uses world Y. Use **Rotate About Normal** to align the runs with the knit on an angled leg.
+4. Set the controls below and click **Create Arch Tear**. Switch to Material Preview and move the fingertip in several directions. On a curve, lift along the local outward normal. Check contact from an oblique side view, since world Z may run along the length of the leg.
 
-| 面板项 | 默认值 | 怎么调 |
+| Control | Default | Adjustment |
 | --- | --- | --- |
-| 破口宽 (毫米) | 36 | 两角间的宽度。超出衣物时先缩小它 |
-| 拱高 / 宽 | 0.351 | 36 毫米宽时上缘约高 12.6 毫米。调到 0.30 可压平上缘 |
-| 梯纹左右偏移 | −0.265 | 以破口宽为单位。负值向左，正值向右，0 靠近中央 |
-| 梯纹长 / 宽 | 1.425 | 默认长约 51.3 毫米。调小可缩短，过短时看不到第二道横档 |
-| 绕法线旋转 | 0° | 将整组破口和跑线绕布面法线转动 |
-| 指尖接触点 | 留空 | 自动生成空物体，也能指定已有物体的原点 |
-| 指腹影响半径 (毫米) | 14 | 实时预览的隆起范围。续撕烘焙另用「指腹半径」 |
-| 松脱高度 (毫米) | 28 | 实时预览的滑脱距离。续撕烘焙时给「勾住程度」插帧控制松开 |
+| Opening Width (mm) | 36 | The distance between the two corners. Reduce it if the opening extends past the garment. |
+| Arch Height / Width | 0.351 | The upper rim rises about 12.6 mm on a 36 mm opening. Try 0.30 for a flatter arch. |
+| Ladder Offset | −0.265 | Measured in opening widths. Negative values move left, positive values move right and 0 puts the ladder near the middle. |
+| Ladder Length / Width | 1.425 | The default ladder is about 51.3 mm long. Reduce the value to shorten it. A very short ladder loses its second crossbar. |
+| Rotate About Normal | 0° | Rotate the entire opening and all runs around the fabric normal. |
+| Fingertip Contact | Blank | Leave this blank to create an empty or choose an existing object to use its origin. |
+| Fingertip Influence (mm) | 14 | Controls the width of the bulge in the live preview. A rim pull bake uses **Fingertip Radius**. |
+| Release Height (mm) | 28 | Sets the slip distance for the live preview. In a rim pull bake, keyframe **Hook Engagement** to let go. |
 
-要改破口位置、形状或作用范围，请选中结果，点 **切回源网格**，再移动游标或改参数，重新生成。**显示上次结果** 可回到最近一次生成的副本。
+To change the placement, shape or influence area, select the result, click **Show Source Mesh**, move the cursor or adjust the settings and create the tear again. **Show Last Result** returns to the most recent copy.
 
-## 5. 把控制点放在真实手指上
+## 5. Attach the control to a modeled finger
 
-手模型的物体原点常在手腕或身体中央。插件读取接触点的**世界位置**。把一个空物体放在指腹表面，可以精确控制哪一点把布托起。
+A hand model often has its object origin at the wrist or the center of the body. Flexora samples the **world position** of the contact point. Place an empty on the finger pad to control exactly where it lifts the fabric.
 
-1. 在指腹贴近破口上缘的姿势，放大指尖。在物体模式用 `Shift+右键` 将游标放到指腹表面，转动视图核对深度。按 `Shift+A` → **空物体 → 球体**，命名为 `Index.Contact`，适当减小显示尺寸。
-2. 让空物体跟随手指。手指是独立网格时，先选空物体，再按住 `Shift` 选手指，按 `Ctrl+P` → **物体（保持变换）**。手指由骨架驱动时，给空物体添加 **子级（Child Of）** 约束，目标选骨架，骨骼选食指末节，点 **设置反向** 并核对指腹处的位置。
-3. 重新把 3D 游标放在袜面破口中心。选袜面，在「指尖接触点」中指定 `Index.Contact`，再生成。移动手或指骨，让指腹从破口内侧贴近上弧，再向外抬。动画中若接触点飘到指甲外面，先修正空物体相对指骨的位置。
+1. Pose the finger near the upper rim and zoom in. In Object Mode, use `Shift+right-click` to place the cursor on the finger pad. Orbit to verify the depth. Press `Shift+A`, choose **Empty → Sphere**, name it `Index.Contact` and reduce its display size.
+2. Make the empty follow the finger. For a separate finger mesh, select the empty, hold `Shift` and select the finger, then press `Ctrl+P` and choose **Object (Keep Transform)**. For a rigged hand, add a **Child Of** constraint to the empty. Set the armature as the target, choose the last index finger bone, click **Set Inverse** and check the position on the pad.
+3. Put the 3D cursor back at the intended opening on the stocking. Select the stocking, assign `Index.Contact` to **Fingertip Contact** and create the tear. Animate the hand or finger bone so the pad catches the upper curve from inside, then lifts outward. If the contact drifts past the fingernail, correct the empty’s offset from the bone.
 
-**让画面里的手指也受到阻力**　以上三步让插件读到手的目标动作。要显示烘焙后的手指位置，请让渲染用的手指跟随 **Flexora · 受力指尖**。例如另用一根无位置动画的独立手指，在没有受力的起始帧把指腹对齐受力指尖，先选手指，再按住 `Shift` 选受力指尖，按 `Ctrl+P` → **物体（保持变换）**。检查一下手指抬起后的角度。
+**Show the finger yielding under load.** The steps above provide the target motion. To show the solved motion, make the rendered finger follow **Flexora · Fingertip Contact**. For example, use a separate finger mesh with no location keys. At an unloaded start frame, align the pad with the solved contact, select the finger, hold `Shift` and select the contact. Press `Ctrl+P` and choose **Object (Keep Transform)**. Check the finger angle as it rises.
 
-用骨架时，可以让独立的手指 IK 目标跟随受力指尖。保留原目标动作，避免把输入用的 `Index.Contact` 再绑回这个输出，否则下次采样会读到上次的结果。插件给出指腹接触位置，弯曲指节、旋转手腕和核对指甲穿插仍由动画师处理。要处理多根手指和多层布的接触，请看[逐指碰撞与物理烘焙](Recipes.md)。
+On a rig, a separate finger IK target can follow the solved contact. Keep `Index.Contact` on its original animation. Parenting that input to the solved output would feed the previous bake into the next one. Flexora supplies the pad position. You still control the knuckles and wrist and check the nails for intersections. For multiple fingers and fabric layers, see [finger collisions and physics bakes](Recipes.md).
 
-## 6. 用两根木棒拉出竖纹
+## 6. Pull vertical runs with two dowels
 
-### 在现成的样布上试不同力度
+### Vary the pull on the practice swatch
 
-用 [Flexora-Spread-1.9.0.blend](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) 练习。回放无需插件。想改力度或关键帧，先[安装 1.9.0](First-bake.md)，打开工程后另存一份。
+Open [Flexora-Spread-1.9.0.blend](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend). Playback works without the add-on. To change the resistance or keyframes, [install 1.9.0](First-bake.md) and save a copy of the scene.
 
-1. 暂停在第 **16** 帧，看轻拉时线圈是否还扣在一起。第 **32** 帧左棒拉得更远，累计脱开 31 针。第 **44–52** 帧，左棒目标向外移了 21 毫米，右棒目标移了 16 毫米。两边目标保持静止，累计脱针数从 73 增到 83。第 **62** 帧夹持程度降到 0。到第 **72** 帧，木棒已退出，仍保留 83 针。
-2. 在大纲视图选 `03 · 双棒样布`。进入 3D 视图，按 **N → Flexora → 双棒拉开 · 逐针双向受力**。记下第 52 帧左右棒的反力和各列脱圈数。
-3. 把「双棒脱圈强度」从 1 调到 2，点 **烘焙双棒逐针撕裂**。保持抓点动画不变，再到末帧比较。强度越高，线圈越难脱开。在这份练习工程里，累计脱针数从 **83 降为 42**。
-4. 把强度恢复到 1。试着只改左棒。转到第 44 帧，选 `Pull.L · 左棒目标`，在「项目 → 位置」中把 X 往中心移 3 毫米，鼠标停在位置字段上按 `I` 插帧。在第 52 帧做同样的改动。保留 `Pull.R · 右棒目标` 原有动画。重新选样布，点烘焙，检查两侧反力与逐列记录。
+1. Pause at frame **16** and check whether the loops still interlock under the light pull. At frame **32** the left dowel has moved farther than the right and 31 stitches have dropped. At frames **44–52**, the left target is 21 mm farther out and the right target is 16 mm farther out. Both targets hold still while the count rises from 73 to 83. **Grip Engagement** reaches 0 at frame **62**. By frame **72** the dowels have moved away and 83 stitches remain open.
+2. In the Outliner, select the swatch mesh whose name starts with `03 ·`. In the 3D Viewport, open **N → Flexora → Two Dowels · Two-Way Stitch Forces**. At frame 52, note the left and right reaction forces and the stitch counts in each column.
+3. Change **Release Strength** from 1 to 2 and click **Bake Two-Dowel Tear**. Keep both grip animations unchanged and compare the last frame. A higher strength makes the loops harder to release. In this file the count falls from **83 to 42**.
+4. Restore **Release Strength** to 1. This time, change just the left dowel. At frame 44, select the target starting with `Pull.L`. In **Item → Location**, move X 3 mm toward the center, from −39 mm to −36 mm. Hover over **Location** and press `I`. Repeat the same edit at frame 52. Keep the `Pull.R` animation intact. Select the swatch again, rebake and check both reaction forces and each column’s count.
 
-### 在自己的破口上绑定双棒
+### Attach two grips to your own opening
 
-用第 1 节的水平平面练习，保持默认的 **36 毫米** 宽拱口。主破口已由工具生成，双棒负责让主梯纹和周围八道短竖纹按各自受力逐针脱开。
+Use the horizontal plane from section 1 with its default **36 mm** opening. The arch tool has already cut the main hole. The two grips let stitches release one by one in the main ladder and eight shorter runs, according to the load in each column.
 
-1. 场景设为第 1–48 帧、24 fps。把 3D 游标移到世界原点。物体模式下按 `Shift+A` → **空物体 → 球体**，在「物体数据属性」里把显示尺寸减小到 0.002 m。建立两个这样的空物体，分别命名为 `Pull.L` 和 `Pull.R`。
-2. 按下表给左右抓点插入**位置**关键帧。表里是绝对位置，Y、Z 都为 0。每到一行对应的帧，设置好一个目标的位置后，在「项目 → 位置」上按 `I`，另一侧同样操作。
-3. 选中拱形破口副本，在双棒面板的「左棒抓点」和「右棒抓点」中分别选 `Pull.L` 和 `Pull.R`。把鼠标放在「夹持程度」上按 `I`，按表中最后一列给它插帧。
+1. Set the scene to frames 1–48 at 24 fps and move the 3D cursor to the world origin. In Object Mode, press `Shift+A` and choose **Empty → Sphere**. In **Object Data Properties**, reduce the display size to 0.002 m. Create two such empties and name them `Pull.L` and `Pull.R`.
+2. Keyframe **Location** for both grips using the table. These are absolute positions. Keep Y and Z at 0. At each listed frame, set the first target’s position and press `I` over **Item → Location**, then repeat for the other target.
+3. Select the torn copy. In the two-dowel panel set **Left Grip** to `Pull.L` and **Right Grip** to `Pull.R`. Follow the last column of the table and press `I` over **Grip Engagement** at each frame.
 
-| 时间轴 | 左棒 X | 右棒 X | 夹持程度 |
+| Frame | Left X | Right X | Grip Engagement |
 | --- | ---: | ---: | ---: |
 | 1 | −0.018 m | 0.018 m | 1 |
 | 12 | −0.021 m | 0.021 m | 1 |
@@ -149,27 +149,27 @@
 | 44 | −0.039 m | 0.034 m | 0 |
 | 48 | −0.018 m | 0.018 m | 0 |
 
-点 **烘焙双棒逐针撕裂**。按 `Shift+←` 回到开头，再按空格。先看轻拉，再看左右不对称的重拉。要重复拉扯，在后面的帧重新夹紧并再次拉开，延长场景结束帧，再烘焙整段。
+Click **Bake Two-Dowel Tear**. Press `Shift+←` to return to the start and Space to play. Watch the gentle pull first, then the harder pull with more travel on the left. For another pull, extend the scene, key the grips to close and spread again, then rebake the whole sequence.
 
-**核对平面练习**　保持默认插值和「双棒脱圈强度」1。在 Blender 4.5.12 和 5.2.0 按上表烘焙，轻拉到第 22 帧时两棒已有反力，仍然 0 针脱开。第 32 帧累计 58 针，第 40 帧升至 71 针。第 44 帧已松手，两棒反力归零，仍保留 71 针。这个平面练习与下载的 72 帧样布使用不同的动作。
+**Check the plane exercise.** Keep the default interpolation and **Release Strength** at 1. In Blender 4.5.12 and 5.2.0, both dowels encounter resistance by frame 22 but **0 stitches** have dropped. The count reaches **58** at frame 32 and **71** at frame 40. At frame 44 both forces fall to zero when the grips let go. The 71 dropped stitches stay open. This plane exercise has a different motion from the downloadable 72-frame scene.
 
-**为什么各条竖纹长度不同？** 目标给出手想把木棒移到哪里。布的反力会让棒头偏离目标。每列都有自己的承力线圈，当前一针脱开后，下一针才会接着受力。拉得不够时，某些列始终闭合。新一针脱开后，左右两棒遇到的阻力也会改变。结果用来调动画，材料参数未经实物标定。
+**Why do runs stop at different lengths?** The target tells the dowel where to go. Resistance from the cloth pushes the tip away from the target. Each column has its own load-bearing loop. Once that loop releases, the next one takes the load. A gentle pull can leave some columns closed. Every release also changes the resistance felt by both dowels. The material parameters are estimates for animation and have yet to be calibrated against real fabric.
 
-### 读反力和逐列记录
+### Read the forces and stitch counts
 
-- 展开「物体属性 → 自定义属性」，在 `Flexora · 左棒接触点` 或 `Flexora · 右棒接触点` 上读 `force_N`，单位是牛顿。两个接触点可以有不同的反力大小。
-- `broken` 是同一块布的累计脱针数，两侧读数相同。主梯纹看 `broken_0`，上方四列看 `broken_1` 至 `broken_4`，下方四列从左到右依次为 `broken_8`、`broken_5`、`broken_6`、`broken_7`。逐帧按 `→`，可以分辨哪列先松、哪列先停。
-- 要让可见木棒跟随受力结果，在初始帧把棒头对齐同侧接触点，先选木棒，按住 `Shift` 再选接触点，按 `Ctrl+P` → **物体（保持变换）**。给输入抓点保留独立的原动画。改过轨迹、夹持程度、强度、帧率或起止帧后，重新烘焙。
-- 这个工具从已生成的拱形破口开始。既要形成第一道裂口，又要计算整片布与碰撞体的运动，可参考 [MIZI 的代理布流程](WhiteStocking-MIZI.md)。要从完好布面开始跟踪整片针织物的纱线，见[逐针编织](Recipes.md)。
+- Select **Flexora · Left Dowel Contact** or **Flexora · Right Dowel Contact**, then expand **Object Properties → Custom Properties**. The `force_N` field gives that contact’s reaction force in newtons. The two forces can differ.
+- Both contacts show the same cumulative count for the swatch in `broken`. Read `broken_0` for the main ladder, `broken_1` through `broken_4` for the upper columns and `broken_8`, `broken_5`, `broken_6`, `broken_7` for the lower columns from left to right. Press `→` to step through the bake and see which column starts or stops first.
+- To animate a visible dowel, align its tip with the corresponding contact at the first frame. Select the dowel, hold `Shift` and select the contact, then press `Ctrl+P` and choose **Object (Keep Transform)**. Keep the original input targets independent. Rebake after changing their paths, engagement, strength, frame rate or scene range.
+- This tool starts from an existing arch tear. To form the initial split and solve the motion of the whole sheet against colliders, follow the [MIZI proxy workflow](WhiteStocking-MIZI.md). To track yarn across a complete, intact knit from the start, see [individual stitches](Recipes.md).
 
-## 7. 保存与局限
+## 7. Save the scene and check the limits
 
-用「文件 → 另存为」保存工程，重开后拖动时间轴核对松手前后。上缘位移保存在隐藏的「Flexora · 线圈位移」对象里。保留它们和破口上的几何节点修改器，回放无需运行插件。外部贴图或原工程已有的缓存仍要随工程保留。
+Choose **File → Save As**, reopen the file and scrub across the release. Hidden **Flexora · Stitch Displacement** objects store the upper rim motion. Keep them and the Geometry Nodes modifiers on the torn mesh. The result plays without the add-on. Keep any external textures and caches from the original scene with your project.
 
-- 双棒只在主梯纹和八条候选纵纹内计算每针是否脱开。可用的长度受初始切口形状约束。物体原点提供抓点目标，木棒外形和腿面碰撞需另外核对。
-- 指尖续撕只计算破口上缘 **17 行 × 33 列** 的局部线圈。指腹施加压力和摩擦，线圈把反力传回指尖。边缘线圈受力脱开后，开口移到下一排仍然咬合的线圈。范围受这片局部网格限制。
-- 副本取自生成那一帧的可见网格，保留原有材质槽、UV 和常用颜色属性。源衣物、骨架和已有 NeDO 缓存均保留。
-- 角色后续动作不会自动传到这份姿势副本。持续弯腿或换姿势时，需另外处理布片的绑定或改走模拟流程。
-- 光照、织纹和皮肤透出取决于自己的材质与底层模型。空场景练习里透过破口看到的是背景。
+- The two-dowel bake evaluates each stitch in the main ladder and eight possible vertical runs. The opening’s original shape limits how far they can extend. The grip targets use object origins. Check the dowel geometry and leg intersections separately.
+- A rim pull uses a local patch of **17 rows × 33 columns** along the upper edge. The finger pad applies pressure and friction, and the loops push back. As edge loops give way, the opening advances to the next row of interlocked stitches. It can only advance within that patch.
+- The tear copy captures the visible mesh at the frame where you create it. It keeps the material slots, UVs and common color attributes. The source garment, armature and existing NeDO caches stay in place.
+- Later character animation does not automatically transfer to this pose copy. If the leg keeps bending or changes pose, rig the fabric patch separately or use a simulation.
+- The lighting, weave and amount of visible skin depend on the materials and geometry underneath. In the plane exercise, you see the background through the opening.
 
-[排查破口位置和控制点问题](Troubleshooting.md) · [查看 MIZI 特写工作流](WhiteStocking-MIZI.md)
+[Troubleshoot placement and contacts](Troubleshooting.md) · [Follow the MIZI close-up](WhiteStocking-MIZI.md)

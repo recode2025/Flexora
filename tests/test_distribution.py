@@ -71,13 +71,41 @@ def test_pages_matches_the_addon_release():
     assert f'data-release="{version}"' in page
     for asset in ("player.js", "media/mizi.jpg", "media/mizi.mp4", "media/mizi-spread.png", "media/mizi-lift.png"):
         assert (docs / asset).is_file()
-        assert f'"{asset}?v={version}"' in page
+        revision = r"(?:&amp;ui=\d+)?" if asset == "player.js" else ""
+        assert re.search(f'"{re.escape(asset)}[?]v={re.escape(version)}{revision}"', page)
         assert f'"{asset}"' not in page
     for download in (f"nedo_cloth-{version}.zip", f"nedo_cloth-{version}-legacy.zip", f"Flexora-MIZI-{version}.mp4"):
         assert f"/releases/download/v{version}/{download}" in page
     guide = (docs / "wiki/WhiteStocking-MIZI.html").read_text(encoding="utf-8")
     assert f"?v={version}&amp;scene=mizi" in guide
     assert f"media/mizi-spread.png?v={version}" in guide
+
+
+def test_wiki_translations_share_sections_and_keep_links_in_language():
+    root = build_addon.ROOT
+    guides = root / "docs/wiki"
+    names = {p.stem for p in (root / "wiki").glob("*.md") if not p.stem.endswith("-zh")}
+    assert {"Home", "First-bake", "Arch-tear", "Panel", "Recipes", "WhiteStocking-MIZI", "Troubleshooting"} <= names
+    for name in names:
+        filename = "index" if name == "Home" else name
+        sections = []
+        for suffix, alternate, language in (("", "-zh", "en"), ("-zh", "", "zh-CN")):
+            source = (root / "wiki" / f"{name}{suffix}.md").read_text(encoding="utf8")
+            page = (guides / f"{filename}{suffix}.html").read_text(encoding="utf8")
+            assert f'<html lang="{language}">' in page
+            assert f"]({name}{alternate}.md)" in source.splitlines()[2]
+            assert f'href="{filename}{alternate}.html"' in page
+            article = page.split("<article>", 1)[1].split("</article>", 1)[0]
+            sections.append(re.findall(r'<(h[123]) id="([^"]+)"', article))
+            assert sections[-1] and source.splitlines()[0][2:] in article
+            for target in re.findall(r'href="([\w-]+\.html)"', article):
+                assert target.endswith("-zh.html") == bool(suffix)
+                assert (guides / target).is_file()
+            for image in re.findall(r'<img [^>]*src="([^"?]+)', article):
+                assert (guides / image).is_file()
+            if not suffix:
+                assert not re.search(r"[\u4e00-\u9fff]", article)
+        assert sections[0] == sections[1], name
 
 
 def test_historical_downloads_only_change_in_rebuilt_bundles():

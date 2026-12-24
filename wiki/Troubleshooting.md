@@ -1,135 +1,135 @@
-# 烘焙排错、移动缓存和渲染动画
+# Troubleshoot a bake, move a cache and render a shot
 
-[Wiki 首页](Home.md) · [安装和首次烘焙](First-bake.md) · [面板和按键](Panel.md) · [模拟配方](Recipes.md)
+[简体中文](Troubleshooting-zh.md) · [Wiki home](Home.md) · [Install and bake](First-bake.md) · [Panel and shortcuts](Panel.md) · [Simulation recipes](Recipes.md)
 
-**拱形破口或指尖续撕有问题**，直接从本页的「拱形破口」或「指尖续撕」一节开始。这两项无需安装 NeDO 计算环境。
+For a local tear, go straight to **Arch tears and dowels** or **Rim pulls** below. Both work without the NeDO runtime.
 
-**NeDO 烘焙有问题**，用一个另存的新场景试「拉伸 → 衣料」，保留均衡档，烘焙 48 帧。小样也失败，先查环境和日志。小样成功而自己的衣物失败，先在工程副本里关逐指和分股，检查起始网格、固定组和动作。每次只恢复一个选项。
+For a NeDO bake, save a new scene, click **Woven** on the **Stretch** row and bake 48 frames at **Balanced** quality. If this fails too, check the runtime and logs. If only your garment fails, work in a copy. Turn off finger collisions and microfibers, check the starting mesh, pins and animation, then restore one option at a time.
 
-## 找不到 Flexora，或烘焙按钮按不了
+## Missing controls and disabled buttons
 
-| 看到什么 | 先做什么 |
+| Symptom | What to check |
 | --- | --- |
-| 按 `N` 没有 Flexora | 鼠标放在 3D 视图。检查「编辑 → 偏好设置 → 插件」是否启用了 Flexora。4.2 起选普通 ZIP，3.6、4.0、4.1 选 legacy ZIP |
-| 只有样布按钮 | `Tab` 回物体模式，选中衣物源网格。不要选空物体、骨架或相机 |
-| 只有「缓存就绪」和统计 | 选中的是结果。点「切回源网格」或「切回整组源网格」 |
-| 未找到独立 NeDO 环境 | 检查插件偏好中的「NeDO 引擎 Python」。手填的旧路径优先于机器登记值，先清空该栏再看 |
-| 烘焙按钮消失 | 看面板底部的错误说明。检查「止」晚于「起」，抓握时段与烘焙范围相交，左右组和控制器一一对应 |
-| 提示先暂停时间轴 | 用播放按钮停下，再点「烘焙到新物体」 |
-| 没有联合烘焙入口 | 活动物体需要「逐针编织」或「渔网袜 · 逐线」，并开启微纤维和全空间独立碰撞。物体模式至少选中两件相同条件的源衣物，取消选择身体、手套和旧结果 |
+| Pressing `N` does not show Flexora | Put the pointer in the 3D Viewport. Open **Edit → Preferences → Add-ons** and check that Flexora is enabled. Use the regular ZIP for Blender 4.2 and later, the legacy ZIP for 3.6, 4.0 and 4.1. |
+| Only sample buttons appear | Press `Tab` to return to Object Mode. Select the source garment mesh. An empty, armature or camera cannot be the active object. |
+| The panel shows only **Cache Ready** and statistics | The result is selected. Click **Show Source Mesh** or **Show All Source Meshes**. |
+| Blender cannot find a standalone NeDO runtime | Check **NeDO Runtime Python** in the add-on preferences. A path entered here takes priority over the registered one. Clear a stale path to try automatic detection. |
+| The bake button is missing | Read the warning at the bottom. **End** must follow **Start**, the grip interval must overlap the bake and each hand group must match its controller. |
+| The panel asks you to pause playback | Stop the timeline, then click **Bake to New Object**. |
+| No joint bake button | Enable **Individual Stitches** or choose **Fishnet · Individual Strands** on the active mesh. Enable **Microfibers** and **Full 3D Ply Collisions**. In Object Mode, select at least two source garments that meet these conditions. Deselect the body, gloves and previous results. |
 
-## 拱形破口和指尖没有按预期移动
+## Arch tears and dowels
 
-先在[水平平面练习](Arch-tear.md)里把指尖沿 Z 轴抬高 10 毫米。这个练习可以直接在 Blender 里完成，无需配置求解环境。
+Start with the [flat plane exercise](Arch-tear.md). Raise the fingertip **10 mm** along Z. You can test this entirely inside Blender.
 
-| 看到什么 | 先做什么 |
+| Symptom | What to check |
 | --- | --- |
-| 找不到「生成拱形破口」 | 确认安装的是 1.9.0。回到物体模式，选衣物源网格，在侧栏展开「拱形破口与指尖挑起」 |
-| 提示超出布面或局部重叠 | 将游标移到平整、连续的外层，避开布边和褶皱。先减小破口宽度，再缩短梯纹 |
-| 透过破口直接看见背景 | 检查袜子和腿是否共用同一张网格。先做独立袜面，保留完整腿部底层。也可参考 [MIZI 案例](WhiteStocking-MIZI.md) |
-| 实时预览时手指动了，布边不动 | 查看「指尖接触点」对应的物体原点是否在上弧附近。让原点从贴着表面的位置沿外法线抬起。抬高超过松脱高度，或离弧边过远，影响会归零 |
-| 球形指尖在渲染里消失 | 自动生成的是控制用空物体。按教程将接触点绑到真实手指上，由手指网格负责外观 |
-| 找不到「烘焙双棒逐针撕裂」 | 安装 1.9.0。回到物体模式选中拱形破口网格，在指尖续撕下方找「双棒拉开 · 逐针双向受力」。选中木棒、抓点或源衣物时看不到这一栏 |
-| 双棒在动，反力始终为零 | 确认「夹持程度」在拉开时为 1，左右抓点是两个不同的动画目标。检查场景范围和抓点的横向间距。两个抓点一起平移不会撑开布。若提示缩放错误，保持破口副本等比缩放，烘焙中不要改变缩放 |
-| 有反力，竖纹却没有变长 | 线圈承受的载荷可能还不够。保持动作不变，降低「双棒脱圈强度」后重新烘焙，查看逐列脱圈数。某一列已经脱完时，这一列的长度不会再增长 |
-| 木棒看不出受阻，改动作也不影响裂口 | 模型应跟随「左棒接触点」和「右棒接触点」。改输入抓点的关键帧，再选破口网格重新烘焙。避免把输入抓点反过来绑定到输出接触点 |
-| 角色走动，破口留在原位 | 生成时复制的是当前姿势。要让它跟随角色，还需额外绑定。原有的动画、修改器与求解缓存仍保留在源物体上 |
+| No **Create Arch Tear** button | Check that Flexora 1.9.0 is enabled. In Object Mode select the source mesh and expand **Arch Tear & Rim Pull**. |
+| The opening extends beyond the cloth or overlaps itself | Place the cursor on a continuous, fairly flat part of the outer surface, away from edges and folds. Reduce the opening width, then shorten the ladder. |
+| The background shows through the hole | The leg and stocking may share one mesh. Keep a complete leg beneath a separate stocking surface. The [MIZI example](WhiteStocking-MIZI.md) shows how to handle a shared surface. |
+| The finger moves in live preview but the rim stays still | Locate the origin of **Fingertip Contact** near the upper arc. Move it from the surface along the outward normal. The influence falls to zero beyond **Release Height** or too far from the arc. |
+| The round fingertip disappears in a render | The generated control is an empty. Attach the contact to a modeled finger as shown in the exercise. The finger mesh provides the visible surface. |
+| No **Bake Two-Dowel Tear** button | With 1.9.0 enabled, select the torn copy in Object Mode. Look below the rim pull for **Two Dowels · Two-Way Stitch Forces**. The section is hidden on a dowel, a grip or the source garment. |
+| Both dowels move but both forces stay at zero | Set **Grip Engagement** to 1 during the pull. Check that the two grip targets are distinct, the scene includes the motion and their lateral spacing increases. Moving them together translates the fabric. Keep the torn copy uniformly scaled and leave its scale constant during the bake. |
+| There is resistance but the runs stop growing | The load may be too low. Keep the motion, reduce **Release Strength**, bake again and check each column. A column with no loops left cannot grow further. |
+| The dowels show no resistance or edits leave the tear unchanged | Attach the visible dowels to the left and right **Dowel Contact** objects. Edit the input grip keys, select the torn mesh and bake again. Keep the inputs independent of the output contacts. |
+| The character walks away from the tear | Creation copies the current pose. Bind the copy separately if it must follow the character. The animation, modifiers and original cache stay on the source. |
 
-## 指尖续撕不生效或结果不对
+## Rim pulls
 
-先按[水平平面重拉练习](Arch-tear.md)试一次。默认破口宽 36 毫米，目标 Z 从 0 抬到 25 毫米，保持几帧再放下。选中破口副本，点击 **烘焙指尖续撕**，看侧栏的峰值和脱针数。
+Repeat the [stronger pull on a plane](Arch-tear.md). Use the default **36 mm** opening. Move the target along Z from 0 to **25 mm**, hold it for a few frames and lower it. Select the torn copy and click **Bake Rim Pull**. Read the peak force and dropped stitch count in the sidebar.
 
-| 现象 | 检查与调整 |
+| Symptom | What to try |
 | --- | --- |
-| 只看到实时挑起，找不到续撕 | 确认已启用 1.9.0，回到物体模式，选择带有「拱形破口」的网格副本。缺少纱线、指尖或预览修改器时，从保留的源网格重新生成 |
-| 拖动目标，布边没有跟着变 | 已烘焙时按缓存回放。更新目标关键帧后再点「烘焙指尖续撕」。只想拖动查看，请点「清除续撕并恢复实时预览」 |
-| 峰值为 0 | 检查场景起止帧是否包含拉起动作。目标的原点要靠近上缘，沿外法线抬起时「勾住程度」应接近 1。确认动画加在输入目标上 |
-| 有反力却脱开 0 针 | 轻拉时会出现这种情况。先保持几帧或多拉一点，再试将「断裂载荷倍率」降到 0.8。一次改一项，重新烘焙 |
-| 尚未伸进破口就脱针 | 「勾住程度」默认是 1。给伸入前的帧插 0，靠近上缘后再插 1，抽出前降到 0。检查插值曲线 |
-| 再拉时上次的缺口不见了 | 每次烘焙都从场景起始帧重算。保留上一次动作，把第二次拉扯接在后面，从头烘焙 |
-| 布在动，手指看不出被拉住 | 两个球的位置分别表示目标与受力结果。让独立的手指或 IK 目标跟随「受力指尖」。手指太硬时降低「指尖刚度倍率」。避免让输入反过来依赖输出 |
-| 指甲或指节穿过布面 | 续撕只算一个指腹的接触。转到侧视图核对原点、抬起方向和指节角度，必要时改手势或调整「指腹半径」。整手接触另见[逐指碰撞](Recipes.md) |
-| 提示网格共享或缩放不一致 | 破口与横丝要使用各自独立的数据。先备份，检查是否做过关联复制。需要非等比缩放时，在源网格完成缩放再生成新副本 |
-| 找不到续撕的 PC2 文件 | 上缘位移存在当前工程隐藏的「Flexora · 线圈位移」物体中。不要删除这些物体或修改器，保存整个 `.blend` 即可 |
+| Live preview works but there is no bake control | Enable 1.9.0, return to Object Mode and select the **Arch Tear** mesh copy. If the yarn, fingertip or preview modifier is missing, create a new tear on the retained source. |
+| Dragging the target no longer moves the rim | The baked result is playing. Update the keys and click **Bake Rim Pull**. To drag the target interactively, choose **Clear Rim Bake and Restore Preview**. |
+| The peak is zero | Include the lift in the scene frame range. Keep the target origin close to the upper rim. **Hook Engagement** should be near 1 as you move along the outward normal. Animate the input target. |
+| The force rises but no stitches drop | A gentle pull can do this. Try holding for a few frames or pulling farther. Then try **Break Load Multiplier** at 0.8. Change one thing per bake. |
+| Stitches drop before the finger enters | **Hook Engagement** defaults to 1. Key it at 0 before entry, 1 near the rim and 0 before withdrawal. Check the interpolation between those keys. |
+| A second pull erases the first | Every bake starts at the scene start frame. Keep the first action and append the second. Bake both from the beginning. |
+| The cloth responds but the finger moves freely | The two spheres show the input and the response. Attach a separate finger or IK target to the responding fingertip. Lower **Fingertip Stiffness** if it feels rigid. Check for a circular dependency. |
+| The nail or knuckle cuts through the cloth | This tool models one finger pad. In side view check the origin, lift direction and knuckle angle. Adjust the pose or **Fingertip Radius**. For a full hand see [finger collisions](Recipes.md). |
+| Shared mesh data or inconsistent scale | The rim and cross threads each need independent mesh data. Back up the scene and check for linked duplicates. Apply any nonuniform scale to the source before generating another copy. |
+| No PC2 file for the pull | Hidden **Flexora · Stitch Displacement** objects hold the motion of the upper rim. Keep them and their modifiers. Save the entire `.blend` file. |
 
-**MIZI 前半段仍出现手指，或只看到旧版纵纹**　下载并解压 [1.9.0 完整源码](https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip)。按 [MIZI 第 6 节](WhiteStocking-MIZI.md)，用同一份代理布缓存重新运行 `cover.py`、`render.py` 和 `hook.py`。旧工程中的遮罩、纱线和木棒动画不会随插件安装自动更新。要改变代理布初裂的时机和拉距，先在模拟工程中修改左右控制器并重新烘焙。若只想在插件面板调整双棒动作，建议先打开[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)。
+**The first MIZI shot still shows fingers or the older runs.** Extract the [1.9.0 source](https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip). Follow [section 6 of the MIZI guide](WhiteStocking-MIZI.md) to run `cover.py`, `render.py` and `hook.py` again on the same proxy cache. Installing the add-on leaves existing masks, yarn and dowel animation intact. To change the first break or the initial pull distance, edit the two controllers in the simulation scene and rebake the sheet. To experiment in the panel, open the [two-dowel swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend).
 
-**MIZI 后半段木棒没有带动上缘**　先打开 `hook.py` 生成的完整特写工程，停在工程第 **1024** 帧。检查 `Flexora · Beech dowel` 是否跟随 `Flexora · Rod contact`。要改变脱针数，给 `Flexora · Pull target` 插帧，再按 [MIZI 教程第 8 节](WhiteStocking-MIZI.md)运行 `retake.py`。直接移动木棒网格只会改变它和接触点的相对位置。
+**The dowel misses the upper rim in the second MIZI shot.** Open the full close-up saved by `hook.py` and go to Blender frame **1024**. Check that `Flexora · Beech dowel` follows `Flexora · Rod contact`. To change the stitch count, keyframe `Flexora · Pull target` and run `retake.py` as shown in [section 8](WhiteStocking-MIZI.md). Moving the rod mesh alone offsets it from the contact.
 
-## Windows 环境检查
+## Check the Windows runtime
 
-使用 NeDO 进行新烘焙需要支持 CUDA 13 的 NVIDIA 驱动，以及独立 64 位 Python 3.12–3.14。只有回放缓存时可以跳过这一节。
+A new NeDO bake needs an NVIDIA driver that supports CUDA 13 and standalone 64-bit Python 3.12–3.14. Skip this section for cache playback.
 
-### 在 Flexora 偏好设置中检查
+### Check from Blender
 
-在「编辑 → 偏好设置 → 插件」展开 **Flexora**，等待后台检测。
+Expand **Flexora** under **Edit → Preferences → Add-ons** and wait for detection to finish.
 
-- **安装计算环境**按钮不可用时，先等烘焙结束，再到「偏好设置 → 系统」允许联网。找不到独立 Python 时，手动选择「安装用 Python」。
-- 已有环境检测失败时，点 **查看日志**。确认「NeDO 引擎 Python」指向现有环境的 `Scripts\python.exe`，修正后点 **重新检测**。
-- 点 **卸载计算环境** 前，先停止其他 Blender 中的烘焙。核对路径再确认，卸载共享环境会影响共用它的其他 Blender 版本。外部环境只解除关联，已烘焙的缓存会保留。取消勾选「仅使用插件管理的环境」可恢复自动查找外部环境。
+- If **Install Runtime** is unavailable, wait for any bake to finish and allow online access under **Preferences → System**. Select a standalone interpreter under **Installer Python** if detection fails.
+- If the installed environment fails detection, click **View Log**. Point **NeDO Runtime Python** at its `Scripts\python.exe` and click **Check Again**.
+- Before **Uninstall Runtime**, stop bakes in other Blender windows. Confirm the path carefully. Removing the shared runtime affects all Blender versions using it. External environments can be unlinked. Baked caches remain intact. Clear **Managed Runtime Only** to restore discovery of external environments.
 
-### 使用独立脚本检查
+### Check with the standalone script
 
-若旧版插件没有环境管理按钮，可[重新下载并安装对应的 ZIP](First-bake.md)，也可以用独立脚本核验或安装环境。
+If an older add-on lacks runtime controls, [install the matching ZIP](First-bake.md) or use the standalone script.
 
-1. 打开保存 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py) 的文件夹，在资源管理器地址栏输入 `powershell` 回车。
-2. 若脚本从未成功运行，执行 `python .\setup_runtime.py`。如果此前已经装好环境，下面的命令会检查发行版默认环境，并在成功后重新登记解释器，不会重新下载依赖。
+1. Open the folder containing [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py). Type `powershell` in the File Explorer address bar and press Enter.
+2. For a first install, run `python .\setup_runtime.py`. For an existing installation, run the following command to check the default environment and register the interpreter again without downloading dependencies.
 
 ```powershell
 python .\setup_runtime.py --verify-only
 ```
 
-3. 若当初自己指定了环境目录，改用下方命令，将示例路径换成包含 `pyvenv.cfg` 的环境文件夹。这里的 `--env` 接受目录，Blender 偏好中的「NeDO 引擎 Python」接受该目录下的 `Scripts\python.exe`。
+3. For a custom environment, replace the example directory below with the folder containing `pyvenv.cfg`. The script accepts the folder for `--env`. Blender expects the full path to `Scripts\python.exe` in that folder.
 
 ```powershell
 python .\setup_runtime.py --env "D:\FlexoraRuntime" --verify-only
 ```
 
-4. 看到 `NeDO Python` 给出的解释器路径后回到插件偏好核对。默认登记文件是 `%LOCALAPPDATA%\NeDOCloth\python-v1.txt`。从源码目录运行脚本时默认使用项目的 `.venv`，单独下载脚本时默认使用 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`。
+4. Compare the printed `NeDO Python` path with the add-on preferences. The registration file is `%LOCALAPPDATA%\NeDOCloth\python-v1.txt`. A source checkout defaults to the project’s `.venv`. A standalone download uses `%LOCALAPPDATA%\NeDOCloth\runtime-v1`.
 
-**如果命令提示找不到 Python**，换用已安装的 64 位解释器完整路径。在 PowerShell 中可写成 `& "D:\Python314\python.exe" .\setup_runtime.py`，先把示例路径换成自己的。不要把插件的计算库装进 Blender 自带的 Python。
+**Python command missing.** In PowerShell, use the full path to a standalone 64-bit interpreter, for example `& "D:\Python314\python.exe" .\setup_runtime.py`. Keep solver libraries separate from Blender’s bundled Python.
 
-**如果停在首次编译**，先查本次 `worker.log` 是否还在更新。首次用到某些网格和选项时会编译内核。若日志明确报 CUDA Graph 捕获错误，切回源网格，在「求解与缓存设置」里关闭「复用 CUDA Graph」再试。这个选项只控制复用，求解仍需要 CUDA。
+**First compilation appears stuck.** Check whether the current `worker.log` is still growing. New meshes and options can trigger kernel compilation. If the log shows a CUDA Graph capture error, select the source mesh, open **Solver and Cache**, turn off **Reuse CUDA Graph** and retry. The solver still requires CUDA.
 
-## 衣服掉了、穿模，或一直拉不断
+## Cloth falls, intersects or refuses to tear
 
-| 现象 | 检查与调整 |
+| Symptom | What to try |
 | --- | --- |
-| 整件布往下掉 | 检查固定组是否填入正确字段，至少留一圈权重 ≥ 0.5 的点。若依靠身体支撑，确认已指定碰撞体。固定目标只驱动固定点 |
-| 报左右手抓握区重叠 | 回编辑模式，取消全选，依次用顶点组的「选择」检查。两组间任意微小的正权重也会算抓点。把多余点从错误组移除，固定点也要排除 |
-| 控制器在走，布很快滑掉 | 确认勾了「手撕 · 局部抓握」，夹紧时控制器还在布边，开始猛拉时尚未松手。提高抓区中心的权重，再调夹持力和指腹摩擦 |
-| 改了夹紧帧，手套没跟着变 | 已生成的控制器保留原来的位置、旋转和缩放曲线。一起移动相关关键帧。演示手套还要同步调整 `Release` 形态键的开合时间 |
-| 画了易撕区却没有裂口 | 检查「允许撕裂」、两侧抓点的相对位移和固定点保护。两只手同向平移容易只把布拖走。先让它们向外拉，再逐步降低断裂拉伸比 |
-| 夹紧就炸开一片 | 检查第 1 帧是否已经穿插，控制器是否突跳，起始网格尺寸是否正常。缩小弱区，暂时关掉疲劳，逐项恢复 |
-| 手指穿过网眼 | 先检查指节胶囊的尺寸和方向。已有手部模型需要变形骨或空物体代理。逐针、渔网建议打开高速扫掠，急动作可增加每帧子步 |
-| 身体穿出布面 | 检查碰撞体法线、起始间距、运动中是否跳帧。用平滑且拓扑固定的简化代理，按模型尺寸小幅调整碰撞间距。面片太稀时先加密接触区域 |
-| 面板提示「密集接触达到轮数上限」 | 先看叠压最重的几帧。排除初始深度重叠后，将纤维碰撞轮数从 3 提到 4–6 试算。高速动作优先增加子步 |
-| 有断股统计，画面还是一根线 | 勾选「近景分股几何」再烘焙。已有中心线缓存不能仅靠打开开关补出以前的分股轨迹 |
-| 对象单独算都正常，叠起来却穿过去 | 同时选中源衣物，用「联合烘焙所选 2 件衣物」。分别算出的两份缓存不会补算跨物体接触 |
+| The entire garment falls | Check **Pin Group**. Keep at least one ring of vertices with weights of 0.5 or higher. If the body supports the cloth, set **Collider**. A **Pin Target** moves only the pins. |
+| The hand groups overlap | In Edit Mode deselect everything, then use **Select** on each vertex group in turn. Even a tiny positive weight counts as a grip. Remove stray vertices from the wrong group and exclude pins. |
+| The controllers move but the cloth slips out | Turn on **Hand Tearing · Local Grip**. The controllers should still be at the edge when the grips close and remain closed through the fast pull. Increase the center weights first, then adjust **Grip Strength** and **Pad Friction**. |
+| Changing the close frame leaves the gloves unchanged | Existing controllers keep their location, rotation and scale curves. Move the corresponding keys together. Retiming the demo gloves also requires moving the keys on the `Release` shape key. |
+| A painted weak zone stays intact | Check **Allow Tearing**, the relative motion of the grips and **Protect Pins**. Move the grips apart before gradually lowering **Break Stretch Ratio**. Moving both in the same direction can drag the whole sheet. |
+| A large patch disintegrates at grip closure | Look for intersections on frame 1, sudden controller jumps or a mesh at the wrong scale. Narrow the weak region and temporarily disable fatigue. Restore settings one by one. |
+| Fingers pass through the net | Check the size and direction of the finger capsules. A custom hand needs deform bones or empty proxies. Enable **High-Speed Sweeps** for individual stitches and nets. Increase substeps for fast gestures. |
+| The body pokes through the cloth | Check collider normals, initial separation and discontinuities between frames. Use a smooth proxy with fixed topology. Adjust **Collision Clearance** in small steps relative to model size. Refine sparse contact areas first. |
+| **Contact iteration limit reached** | Inspect the most compressed frames. After ruling out deep initial overlap, try increasing **Fiber Collision Passes** from 3 to 4–6. For fast action, increase substeps first. |
+| Statistics show broken plies but the yarn looks intact | Enable **Separate Ply Geometry** and rebake. A centerline cache lacks the earlier motion of each ply. |
+| Two garments work alone but intersect when layered | Select both sources and click **Bake 2 Garments Together**. Separate caches have no record of contact between the garments. |
 
-## 网格和材质问题
+## Meshes and materials
 
-**报「逐针编织仅支持四边面」或「针织方向不连续」**。检查视图中启用的修改器。三角化、实体化和不规则极点都可能破坏排针。先在副本上关闭这些修改器。若只需要原来的贴图、轮廓和裂口横丝，改用「丝袜 · 抽丝」并关闭逐针。
+**The mesh needs quads or the knit direction changes abruptly.** Inspect modifiers enabled in the viewport. Triangulation, solidifying a surface and irregular poles can disrupt the stitch grid. Disable the modifiers on a copy. To keep the original map, silhouette and cross threads, try **Hosiery · Laddering** with **Individual Stitches** off.
 
-**报重叠三角形、零面积面、孤立顶点或非流形边**。在副本上进编辑模式，检查重面、孤点和三面共边。带面衣服可用「网格 → 清理」处理松散几何，再检查 UV 接缝和固定组。纯边渔网要保留线段，不能把所有松散边一起删掉。若提示固定目标或碰撞体拓扑变化，关闭动态重网格和数量随时间变化的阵列，确保每帧顶点顺序稳定。
+**Overlapping triangles, zero-area faces, loose vertices or non-manifold edges.** On a copy, inspect duplicate faces, isolated points and edges shared by three faces. For garments with faces, use **Mesh → Clean Up** on loose geometry and recheck UV seams and pin groups. An edge-only net needs its loose strands. If the collider or pin target changes topology, turn off dynamic remeshing and arrays that change count over time. Vertex order must stay constant.
 
-**烘焙后图案或顶点色变了**。面片结果会带上起始帧的材质槽、面材质、UV、平滑标记和常用颜色属性。点域与面角域颜色输出为面角属性，局部细分处按原三角形插值。顶点组驱动的着色、自定义法线或其他自定义属性需要单独核对。逐针、网线和残留横丝以第一个非空材质生成线条，原布面 UV 不会变成纱线 UV。可先试一个单色材质排除贴图依赖。
+**The pattern or vertex colors change after baking.** Sheets carry the initial material slots, per-face materials, UVs, smoothing flags and supported color attributes. Point and corner colors become corner attributes, interpolated on the original triangles where the mesh is refined. Check shading driven by vertex groups, custom normals and other custom attributes separately. Stitches, net strands and retained cross threads use the first nonempty material. The original sheet UVs do not become yarn UVs. Test with a solid color to isolate texture dependencies.
 
-**源物体和结果重叠**。检查「完成时隐藏源物体」和大纲视图的眼睛、相机图标。结果是按世界空间新建的物体。原来的骨骼和形态键仍留在源物体上，给回放结果重复添加同一套变形会导致二次变形。
+**The source overlaps the result.** Check **Hide Source After Bake** and the eye and camera icons in the Outliner. The result is a new object in world space. The source retains the armature and shape keys. Applying the same deformation to the result can deform it twice.
 
-## NeDO 缓存放在哪里，怎么移到另一台电脑
+## Move the NeDO cache to another computer
 
-先保存 `.blend` 再烘焙，缓存默认在工程旁的 `NeDO_Cache`。每次烘焙创建新的 `take_…` 目录。未保存时使用 Blender 本地数据目录。要指定位置，展开「求解与缓存设置 → 缓存目录」，选一个绝对路径，或在已保存工程中填 `//NeDO_Cache`。
+Save the `.blend` before baking. By default the cache goes into `NeDO_Cache` beside the project, with a new `take_…` directory per bake. Unsaved scenes use Blender’s local data directory. To choose another location, enter an absolute path under **Solver and Cache → Cache Directory** or use `//NeDO_Cache` in a saved project.
 
 ```text
 KnitTest/
   KnitTest.blend
   NeDO_Cache/
-    take_…/                  单件烘焙
+    take_…/                  single garment
       cloth.pc2
-      rungs.pc2              有残留横丝时
-      fibers.pc2             导出近景分股时
-    take_…/                  另一次联合烘焙
+      rungs.pc2              retained cross threads, if present
+      fibers.pc2             exported ply geometry, if enabled
+    take_…/                  a separate joint bake
       object_0000/
         cloth.pc2
         fibers.pc2
@@ -138,30 +138,30 @@ KnitTest/
         fibers.pc2
 ```
 
-上面只列回放相关文件。不同材料生成的文件不同。结果物体上的 **NeDO · PC2** 修改器指向当前使用的文件。启用近景分股输出后，主结果直接读 `fibers.pc2`。面片横丝的 `rungs.pc2` 由子物体读取。
+The example shows playback files only. Each material produces a different set. The **NeDO · PC2** modifier points to the active file. With separate ply geometry, the main result reads `fibers.pc2`. A child object reads `rungs.pc2` for sheet cross threads.
 
-1. 在原电脑选中结果，在修改器里看 **NeDO · PC2** 的文件路径。以 `//` 起头表示相对当前工程。同一盘符下已保存的工程会优先使用相对路径。
-2. 按 `Ctrl+S` 保存。把 `.blend`、整份 `NeDO_Cache` 和外部材质贴图一起复制，保持相对位置。不要只发单个 `.blend`。
-3. 在新电脑打开副本，查看首帧、裂口出现时和末帧。如果不动，检查每个结果及横丝子物体的修改器路径。绝对路径失效时用文件夹按钮选回对应文件。多份缓存都可能叫 `cloth.pc2`，请核对 `take_…` 和 `object_…` 两级目录。
-4. 核对修改器使用场景帧、开始帧等于烘焙起始帧、帧缩放 1。不要在缓存修改器之前加会增减顶点的修改器。保存修好的副本，再重新打开一次确认。
+1. On the original computer, select the result and inspect the path in **NeDO · PC2**. A leading `//` means it is relative to the project. Flexora prefers relative paths for a saved project on the same drive as the cache.
+2. Press `Ctrl+S`. Copy the `.blend`, the entire `NeDO_Cache` folder and all external textures. Preserve their relative locations.
+3. Open the copy on the other computer. Check the first frame, the start of the tear and the last frame. If the mesh is still, check the modifier on each result and its cross-thread children. Browse to the right file if an absolute path broke. Check both `take_…` and `object_…` because several files may be named `cloth.pc2`.
+4. Check that the modifier uses scene frames, starts at the first baked frame and has a frame scale of 1. Keep modifiers that change vertex count out of the stack above the cache. Save and reopen the repaired copy.
 
-磁盘不足时先缩短帧范围，关闭不需要的近景分股，逐针的每边针数从 1 开始。单份 PC2 大小约为 **32 + 12 × 缓存顶点数 × 帧数** 字节。临时采样文件还会占用额外空间。确认没有工程引用旧缓存并完成备份后，再考虑清理。
+If space is tight, shorten the frame range, disable unnecessary ply geometry and start at one stitch per edge. A PC2 file takes roughly **32 + 12 × cached vertices × frames** bytes. Leave space for temporary samples too. Back up old caches and check that no project still references them before removing any.
 
-## 把确认过的镜头渲染成视频
+## Render a video
 
-1. 打开最后确认的缓存，停在裂口最大的画面。检查场景相机，小键盘 `0` 进入相机视图。新建场景的相机往往离样布太远。在 3D 视图调好角度后，用「视图 → 对齐视图 → 活动相机对齐当前视图」调整相机。若没有相机，先在物体模式用 `Shift+A` 添加相机。
-2. 确认衣物结果、手套和必要的灯光参与渲染。按 `F12` 试一张，重点看断头粗细、材质、灯光以及源网格是否也被渲出来。
-3. 在「输出属性」设好分辨率、帧率和帧范围。先用原烘焙帧率，例如 24 fps、1–48 帧。指定新目录，如 `//render/shot_`，格式选 PNG。按 `Ctrl+F12` 渲染动画。中断时可以保留已完成的帧。
-4. 要输出 MP4，可另建视频编辑工程，帧率和分辨率与上一步一致。在序列编辑器选择「添加 → 图像/序列」，按文件名顺序加入整组 PNG。让片段从第 1 帧开始，把结束帧设为最后一张图的帧号。输出路径另选，文件格式选 FFmpeg 视频，封装选 MPEG-4，视频编码选 H.264，再渲染动画。
-5. 看一遍最终视频。整帧正常但运动模糊处穿插时，先关运动模糊对照。PC2 在帧间线性插值，整帧检查无法覆盖全部子帧。需要更密的时间采样时，按新帧率同步调整动作关键帧和抓握时间，再烘焙。
+1. Open the approved take and go to the widest opening. Press `Numpad 0` to inspect the camera. Add a camera with `Shift+A` in Object Mode if needed. If the swatch looks too far away, compose the view in the 3D Viewport and choose **View → Align View → Align Active Camera to View**.
+2. Enable the result, gloves and lights for rendering. Press `F12` for a test frame. Inspect the broken ends, shading and lighting. Check for an extra copy of the source.
+3. In Output Properties, set resolution, frame rate and range. Start with the original timing, for example 24 fps and frames 1–48. Choose PNG and a fresh output path such as `//render/shot_`. Render with `Ctrl+F12`. Completed frames survive an interruption.
+4. For MP4, create a Video Editing project at the same resolution and frame rate. In the Sequencer use **Add → Image/Sequence** and select the PNGs in filename order. Place the strip at frame 1 and set the last frame. Pick a separate output path, **FFmpeg Video**, **MPEG-4** and **H.264**. Render the animation.
+5. Watch the result. If intersections appear only with motion blur, compare a render with blur off. PC2 interpolates linearly between frames. Checking integer frames misses some subframes. To sample more often, retime the action and grip keys for a higher frame rate and bake again.
 
-## 找到具体错误
+## Find the error in the logs
 
-在最新一次 `take_…` 目录查 `worker.log`。求解进程报错时，`error.json` 常有较短的原因。若一开始就被面板拦下，可能还没有日志。`job.json` 记录烘焙参数，`result.json` 记录断裂事件和统计。联合烘焙在根目录给出整组记录，每件的详情在 `object_0000` 等子目录。
+Open `worker.log` inside the latest `take_…` directory. When the solver exits with an error, `error.json` often gives a shorter explanation. An input rejected in the sidebar may have no log yet. Look in `job.json` for settings and `result.json` for fracture events and statistics. For a joint bake the take root holds group data and each `object_0000` or similar subdirectory holds garment details.
 
-- `grip.slipped_out` 记录滑脱的抓点数，`grip.vertices` 是参与抓握的点数。
-- `fingers.contact_ids` 列出真正发生接触的手指编号。
-- `fiber_collision.clearance_budget_hits` 大于 0 时，重点查看紧密缠结处。
-- `mean_ms` 是每帧求解均值。48 帧练习按第 3–48 帧统计，不含安装、启动、场景采样、写盘和渲染时间。
+- `grip.slipped_out` counts vertices that slipped free. `grip.vertices` counts all gripped vertices.
+- `fingers.contact_ids` lists fingers that actually made contact.
+- A positive `fiber_collision.clearance_budget_hits` points to densely tangled areas worth inspecting.
+- `mean_ms` is the average solve time per frame. The 48-frame exercise measures frames 3–48. Installation, startup, scene sampling, disk writes and rendering are excluded.
 
-需要[反馈问题](https://github.com/recode2025/Flexora/issues)时，附 Blender 和插件版本、显卡、触发步骤、错误末尾几行及最小可复现场景。发布前检查日志中的本机路径和工程信息。
+When you [report an issue](https://github.com/recode2025/Flexora/issues), include the Blender and add-on versions, GPU, steps, last few lines of the error and the smallest scene that reproduces it. Check logs for local paths and private project details before posting.

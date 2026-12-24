@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIZI 白丝袜实作 · Flexora Wiki</title>
+<link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI-zh.html">
+<link rel="alternate" hreflang="en" href="https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html">
+<link rel="alternate" hreflang="zh-CN" href="https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://recode2025.github.io/Flexora/wiki/WhiteStocking-MIZI.html">
+<link rel="stylesheet" href="wiki.css?v=2">
+<script defer src="wiki.js?v=1"></script>
+<meta name="description" content="Flexora 1.9.0 中文指南 · MIZI 白丝袜实作。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+</head>
+<body>
+<header><nav aria-label="项目">
+<a class="brand" href="index-zh.html">Flexora <span>Wiki</span></a>
+<a href="../?v=1.9.0&amp;lang=zh">看演示</a>
+<a href="https://github.com/recode2025/Flexora/wiki/WhiteStocking-MIZI-zh">GitHub</a>
+<a id="language" lang="en" hreflang="en" href="WhiteStocking-MIZI.html">English</a>
+</nav></header>
+<div class="layout">
+<aside>
+<nav aria-label="指南"><a href="index-zh.html">使用指南</a><a href="First-bake-zh.html">安装与首次烘焙</a><a href="Arch-tear-zh.html">双棒撕裂与指尖挑起</a><a href="Panel-zh.html">面板与按键</a><a href="Recipes-zh.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI-zh.html" aria-current="page">MIZI 白丝袜实作</a><a href="Troubleshooting-zh.html">常见问题</a></nav>
+<details open><summary>本页目录</summary><div class="toc">
+<ul>
+<li><a href="#section">WhiteStocking_MIZI 实作，两根木棒撑开袜面，一根木棒挑起破口</a><ul>
+<li><a href="#section_1">1. 先分清腿、丝袜和模拟用的布</a></li>
+<li><a href="#section_2">2. 取出小腿曲面，做两层计算网格</a></li>
+<li><a href="#section_3">3. 在代理布上画四个顶点组</a></li>
+<li><a href="#section_4">4. 设置双棒动作，先提起，再向两侧撑开</a></li>
+<li><a href="#section_5">5. 烘焙一次，检查这几帧</a></li>
+<li><a href="#section_6">6. 双棒怎样把破口拉出竖纹</a></li>
+<li><a href="#section_10">7. 同一帧检查织纹和横丝</a></li>
+<li><a href="#section_11">8. 用圆头木棒从破口左上缘继续撕</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</aside>
+<main>
+<article><h1 id="section">WhiteStocking_MIZI 实作，两根木棒撑开袜面，一根木棒挑起破口</h1>
+<p>两根圆头榉木棒先提起袜面，再向两侧撑开。<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=18">第 18 帧</a>中间出现小裂口。展开播放器下方的「双棒反力与逐列脱圈数」，按 <code>→</code> 逐帧看。到<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=28">第 28 帧</a>，上方四列从左到右已分别松开 <strong>15、6、5、10 针</strong>。留意各条竖纹停在哪里。</p>
+<p><img alt="第 28 帧，两根木棒撑开袜面，裂口下方仍有横丝连接" src="../media/mizi-spread.png?v=1.9.0" /></p>
+<p>对照<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=48">第 48 帧</a>和<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=96">第 96 帧</a>。双棒撤离后和单棒退出后，下方的梯纹都还在。变化在左上方。原来平滑的弧边多出一小段缺口，几针松开的细线垂在边缘。回到<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=76">第 76 帧</a>，可以看到木棒从破口内侧挑起这一段，旁边的纵纹绕着棒头弯曲。</p>
+<p><img alt="从左到右是第 48 帧双棒撤离后、第 76 帧单棒续撕、第 96 帧木棒退出后保留的新破口" src="../media/mizi-comparison.jpg?v=1.9.0" /></p>
+<p><a href="https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0">单独打开或下载单棒续撕特写</a>。这段从完整演示的第 49 帧开始，保留木棒伸入、挑起、撕开和退出四个动作。</p>
+<p><strong>先试可下载的样布</strong>　<a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">双棒样布</a>用两个抓点拉开布面，<a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend">指尖样布</a>用橙环和薄荷色小球表示指尖目标与受力位置。打开后按空格播放。它们使用各自的时间轴和独立布面。想改力度和关键帧，见<a href="Arch-tear-zh.html">双棒撕裂与指尖挑起</a>。</p>
+<p><strong>要复现视频里的 MIZI 特写</strong>，请自备下文的角色工程。第 1–48 帧，NeDO 代理布提供抓点轨迹和主破口。插件在破口附近计算双棒反力和逐列脱圈，结果作用于木棒、局部布片和纱线，保留原来的代理布缓存。第 49–96 帧，单根木棒伸入上缘，另算棒头与上缘线圈的相互作用。已有同样姿势和设置的 1.6.0 代理布缓存，可从第 6 节开始。已有 1.9.0 版 <code>render.py</code> 输出的双棒工程，只想改第二次拉扯，可以直接看第 8 节。</p>
+<h2 id="section_1">1. 先分清腿、丝袜和模拟用的布</h2>
+<p>在 Blender 5.2 里打开顶点色修正版 <code>WhiteStocking_MIZI.blend</code>，先另存副本。到第 <strong>996</strong> 帧，在大纲视图选中 <code>body_base</code>。在「着色」工作区能看到材质 <code>StockingWhite</code>。它在同一片曲面上混合皮肤和袜料，原来的 UV、<code>StockingMask</code> 和 <code>SkinMask</code> 参与决定织纹、肤色和透光的变化。<code>toe_stocking</code> 只负责脚部。</p>
+<p>如果直接撕开 <code>body_base</code>，腿和丝袜会一起裂。我们复制一段小腿曲面给 Flexora 计算，下面称为<strong>代理布</strong>。撑起时，用一小片带原织纹的动画网格表现布料的高度。两根木棒撤走后，裂口和横丝留在原材质的副本上。腿的轮廓、骨架和脚部都保留。</p>
+<p>原模型、贴图和带角色的渲染工程都只在本地使用。要复现双棒版本，下载 <a href="https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip">v1.9.0 完整源码</a>。解压后保留 <code>examples/mizi</code> 与 <code>nedo_cloth</code> 的目录关系。案例会调用插件里的破口排线与局部线圈求解代码。<a href="https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi">完整命令</a>从仓库根目录运行，每一步指定新的输出路径。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与输出</th>
+<th>什么时候重做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bake.py</code></td>
+<td>从原工程取出小腿曲面，在单独的 <code>MIZI-Take.blend</code> 中烘焙，缓存放在旁边的 <code>NeDO_Cache</code></td>
+<td>改抓点、动作、断裂参数或每根横丝股数</td>
+</tr>
+<tr>
+<td><code>cover.py</code></td>
+<td>从同一份缓存读取抓点运动和断丝时机，求解双棒接触和逐列脱圈，输出 48 帧遮罩</td>
+<td>换缓存、修改局部脱圈强度、<code>fit.py</code> 的回缩幅度或 <code>ladder.py</code> 的破口和梯纹形状</td>
+</tr>
+<tr>
+<td><code>render.py</code></td>
+<td>读取原工程、同一份缓存和遮罩图，生成两根圆头木棒和局部布片，另存带特写相机的工程</td>
+<td>更换缓存、遮罩、双棒摆放或相机</td>
+</tr>
+<tr>
+<td><code>hook.py</code></td>
+<td>读取 <code>render.py</code> 另存的双棒工程与同一份缓存，调用 <code>needle.py</code> 计算上缘续撕，调用 <code>dowel.py</code> 生成圆头榉木棒，保存 96 帧完整版</td>
+<td>前一步有改动，或调整了木棒轨迹、接触半径或脱圈强度</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 2–5 节的面板操作都在模拟工程里做。不要在角色的 <code>body_base</code> 上删点、应用骨架或执行「烘焙到新物体」。</p>
+<h2 id="section_2">2. 取出小腿曲面，做两层计算网格</h2>
+<p>手动练习时，在原工程的工作副本里准备好下面两层网格，再把它们复制到空场景。</p>
+<ol>
+<li>在第 <strong>996</strong> 帧，物体模式选 <code>body_base</code>，按 <code>Shift+D</code>，立即右键取消移动。只对复制出来的物体执行「物体 → 转换 → 网格」，定下这一帧的姿势和表面细分。检查位置与原腿重合。</li>
+<li>在复制出的网格上用 <code>Ctrl+A</code> 应用全部变换。按 <code>Tab</code> 进编辑模式，主键盘 <code>1</code> 选点，<code>Alt+Z</code> 开透显。保留世界 Z 高度 <strong>75–329 mm</strong> 的整圈小腿，删掉其余顶点和孤立点。上下口保持敞开。</li>
+<li>全选，<code>Shift+N</code> 重新计算法线。在「叠加层 → 面朝向」检查外侧朝外。回物体模式，命名为 <code>MIZI.Form</code>，作为静止的腿部碰撞体。</li>
+<li>再按 <code>Shift+D</code>、右键，命名为 <code>MIZI.White</code>。在编辑模式全选，按 <code>Alt+S</code>，输入 <code>0.0024</code> 并回车。单位比例为 1 时，这相当于沿法线向外推 <strong>2.4 mm</strong>。这点间距给代理布预留碰撞空间，渲染时只有撑起的局部离开腿面。</li>
+<li>在单独的模拟场景里只保留这两个物体，设单位比例 <strong>1</strong>、帧率 <strong>24 fps</strong>，起止帧 <strong>1–48</strong>。到第 1 帧，<code>Ctrl+S</code> 保存。</li>
+</ol>
+<p>脚本按坐标精确裁出 7,104 个顶点、6,998 个四边形。手动框选时，边缘点数和顶点顺序可能不同。<strong>要接着渲染这个镜头，请从 <code>bake.py</code> 生成的工程开始调动作</strong>。<code>pinch.py</code> 需要按原顶点顺序找回织纹，保持「局部细分」为 0。</p>
+<p>没有原模型也能用开口的圆柱或单层袖套练习前五节的模拟。要换成自己的模型，需要重新匹配抓点、投影中心、曲面范围和材质节点。</p>
+<h2 id="section_3">3. 在代理布上画四个顶点组</h2>
+<p><a href="../media/mizi-panel.png?v=1.9.0" aria-label="查看面板原图"><img alt="MIZI.White 分区和 Flexora 面板。蓝色为固定区，橙色为抓点，红色为易撕区" src="../media/mizi-panel.png?v=1.9.0" /></a></p>
+<p>图中颜色只用来标示分区。Flexora 读取顶点组，原角色的两个顶点色层不用重画。</p>
+<ol>
+<li>选中 <code>MIZI.White</code>，按 <code>Ctrl</code> + 小键盘 <code>1</code> 切到<strong>后视图</strong>。没有小键盘时用「视图 → 视点 → 后视图」。两个抓点都在世界 <strong>+Y</strong> 一侧。从这里看，画面左边的 X 比右边大。</li>
+<li><code>Tab</code> 进编辑模式，主键盘 <code>1</code> 切到顶点选择。在「物体数据属性 → 顶点组」点 <code>+</code> 建组。每次先按 <code>Alt+A</code> 清空选择，<code>B</code> 框好点，输入权重并点「指定」。</li>
+<li>选固定区时开透显，选抓点和易撕区时关透显。做完后逐组取消全选、点组名、点「选择」，转到侧面检查有没有误选另一侧。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>顶点组</th>
+<th>选择范围，世界坐标单位为 mm</th>
+<th style="text-align: right;">脚本选中点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cuffs</code></td>
+<td>Z 低于 95 或高于 311 的两圈，权重 1</td>
+<td style="text-align: right;">1,163</td>
+</tr>
+<tr>
+<td><code>Pull.L</code></td>
+<td>画面左侧，中心约 (111, 261, 224)</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td><code>Pull.R</code></td>
+<td>画面右侧，中心约 (79, 263, 224)</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td><code>Run</code></td>
+<td>两抓点之间，中心约 X 96、Z 224，沿小腿画一条略倾斜的窄带</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个抓点各画成半宽 <strong>7 mm</strong>、半高 <strong>9 mm</strong> 的椭圆。中心到半径一半给权重 1，外半圈逐渐降到 0。两边中心相距约 32 mm，中间留一段能自由变形的布。</p>
+<p><code>Run</code> 要比抓点窄得多。先从两个抓点中间画一条线，往上每 10 mm，线往 X 负方向偏约 0.9 mm。中心权重接近 1。脚本从中心横移 <strong>1.6 mm</strong>，或沿中线上下移动 <strong>32 mm</strong>，权重就降到约 0.37，低于 0.04 的点留在组外。易撕带太宽时，可能同时出现两道平行裂口，中间夹着一条完整的布。</p>
+<h2 id="section_4">4. 设置双棒动作，先提起，再向两侧撑开</h2>
+<p>回到物体模式，第 1 帧选中 <code>MIZI.White</code>。鼠标移进 3D 视图，按 <code>N</code> → <strong>Flexora</strong>，从物体名下的下拉框选预设。顶部「手撕」一行会生成新样布，已有网格时跳过。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>面板项</th>
+<th>这次烘焙的设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>织物、逐针编织</td>
+<td>丝袜 · 抽丝，关闭逐针编织</td>
+</tr>
+<tr>
+<td>固定组、碰撞体</td>
+<td><code>Cuffs</code>、<code>MIZI.Form</code></td>
+</tr>
+<tr>
+<td>允许撕裂、易撕区、抽丝方向</td>
+<td>开，<code>Run</code>，物体 Z 轴</td>
+</tr>
+<tr>
+<td>局部细分、断裂拉伸比</td>
+<td>0、1.94</td>
+</tr>
+<tr>
+<td>材质与断裂参数 → 每帧断裂上限、摩擦</td>
+<td>3、1.10</td>
+</tr>
+<tr>
+<td>方向性、裂尖扩展、随机种子</td>
+<td>0.96、0.80、17</td>
+</tr>
+<tr>
+<td>残留横丝比例、横丝断裂跨度</td>
+<td>1.00、28</td>
+</tr>
+<tr>
+<td>主破口大小、每根横丝股数、线半径</td>
+<td>0.52、4、0.145 mm</td>
+</tr>
+<tr>
+<td>手撕 · 局部抓握</td>
+<td>开，左手组 <code>Pull.L</code>，右手组 <code>Pull.R</code></td>
+</tr>
+<tr>
+<td>夹持力、指腹摩擦</td>
+<td>1.25、1.68</td>
+</tr>
+<tr>
+<td>抓握、夹紧、松手、放开</td>
+<td>第 2、9、31、36 帧</td>
+</tr>
+<tr>
+<td>质量、范围</td>
+<td>精细烘焙，使用场景帧范围 1–48 帧，每帧 12 子步，每子步 24 次迭代</td>
+</tr>
+<tr>
+<td>求解与缓存设置</td>
+<td>向下重力 1.8、空气阻尼 18、碰撞间距 1.2 mm</td>
+</tr>
+<tr>
+<td>自碰撞、逐指碰撞</td>
+<td>都关闭</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>让中间先断。</strong> 勾选「允许撕裂」并把「残留横丝比例」调到 1，让每个分离点先有横丝承力。「主破口大小」设为 0.52 后，插件从第一条断边沿原网格寻找附近的横丝。中心横丝的断裂跨度最多为当地边长的 1.5 倍，往外逐渐过渡到原设定。只有拉到断裂跨度才断。在代理布上，远离起裂点的横丝还能继续伸长。</p>
+<p><strong>分辨根数和股数。</strong> 先用 1 股看断在哪里，再把「每根横丝股数」调到 4 重烘焙。每根横丝的四股在中间稍微散开，两端仍固定在布边。插件只计算原横丝的受力，四股随它一起断开。想让各股独立受力、先后断开，见<a href="Recipes-zh.html">逐针和渔网的微纤维设置</a>。</p>
+<p><strong>先建抓点控制器。</strong> 左右控制器留空，点 <strong>生成猛拉控制器</strong>。在大纲视图找到 <code>NeDO · 左手</code>、<code>NeDO · 右手</code> 两个空物体。这两个名字对应插件面板的左右手栏位。它们通过抓握组带动代理布。第 6 节会从烘焙结果采样左右抓点，再计算双棒与线圈之间的反力。第 8 节的单棒特写单独计算上缘接触。</p>
+<p><strong>设置抓点先提后拉。</strong> 用脚本复现时，<code>bake.py</code> 已经替换了默认动作，可以直接看下面的表。手动练习时，先另存副本，记下两个空物体的起点。逐个选中空物体，在动画摄影表里只显示所选物体的通道，选中该控制器的默认变换关键帧，按 <code>X</code> 删除。回到 3D 视图，按 <code>N</code> →「项目」，按表填写位置、旋转、缩放。鼠标悬停在各字段上按 <code>I</code> 插入关键帧。每到表中一帧，两边都要插，保持不动的位置也要插。</p>
+<p>表中左右按后视图区分。位置按 X、Y、Z 排列，单位 <strong>mm</strong>。界面显示米时，表中数字除以 1,000。以下是从模拟工程读回的数值，手动只插这几帧可近似动作，脚本则逐帧计算缓入缓出。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">模拟帧</th>
+<th>左侧控制器位置</th>
+<th>右侧控制器位置</th>
+<th>两个控制器的缩放 X、Y、Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>111.10, 261.11, 223.84</td>
+<td>78.88, 262.89, 223.84</td>
+<td>1, 1, 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>110.29, 264.00, 223.97</td>
+<td>79.70, 265.78, 223.97</td>
+<td>0.91, 1, 0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>112.84, 273.89, 224.62</td>
+<td>78.29, 275.41, 224.87</td>
+<td>0.91, 1, 0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>117.43, 274.91, 223.81</td>
+<td>76.26, 275.76, 225.33</td>
+<td>0.91, 1, 0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>129.64, 277.62, 221.64</td>
+<td>67.93, 277.18, 227.23</td>
+<td>0.91, 1, 0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td>135.10, 277.61, 219.84</td>
+<td>59.88, 277.39, 229.84</td>
+<td>0.91, 1, 0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td>136.10, 276.61, 218.84</td>
+<td>58.88, 276.39, 230.84</td>
+<td>0.91, 1, 0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">36</td>
+<td>136.10, 276.61, 218.84</td>
+<td>58.88, 276.39, 230.84</td>
+<td>1, 1, 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">45</td>
+<td>178.10, 295.61, 224.84</td>
+<td>16.88, 295.39, 224.84</td>
+<td>1, 1, 1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>第 9 帧先收紧抓点。</strong> 缩小控制器的 Z 轴，收窄两侧抓取的布片，这时两个控制器还靠得比较近。</li>
+<li><strong>第 16 帧看高度。</strong> 在这个姿势下，沿世界 +Y 移动才是把布提离腿面。从第 9 帧到这里，两个控制器各沿 +Y 提了约 10 mm。</li>
+<li><strong>第 16–28 帧向两侧拉。</strong> 左侧控制器先往 +X 拉约 22 mm，右侧稍晚往 −X 拉约 18 mm。左边向下，右边向上。两个控制器只绕 Y 轴转。第 16 帧左右分别为 0.16°、0.02°，第 18 帧 0.74°、0.35°，第 22 帧 2.30°、1.71°，第 28 帧起都保持 2.86°。</li>
+<li><strong>第 31–36 帧放松抓点。</strong> 位置先不动，只恢复缩放，让抓握力降到零，再把控制器移开。渲染脚本会让两根木棒撤离袜面。</li>
+</ul>
+<h2 id="section_5">5. 烘焙一次，检查这几帧</h2>
+<p>重新选中 <code>MIZI.White</code>，点 <strong>烘焙到新物体</strong>。看到「缓存就绪」后按 <code>Ctrl+S</code>。在模拟工程里按 <code>←</code>、<code>→</code> 逐帧查看。NeDO 只算第 1–48 帧。按第 6–8 节生成完整特写工程后，两个镜头在原时间轴第 949–1044 帧。<strong>渲染帧号 = 演示帧号 + 948</strong>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>演示帧</th>
+<th style="text-align: right;">渲染工程</th>
+<th>看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=9">9 · 夹紧</a></td>
+<td style="text-align: right;">957</td>
+<td>观察两个抓点附近的布片收窄</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=16">16 · 提起</a></td>
+<td style="text-align: right;">964</td>
+<td>两侧布片抬高，中间仍然连着</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=18">18 · 初裂</a></td>
+<td style="text-align: right;">966</td>
+<td>首次断开 3 条网格边，抓点之间出现小裂口</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=19">19–21 · 主破口</a></td>
+<td style="text-align: right;">967–969</td>
+<td>按两次 <code>→</code>。中间的横丝依次断开 5 根、1 根、1 根</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=26">26 · 网格止裂</a></td>
+<td style="text-align: right;">974</td>
+<td>代理布最后一条网格边断开，破口附近的线圈还会继续脱开</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=28">28 · 双棒撑开</a></td>
+<td style="text-align: right;">976</td>
+<td>累计脱开 92 针，左、右棒分别受到约 0.190、0.221 N 的反力</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=31">31 · 卸力</a></td>
+<td style="text-align: right;">979</td>
+<td>双棒阶段共脱开 99 针，开始松手。第 33 帧双棒局部反力归零</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=36">36 · 放开</a></td>
+<td style="text-align: right;">984</td>
+<td>两个抓点放开，布面落回腿上</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=48">48 · 留丝</a></td>
+<td style="text-align: right;">996</td>
+<td>主梯纹松开 26 针，上方和下方各有四道长短不一的细纹</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=66">66 · 挑起</a></td>
+<td style="text-align: right;">1014</td>
+<td>棒头托住左上弧边，观察弧边与腿面之间的空隙</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=69">69 · 开始脱圈</a></td>
+<td style="text-align: right;">1017</td>
+<td>上缘第一针脱开</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=75">75 · 反力峰值</a></td>
+<td style="text-align: right;">1023</td>
+<td>棒头承受约 3.79 N 的反力，累计脱开 38 针</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=76">76 · 续撕</a></td>
+<td style="text-align: right;">1024</td>
+<td>棒头撑住短线圈，累计脱开 46 针</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=79">79 · 停止扩展</a></td>
+<td style="text-align: right;">1027</td>
+<td>累计脱开 59 针，反力降到约 1.95 N</td>
+</tr>
+<tr>
+<td><a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=96">96 · 退出</a></td>
+<td style="text-align: right;">1044</td>
+<td>回到第 48 帧的机位，木棒已退出，上缘新撕开的缺口仍在</td>
+</tr>
+</tbody>
+</table></div>
+<p>前半段代理布共断开 <strong>22 条网格边</strong>，求解顶点从 7,104 增至 7,125。形成的 <strong>21 根横丝</strong>中，中心连续 7 根断开，剩下 <strong>14 根</strong>。每根分成 4 股，<strong>代理布的回放缓存里有 56 股</strong>。特写里的横档和细纹由下一节的脚本重新排布。两组抓点共 42 个，其中 3 个滑脱。RTX 5070 Laptop 上第 2–48 帧的求解均值为 <strong>50.20 ms/帧</strong>，不含投影和渲染。<a href="https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json">查看烘焙记录</a></p>
+<ul>
+<li>整个袜筒跟着抓点跑，先检查 <code>Cuffs</code> 权重和固定组选择。</li>
+<li>抓点滑走，核对「夹紧」是否早于大幅横拉，再试着提高「指腹摩擦」。抓住了仍拉不开，可适当降低「断裂拉伸比」。</li>
+<li>中间仍然排满横丝，保留「横丝断裂跨度」28，把「主破口大小」从 0.52 试着调到 0.65。若上下也断得太多，反向调小。只想让每束看起来更细密，改「每根横丝股数」。点 <strong>切回源网格</strong>，每次只改一项，再烘焙比较。</li>
+</ul>
+<h2 id="section_6">6. 双棒怎样把破口拉出竖纹</h2>
+<p><strong>先分清两个动作。</strong> 两根木棒撤离后，布要沿小腿半径落回去，裂口两边却不必完全合拢。只增加横丝数量，布边依然会把丝带回去。这个镜头在读取缓存时分别控制这两个方向。下面是案例脚本的做法，具体命令见<a href="https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi">复现步骤</a>。</p>
+<ol>
+<li>保留同一份 <code>NeDO_Cache/take_…</code> 里的 <code>cloth.pc2</code>、<code>rungs.pc2</code>、<code>rung_fibers.pc2</code> 和 <code>topology.npz</code>。前两份 PC2 保存布片和承力横丝，第三份保存分股回放。<code>fit.py</code> 从第 31 帧起，在绕腿角度和沿腿高度上保留该帧的部分拉伸，让布面仍能沿半径落回去。它同时调整破口中段和两端的局部轮廓，布边与丝线一起移动。</li>
+<li>运行 <code>cover.py</code>。<code>fit.py</code> 从原始缓存中追踪两片抓握区，以夹紧的第 9 帧为起点计算两个抓点的位移。<code>ladder.py</code> 调用插件的 <code>spread_physics.solve()</code> 算出棒头受力后的位移、反力和各列已脱开的针数。线圈脱开会改变织物对两根木棒的阻力。<code>cover.py</code> 输出的遮罩图里，红通道记录带细丝的开口，绿通道记录边缘、纵纹和接触阴影，蓝通道记录去掉细丝的开口。</li>
+<li><code>render.py</code> 读取原工程、同一次烘焙和遮罩图，给 <code>body_base</code> 的网格副本写入 <code>FlexoraBind</code> 参考位置。材质用它找到裂口，原 UV 继续定位织纹。<code>pinch.py</code> 把接触点相对目标的偏移应用到两侧隆起的局部布片，圆头木棒跟着这片布移动。布片保留原 UV、顶点色和材质，拉伸时透光纹理变疏。棒头位置还会根据布面、纱线和腿部间隙调整。原角色骨架和场景灯光保留。</li>
+</ol>
+<h3 id="section_7">检查两根木棒和纱线</h3>
+<p>在大纲视图展开 <code>Flexora · Spread</code>，两根棒分别是 <code>Flexora · Spreader.L</code> 和 <code>Flexora · Spreader.R</code>。选中其中一根后按小键盘 <code>.</code>，绕到侧面看圆头贴着布边的位置。小键盘 <code>0</code> 返回相机。</p>
+<ul>
+<li>转到 <strong>957</strong> 帧，再逐帧走到 <strong>979</strong> 帧。选中一根木棒，在「物体属性 → 自定义属性」中读 <code>force_N</code> 和 <code>broken</code>。前者是这根棒的反力大小，后者是整片局部模型累计脱针数，两根棒显示的总数相同。每侧另有 26 根细纱沿半径 5.6 毫米的棒头弯曲。选中 <code>Flexora · Caught wales</code>，按 <code>H</code> 隐藏这层细纱即可对比，按 <code>Alt+H</code> 恢复。</li>
+<li>想改撕开时机或拉距，在代理布工程里调整第 4 节的抓点轨迹，重新烘焙，再生成两段镜头。只移动渲染工程中的木棒不会重算前 48 帧。想改的是棒头粗细，可调整 <code>pinch.py</code> 的 <code>spread()</code> 中的 <code>radius</code>，重新运行 <code>render.py</code> 和 <code>hook.py</code>，并复查木棒与腿面是否穿插。</li>
+</ul>
+<h3 id="section_8">哪一针会先松开？</h3>
+<p>代理布上的第一根横丝在第 19 帧断开。这时主梯纹和八条候选竖纹开始按各自的受力计算。每列先检查靠近破口的一针。它扛不住时，下一针才接着承力。一针松开后，两根棒能继续向外移动，其他列的受力也随之改变。如果棒头停在拉开的位置，仍在受力的针有可能继续松脱。解除夹持后，已脱开的线圈不会重新扣上。可延伸的方向和上限仍由原始破口轮廓决定。</p>
+<p>打开<a href="https://recode2025.github.io/Flexora/?v=1.9.0&amp;scene=mizi&amp;lang=zh&amp;frame=21">第 21 帧</a>，展开「双棒反力与逐列脱圈数」。这一帧两棒反力达到峰值，左棒约 <strong>0.250 N</strong>，右棒约 <strong>0.279 N</strong>，累计脱开 <strong>25 针</strong>。按 <code>→</code> 到第 31 帧，反力已下降，累计脱针增至 <strong>99 针</strong>。其中主梯纹 26 针，上方四列依次为 17、6、6、10 针，下方四列为 8、5、14、7 针。第 33 帧后仍保留这些数。播放器进入单棒特写后，双棒表格停在第 48 帧，后段的单棒脱针数单独统计。</p>
+<p><strong>只改拉距会怎样？</strong> 固定主破口起裂时机和夹持时序，按比例缩放局部模型收到的左右抓点位移。下表不改变 NeDO 的代理布缓存。反力和针数用于对比这次动画，材料常数未经实物标定。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">抓点位移</th>
+<th style="text-align: right;">左棒峰值反力</th>
+<th style="text-align: right;">右棒峰值反力</th>
+<th style="text-align: right;">双棒阶段累计脱针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">0.062 N</td>
+<td style="text-align: right;">0.063 N</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">0.156 N</td>
+<td style="text-align: right;">0.172 N</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">0.230 N</td>
+<td style="text-align: right;">0.258 N</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0.250 N</td>
+<td style="text-align: right;">0.279 N</td>
+<td style="text-align: right;">99</td>
+</tr>
+</tbody>
+</table></div>
+<p>查看<a href="https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json">逐帧数据</a>中的 <code>spread.frames</code> 和 <code>spread.displacement_sweep</code>。要从自己的缓存生成同样的报告，在仓库根目录运行 <code>python examples/mizi/spread_report.py dist/mizi-take</code>，把最后一个参数换成实际缓存目录。</p>
+<p>想让同一段拉扯更难脱针，可以把 <code>ladder.py</code> 中 <code>spread_load()</code> 的 <code>strength</code> 默认值从 1.0 调到 1.5，再按相同设置生成遮罩、双棒镜头和后半段。用自己的独立网格时，直接在插件里调整「双棒脱圈强度」，点 <strong>烘焙双棒逐针撕裂</strong>。详见<a href="Arch-tear-zh.html">第 6 节的抓点关键帧练习</a>。</p>
+<p>下面的参数在 <code>examples/mizi/ladder.py</code>，以当前破口宽度为单位。每次先改一项，换新路径重跑 <code>cover.py</code> 和 <code>render.py</code>。把渲染命令末尾的 <code>all</code> 换成 <code>28 48</code>，先对照双棒撑开和撤离后的两个状态。确认后再运行 <code>hook.py</code> 更新第二段镜头，无需重烘焙前半段的代理布。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想调整哪里</th>
+<th>在 <code>ladder.py</code> 中怎么改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上缘的拱高</td>
+<td>把 <code>ARCH_HEIGHT</code> 从 0.351 调到 0.30，上缘就会平一些。</td>
+</tr>
+<tr>
+<td>梯纹偏左的程度</td>
+<td>把 <code>LADDER_OFFSET</code> 从 −0.265 往 0 调，梯纹会靠近中间。</td>
+</tr>
+<tr>
+<td>梯纹可用长度和两道横档</td>
+<td><code>LADDER_LENGTH</code> 为 1.16，调小会减少主梯纹可供脱开的行数。<code>BARS</code> 每一对数值控制一道横档离下沿的距离和厚度。力道较小时，梯纹可能还没有延伸到第二道横档。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section_9">调整双棒撤离后的回弹</h3>
+<p><strong>想少回弹一点</strong>，可以在 <code>fit.py</code> 把 <code>SET</code> 从 0.70 试着调到 0.80。想多回弹，试 0.50。设成 0 会关闭这项回缩限制，局部轮廓和梯纹处理仍然保留。改完同样从 <code>cover.py</code> 开始重做后续步骤。改变放开抓点的时间时，除了重烘焙，还要同步调整 <code>fit.py</code> 的 <code>HOLD_FRAME</code>、<code>ladder.py</code> 的抽丝和释放时段、<code>pinch.py</code> 的双棒接触和布片动画时段，以及 <code>render.py</code> 中遮罩的过渡时间。</p>
+<p><code>SET</code> 控制裂口两侧的位置，和面积不成正比。下图用同一次烘焙、同一台相机渲染第 48 帧。左边设为 0，右边设为 0.70。比较拱形开口的宽度和左下梯纹的长度，再看周围贴在原位的织纹。</p>
+<p><img alt="第 48 帧同机位对照，左侧正常收拢，右侧保留部分拉伸" src="../media/mizi-recoil.jpg?v=1.9.0" /></p>
+<p>把袜面沿圆柱展开，只量主破口的面积，排除梯纹和其他窄纹。用演示第 43–48 帧的平均面积除以各自在第 1–48 帧的峰值，左图这组得到 <strong>0.2%</strong>，右图这组为 <strong>86.0%</strong>。这个比例描述镜头里主破口保留了多少。脚本仅读取 PC2 文件，原求解结果保持不变。</p>
+<h2 id="section_10">7. 同一帧检查织纹和横丝</h2>
+<p>打开生成的 <code>WhiteStocking_MIZI-Flexora.blend</code>，时间轴输入 <strong>996</strong>。切到「着色」工作区，选中 <code>body_base</code>，在着色器编辑器里找到 <code>StockingWhite · Flexora</code> 材质中的 <strong>Flexora · 贴合抽丝</strong> 节点组。看不到节点时把鼠标放到节点区，按 <code>Home</code> 框显全部。</p>
+<p>保持这一帧和同一台相机，依次试下表的设置，按 <code>F12</code> 渲染。保留「原织纹」输入连线和「帧」动画。木棒撑着袜面时，局部立体布片也参与渲染。第 48 帧两根木棒已经撤离，单棒还没伸进来，适合做材质对照。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想看什么</th>
+<th style="text-align: right;">撕裂</th>
+<th style="text-align: right;">横丝</th>
+<th>脚本帧参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原作材质</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td><code>i48</code></td>
+</tr>
+<tr>
+<td>裂口形状</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td><code>p48</code></td>
+</tr>
+<tr>
+<td>裂口和残留横丝</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td><code>48</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>打开「横丝」时，材质还会使用同一张遮罩显示边缘纵纹和裂口内的近似接触阴影。</p>
+<p><strong>怎样检查贴合和纹理？</strong> 先看小腿轮廓，再放大裂口旁边的织纹。切换三种状态时，轮廓应该保持一致，完整区域的织纹也应停在原位。</p>
+<ul>
+<li>织纹变平或颜色改变，先检查材质里的 <code>StockingStretchMask</code>、<code>StockingDarkArea</code>、<code>StockingTearMask</code> 和凹凸节点是否仍按原样连着。别把模拟遮罩接到原贴图的颜色输入上。</li>
+<li>只看到代理布和碰撞体，检查是不是打开了模拟工程 <code>MIZI-Take.blend</code>。双棒撑开、单棒续撕和局部布片都在完整特写工程中查看。</li>
+<li>换了一次烘焙却还在显示旧裂口，确认遮罩和渲染用的是同一份新缓存。新烘焙后按 <code>cover.py</code>、<code>render.py</code>、<code>hook.py</code> 的顺序更新。</li>
+</ul>
+<p>这套做法适合贴腿的抽丝特写。原角色的腿部网格没有切开，裂口里显示的是原材质中的皮肤。要查看未经画面调整的原始布面运动，可以打开模拟工程逐帧看。要近看一根纱如何脱圈，可以从<a href="First-bake-zh.html">逐针编织练习</a>开始。</p>
+<h2 id="section_11">8. 用圆头木棒从破口左上缘继续撕</h2>
+<p><img alt="第 76 帧，圆头木棒把上缘挑起，新脱开的短线圈垂在棒头旁，周围的织纹跟着弯曲" src="../media/mizi-lift.png?v=1.9.0" /></p>
+<h3 id="section_12">打开特写工程，找到木棒的接触点</h3>
+<ol>
+<li>用 Blender 5.2 读取第 6 节 <code>render.py</code> <strong>另存的工程</strong>，运行 <code>examples/mizi/hook.py</code>。参数依次是前半段使用的缓存目录、新输出目录和 <code>all</code>，会渲染第 49–96 帧。把 <code>all</code> 换成 <code>76 96</code> 可以先看两张图。两种方式都保存完整的 96 帧工程。<a href="https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi">可复制的 PowerShell 命令</a></li>
+<li>两个目录里都有 <code>WhiteStocking_MIZI-Flexora.blend</code>。打开 <strong><code>hook.py</code> 输出目录</strong>中的文件。时间轴应停在 <strong>976</strong>，对应演示第 <strong>28</strong> 帧的双棒撑开。转到 <strong>1024</strong>，查看第 <strong>76</strong> 帧的单棒续撕。按 <code>F12</code> 查看这一帧的光照和织纹。</li>
+<li>在大纲视图展开 <code>Flexora · Under the rim</code>。球形空物体 <strong>Flexora · Rod contact</strong> 是受力后的接触点，整根木棒网格 <code>Flexora · Beech dowel</code> 跟着它移动。坐标轴形的 <code>Flexora · Pull target</code> 记录输入轨迹。按 <code>Shift+Alt+Z</code> 可切换叠加层。按住中键转到侧面观察两个位置的差距，小键盘 <code>0</code> 回到相机。</li>
+<li>选中 <strong>Flexora · Rod contact</strong>，打开「物体属性 → 自定义属性」。<code>force_N</code> 是当前袜面对棒头的反作用力大小，单位为牛顿。<code>broken</code> 是这次续撕累计脱开的针数。用 <code>←</code>、<code>→</code> 在工程第 <strong>1023–1027</strong> 帧来回看，随着更多线圈脱开，木棒受到的阻力开始减小。</li>
+</ol>
+<h3 id="section_13">先微调画面，再决定是否重算</h3>
+<p>停在 <strong>1024</strong> 帧，用全局坐标系，选 <strong>Flexora · Rod contact</strong>，在 3D 视图按 <code>G</code>、<code>X</code>，输入 <code>0.002</code>，让木棒整体横移 2 毫米。布片和上缘纱线会一起移动。按 <code>Esc</code> 取消，或回车确认，再把鼠标悬停在「项目 → 位置」上按 <code>I</code> 更新关键帧。改动后，从侧面检查棒头与袜面的间隙。</p>
+<p>这样做只调整局部的支撑位置。已经脱开的针数和反力曲线保持原值。要改变脱圈结果，改的是<strong>目标轨迹</strong>。可以先在当前工程里小幅调整，也可以从前半段的文件重新生成镜头。</p>
+<h3 id="section_14">在已有的 MIZI 工程里重算一次</h3>
+<ol>
+<li>把 1.9.0 版特写工程另存一份，保留完整的 Flexora 源码目录。转到 <strong>1024</strong> 帧，选中坐标轴形的 <strong>Flexora · Pull target</strong>。按 <code>G</code>、<code>Y</code>，输入 <code>-0.002</code>，回车。这个机位上，全局 Y 负方向大致朝向小腿。把鼠标放在「项目 → 位置」字段上按 <code>I</code> 插帧。这里只改一个关键帧。</li>
+<li>切到「脚本编写」工作区，在<strong>文本编辑器</strong>选择「文本 → 打开」，从源码目录中打开 <code>examples/mizi/retake.py</code>。鼠标留在文本编辑器上，按 <code>Alt+P</code> 运行。脚本读取 49–96 帧的目标位置，重新计算脱圈、反力、木棒接触点的位置和上缘形态键。只移动目标不会触发这一步。如果提示找不到 <code>needle.py</code>，检查是否用「打开」载入了源码目录里的文件。</li>
+<li>选回 <strong>Flexora · Rod contact</strong>。在发布镜头的副本上试这一步，<strong>1024</strong> 帧的 <code>broken</code> 从 46 变成 <strong>44</strong>，<strong>1044</strong> 帧从 59 变成 <strong>55</strong>。用侧视图检查棒头和棒身是否穿过布边。确认后按 <code>Ctrl+S</code> 保存。重算会改写木棒接触点的关键帧，此前对球形空物体的预览调整需要重新做。</li>
+</ol>
+<p><code>retake.py</code> 用于原轨迹附近的小幅修改，沿用当前上缘的网格和余丝数量。大幅移动木棒、改变伸入方向或遇到穿插时，请按下表第一行重新生成镜头，核对棒头和布边的间距。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>你正在改什么</th>
+<th>在哪里改</th>
+<th>怎么重算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从头生成 MIZI 的续撕镜头</td>
+<td>在 <code>examples/mizi/needle.py</code> 的 <code>pull()</code> 中修改 <code>poses</code></td>
+<td>重新用 <code>render.py</code> 保存的文件和同一份缓存运行 <strong><code>hook.py</code></strong>，换一个尚不存在的输出目录。保留前 48 帧和原遮罩</td>
+</tr>
+<tr>
+<td>下载的独立样布</td>
+<td>编辑 <code>Tip · 指尖目标</code> 的位置关键帧。可在第 80 帧把 Z 位置改小，再悬停按 <code>I</code> 插帧</td>
+<td>选回 <code>03 · 拱形破口</code>，按 <strong>N → Flexora → 指尖续撕 · 逐针双向受力 → 烘焙指尖续撕</strong>。观察 <code>Response · 受力指尖</code> 和面板的脱针数</td>
+</tr>
+<tr>
+<td>自己的独立袜面</td>
+<td>在<a href="Arch-tear-zh.html">拱形破口工具</a>生成的副本上，给指尖目标设置位置关键帧</td>
+<td>选中破口网格，点 <strong>烘焙指尖续撕</strong>。改轨迹或材料强度后再点一次</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section_15">试一次轻拉对照</h3>
+<p><code>poses</code> 每行依次为演示帧号、沿破口左右的位置、高于两角连线的距离和朝袜面外侧的抬起量，后三个数的单位都是毫米。这里用破口的局部坐标。最后一项沿布面外法线，和 Blender 的世界 Z 轴方向不同。</p>
+<p>这里从原始轨迹重新开始。脚本会在第 73、76、79 帧之间插值，所以改动中间的点也会影响相邻帧，和上一节只改一个世界坐标关键帧的结果不同。</p>
+<p>在 <code>needle.py</code> 找到 <code>(76, -7.0, 15.6, 25.0)</code>，只把最后的 <code>25.0</code> 改为 <code>23.0</code>。执行上表第一行的操作，先渲染 <code>76 96</code>。下面两组数据由同一套局部求解器算出，区别只有这一处目标高度。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">第 76 帧的目标抬起量</th>
+<th style="text-align: right;">受力后棒头接触点实际抬起</th>
+<th style="text-align: right;">第 76 帧已脱开</th>
+<th style="text-align: right;">第 96 帧累计脱开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25 mm，发布镜头</td>
+<td style="text-align: right;">21.09 mm</td>
+<td style="text-align: right;">46 针</td>
+<td style="text-align: right;">59 针</td>
+</tr>
+<tr>
+<td style="text-align: right;">23 mm，轻拉对照</td>
+<td style="text-align: right;">19.49 mm</td>
+<td style="text-align: right;">39 针</td>
+<td style="text-align: right;">50 针</td>
+</tr>
+</tbody>
+</table></div>
+<p>原动作在第 75 帧的反力最大，约 <strong>3.79 N</strong>。第 79 帧累计脱开 <strong>59 针</strong>，分布在 <strong>14 列</strong>，最深处 <strong>5 排</strong>。到第 96 帧，木棒已经退出，反力回到 0。对比第 49 帧尚未勾住的上缘，布边顶点沿世界 Z 轴最多升高约 <strong>6.09 mm</strong>。这些数值描述这组动画参数下的模拟，未用真实袜料做力学标定。</p>
+<p><img alt="第 96 帧，木棒退出后左上缘仍向上敞开，新的小线圈和原来的梯纹都保留" src="../media/mizi-after.png?v=1.9.0" /></p>
+<h3 id="section_16">这个镜头怎样保住原织纹</h3>
+<ul>
+<li><strong>受力与脱圈</strong>　<code>needle.py</code> 调用插件同一份 <code>nedo_cloth/hook_physics.py</code>。上缘取 33 列、17 排线圈。棒头沿用插件的指腹接触模型，接触半径为 6.8 mm，断裂载荷倍率为 1.55。线圈受到棒头的挤压和摩擦，也会把阻力传给木棒。破口边缘的线圈受力累积到阈值后脱开，下一排开始承力。木棒退出后已脱开的线圈保持分离。</li>
+<li><strong>布片与余丝</strong>　<code>hook.py</code> 从第 48 帧的原曲面采样位置、UV、顶点色和 <code>FlexoraBind</code>。它把原织纹放在 <code>Flexora · Lifted knit</code> 上，边缘和短纵纹放在 <code>Flexora · Rim threads</code> 上。<code>needle.slide()</code> 根据各列第一针仍连接的线圈调整布边，<code>fringe()</code> 在脱圈处留下短弯丝。形态键记录开口变化，几何节点跟随木棒接触点把布片向外撑起。周围的袜面继续贴腿。</li>
+<li><strong>木棒</strong>　<code>dowel.py</code> 创建长约 22 厘米、半径 6.8 毫米的圆头榉木棒。受力后整根木棒跟着接触点移动，棒身保持原形。<code>hook.py</code> 让木棒绕接触处转动，逐帧检查棒身与布边、纱线的间隙。转向时沿棒身回撤最多 2.35 毫米，给腿面留出空间。局部求解只计算圆头与线圈的接触。改变轨迹后，还要从侧面核对棒身与腿面、布边的距离。</li>
+</ul>
+<p>如果拖动接触点时只有木棒在动，先回到 <strong>1024</strong> 帧，确认选的是球形空物体 <strong>Flexora · Rod contact</strong>，并让它靠近上缘。只看到前半段的双棒撑开时，检查是否打开了 <code>render.py</code> 输出目录中的同名工程。如果提示 <code>Check shaft clearance</code>，先检查报错帧附近的目标位置，减少单次抬起或横移的幅度。</p>
+<p><a href="Arch-tear-zh.html">在自己的布面上生成破口</a> · <a href="Recipes-zh.html">其他织物的做法</a> · <a href="Troubleshooting-zh.html">排查缓存和穿模问题</a></p></article>
+<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/WhiteStocking-MIZI-zh.md">查看 Markdown</a>
+<a href="Troubleshooting-zh.html">常见问题 →</a></footer>
+</main>
+</div>
+</body></html>

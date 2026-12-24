@@ -241,6 +241,10 @@ $b = "C:\Blender\blender.exe"
 
 ## 更新 Wiki 和案例
 
-[Wiki 首页](../wiki/Home.md)及其余五篇教程保存在 `wiki/`。使用 Python 3.12 或更高版本，在文档环境安装 `python -m pip install Markdown==3.10.2`，从仓库根目录运行 `python scripts/build_wiki.py`。同时提交 Markdown 与生成的 `docs/wiki/*.html`。样式在 `docs/wiki/wiki.css`。本地运行 `python -m http.server 8000 --directory docs` 可预览演示站和 Wiki。
+[英文首页](../wiki/Home.md)、[中文首页](../wiki/Home-zh.md)及六组教程保存在 `wiki/`。英文文件沿用原名，中文版加 `-zh`。标题后的第一行导航先链接同一篇的另一种语言，其余链接留在当前语言。两版的二级标题顺序要一致，方便读者从目录跳到某节后切换语言。演示链接写明 `lang=en` 或 `lang=zh`。
+
+使用 Python 3.12 或更高版本，在文档环境安装 `python -m pip install Markdown==3.10.2`，从仓库根目录运行 `python scripts/build_wiki.py`。同时提交 Markdown 与生成的 `docs/wiki/*.html`。样式和语言切换在 `docs/wiki/wiki.css` 和 `docs/wiki/wiki.js`。本地运行 `python -m http.server 8000 --directory docs` 可预览演示站和 Wiki。
+
+更新 GitHub Wiki 时，另外克隆 `https://github.com/recode2025/Flexora.wiki.git`，例如放到 `../Flexora.wiki`。运行 `python scripts/build_wiki.py --github-dir ../Flexora.wiki`，会同时生成 Pages 网页、转换 GitHub Wiki 的文章与配图链接，并更新双语侧栏。检查两个仓库的改动，分别提交和推送。
 
 MIZI 案例的输入、对照组和渲染命令见 [examples/mizi](../examples/mizi/)。公开仓库仅保存复现脚本、统计、截图和渲染媒体。原始模型、贴腿渲染工程、遮罩图集和模拟缓存保留在本机。

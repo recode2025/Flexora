@@ -1,157 +1,159 @@
-# 从布面裂口到两层纱线，怎么选模拟方法
+# Choosing a simulation for your shot
 
-[Wiki 首页](Home.md) · [第一次烘焙](First-bake.md) · [画权重和做抓握动画](Panel.md) · [排错](Troubleshooting.md)
+[简体中文](Recipes-zh.md) · [Wiki home](Home.md) · [First bake](First-bake.md) · [Paint weights and animate grips](Panel.md) · [Troubleshooting](Troubleshooting.md)
 
-先定下镜头最近能看清什么。如果镜头里看得见织物上的印花，却分不清每一个线圈，从面片开始。只有需要看纱线互相穿过、脱圈或某一股单独断开时，才值得增加几何量。
+Start with the closest view in the shot. If you can see the print but individual loops are too small to distinguish, use a sheet. Add yarn geometry when the camera needs to see loops interlock, slip free or break one ply at a time.
 
-| 想看到的效果 | 选什么 | 先准备什么 |
+| What you want to see | Which tool to use | What to prepare |
 | --- | --- | --- |
-| 两根木棒撑开一个已有破口，逐列拉出竖纹 | [双棒撕裂与指尖挑起](Arch-tear.md)第 6 节 | 先生成拱形破口，再指定两个动画抓点，无需 CUDA |
-| 从破口内侧挑起弧边，继续撕开上缘 | [指尖续撕](Arch-tear.md)第 3 节 | 独立的有面网格和 3D 游标。可自动创建指尖控制点，无需 CUDA |
-| 已有拱形破口，指尖拉到一半被纱线牵住，继续用力又撕开一截 | [烘焙指尖续撕](Arch-tear.md) | 给目标位置和勾住程度插帧。无需 CUDA，适合固定姿势的单指特写 |
-| 衣料沿拉力裂开，保留印花 | 普通衣料 | 单层、边长较均匀的带面网格 |
-| 贴身袜料抽开，裂口之间留细丝 | 丝袜 · 抽丝，关闭逐针编织 | 独立袜面可直接模拟。袜子和腿共用一个表面时，见 [WhiteStocking_MIZI](WhiteStocking-MIZI.md) |
-| 纱线弯成线圈，一针针松脱 | 丝袜 · 抽丝，开启逐针编织 | 方向连续的规则四边面 |
-| 网眼收窄、绷断、线头回弹 | 渔网袜 · 逐线 | 真正的线网，或能转成菱形网眼的表面 |
-| 近看一束里的几股先后断开 | 逐针或渔网，再启用微纤维和全空间碰撞 | 先让单束模式的运动正确 |
-| 同一双手拉开两件能互相接触的衣物 | 两件都开启全空间碰撞，联合烘焙 | 两件源网格、各自的顶点组、共用或独立的控制器 |
+| Two dowels spread an existing opening and pull runs along separate columns | [Two-dowel tear](Arch-tear.md), section 6 | Create an arch tear and assign two animated grips. Works without CUDA. |
+| A fingertip lifts the curved rim from inside and tears the upper edge | [Rim pull](Arch-tear.md), section 3 | Use a separate mesh with faces and place the 3D cursor. Flexora can create the fingertip control. Works without CUDA. |
+| Yarn catches the fingertip halfway through a pull, then releases under greater tension | [Bake Rim Pull](Arch-tear.md) | Key the target position and hook engagement. For a single finger in a fixed-pose close-up. Works without CUDA. |
+| Cloth splits under tension while keeping its print | Woven Cloth | A single layer of faces with fairly even edge lengths |
+| Fitted hosiery develops a ladder with fine strands across the gap | Hosiery · Laddering with Individual Stitches off | Simulate a separate stocking mesh directly. If the leg and stocking share a surface, see [WhiteStocking_MIZI](WhiteStocking-MIZI.md). |
+| Yarn bends into loops that slip free one stitch at a time | Hosiery · Laddering with Individual Stitches on | A regular quad grid with consistent row and column directions |
+| Net openings narrow, strands snap and free ends recoil | Fishnet · Individual Strands | An actual network of edges or a surface suitable for conversion into a diamond net |
+| Plies in one yarn break in sequence in a close-up | Individual stitches or fishnet with Microfibers and Full 3D Ply Collisions | Get the motion right with a single bundle first. |
+| The same hands pull two interacting garments | Full 3D Ply Collisions on both garments, then a joint bake | Two source meshes, their own vertex groups and shared or separate controllers |
 
-以下设置适用于 [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0)。改变物理求解参数后需要重新烘焙。为了看清改动的影响，先固定动作、帧率、质量和随机种子。
+The settings below apply to [Flexora 1.9.0](https://github.com/recode2025/Flexora/releases/tag/v1.9.0). Bake again after changing physics settings. Keep the motion, frame rate, quality and random seed fixed while comparing results.
 
-[![机织布、针织面片和菱形渔网在相同方向拉伸下的表现](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=zh&frame=27)
+[![Woven cloth, a hosiery sheet and a diamond net under the same direction of stretch](../docs/media/fabrics.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=en&frame=27)
 
-[逐帧比较三种样布](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=zh&frame=27)，留意斜向裂口、残余横丝与逐根断线的区别。
+[Compare the three swatches frame by frame](https://recode2025.github.io/Flexora/?v=1.9.0&scene=fabrics&lang=en&frame=27). Look for the diagonal split, the surviving cross threads and the individual net strands snapping.
 
-## 1. 普通衣料，把第一道裂口放在指定位置
+## 1. Start a tear at a specific spot in woven cloth
 
-**练习**。先点「拉伸 → 衣料」，用均衡档烘焙。左右边缘会逐渐分开，中央有一条偏斜的弱区。暂停在第一道裂口出现时，看看它是否从那一带起裂。
+**Try the sample.** Click **Stretch → Woven** and bake at **Balanced** quality. The left and right edges move apart. Pause at the first split and check whether it starts along the slanted weak strip in the center.
 
-**换成自己的网格**。选「普通衣料」，勾选「允许撕裂」。固定一端，另一端用控制器拉动，或让两端固定点随形态键向相反方向运动。给预期断点画一小条 `Weak` 顶点组，中心 0.8、边缘 0.4，指定给「易撕区」。先用断裂拉伸比 **1.42**，裂尖扩展 **0.30**，方向性 **0.12**。
+**Use your own mesh.** Choose **Woven Cloth** and enable **Allow Tearing**. Pin one end and pull the other with a controller, or drive pins at both ends in opposite directions with shape keys. Paint a narrow vertex group named `Weak` where you want the split to start. Try 0.8 in the center and 0.4 at the edges. Assign it to **Weak Region**. Start with **Break Stretch Ratio** at **1.42**, **Crack Tip Propagation** at **0.30** and **Anisotropy** at **0.12**.
 
-弱区改变局部强度。若某条边两端权重都为 1，弱区这一项会将基准断裂应变降低 72%。其他地方拉得足够紧也会开裂。想让裂口往特定方向延伸，可先画窄一些的弱区，再看是否需要提高方向性。
+The weak region changes local strength. If both endpoints of an edge have weight 1, this setting reduces the baseline breaking strain by 72%. A sufficiently tight pull can still tear the surrounding cloth. To steer the tear, narrow the weak region first, then decide whether to increase anisotropy.
 
-**怎么判断网格够不够密**。放大裂口。若裂口只能顺着几条特别长的三角边拐弯，先把「局部细分」调到 1，并指定易撕区。若裂口一下贯穿整个中段，先缩短弱区或减小权重，保持其他数值不动。
+**Check the mesh density.** Zoom in. If the split can only turn along a few very long triangle edges, assign the weak region and set **Local Refinement** to 1. If the whole center tears through at once, shorten the weak region or lower its weights while keeping the other values fixed.
 
-## 2. 面片丝袜，保留原来的图案和顶点色
+## 2. Keep the original print and vertex colors on a hosiery sheet
 
-先在大纲视图里找到袜面，临时隐藏，再打开可见性。如果腿也跟着消失，检查它们是否**共用同一片曲面**。只靠材质表现袜筒时，直接用这片网格做撕裂，烘焙结果里的腿也会裂开。[MIZI 案例](WhiteStocking-MIZI.md)把一份小腿曲面复制到单独的工程里算撕裂。两根木棒撑起的位置用局部布片表现高度，裂口和横丝投影到原材质副本上。贴腿区域的织纹仍由原 UV 和顶点色控制。
+Find the stocking in the Outliner. Hide it briefly, then show it again. If the leg also disappears, check whether the two **share a single surface**. Tearing a mesh that uses a material to depict the stocking will split the leg in the baked result too.
 
-**袜面是独立网格**时，按下面的步骤做。烘焙后可以直接看到它离开腿面时的褶皱。
+The [MIZI walkthrough](WhiteStocking-MIZI.md) uses a copy of the calf surface in a separate simulation project. A local fabric patch gives height to the area lifted by the two dowels. The opening and cross threads are projected onto a copy of the original material. The original UVs and vertex colors still control the weave where the knit hugs the leg.
 
-1. 另存工程。把时间轴停在烘焙起始帧，临时关闭实体化和过高的视图细分。看侧面，先处理已经穿过身体的布面。带骨骼或形态键的衣物会以该帧的可见形状作为起点。
-2. 选「丝袜 · 抽丝」，关「逐针编织」。固定袜口或腰口，把腿部或身体的简化模型指定为「碰撞体」。身体网格法线朝外，动画期间保持拓扑不变。
-3. 左右各画一小块抓握组，控制器先把布提离身体，再沿表面向两侧拉开。具体按键见[面板和抓握](Panel.md)。在两块抓区之间画一条从中间向边缘渐弱的易撕区。
-4. 检查活动 UV。若 UV 的竖向沿袜长，选 **UV · V 方向**，横向沿袜长就选 **UV · U 方向**。没有有效 UV 时按物体 Z 轴回退，也可明确指定衣物的局部轴。
-5. 从下表第一列试一遍。局部网格已够密时可把细分设为 0。
+**If the stocking has its own mesh**, follow these steps to see folds form as the fabric lifts away from the leg.
 
-| 参数 | 自有网格试算 | 观察和修改 |
+1. Save a copy. Go to the bake start frame. Temporarily disable Solidify and any excessive viewport subdivision. Check from the side and fix any cloth already inside the body. For rigged garments or shape keys, the visible shape at this frame becomes the starting pose.
+2. Choose **Hosiery · Laddering**. Turn off **Individual Stitches**. Pin the cuff or waistband. Assign a leg or simplified body mesh as the **Collider**. Face its normals outward and keep its topology constant through the animation.
+3. Paint a small grip group on each side. Animate the controllers lifting the fabric clear of the body, then pulling apart along the surface. See the [panel and grip guide](Panel.md) for the keys. Between the two patches, paint a weak strip that fades from the center toward its edges.
+4. Check the active UV map. For **Run Direction**, choose **UV · V Axis** if the stocking length runs vertically in UV space, or **UV · U Axis** if horizontally. Without valid UVs, Flexora falls back to local Z. You can also choose a local object axis directly.
+5. Try the values below. If the mesh is already dense enough around the split, set **Local Refinement** to 0.
+
+| Setting | Starting value | What to look for |
 | --- | ---: | --- |
-| 断裂拉伸比 | 1.68 | 夹紧时就破，先提高阈值或减小抓区附近的弱化 |
-| 方向性 | 0.82 | 裂纹转了 90° 时先换 U/V |
-| 局部细分 | 1 | 让裂纹在易撕区有更多路径 |
-| 残留横丝比例 | 0.75 | 裂口太干净可升到 0.9。设为 0 可对照有无横丝 |
-| 横丝断裂跨度 | 6 | 单位是裂口附近的原始边长。想让横丝多撑一会儿，可试 8–10 |
-| 主破口大小 | 0.52 | 优先拉断起裂点附近的横丝。设为 0 可比较原来的均匀断裂跨度 |
-| 每根横丝股数 | 4 | 回放时每束显示 4 股。先用 1 股调动作，确认断点后再用多股烘焙 |
-| 线半径 | 0.13 毫米 | 影响横丝粗细。先确认衣物尺寸，再看渲染效果 |
+| Break Stretch Ratio | 1.68 | If the cloth splits as the grips close, raise the threshold or reduce the weak weights near the grips. |
+| Anisotropy | 0.82 | If the run turns 90°, try switching U and V first. |
+| Local Refinement | 1 | Give the crack more paths through the weak region. |
+| Cross Thread Retention | 0.75 | Raise it to 0.9 for more strands across the opening. Try 0 for a comparison without them. |
+| Cross Thread Break Span | 6 | Measured in original edge lengths near the split. Try 8–10 to let threads stretch farther before breaking. |
+| Main Opening Size | 0.52 | Threads near the first break fail earlier. Set to 0 to compare against the original uniform break span. |
+| Plies per Cross Thread | 4 | Show four plies per thread during playback. Tune the motion with one ply and rebake with more once the breaks look right. |
+| Yarn Radius (mm) | 0.13 | Sets thread thickness. Check garment scale before judging it in the render. |
 
-「手撕 → 丝袜」样布为了突出横丝，用的是比例 **0.92**、跨度 **9**。面片结果会保留材质槽、UV 和常用颜色属性，横丝由独立子物体显示。若横丝颜色不对，检查第一个非空材质是否依赖原表面 UV。
+The **Hand Tear → Hosiery** sample makes cross threads easy to see with retention **0.92** and a break span of **9**. The sheet keeps material slots, UVs and common color attributes. A separate child object displays the cross threads. If the thread color looks wrong, check whether the first nonempty material relies on the original surface UVs.
 
-**想要中间破开、上下两段还挂着细丝？** 保持抓握动作不变，把残留横丝比例提到 1，先用单股、主破口大小 0 烘焙。切回源网格，主破口大小改为 0.52 再烘焙，看第一道裂口附近有多少横丝被拉断。如果整段都断光，增大「横丝断裂跨度」给两端多留一点长度。最后改成 4 股再烘焙，检查近景。
+**To open the middle while keeping fine strands at both ends**, keep the grip motion fixed and set **Cross Thread Retention** to 1. Bake with one ply and **Main Opening Size** at 0. Click **Show Source Mesh**, change **Main Opening Size** to 0.52 and bake again. Count the threads that snapped near the first split. If they all broke, increase **Cross Thread Break Span** to leave the ends more slack. Switch to four plies and bake again for the close-up.
 
-[MIZI 镜头](WhiteStocking-MIZI.md)用 28 倍边长的跨度和 0.52 的主破口大小。生成的 21 根横丝中，中心 7 根拉断，余下 14 根在代理缓存里分成 56 股显示。特写里两根棒向外撑开时，还会在破口附近单独计算纵向脱圈。代理布上的断丝数与这些局部脱针数分开记录。
+The [MIZI shot](WhiteStocking-MIZI.md) uses a break span of 28 edge lengths and a main opening size of 0.52. Of 21 cross threads, seven in the center snap. The 14 surviving threads appear as 56 plies in the proxy cache. For the close-up, a local calculation also tracks dropped stitches along the vertical columns as the dowels spread. Broken threads on the proxy and dropped stitches near the opening have separate counts.
 
-**松手后有细丝，裂口却快合上了？** 先看最后一帧，区分横丝已经断掉和两侧布边靠拢。前者试着加大横丝断裂跨度。后者可参考 [MIZI 案例](WhiteStocking-MIZI.md)第 6 节，在显示时保留部分横向拉伸，让布面照常落回腿上。
+**Does the opening nearly close after release?** Check the last frame. If the threads broke, try a longer break span. If the threads survived but the edges moved back together, see section 6 of the [MIZI walkthrough](WhiteStocking-MIZI.md). It shows how to retain some lateral stretch for display while letting the cloth settle against the leg.
 
-## 3. 逐针编织，看一根纱线怎样脱圈
+## 3. Follow individual stitches as they slip free
 
-先用「手撕丝袜 · 逐针编织」做参照。自己的模型要用连续四边面，不能留三角面、孤点、松散边或三面共边。检查修改器求值后的网格，尤其是三角化。袜筒可以整圈闭合，脚尖和脚跟有很多极点时，建议单独做一块规则的近景区域。分开的面片不会自动缝合。
+Start with **Hand Tear · Knit Loops** as a reference. Your mesh needs a continuous quad grid. Remove triangles, isolated vertices, loose edges and any edge shared by three faces. Inspect the evaluated mesh after modifiers, especially Triangulate. A stocking tube can close all the way around. For a toe or heel with many poles, consider a regular patch for the close-up. Separate patches stay separate unless you join their seams.
 
-- 选「丝袜 · 抽丝」，开 **逐针编织**。让「纵行方向」顺着袜长。先设「每边针数」为 1。
-- 默认「线圈咬合」为 **0.65**。先看断口旁边的完好线圈是否会脱出。若希望更多线圈顺着纵行松开，试着略降咬合强度再烘焙。
-- 内置逐针手撕样布用 **1.49** 断裂拉伸比、**0.22** 纱线抗弯、**0.30 毫米**线半径。自己的网格切换到丝袜预设后，先核对这几项，特别是线径相对线圈的大小。
-- 近看时，断纱指纱线本身断掉，脱圈指两排线圈之间的咬合松开。一处断纱可能牵连多处脱圈，侧栏分开统计。
+- Choose **Hosiery · Laddering** and enable **Individual Stitches**. Align **Wale Direction** with the stocking length. Set **Stitches per Edge** to 1.
+- **Loop Interlock** defaults to **0.65**. Check whether intact loops beside the break slip out. To let more loops release along the same column, lower this value slightly and rebake.
+- The knit hand tear sample uses **Break Stretch Ratio** of **1.49**, **Yarn Bend Resistance** of **0.22** and **Yarn Radius** of **0.30 mm**. After choosing the hosiery preset on your mesh, check these three settings, especially the diameter relative to the loop size.
+- A yarn break severs the strand. A dropped stitch releases the interlock between rows. One yarn break can release several stitches, so the sidebar counts the two events separately.
 
-每边针数 1、2、3 分别代表每个四边面排 1、4、9 针。一张 36 × 48 格的布以每边 1 针烘焙，起始有 1,728 针、20,736 个动态点。改为每边 2 针后就有 82,944 个点。先调动作，最后再加密。原来的面片横丝和局部细分在这里停用。
+**Stitches per Edge** values of 1, 2 and 3 put 1, 4 and 9 stitches on each quad respectively. At 1, a 36 × 48 grid starts with 1,728 stitches and 20,736 dynamic nodes. At 2 it has 82,944 nodes. Tune the motion before increasing density. This mode disables sheet cross threads and local refinement.
 
-## 4. 渔网，两种建模方式
+## 4. Build a fishnet from edges or faces
 
-**已有真实线网**，选「渔网袜 · 逐线 → 原始网格边」。允许没有面。每条边都会成为一段线，三角化产生的对角线也算。烘焙后放大观察，网线断开时会形成两个独立的线头。
+**For an existing network of strands**, choose **Fishnet · Individual Strands → Original Mesh Edges**. Faces are optional. Every edge becomes one segment, including diagonals from triangulation. Zoom in after baking to see two independent ends form at each break.
 
-**已有规则四边面袜筒**，选「渔网袜 · 逐线 → 面转菱形网眼」。插件连接相邻边的中点。固定组要包含完整的边，抓握组之间要留空隙。网眼大小由原网格疏密决定。仅在材质里用透明贴图画菱形，无法让每根线独立承力。
+**For a quad stocking tube**, choose **Fishnet · Individual Strands → Diamond Net from Faces**. Flexora connects adjacent edge midpoints. Include complete edges in the pin group and leave gaps between grip groups. Source mesh density sets opening size. A transparent diamond texture alone cannot carry a separate load on each strand.
 
-先试断裂拉伸比 **1.65**、线半径 **0.48 毫米**。如果拉扯时网眼几乎挤成一条线，逐渐增加「网结抗剪」，可从内置手撕样布的 **0.025** 开始，再在 0.01–0.05 之间试。0 允许网眼自由收窄。
+Start with **Break Stretch Ratio** of **1.65** and **Yarn Radius** of **0.48 mm**. If the openings flatten into lines under tension, increase **Knot Shear Resistance** gradually. Try the hand tear sample’s **0.025**, then vary it between 0.01 and 0.05. At 0, the net can narrow freely.
 
-## 5. 用木棒或手指拉扯破口
+## 5. Pull an opening with dowels or fingers
 
-### 两根木棒撑开破口，让竖纹逐针展开
+### Spread the tear with two dowels and watch the runs grow
 
-先在[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)上试。选中 `03 · 双棒样布`，在「双棒拉开 · 逐针双向受力」里读左右反力和每列脱圈数。换成自己的布面时按[拱形破口练习](Arch-tear.md)第 6 节设置抓点。
+Start with the [two-dowel swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend). Select the swatch whose name starts with `03 ·`. Under **Two Dowels · Two-Way Stitch Forces**, check the left and right reaction forces and dropped stitches per column. For your own cloth, set up grips as in section 6 of the [arch tear exercise](Arch-tear.md).
 
-1. 让两个目标从破口两侧向外拉。给一侧多加一点位移，比较先脱开的竖纹在哪里。
-2. 拉开时保持「夹持程度」为 1，松手前降至 0。若希望同样的动作留下更短的竖纹，调高「双棒脱圈强度」。
-3. 点 **烘焙双棒逐针撕裂**，按 `→` 逐帧观察。一个线圈脱开后，下一针继续承力。各列能延伸的距离受生成破口时的形状限制。
+1. Pull the two targets outward from opposite ends of the opening. Move one side a little farther and see which columns start to release first.
+2. Keep **Grip Engagement** at 1 while pulling and lower it to 0 as the dowels let go. Raise **Release Strength** to leave shorter runs for the same motion.
+3. Click **Bake Two-Dowel Tear** and step forward with `→`. As one loop slips free, the next stitch takes the load. The shape you chose when creating the tear limits the length of each run.
 
-### 一根手指勾住现有破口，再向外撕
+### Catch the rim with one fingertip and extend the tear
 
-针对固定姿势的特写，先做[拱形破口](Arch-tear.md)。移动「指尖」可即时预览隆起位置。要让布料对手指产生阻力，并在松手后保留新缺口，请在破口副本上烘焙。
+For a fixed-pose close-up, create an [arch tear](Arch-tear.md). Move `Flexora · Fingertip` to preview the lift. Bake on the torn copy to let the knit resist the finger and keep the new opening after release.
 
-1. 给指腹接触点做位置动画。让它从破口里靠近上缘，再沿布面外法线抬高，向上方仍完好的线圈带一点。
-2. 在「勾住程度」上按 `I` 插帧。伸入前设 0，勾住时设 1，退出前降回 0。点 **烘焙指尖续撕**。
-3. 让可见手指跟随输出的 **Flexora · 受力指尖**。如果只想撑起，同样的动作可以先缩短抬起距离或提高「断裂载荷倍率」。需要继续撕开，可以改为勾住新边缘再拉一次，重新烘焙整段。
+1. Animate the fingertip target’s location. Approach the upper edge from inside the hole. Lift along the outward surface normal and move slightly toward the intact loops above it.
+2. Hover over **Hook Engagement** and press `I`. Use 0 before entry, 1 while hooked and 0 again before withdrawal. Click **Bake Rim Pull**.
+3. Have the visible finger follow the output `Flexora · Fingertip Contact`. For a lift only, shorten the upward motion or raise **Break Load Multiplier**. To extend the tear again, key another pull from the new edge and rebake the full range.
 
-[第 76 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)的圆头木棒正在向上带动线圈，到[第 96 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)可以检查木棒退出后的轮廓。这个方法只计算上缘的局部线圈。要从一张完好布面开始计算整件衣物上每一针的运动，见第 3 节。
+At [frame 76](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76), a rounded dowel lifts the loops. Check the outline after it slides out at [frame 96](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96). This method computes only the loops around the upper rim. For an intact garment with every stitch in motion, see section 3.
 
-[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [只看单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [查看 MIZI 木棒的控制点和重算步骤](WhiteStocking-MIZI.md)
+[Full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0) · [MIZI controls and how to recalculate the shot](WhiteStocking-MIZI.md)
 
-### 多根手指与整件衣物接触
+### Let several fingers touch a garment
 
-**局部抓握** 让指定的顶点跟着控制器走，**逐指碰撞** 让旁边的布碰到手指时绕开。只做手指扫过布面的镜头，可单独开逐指碰撞。要捏住并持续拉扯，还要设抓握组。
+**Hand Tearing · Local Grip** makes selected vertices follow a controller. **Finger Collisions** lets nearby cloth move around each finger. For fingers brushing the surface, enable finger collisions alone. For a sustained pinch and pull, also set up grip groups.
 
-在衣物上勾选 **逐指碰撞**，按手部来源选一种做法。
+On the garment, enable **Finger Collisions** and choose a setup for your hands.
 
-| 手部来源 | 怎么设置 |
+| Hand source | Setup |
 | --- | --- |
-| 自带演示手套 | 「手指集合」留空，插件会从抓握控制器下面读取带指节数据的演示手套 |
-| 已有手骨 | 把骨架放进专用集合，指定给「手指集合」。例如 `DEF-f_index.01.L`、`RightHandThumb1` 或「右手食指」等变形骨。骨头首尾定义胶囊轴线，默认半径 8 毫米 |
-| 自己做指节代理 | 给每个指节建一个空物体，局部 Z 轴沿指节方向。让它跟着手骨或关键帧动，再把这些空物体单独放进一个集合 |
+| Built-in sample gloves | Leave **Finger Collection** blank. Flexora reads joint data from the sample gloves under the grip controllers. |
+| Existing hand rig | Put the armature in a dedicated collection and assign it to **Finger Collection**. Examples of recognized deform bones include `DEF-f_index.01.L`, `RightHandThumb1` and `LeftHandIndex1`. Each bone’s head and tail define a capsule axis with a default radius of 8 mm. |
+| Custom finger proxies | Create an empty for each finger segment. Align local Z along the segment and drive it with the hand rig or keyframes. Put these empties in their own collection and select it under **Finger Collection**. |
 
-空物体的半长默认等于显示尺寸。建议到「物体属性 → 自定义属性」明确填写 `nedo_half_length` 和 `nedo_radius`。例如场景单位比例 1、物体缩放 1 时，填 0.012 和 0.006，轴线长 24 毫米、半径 6 毫米。让同一根手指上的几段使用相同的非负整数 `nedo_finger_id`，各指编号分开。指定集合后也会读到子集合里的空物体，避免混入抓握控制器。
+An empty’s half-length defaults to its display size. For precise values, open **Object Properties → Custom Properties** and set `nedo_half_length` and `nedo_radius`. With scene unit scale and object scale both at 1, values of 0.012 and 0.006 give an axis length of 24 mm and a radius of 6 mm. Assign the same nonnegative integer `nedo_finger_id` to every segment on one finger. Use a different number for each finger. Keep grip controllers out of the collection and its children because Flexora also reads nested empties.
 
-先用指面间距 **0.4 毫米**、接触摩擦 **0.45**。逐针和渔网还有「高速扫掠」，建议保留。烘焙后检查侧栏「手指接触」的分子。若是 0，先看代理在镜头中有没有真正碰到布。面片按顶点检查，稀疏的大三角形中间仍可能被指尖穿过。
+Start with **Finger Clearance** at **0.4 mm** and **Contact Friction** at **0.45**. Leave **High-Speed Sweeps** enabled for individual stitches and fishnet. After baking, check the first number under **Finger contacts**. If it is zero, confirm that the proxies actually reach the cloth during the shot. Sheet mode checks vertices, so a fingertip can still pass through the center of a large triangle on a sparse mesh.
 
-## 6. 让同一束纱线里的几股先后断开
+## 6. Break the plies in a yarn at different times
 
-先选逐针或渔网源网格，再按顺序调。普通面片没有这一组控件。
+Select a source mesh using individual stitches or fishnet strands. These settings appear only in yarn modes.
 
-1. 打开 **微纤维**。每束 **4 股**、纤维间摩擦 **0.35**、捻度 **24 捻/米**。此时可以观察沿纱线方向的滑移。捻度设为 0 时不加捻。
-2. 打开 **全空间独立碰撞**，纤维碰撞轮数先用 **3**。每股有自己的三维轨迹，紧密交叠处可试 4–6 轮。布料的「自碰撞 · DAT」单独控制。
-3. 勾选 **允许撕裂**，确认 **逐股独立断裂** 开着。股间强度差异默认 **0.16**，即 16%。设成 0 后，受力和滑移不同的股仍可能先后断开。想整束同时断开，应取消「逐股独立断裂」。
-4. 勾选 **近景分股几何** 再烘焙，才能在回放里看到单股和断头。关闭它可减少缓存及显示开销，仍然会算分股运动。
+1. Enable **Microfibers**. Try **Plies per Yarn** at **4**, **Interfiber Friction** at **0.35** and **Twist** at **24 turns/m**. Watch the plies slide along the yarn. Use 0 turns/m for untwisted plies.
+2. Enable **Full 3D Ply Collisions** and set **Fiber Collision Passes** to **3**. Each ply has its own 3D path. Try 4–6 passes for dense overlaps. **Self-Collision · DAT** controls cloth self-contact separately.
+3. Enable **Allow Tearing** and check **Independent Ply Breaks**. **Ply Strength Variation** defaults to **0.16**, or 16%. At 0, differences in load and slip can still make plies snap at different times. Turn off **Independent Ply Breaks** to break the whole bundle together.
+4. Enable **Separate Ply Geometry** and bake to see individual plies and broken ends during playback. Turning it off reduces cache size and display cost while preserving the ply simulation.
 
-读结果时把几个数分开。「断股」按单股累计。「部分断开」只数最后一帧还有其他股承力的束。「分次断股」数发生过至少两批断裂的束。最后一股失效，才计一次整束断开。
+The results count different events. **Broken plies** is the cumulative total of individual failures. **Partial breaks** counts bundles with some plies broken and others still carrying load at the last frame. **Staggered breaks** counts bundles that lost plies in at least two separate events. A whole bundle counts as broken only when its last ply fails.
 
-## 7. 两层联合烘焙，让网眼压在针织层上
+## 7. Bake a fishnet over a knitted layer
 
-可以先下载[1.5.0 双层成品和缓存](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)，完整解压，打开 `Flexora_Layers/Flexora_Layers.blend`。如需自己搭建，下面按发行版双层样片的设置走一遍。
+To inspect the result first, download the [1.5.0 two-layer scene and caches](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip). Extract the whole archive and open `Flexora_Layers/Flexora_Layers.blend`. To build it yourself, use the following settings from the release sample.
 
-1. 在新的空场景中把 3D 游标放到世界原点，单位比例 1，时间轴 1–48 帧，24 fps。先保存工程。点「手撕丝袜 · 逐针编织」，保留手套、逐指碰撞和 36 × 48 格。把网格命名为 `01 · 针织内层`，物体位置 Y 设为 **0.002 米**。记下「左手控制器」「右手控制器」的物体名。
-2. 游标仍在原点，点「手撕 → 渔网袜」，马上按 `F9`，改为 **36 × 48** 格，关闭「显示演示手套」。网格命名为 `02 · 网眼外层`，Y 设为 **−0.002 米**。外层默认只固定上沿，进入编辑模式另选最下面一排点，以权重 1 加入已有的「固定」组。
-3. 回物体模式。在外层面板将左、右控制器分别换成内层正在使用的那两个。保留外层自己的左右抓握顶点组。第二次生成的两个空物体不再参与抓握，可在大纲视图中隐藏。两件都勾选「逐指碰撞」「高速扫掠」，手指集合留空，共用内层那双手套。
-4. 按下表设两件衣物。两件都打开 **微纤维、全空间独立碰撞、允许撕裂、逐股独立断裂、近景分股几何**。场景质量用「均衡」，重力 1.5，空气阻尼 4。为了容易分辨，给内外层分别用红色和青色材质。
-5. 在物体模式只选这两件源网格，按住 `Shift` 加选第二件，保持其中一件为活动物体。检查「跨物体微纤维碰撞」下方是否写着 **4 轮碰撞**，点 **联合烘焙所选 2 件衣物**。上方「烘焙到新物体」只会计算当前一件。
+1. In a new empty scene, put the 3D cursor at the world origin. Set unit scale to 1, frames to 1–48 and frame rate to 24 fps. Save the project. Click **Hand Tear · Knit Loops**. Keep the gloves, finger collisions and 36 × 48 grid. Name the mesh `01 · Inner Knit` and set its Y location to **0.002 m**. Record the object names in **Left Hand Controller** and **Right Hand Controller**.
+2. Keep the cursor at the origin. Click **Hand Tear → Fishnet**, immediately press `F9`, set the grid to **36 × 48** and turn off **Show Sample Gloves**. Name the mesh `02 · Outer Net` and set Y to **−0.002 m**. The outer layer starts with only the top pinned. In Edit Mode, select the bottom row and assign it to the existing `Pinned` group at weight 1.
+3. Return to Object Mode. Give the outer layer the same left and right controllers as the inner layer. Keep the outer layer’s own grip vertex groups. You can hide the two unused empties from the second sample in the Outliner. On both garments, enable **Finger Collisions** and **High-Speed Sweeps**. Leave **Finger Collection** blank so both use the inner layer’s gloves.
+4. Apply the values in the table below. On both garments, enable **Microfibers**, **Full 3D Ply Collisions**, **Allow Tearing**, **Independent Ply Breaks** and **Separate Ply Geometry**. Set **Quality** to **Balanced**, **Gravity** to 1.5 and **Air Damping** to 4. Give the inner layer a red material and the outer layer a cyan material to tell them apart.
+5. In Object Mode, select only these two source meshes. Hold `Shift` to add the second and keep one of the two active. Under **Fiber Contacts Across Objects**, check for **4 iterations** and click **Bake 2 Garments Together**. The **Bake to New Object** button above it computes only the active garment.
 
-| 层 | 线半径 | 断裂拉伸比 | 每束股数 | 捻度 | 纤维碰撞轮数 |
+| Layer | Yarn Radius | Break Stretch Ratio | Plies per Yarn | Twist | Fiber Collision Passes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 针织内层 | 0.33 毫米 | 1.70 | 4 | 32 捻/米 | 4 |
-| 渔网外层 | 0.53 毫米 | 1.55 | 4 | 32 捻/米 | 4 |
+| Inner knit | 0.33 mm | 1.70 | 4 | 32 turns/m | 4 |
+| Outer net | 0.53 mm | 1.55 | 4 | 32 turns/m | 4 |
 
-**如何确认联合生效**。选中任一结果，侧栏应有「联合烘焙 2 件」和「跨物体接触」。若两件在运动中相遇，后者应有计数。接触次数包含同一对线段在不同时刻的反复接触。每件的断裂统计单独显示，耗时按整组显示。不同衣物的碰撞轮数可以不同，联合计算取最高值。
+**Check the joint bake.** Select either result and look for **Joint bake × 2** and **Cross-object contacts**. If the layers meet during the shot, the contact count should be positive. Repeated contacts between the same pair of segments at different times count separately. Each garment has its own break statistics. The timing covers the whole group. When the garments use different collision pass counts, the joint bake uses the highest value.
 
-[![里层针织和外层渔网的联合烘焙](../docs/media/layers.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=zh&frame=16)
+[![Joint bake of the knit lining and outer fishnet](../docs/media/layers.jpg)](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=en&frame=16)
 
-[前往双层演示第 16 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=zh&frame=16)，按一次右箭头看下一帧。
+[Go to frame 16 of the layer demo](https://recode2025.github.io/Flexora/?v=1.9.0&scene=layers&lang=en&frame=16) and press the right arrow once to inspect the next frame.
 
-**对照发行版缓存**。在[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)解压后的 `Flexora.html` 中查看单束特写。第 16 帧外层第 913 号网线的第 4 股已经断开，另外三股仍连着。第 17 帧余下三股也断开了。这个帧号属于随包提供的烘焙，自己改动作、网格或环境后以自己的缓存为准。
+**Compare the release cache.** Extract the [1.5.0 complete bundle](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip) and open `Flexora.html`. In the single-bundle close-up at frame 16, the fourth ply of outer net strand 913 has snapped. The other three still hold. At frame 17 all three break. These frame numbers belong to the supplied bake. Changes to the motion, mesh or environment can shift the timing in your own cache.
 
-[排查穿插和缓存问题，输出渲染动画](Troubleshooting.md) · [返回 Wiki 首页](Home.md)
+[Fix clipping, recover caches and render an animation](Troubleshooting.md) · [Back to the Wiki](Home.md)

@@ -1,91 +1,91 @@
-# 第一次烘焙，跟着手套拉开一块针织样布
+# Your first bake with two gloves and a knit swatch
 
-[Wiki 首页](Home.md) · [面板和按键](Panel.md) · [常见问题](Troubleshooting.md)
+[简体中文](First-bake-zh.md) · [Wiki home](Home.md) · [Panel and shortcuts](Panel.md) · [Troubleshooting](Troubleshooting.md)
 
-**界面语言**　Flexora 跟随 Blender。要对照本教程的中文按钮，在 Edit → Preferences → Interface → Translation 中选择简体中文并勾选 Interface。切回 English 即可使用英文按钮，切换时不用关闭工程或重新生成破口。
+This exercise uses the two-hand animation included in Flexora 1.9.0. Start at frame 1 with every loop intact, play until the yarn breaks, then step backward to find the first stitch that slipped.
 
-这次练习用 Flexora 1.9.0 自带的双手动作。做完后你能把时间轴拖到第 1 帧看完整线圈，向前播放看到断纱，再倒回来检查线圈从哪里开始松脱。
+**Interface language.** Flexora follows Blender. For the labels in this guide, open **Edit → Preferences → Interface → Translation** and set **Language** to **English**. To follow the Chinese guide, select Simplified Chinese and enable **Interface**. You can switch while the file is open and keep any tears you have already created.
 
-**只想试局部撕裂**　用 Blender 4.5 或 5.2 打开[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)，按空格播放。观察两根木棒向外撑开时，破口附近的线圈怎样沿纵向脱开。另有[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)，第 66 帧轻抬，第 80 帧继续撕。两份工程回放均无需插件。
+**Want to try a local tear first?** Open the [two-dowel swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) in Blender 4.5 or 5.2 and press Space. Watch how the runs above and below the opening grow as the dowels move apart. In the [fingertip swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend), compare the gentle lift at frame 66 with the harder pull at frame 80. Both files play without the add-on.
 
-**想看两层布一起撕开**，下载[带缓存的双层工程](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip)。解压整个文件夹，保留 `NeDO_Cache`，打开 `Flexora_Layers/Flexora_Layers.blend`，播放第 1–48 帧。回放可以跳过下面的安装步骤。这份成品有两层布，下面的入门练习只做一层。
+**Want to see two layers tear together?** Download the [two-layer scene with caches](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-Layers-1.5.0.zip). Extract the entire folder, keep `NeDO_Cache` in place, open `Flexora_Layers/Flexora_Layers.blend` and play frames 1–48. You can skip installation for playback. The exercise below uses a single layer.
 
-## 1. 把插件装进 Blender
+## 1. Install Flexora in Blender
 
-在 Blender 启动画面右上角查看版本号。只下载匹配的一个插件 ZIP，**保持 ZIP 格式**。
+Check the version number in the upper right corner of Blender’s splash screen. Download the matching package and **leave the ZIP intact**.
 
-| Blender 版本 | 下载安装包 | 在 Blender 里的操作 |
+| Blender version | Package | Where to install it |
 | --- | --- | --- |
-| 4.2 起 | [nedo_cloth-1.9.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0.zip) | 编辑 → 偏好设置 → 插件 → 右上角下拉菜单 → 从磁盘安装 |
-| 3.6、4.0、4.1 | [nedo_cloth-1.9.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0-legacy.zip) | 编辑 → 偏好设置 → 插件 → 安装 |
+| 4.2 or later | [nedo_cloth-1.9.0.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0.zip) | Edit → Preferences → Add-ons → menu at the top right → Install from Disk |
+| 3.6, 4.0, 4.1 | [nedo_cloth-1.9.0-legacy.zip](https://github.com/recode2025/Flexora/releases/download/v1.9.0/nedo_cloth-1.9.0-legacy.zip) | Edit → Preferences → Add-ons → Install |
 
-在文件选择器中选中 ZIP，安装后搜索 **Flexora** 并勾选。回到 3D 视图，把鼠标移到模型所在的区域，按 `N` 打开侧栏，右侧应有 **Flexora** 标签。
+Select the ZIP in the file browser. Once the installation finishes, search for **Flexora** and make sure its checkbox is on. Move the pointer over the 3D Viewport and press `N` to open the sidebar. Look for the **Flexora** tab on the right.
 
-安装包沿用了 `nedo_cloth` 文件名。拿到[1.5.0 完整工具包](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip)时，先解压外层，里面的 ZIP 是 1.5.0 版。要重算双棒逐针撕裂，请安装上表的 1.9.0 版。GitHub 的 `Source code` 压缩包不适用于这个安装入口。
+The packages keep the original `nedo_cloth` filename. If you downloaded the [1.5.0 bundle](https://github.com/recode2025/Flexora/releases/download/v1.5.0/Flexora-1.5.0-Bundle.zip), extract the outer archive to get the 1.5.0 installers. To rebake the two-dowel scene with individual stitch forces, use 1.9.0 from the table. GitHub’s *Source code* archives cannot be installed through this menu.
 
-**在自己的布上开洞**　装好插件即可。物体模式下选中独立布面，按 **N → Flexora → 拱形破口与指尖挑起**。生成破口后，给两个空物体做向外拉开的动画。选中破口副本，指定「左棒抓点」和「右棒抓点」，点 **烘焙双棒逐针撕裂**。想单独挑起上缘，可给指尖目标位置和「勾住程度」插帧，点 **烘焙指尖续撕**。按[平面练习](Arch-tear.md)可以重现轻拉和重拉的差别。两项局部烘焙均在 Blender 内运行，无需 CUDA。
+**To cut a hole in your own fabric**, you can start here. In Object Mode, select a separate cloth mesh. Open **N → Flexora → Arch Tear & Rim Pull** and click **Create Arch Tear**. Animate two empties moving apart. On the torn copy, assign them to **Left Grip** and **Right Grip** and click **Bake Two-Dowel Tear**. To lift just the upper rim, keyframe the fingertip target’s position and **Hook Engagement**, then click **Bake Rim Pull**. The [plane exercise](Arch-tear.md) walks through a gentle lift and a harder pull. Both local tools run inside Blender without CUDA.
 
-## 2. 配置 NeDO 烘焙环境
+## 2. Set up the NeDO runtime
 
-以下步骤适用于 Windows。要继续本页的双手逐针编织练习，需要 NVIDIA 显卡、支持 CUDA 13 的驱动，以及独立的 64 位 Python 3.12、3.13 或 3.14。已经用旧版登记过可用的 NeDO 环境，可以直接试第 3 步。多个 Blender 版本可以共用它。
+The following steps cover Windows. To bake the two-glove exercise, you need an NVIDIA GPU, a driver with CUDA 13 support and a standalone 64-bit installation of Python 3.12, 3.13 or 3.14. If an earlier version already registered a working NeDO runtime, try section 3. Several Blender versions can share the same runtime.
 
-### 在 Flexora 偏好设置中安装
+### Install from Flexora preferences
 
-打开「编辑 → 偏好设置 → 插件」，展开 **Flexora**。插件会在后台检测已有环境与 CUDA。「NeDO 引擎 Python」留空即可使用已登记环境，也可以手动指定已有环境的 `Scripts\python.exe`。
+Open **Edit → Preferences → Add-ons** and expand **Flexora**. The add-on checks for a runtime and CUDA in the background. Leave **NeDO Runtime Python** blank to use the registered environment, or select an existing environment’s `Scripts\python.exe`.
 
-缺少环境时，允许 Blender 联网，点 **安装计算环境**。插件会自动查找独立 Python，找不到时在「安装用 Python」中选择它的 `python.exe`。首次安装会下载 PyTorch 等依赖。看到「计算环境已就绪」后，继续第 3 步。检测失败时先看[环境检查](Troubleshooting.md)。
+If the runtime is missing, allow Blender to go online and click **Install Runtime**. Flexora looks for standalone Python automatically. If it cannot find yours, select its `python.exe` under **Installer Python**. The first installation downloads PyTorch and other dependencies. Continue to section 3 once you see **Runtime ready**. If the check fails, see [runtime troubleshooting](Troubleshooting.md).
 
-### 早先下载的安装包没有环境管理按钮怎么办？
+### What if my older package has no runtime buttons?
 
-上表中的两个 v1.9.0 安装包都能在偏好设置中管理计算环境。若要继续使用早先下载的插件，也可以按下面的步骤登记环境。
+Both 1.9.0 packages in the table include the runtime controls. If you prefer to keep an earlier installation, you can register a runtime manually.
 
-1. 下载 [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py)。记住保存的文件夹。
-2. 用文件资源管理器打开该文件夹，在地址栏输入 `powershell` 并回车。这样终端就开在脚本所在位置。
-3. 运行下面的第一行。结果应包含上面列出的 Python 版本，末尾数字应为 `64`。确认后运行第二行。
+1. Download [setup_runtime.py](https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py) and note the folder where you saved it.
+2. Open that folder in File Explorer. Type `powershell` in the address bar and press Enter to open a terminal in the same folder.
+3. Run the first line below. Check that the version is one of the supported versions above and that the last number is `64`. Then run the second line.
 
 ```powershell
 python -c "import sys, struct; print(sys.version.split()[0], struct.calcsize('P') * 8)"
 python .\setup_runtime.py
 ```
 
-第一次会联网下载 PyTorch 等依赖，等到出现 `Registered for NeDO Cloth` 和 `NeDO Python`，记下最后一行给出的 `python.exe` 路径。独立环境装在 `%LOCALAPPDATA%\NeDOCloth\runtime-v1`，Blender 自带的 Python 保持原样。
+The first run downloads PyTorch and other dependencies. Wait for `Registered for NeDO Cloth` and `NeDO Python`, then copy the path to `python.exe` from the last line. The installer creates a separate environment under `%LOCALAPPDATA%\NeDOCloth\runtime-v1` and leaves Blender’s bundled Python in place.
 
-回 Blender，打开「编辑 → 偏好设置 → 插件」，展开 **Flexora**。让 **NeDO 引擎 Python** 留空以使用已登记环境。面板如果仍显示「未找到独立 NeDO 环境」，在这个字段指定上一段记下的 `python.exe`，再看路径是否正确。脚本运行报错时，先看[环境检查](Troubleshooting.md)。
+Back in Blender, open **Edit → Preferences → Add-ons** and expand **Flexora**. Leave **NeDO Runtime Python** blank to use the registered environment. If the panel still reports a missing runtime, enter the path you copied and check that it points to the correct executable. For errors from the setup script, see [runtime troubleshooting](Troubleshooting.md).
 
-## 3. 创建样布
+## 3. Create the swatch
 
-1. 新建一个常规场景。选中默认立方体，按 `X` 确认删除，避免它挡住位于原点的样布。保留相机和灯。
-2. 在「输出属性」里将帧率设为 **24 fps**，时间轴开始帧设 **1**、结束帧设 **48**。按 `Ctrl+S` 将工程保存到一个新文件夹，例如 `KnitTest/KnitTest.blend`。稍后缓存会写在旁边。
-3. 让时间轴停在第 1 帧。确认 3D 视图左上角为「物体模式」。按 `N` → **Flexora** → **手撕丝袜 · 逐针编织**。这一步会在 3D 游标处放置一块布、两个带关键帧的控制器和一双手套。
-4. 默认格数是 **36 × 48**，上下沿都固定。创建后立刻按 `F9` 可以改格数，第一次保留默认，先不开微纤维。按小键盘 `1` 看前视图，再按小键盘 `.` 聚焦所选物体。没有小键盘可用「视图 → 视点 → 前视图」和「视图 → 框显所选」。
-5. 看一下侧栏。样布名称下方应为「丝袜 · 抽丝」，「逐针编织」已勾选，每边 1 针，估算 **1,728 针**。现在看到的源网格仍是一整块面，烘焙后才能看到分开的纱线。
+1. Start a new General scene. Select the default cube, press `X` and confirm deletion so the cube won’t hide the swatch at the origin. Keep the camera and light.
+2. In **Output Properties**, set the frame rate to **24 fps** and the frame range to **1–48**. Press `Ctrl+S` and save the scene in a new folder such as `KnitTest/KnitTest.blend`. The bake will write its cache beside the file.
+3. Go to frame 1. Check that the top left of the 3D Viewport says **Object Mode**. Press `N` and choose **Flexora → Hand Tear · Knit Loops**. Flexora places a swatch, two animated controls and a pair of gloves at the 3D cursor.
+4. The default swatch has **36 × 48** cells with both the top and bottom edges pinned. Press `F9` immediately after creation to change the grid. For the first bake, keep the defaults and leave **Microfibers** off. Press Numpad `1` for the front view and Numpad `.` to frame the selection. Without a numpad, use **View → Viewpoint → Front** and **View → Frame Selected**.
+5. In the sidebar, look for **Hosiery · Laddering** under the swatch name. **Individual Stitches** should be enabled and **Stitches per Edge** set to 1. The estimate should read **1,728 stitches**. At this point the source mesh looks like a continuous sheet. The bake will reveal the individual strands.
 
-![逐针样布刚创建时是完整布面。侧栏勾选逐针编织，显示约 1,728 针](../docs/media/first-swatch.png)
+![The new swatch is a solid sheet. The sidebar shows Individual Stitches enabled and an estimate of 1,728 stitches.](../docs/media/first-swatch-en.png)
 
-如果看见的只有「在物体模式选择衣物网格」，先检查是否点到了控制器。在大纲视图重新选择名称含「逐针手撕」的网格。
+If you see **Select a garment mesh in Object Mode**, you may have selected a controller. In the Outliner, select the mesh with **Knit Hand Tear** in its name.
 
-## 4. 烘焙和回放
+## 4. Bake and play the result
 
-1. 暂停时间轴，选中样布，在面板底部将「质量」设为 **均衡**。确认按钮上方显示 **48 帧 · 7 子步 × 12 次迭代**。样布创建时已把插件范围设为第 1–48 帧、重力设为 1.5。
-2. 点 **烘焙到新物体**。侧栏会依次显示采样、启动 NeDO 和求解进度。首次计算要编译内核。等待期间保持当前场景打开，需要停止就按 `Esc` 或点「取消烘焙」。
-3. 看到 **缓存就绪 1–48 帧** 后按 `Ctrl+S`。此时新结果已选中，源网格默认隐藏。视图中转动鼠标滚轮放大，能看到线圈的走向。
-4. 点击时间轴的播放按钮或按空格。暂停后用 `←`、`→` 逐帧查看。若视图太慢，直接在当前帧输入框依次输入下表中的数字。
+1. Pause playback and select the swatch. Near the bottom of the panel, set **Quality** to **Balanced**. Check for **48 frames · 7 substeps × 12 iterations** above the bake button. The sample sets Flexora’s bake range to frames 1–48 and gravity to 1.5.
+2. Click **Bake to New Object**. The sidebar shows sampling, NeDO startup and solver progress. The first bake compiles the kernels. Keep the scene open while you wait. To stop, press `Esc` or click **Cancel Bake**.
+3. When you see **Cache Ready · Frames 1–48**, press `Ctrl+S`. Flexora selects the result and hides the source mesh by default. Scroll in to see how the yarn loops interlock.
+4. Click Play in the Timeline or press Space. Pause and press `←` or `→` to move one frame at a time. If playback is slow, type these numbers into the current frame field.
 
-| 帧 | 观察位置 |
+| Frame | What to look for |
 | --- | --- |
-| 1 | 上下沿都固定，中间的线圈完整 |
-| 7 | 两个抓点夹紧，指尖附近的布开始聚拢 |
-| 13–24 | 看两手之间的线圈怎样拉长、断纱、脱圈。哪一帧先断由本次求解决定 |
-| 27、31 | 第 27 帧开始松手，第 31 帧完全放开，布仍会回弹 |
+| 1 | The top and bottom edges are pinned. The loops in the middle are intact. |
+| 7 | Both grips close. The fabric starts to gather around the fingertips. |
+| 13–24 | Watch the loops stretch between the hands, then look for broken yarn and dropped stitches. The first break depends on the solve. |
+| 27, 31 | The hands begin to release at frame 27 and let go completely at frame 31. The swatch springs back. |
 
-![烘焙后第 18 帧。手套拉开中间的针织网格，侧栏显示缓存就绪](../docs/media/first-bake.png)
+![Frame 18 of the bake. The gloves pull the knit apart in the center and the sidebar shows Cache Ready.](../docs/media/first-bake-en.png)
 
-上图是这次练习的第 18 帧。为了看清线圈，视图背景调成了浅灰色。右侧「缓存就绪」下方的 7 处断裂和 28 处脱圈统计了整段烘焙。别在这一帧里数 7 个洞，先找左手指尖右边那几根已经松开的线。
+The light gray background makes the loops easier to see at frame 18. The **7 breaks** and **28 dropped stitches** under **Cache Ready** count events across the whole bake. You won’t necessarily see 7 holes in this frame. Look for the loose strands just to the right of the left glove’s fingertips.
 
-## 5. 只改一个条件，做第二次烘焙
+## 5. Change one setting and bake again
 
-选中结果，记下侧栏的断裂数和脱圈数。点 **切回源网格**，取消勾选 **允许撕裂**，其余设置保持不变，再点 **烘焙到新物体**。检查两次结果的第 18 帧。第二次仍能被手拉伸，断裂计数应为 0。这样就能分清控制器给出的动作和求解器产生的断口。
+Select the result and note the break and dropped stitch counts in the sidebar. Click **Show Source Mesh**, turn off **Allow Tearing**, leave everything else unchanged and click **Bake to New Object**. Compare frame 18 in both results. The hands still stretch the cloth in the second bake, but the break count should be 0. This lets you see which motion the controllers supply and where the solver breaks the yarn.
 
-每次烘焙都会创建新物体和新缓存。**显示上次结果** 只切换显示，修改参数后需要重新烘焙才能看到变化。保存并重开工程，再拖动时间轴，确认缓存路径可用。
+Each bake creates a new object and cache. **Show Last Result** switches visibility. To see a change in settings, bake again. Save, reopen the file and scrub the Timeline to check that Blender can still find the cache.
 
-下一步可以[自己做抓点和关键帧](Panel.md)，也可以看 [WhiteStocking_MIZI 工程的做法](WhiteStocking-MIZI.md)。在[完整动画](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0)中，两根圆头木棒先向两侧撑开袜面，再由一根木棒挑起破口上缘。[只看第 49–96 帧的单棒续撕](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)。
+Next, [set up your own grips and keyframes](Panel.md) or [work through the WhiteStocking_MIZI shot](WhiteStocking-MIZI.md). In the [full animation](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0), two rounded dowels pull the fabric apart, then one lifts the upper rim. You can also [watch just the rim pull in frames 49–96](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0).

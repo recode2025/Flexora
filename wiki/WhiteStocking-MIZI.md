@@ -1,105 +1,107 @@
-# WhiteStocking_MIZI 实作，两根木棒撑开袜面，一根木棒挑起破口
+# How the MIZI stocking tears in two pulls
 
-[Wiki 首页](Home.md) · [面板和按键](Panel.md) · [示例脚本](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) · [播放完整视频](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [下载完整 MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4)
+[简体中文](WhiteStocking-MIZI-zh.md) · [Wiki home](Home.md) · [Panel and shortcuts](Panel.md) · [Example scripts](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) · [Watch the full shot](https://recode2025.github.io/Flexora/media/mizi.mp4?v=1.9.0) · [Download the MP4](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-MIZI-1.9.0.mp4)
 
-两根圆头榉木棒先提起袜面，再向两侧撑开。[第 18 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=18)中间出现小裂口。展开播放器下方的「双棒反力与逐列脱圈数」，按 `→` 逐帧看。到[第 28 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28)，上方四列从左到右已分别松开 **15、6、5、10 针**。留意各条竖纹停在哪里。
+Two beech dowels with rounded tips lift the stocking and pull apart. Watch the first small split appear between the grips at [frame 18](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=18). Expand **Dowel forces and dropped stitches** below the player and use `→` to step forward. By [frame 28](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28), the four columns above the opening have dropped **15, 6, 5 and 10 stitches** from left to right. Follow each narrow run to see where it stops.
 
-![第 28 帧，两根木棒撑开袜面，裂口下方仍有横丝连接](../docs/media/mizi-spread.png)
+![Frame 28. The dowels pull apart while fine cross threads still bridge the lower part of the opening.](../docs/media/mizi-spread.png)
 
-对照[第 48 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48)和[第 96 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96)。双棒撤离后和单棒退出后，下方的梯纹都还在。变化在左上方。原来平滑的弧边多出一小段缺口，几针松开的细线垂在边缘。回到[第 76 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76)，可以看到木棒从破口内侧挑起这一段，旁边的纵纹绕着棒头弯曲。
+Compare [frame 48](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=48) with [frame 96](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96). The ladder below the hole stays in place after both pulls. Look closely at the upper left side. The smooth arch now has a notch, with several loose loops hanging from it. Go back to [frame 76](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76) to see the dowel catch the underside of that edge and the neighboring runs bend around its tip.
 
-![从左到右是第 48 帧双棒撤离后、第 76 帧单棒续撕、第 96 帧木棒退出后保留的新破口](../docs/media/mizi-comparison.jpg)
+![Frames 48, 76 and 96. Both dowels have withdrawn, a single dowel catches the edge, and a new notch remains after release.](../docs/media/mizi-comparison.jpg)
 
-[单独打开或下载单棒续撕特写](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0)。这段从完整演示的第 49 帧开始，保留木棒伸入、挑起、撕开和退出四个动作。
+[Watch or download the single-dowel close-up](https://recode2025.github.io/Flexora/media/mizi-rod.mp4?v=1.9.0). The clip starts at frame 49 of the full shot and follows the dowel as it slides in, lifts the rim, frees more loops and slides out.
 
-**先试可下载的样布**　[双棒样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend)用两个抓点拉开布面，[指尖样布](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend)用橙环和薄荷色小球表示指尖目标与受力位置。打开后按空格播放。它们使用各自的时间轴和独立布面。想改力度和关键帧，见[双棒撕裂与指尖挑起](Arch-tear.md)。
+**Try the downloadable swatches first.** The [two-dowel swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend) uses two grips to pull the fabric apart. The [fingertip swatch](https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Arch-1.9.0.blend) uses an orange ring for the target and a mint ball for the contact point under load. Press Space to play. Each sample has its own mesh and timeline. To change the force or keyframes, follow [Two dowels and a rim pull](Arch-tear.md).
 
-**要复现视频里的 MIZI 特写**，请自备下文的角色工程。第 1–48 帧，NeDO 代理布提供抓点轨迹和主破口。插件在破口附近计算双棒反力和逐列脱圈，结果作用于木棒、局部布片和纱线，保留原来的代理布缓存。第 49–96 帧，单根木棒伸入上缘，另算棒头与上缘线圈的相互作用。已有同样姿势和设置的 1.6.0 代理布缓存，可从第 6 节开始。已有 1.9.0 版 `render.py` 输出的双棒工程，只想改第二次拉扯，可以直接看第 8 节。
+**To reproduce the MIZI shot**, bring your own copy of the character file described below. For frames 1–48, a NeDO sheet bake supplies the grip motion and first tear. The add-on calculates local reactions and stitch releases around the hole. Those results drive the dowels, a small patch of fabric and the yarn. The NeDO cache stays intact. Frames 49–96 use a separate contact calculation for a single dowel under the upper rim.
 
-## 1. 先分清腿、丝袜和模拟用的布
+If you have the 1.6.0 proxy cache with this pose and settings, start at section 6. To change just the second pull in a two-dowel project saved by the 1.9.0 version of `render.py`, skip to section 8.
 
-在 Blender 5.2 里打开顶点色修正版 `WhiteStocking_MIZI.blend`，先另存副本。到第 **996** 帧，在大纲视图选中 `body_base`。在「着色」工作区能看到材质 `StockingWhite`。它在同一片曲面上混合皮肤和袜料，原来的 UV、`StockingMask` 和 `SkinMask` 参与决定织纹、肤色和透光的变化。`toe_stocking` 只负责脚部。
+## 1. Identify the leg, stocking and simulation mesh
 
-如果直接撕开 `body_base`，腿和丝袜会一起裂。我们复制一段小腿曲面给 Flexora 计算，下面称为**代理布**。撑起时，用一小片带原织纹的动画网格表现布料的高度。两根木棒撤走后，裂口和横丝留在原材质的副本上。腿的轮廓、骨架和脚部都保留。
+Open the vertex-color revision of `WhiteStocking_MIZI.blend` in Blender 5.2 and save a working copy. Go to frame **996**, select `body_base` in the Outliner and open the Shading workspace. Its `StockingWhite` material blends the skin and stocking on one surface. The original UVs, `StockingMask` and `SkinMask` control the weave, skin tone and how much light comes through. The separate `toe_stocking` covers the foot.
 
-原模型、贴图和带角色的渲染工程都只在本地使用。要复现双棒版本，下载 [v1.9.0 完整源码](https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip)。解压后保留 `examples/mizi` 与 `nedo_cloth` 的目录关系。案例会调用插件里的破口排线与局部线圈求解代码。[完整命令](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)从仓库根目录运行，每一步指定新的输出路径。
+Cutting `body_base` would split the leg as well. Instead, copy a section of the calf for Flexora to simulate. This copy is the **proxy**. During the lift, a small animated mesh carries the original weave above the leg. Once the dowels withdraw, a copy of the original material shows the opening and cross threads. The leg silhouette, rig and foot stay intact.
 
-| 步骤 | 输入与输出 | 什么时候重做 |
+Keep the model, its maps and the rendered character projects local. Download the [v1.9.0 source ZIP](https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip) and extract it with `examples/mizi` and `nedo_cloth` in their original locations. The scripts import the tear pattern and local stitch solver from the add-on. Run the [PowerShell commands](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) from the repository root and choose a fresh output path for each step.
+
+| Script | Input and result | When to run it again |
 | --- | --- | --- |
-| `bake.py` | 从原工程取出小腿曲面，在单独的 `MIZI-Take.blend` 中烘焙，缓存放在旁边的 `NeDO_Cache` | 改抓点、动作、断裂参数或每根横丝股数 |
-| `cover.py` | 从同一份缓存读取抓点运动和断丝时机，求解双棒接触和逐列脱圈，输出 48 帧遮罩 | 换缓存、修改局部脱圈强度、`fit.py` 的回缩幅度或 `ladder.py` 的破口和梯纹形状 |
-| `render.py` | 读取原工程、同一份缓存和遮罩图，生成两根圆头木棒和局部布片，另存带特写相机的工程 | 更换缓存、遮罩、双棒摆放或相机 |
-| `hook.py` | 读取 `render.py` 另存的双棒工程与同一份缓存，调用 `needle.py` 计算上缘续撕，调用 `dowel.py` 生成圆头榉木棒，保存 96 帧完整版 | 前一步有改动，或调整了木棒轨迹、接触半径或脱圈强度 |
+| `bake.py` | Extracts the calf and bakes a separate `MIZI-Take.blend` with a `NeDO_Cache` folder beside it | After changing grips, motion, fracture settings or plies per cross thread |
+| `cover.py` | Reads grip motion and thread breaks from the cache, solves two-dowel contact and dropped stitches by column, then packs 48 frame masks into one image | After changing the cache, local release strength, recoil in `fit.py` or the opening and ladder in `ladder.py` |
+| `render.py` | Uses the original scene, the same cache and the mask to add two rounded dowels, a fabric patch and a close-up camera to a new project | After changing the cache, mask, dowel placement or camera |
+| `hook.py` | Opens the two-dowel file saved by `render.py`, uses the same cache, calls `needle.py` for the rim pull and `dowel.py` for the beech dowel, then saves all 96 frames | After any change to the previous step or to the pull path, contact radius or release strength |
 
-第 2–5 节的面板操作都在模拟工程里做。不要在角色的 `body_base` 上删点、应用骨架或执行「烘焙到新物体」。
+Use the **simulation project** for the panel work in sections 2–5. Leave the character’s `body_base` untouched. Avoid deleting its vertices, applying its armature or running **Bake to New Object** on it.
 
-## 2. 取出小腿曲面，做两层计算网格
+## 2. Make the two meshes for the calf
 
-手动练习时，在原工程的工作副本里准备好下面两层网格，再把它们复制到空场景。
+For a manual exercise, build these meshes in the working copy, then copy them into an empty scene.
 
-1. 在第 **996** 帧，物体模式选 `body_base`，按 `Shift+D`，立即右键取消移动。只对复制出来的物体执行「物体 → 转换 → 网格」，定下这一帧的姿势和表面细分。检查位置与原腿重合。
-2. 在复制出的网格上用 `Ctrl+A` 应用全部变换。按 `Tab` 进编辑模式，主键盘 `1` 选点，`Alt+Z` 开透显。保留世界 Z 高度 **75–329 mm** 的整圈小腿，删掉其余顶点和孤立点。上下口保持敞开。
-3. 全选，`Shift+N` 重新计算法线。在「叠加层 → 面朝向」检查外侧朝外。回物体模式，命名为 `MIZI.Form`，作为静止的腿部碰撞体。
-4. 再按 `Shift+D`、右键，命名为 `MIZI.White`。在编辑模式全选，按 `Alt+S`，输入 `0.0024` 并回车。单位比例为 1 时，这相当于沿法线向外推 **2.4 mm**。这点间距给代理布预留碰撞空间，渲染时只有撑起的局部离开腿面。
-5. 在单独的模拟场景里只保留这两个物体，设单位比例 **1**、帧率 **24 fps**，起止帧 **1–48**。到第 1 帧，`Ctrl+S` 保存。
+1. At frame **996**, select `body_base` in Object Mode. Press `Shift+D`, then right-click to cancel the move. On the duplicate only, choose **Object → Convert → Mesh** to freeze the pose and subdivision at this frame. Check that the copy lines up with the original leg.
+2. On the converted copy, press `Ctrl+A` and apply all transforms. Press `Tab` for Edit Mode, `1` on the main keyboard for vertex selection and `Alt+Z` for X-Ray. Keep the full circumference of the calf between **75 and 329 mm** in world Z. Delete the rest and remove loose vertices. Leave both ends open.
+3. Select all and press `Shift+N` to recalculate normals. Check the outside with **Overlays → Face Orientation**. Return to Object Mode and name the static leg collider `MIZI.Form`.
+4. Press `Shift+D`, right-click and name the duplicate `MIZI.White`. In Edit Mode select all, press `Alt+S`, type `0.0024` and press Enter. At unit scale 1 this moves the sheet outward **2.4 mm** along the normals. The gap gives the proxy room for collisions. In the final shot only the lifted patch leaves the leg.
+5. In the simulation scene keep only those two objects. Set Unit Scale to **1**, the frame rate to **24 fps** and the range to **1–48**. Go to frame 1 and save with `Ctrl+S`.
 
-脚本按坐标精确裁出 7,104 个顶点、6,998 个四边形。手动框选时，边缘点数和顶点顺序可能不同。**要接着渲染这个镜头，请从 `bake.py` 生成的工程开始调动作**。`pinch.py` 需要按原顶点顺序找回织纹，保持「局部细分」为 0。
+The scripted cut produces 7,104 vertices and 6,998 quads. Selecting by hand can change the boundary count and vertex order. **For the full render, edit the motion in the project generated by `bake.py`.** The weave in `pinch.py` depends on that vertex order. Leave **Local Refinement** at 0.
 
-没有原模型也能用开口的圆柱或单层袖套练习前五节的模拟。要换成自己的模型，需要重新匹配抓点、投影中心、曲面范围和材质节点。
+You can practice the first five sections with an open cylinder or a single-layer sleeve. To adapt the rendered close-up to another model, fit the grips, projection center, surface limits and material nodes to your mesh.
 
-## 3. 在代理布上画四个顶点组
+## 3. Paint four vertex groups on the proxy
 
-![MIZI.White 分区和 Flexora 面板。蓝色为固定区，橙色为抓点，红色为易撕区](../docs/media/mizi-panel.png)
+![MIZI.White and the Flexora panel. Blue marks the pins, orange the grips and red the weak region.](../docs/media/mizi-panel-en.png)
 
-图中颜色只用来标示分区。Flexora 读取顶点组，原角色的两个顶点色层不用重画。
+The colors in the picture identify the regions. Flexora reads vertex groups. Leave both color layers on the original character as they are.
 
-1. 选中 `MIZI.White`，按 `Ctrl` + 小键盘 `1` 切到**后视图**。没有小键盘时用「视图 → 视点 → 后视图」。两个抓点都在世界 **+Y** 一侧。从这里看，画面左边的 X 比右边大。
-2. `Tab` 进编辑模式，主键盘 `1` 切到顶点选择。在「物体数据属性 → 顶点组」点 `+` 建组。每次先按 `Alt+A` 清空选择，`B` 框好点，输入权重并点「指定」。
-3. 选固定区时开透显，选抓点和易撕区时关透显。做完后逐组取消全选、点组名、点「选择」，转到侧面检查有没有误选另一侧。
+1. Select `MIZI.White` and press `Ctrl+Numpad 1` for **Back** view, or use **View → Viewpoint → Back**. Both grips lie on the world **+Y** side. From here X is larger on the left of the image.
+2. Press `Tab` for Edit Mode and `1` on the main keyboard for vertex selection. Use `+` under **Object Data Properties → Vertex Groups** to create each group. Press `Alt+A` to deselect all, box-select with `B`, set the weight and click **Assign**.
+3. Turn X-Ray on for the cuffs and off for the grips and weak strip. For each group, deselect all, click its name and click **Select**. Orbit to the side to catch any stray vertices on the far surface.
 
-| 顶点组 | 选择范围，世界坐标单位为 mm | 脚本选中点数 |
+| Group | Region in world coordinates (mm) | Vertices in the scripted take |
 | --- | --- | ---: |
-| `Cuffs` | Z 低于 95 或高于 311 的两圈，权重 1 | 1,163 |
-| `Pull.L` | 画面左侧，中心约 (111, 261, 224) | 21 |
-| `Pull.R` | 画面右侧，中心约 (79, 263, 224) | 21 |
-| `Run` | 两抓点之间，中心约 X 96、Z 224，沿小腿画一条略倾斜的窄带 | 60 |
+| `Cuffs` | Both bands where Z is below 95 or above 311, weight 1 | 1,163 |
+| `Pull.L` | Screen left, centered near (111, 261, 224) | 21 |
+| `Pull.R` | Screen right, centered near (79, 263, 224) | 21 |
+| `Run` | A narrow strip sloping slightly along the calf between the grips, centered near X 96, Z 224 | 60 |
 
-两个抓点各画成半宽 **7 mm**、半高 **9 mm** 的椭圆。中心到半径一半给权重 1，外半圈逐渐降到 0。两边中心相距约 32 mm，中间留一段能自由变形的布。
+Give each grip an elliptical footprint with a horizontal radius of **7 mm** and vertical radius of **9 mm**. Use weight 1 through the inner half and taper to 0 in the outer half. The centers are about 32 mm apart, leaving a free stretch of fabric between them.
 
-`Run` 要比抓点窄得多。先从两个抓点中间画一条线，往上每 10 mm，线往 X 负方向偏约 0.9 mm。中心权重接近 1。脚本从中心横移 **1.6 mm**，或沿中线上下移动 **32 mm**，权重就降到约 0.37，低于 0.04 的点留在组外。易撕带太宽时，可能同时出现两道平行裂口，中间夹着一条完整的布。
+Keep `Run` much narrower than the grips. Start midway between them and move about 0.9 mm toward negative X for every 10 mm upward. Weight peaks near 1 at the center. In the script it falls to about 0.37 at **1.6 mm** sideways or **32 mm** up or down along the centerline. It omits weights at or below 0.04. A strip that is too wide can produce two parallel tears with intact cloth between them.
 
-## 4. 设置双棒动作，先提起，再向两侧撑开
+## 4. Lift first, then spread the grips
 
-回到物体模式，第 1 帧选中 `MIZI.White`。鼠标移进 3D 视图，按 `N` → **Flexora**，从物体名下的下拉框选预设。顶部「手撕」一行会生成新样布，已有网格时跳过。
+At frame 1, select `MIZI.White` in Object Mode. With the pointer in the 3D Viewport, press `N`, open **Flexora** and use the preset menu below the object name. Skip the **Hand Tear** row at the top. Those buttons create new swatches.
 
-| 面板项 | 这次烘焙的设置 |
+| Panel setting | Value for this take |
 | --- | --- |
-| 织物、逐针编织 | 丝袜 · 抽丝，关闭逐针编织 |
-| 固定组、碰撞体 | `Cuffs`、`MIZI.Form` |
-| 允许撕裂、易撕区、抽丝方向 | 开，`Run`，物体 Z 轴 |
-| 局部细分、断裂拉伸比 | 0、1.94 |
-| 材质与断裂参数 → 每帧断裂上限、摩擦 | 3、1.10 |
-| 方向性、裂尖扩展、随机种子 | 0.96、0.80、17 |
-| 残留横丝比例、横丝断裂跨度 | 1.00、28 |
-| 主破口大小、每根横丝股数、线半径 | 0.52、4、0.145 mm |
-| 手撕 · 局部抓握 | 开，左手组 `Pull.L`，右手组 `Pull.R` |
-| 夹持力、指腹摩擦 | 1.25、1.68 |
-| 抓握、夹紧、松手、放开 | 第 2、9、31、36 帧 |
-| 质量、范围 | 精细烘焙，使用场景帧范围 1–48 帧，每帧 12 子步，每子步 24 次迭代 |
-| 求解与缓存设置 | 向下重力 1.8、空气阻尼 18、碰撞间距 1.2 mm |
-| 自碰撞、逐指碰撞 | 都关闭 |
+| Fabric, Individual Stitches | **Hosiery · Laddering**, off |
+| Pin Group, Collider | `Cuffs`, `MIZI.Form` |
+| Allow Tearing, Weak Region, Run Direction | On, `Run`, Object Z Axis |
+| Local Refinement, Break Stretch Ratio | 0, 1.94 |
+| Material and Fracture → Breaks per Frame, Friction | 3, 1.10 |
+| Anisotropy, Crack Tip Propagation, Random Seed | 0.96, 0.80, 17 |
+| Cross Thread Retention, Cross Thread Break Span | 1.00, 28 |
+| Main Opening Size, Plies per Cross Thread, Yarn Radius | 0.52, 4, 0.145 mm |
+| Hand Tearing · Local Grip | On, Left Hand Group `Pull.L`, Right Hand Group `Pull.R` |
+| Grip Strength, Pad Friction | 1.25, 1.68 |
+| Grab, Close Grip, Release, Let Go | Frames 2, 9, 31, 36 |
+| Quality, Use Scene Frame Range | Fine Bake, on for frames 1–48. This gives 12 substeps per frame and 24 iterations per substep |
+| Solver and Cache | Gravity 1.8 m/s², Air Damping 18, Collision Clearance 1.2 mm |
+| Self-Collision · DAT, Finger Collisions | Both off |
 
-**让中间先断。** 勾选「允许撕裂」并把「残留横丝比例」调到 1，让每个分离点先有横丝承力。「主破口大小」设为 0.52 后，插件从第一条断边沿原网格寻找附近的横丝。中心横丝的断裂跨度最多为当地边长的 1.5 倍，往外逐渐过渡到原设定。只有拉到断裂跨度才断。在代理布上，远离起裂点的横丝还能继续伸长。
+**Open the center first.** With **Allow Tearing** on and **Cross Thread Retention** at 1, a cross thread initially carries load across every split. At **Main Opening Size** 0.52, the add-on searches the original mesh outward from the first broken edge. The center threads break at spans of up to 1.5 times the local edge length. Farther out, the threshold gradually returns to the configured span. Each thread must stretch to its threshold before it breaks, so threads well away from the first split can keep stretching.
 
-**分辨根数和股数。** 先用 1 股看断在哪里，再把「每根横丝股数」调到 4 重烘焙。每根横丝的四股在中间稍微散开，两端仍固定在布边。插件只计算原横丝的受力，四股随它一起断开。想让各股独立受力、先后断开，见[逐针和渔网的微纤维设置](Recipes.md)。
+**Distinguish threads from plies.** Try one ply to locate the breaks. Then set **Plies per Cross Thread** to 4 and bake again. The four plies fan out slightly in the middle and stay attached at both ends. They share one simulated thread and break together. To let plies carry separate loads and break in sequence, see [Microfibers for individual stitches and fishnet](Recipes.md).
 
-**先建抓点控制器。** 左右控制器留空，点 **生成猛拉控制器**。在大纲视图找到 `NeDO · 左手`、`NeDO · 右手` 两个空物体。这两个名字对应插件面板的左右手栏位。它们通过抓握组带动代理布。第 6 节会从烘焙结果采样左右抓点，再计算双棒与线圈之间的反力。第 8 节的单棒特写单独计算上缘接触。
+**Create the grips.** Leave both controller fields empty and click **Create Pull Controllers**. In an English session the Outliner shows two empties named `NeDO · Left Hand` and `NeDO · Right Hand`. They drive the proxy through their grip groups. Section 6 samples those groups from the bake to calculate the reactions between the dowels and the loops. Section 8 handles contact with the upper rim separately.
 
-**设置抓点先提后拉。** 用脚本复现时，`bake.py` 已经替换了默认动作，可以直接看下面的表。手动练习时，先另存副本，记下两个空物体的起点。逐个选中空物体，在动画摄影表里只显示所选物体的通道，选中该控制器的默认变换关键帧，按 `X` 删除。回到 3D 视图，按 `N` →「项目」，按表填写位置、旋转、缩放。鼠标悬停在各字段上按 `I` 插入关键帧。每到表中一帧，两边都要插，保持不动的位置也要插。
+**Replace the default motion.** If you ran `bake.py`, it has already done this. For a manual take, save a copy and record each empty’s starting position. Select one empty at a time, filter the Dope Sheet to the selected object, select its default transform keys and press `X` to delete them. In the 3D Viewport open **N → Item**. Enter the locations and scales below and use the rotations under the table. Hover over each field and press `I`. Key both empties on every listed frame, even when a value stays still.
 
-表中左右按后视图区分。位置按 X、Y、Z 排列，单位 **mm**。界面显示米时，表中数字除以 1,000。以下是从模拟工程读回的数值，手动只插这几帧可近似动作，脚本则逐帧计算缓入缓出。
+Left and right follow Back view. Locations are X, Y, Z in **mm**. Divide by 1,000 if your fields display meters. These values come from the saved take. Keying just these frames approximates the move. The script calculates the easing on every frame.
 
-| 模拟帧 | 左侧控制器位置 | 右侧控制器位置 | 两个控制器的缩放 X、Y、Z |
+| Simulation frame | Left location | Right location | Scale X, Y, Z on both |
 | ---: | --- | --- | --- |
 | 1 | 111.10, 261.11, 223.84 | 78.88, 262.89, 223.84 | 1, 1, 1 |
 | 9 | 110.29, 264.00, 223.97 | 79.70, 265.78, 223.97 | 0.91, 1, 0.57 |
@@ -111,167 +113,167 @@
 | 36 | 136.10, 276.61, 218.84 | 58.88, 276.39, 230.84 | 1, 1, 1 |
 | 45 | 178.10, 295.61, 224.84 | 16.88, 295.39, 224.84 | 1, 1, 1 |
 
-- **第 9 帧先收紧抓点。** 缩小控制器的 Z 轴，收窄两侧抓取的布片，这时两个控制器还靠得比较近。
-- **第 16 帧看高度。** 在这个姿势下，沿世界 +Y 移动才是把布提离腿面。从第 9 帧到这里，两个控制器各沿 +Y 提了约 10 mm。
-- **第 16–28 帧向两侧拉。** 左侧控制器先往 +X 拉约 22 mm，右侧稍晚往 −X 拉约 18 mm。左边向下，右边向上。两个控制器只绕 Y 轴转。第 16 帧左右分别为 0.16°、0.02°，第 18 帧 0.74°、0.35°，第 22 帧 2.30°、1.71°，第 28 帧起都保持 2.86°。
-- **第 31–36 帧放松抓点。** 位置先不动，只恢复缩放，让抓握力降到零，再把控制器移开。渲染脚本会让两根木棒撤离袜面。
+- **Frame 9** — Tighten the grips while they are still close. Reducing Z scale narrows the strip of cloth held on each side.
+- **Frame 16** — Check the height. In this pose world +Y lifts the knit away from the calf. Both controllers travel about 10 mm along +Y from frame 9.
+- **Frames 16–28** — Move the left controller about 22 mm toward +X and slightly down. Start the right one a little later, moving it about 18 mm toward −X and slightly up. Rotate only around Y. Use left and right angles of 0.16° and 0.02° at frame 16, 0.74° and 0.35° at 18, 2.30° and 1.71° at 22 and 2.86° on both from 28 onward. Start both at 0°.
+- **Frames 31–36** — Hold the positions and restore the scale as the grip force falls to zero. Then move the controllers away. The render script withdraws both dowels.
 
-## 5. 烘焙一次，检查这几帧
+## 5. Bake once and inspect these frames
 
-重新选中 `MIZI.White`，点 **烘焙到新物体**。看到「缓存就绪」后按 `Ctrl+S`。在模拟工程里按 `←`、`→` 逐帧查看。NeDO 只算第 1–48 帧。按第 6–8 节生成完整特写工程后，两个镜头在原时间轴第 949–1044 帧。**渲染帧号 = 演示帧号 + 948**。
+Select `MIZI.White` again and click **Bake to New Object**. When you see **Cache Ready**, press `Ctrl+S`. Use `←` and `→` to step through the simulation. NeDO solves frames 1–48. After sections 6–8, the two shots occupy frames 949–1044 of the original timeline. **Blender frame in the render project = player frame + 948**.
 
-| 演示帧 | 渲染工程 | 看哪里 |
+| Player | Render project | What to look for |
 | --- | ---: | --- |
-| [9 · 夹紧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=9) | 957 | 观察两个抓点附近的布片收窄 |
-| [16 · 提起](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=16) | 964 | 两侧布片抬高，中间仍然连着 |
-| [18 · 初裂](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=18) | 966 | 首次断开 3 条网格边，抓点之间出现小裂口 |
-| [19–21 · 主破口](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=19) | 967–969 | 按两次 `→`。中间的横丝依次断开 5 根、1 根、1 根 |
-| [26 · 网格止裂](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=26) | 974 | 代理布最后一条网格边断开，破口附近的线圈还会继续脱开 |
-| [28 · 双棒撑开](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=28) | 976 | 累计脱开 92 针，左、右棒分别受到约 0.190、0.221 N 的反力 |
-| [31 · 卸力](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=31) | 979 | 双棒阶段共脱开 99 针，开始松手。第 33 帧双棒局部反力归零 |
-| [36 · 放开](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=36) | 984 | 两个抓点放开，布面落回腿上 |
-| [48 · 留丝](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=48) | 996 | 主梯纹松开 26 针，上方和下方各有四道长短不一的细纹 |
-| [66 · 挑起](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=66) | 1014 | 棒头托住左上弧边，观察弧边与腿面之间的空隙 |
-| [69 · 开始脱圈](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=69) | 1017 | 上缘第一针脱开 |
-| [75 · 反力峰值](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=75) | 1023 | 棒头承受约 3.79 N 的反力，累计脱开 38 针 |
-| [76 · 续撕](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=76) | 1024 | 棒头撑住短线圈，累计脱开 46 针 |
-| [79 · 停止扩展](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=79) | 1027 | 累计脱开 59 针，反力降到约 1.95 N |
-| [96 · 退出](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=96) | 1044 | 回到第 48 帧的机位，木棒已退出，上缘新撕开的缺口仍在 |
+| [9 · Close](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=9) | 957 | The fabric narrows at both grips. |
+| [16 · Lift](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=16) | 964 | The two folds rise. The center still holds. |
+| [18 · First split](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=18) | 966 | Three mesh edges break and a small opening appears between the grips. |
+| [19–21 · Main opening](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=19) | 967–969 | Press `→` twice. Five central cross threads break, followed by one on each of the next two frames. |
+| [26 · Last mesh break](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=26) | 974 | The last proxy edge breaks. Nearby loops keep slipping. |
+| [28 · Spread](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=28) | 976 | 92 stitches have dropped. The left and right reactions are about 0.190 and 0.221 N. |
+| [31 · Unload](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=31) | 979 | Release begins with 99 dropped stitches. Both local reactions fall to zero by frame 33. |
+| [36 · Let go](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=36) | 984 | Both grips release and the knit settles against the calf. |
+| [48 · Remaining runs](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=48) | 996 | The main ladder has dropped 26 stitches. Four shorter runs above and four below stop at different rows. |
+| [66 · Lift the rim](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=66) | 1014 | The tip supports the upper left arch. Check the gap between the arch and the leg. |
+| [69 · First loose loop](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=69) | 1017 | The first stitch in the upper rim slips free. |
+| [75 · Peak reaction](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=75) | 1023 | The tip meets about 3.79 N of resistance. This second pull has released 38 stitches. |
+| [76 · Extend the opening](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=76) | 1024 | The tip supports the short loops. The count reaches 46. |
+| [79 · Last release](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=79) | 1027 | The count reaches 59 and the reaction falls to about 1.95 N. |
+| [96 · Withdraw](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=96) | 1044 | Back at the frame 48 camera angle, the dowel has cleared the knit. The new notch remains. |
 
-前半段代理布共断开 **22 条网格边**，求解顶点从 7,104 增至 7,125。形成的 **21 根横丝**中，中心连续 7 根断开，剩下 **14 根**。每根分成 4 股，**代理布的回放缓存里有 56 股**。特写里的横档和细纹由下一节的脚本重新排布。两组抓点共 42 个，其中 3 个滑脱。RTX 5070 Laptop 上第 2–48 帧的求解均值为 **50.20 ms/帧**，不含投影和渲染。[查看烘焙记录](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json)
+The proxy lost **22 mesh edges** and its vertex count rose from 7,104 to 7,125. Of **21 cross threads**, seven consecutive threads broke in the center, leaving **14**. Four plies each gives **56 plies in the proxy playback cache**. Section 6 arranges the rungs and fine runs separately for the close-up. Three of the 42 vertices in the two grips slipped free. On an RTX 5070 Laptop GPU the solve averaged **50.20 ms per frame** for frames 2–48, excluding projection and rendering. [Inspect the bake record](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json)
 
-- 整个袜筒跟着抓点跑，先检查 `Cuffs` 权重和固定组选择。
-- 抓点滑走，核对「夹紧」是否早于大幅横拉，再试着提高「指腹摩擦」。抓住了仍拉不开，可适当降低「断裂拉伸比」。
-- 中间仍然排满横丝，保留「横丝断裂跨度」28，把「主破口大小」从 0.52 试着调到 0.65。若上下也断得太多，反向调小。只想让每束看起来更细密，改「每根横丝股数」。点 **切回源网格**，每次只改一项，再烘焙比较。
+- If the entire stocking moves with the grips, check the `Cuffs` weights and **Pin Group** selection.
+- If the grips slide off, make sure **Close Grip** comes before the large sideways pull, then try increasing **Pad Friction**. If the grips hold but the center stays intact, lower **Break Stretch Ratio** a little.
+- If too many threads span the center, keep **Cross Thread Break Span** at 28 and try increasing **Main Opening Size** from 0.52 to 0.65. Reduce it if too many threads above and below the center snap. For finer bundles, change **Plies per Cross Thread**. Click **Show Source Mesh**, change one setting at a time and bake again to compare.
 
-## 6. 双棒怎样把破口拉出竖纹
+## 6. How the two dowels produce vertical runs
 
-**先分清两个动作。** 两根木棒撤离后，布要沿小腿半径落回去，裂口两边却不必完全合拢。只增加横丝数量，布边依然会把丝带回去。这个镜头在读取缓存时分别控制这两个方向。下面是案例脚本的做法，具体命令见[复现步骤](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)。
+Separate the movement toward the calf from the movement along its surface. The fabric should settle back onto the leg while the edges of the tear stay apart. Adding more threads alone would let the edges carry the extra yarn back with them. The [shot scripts](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi) control these motions separately when reading the cache.
 
-1. 保留同一份 `NeDO_Cache/take_…` 里的 `cloth.pc2`、`rungs.pc2`、`rung_fibers.pc2` 和 `topology.npz`。前两份 PC2 保存布片和承力横丝，第三份保存分股回放。`fit.py` 从第 31 帧起，在绕腿角度和沿腿高度上保留该帧的部分拉伸，让布面仍能沿半径落回去。它同时调整破口中段和两端的局部轮廓，布边与丝线一起移动。
-2. 运行 `cover.py`。`fit.py` 从原始缓存中追踪两片抓握区，以夹紧的第 9 帧为起点计算两个抓点的位移。`ladder.py` 调用插件的 `spread_physics.solve()` 算出棒头受力后的位移、反力和各列已脱开的针数。线圈脱开会改变织物对两根木棒的阻力。`cover.py` 输出的遮罩图里，红通道记录带细丝的开口，绿通道记录边缘、纵纹和接触阴影，蓝通道记录去掉细丝的开口。
-3. `render.py` 读取原工程、同一次烘焙和遮罩图，给 `body_base` 的网格副本写入 `FlexoraBind` 参考位置。材质用它找到裂口，原 UV 继续定位织纹。`pinch.py` 把接触点相对目标的偏移应用到两侧隆起的局部布片，圆头木棒跟着这片布移动。布片保留原 UV、顶点色和材质，拉伸时透光纹理变疏。棒头位置还会根据布面、纱线和腿部间隙调整。原角色骨架和场景灯光保留。
+1. Keep `cloth.pc2`, `rungs.pc2`, `rung_fibers.pc2` and `topology.npz` together in the same `NeDO_Cache/take_…` folder. The first two PC2 files hold the sheet and load-bearing cross threads. The third holds the plies for playback. From frame 31, `fit.py` retains some of the stretch around and along the leg while letting the fabric settle radially. It shapes the middle and ends of the opening together so the edges and threads stay aligned.
+2. Run `cover.py`. The `fit.py` module tracks both grip regions in the raw cache, measuring displacements from frame 9 with the grips closed. In `ladder.py`, the add-on’s `spread_physics.solve()` computes tip deflection, reaction forces and released stitches in each column. Each release changes the resistance on both dowels. The resulting mask stores the opening with threads in red, the rim, vertical runs and contact shading in green, and the opening alone in blue.
+3. Run `render.py` with the original scene, the same bake and the mask. The script records reference positions in `FlexoraBind` on a copy of the `body_base` mesh. The material uses these to locate the opening while the original UVs anchor the weave. The `pinch.py` module applies the solved offset between each target and contact point to the raised folds. The rounded dowels follow the folds, with additional clearance checks against the knit, yarn and calf. The patch keeps the original UVs, vertex colors and material, so the weave opens up under stretch. The rig and lighting stay intact.
 
-### 检查两根木棒和纱线
+### Inspect the dowels and yarn
 
-在大纲视图展开 `Flexora · Spread`，两根棒分别是 `Flexora · Spreader.L` 和 `Flexora · Spreader.R`。选中其中一根后按小键盘 `.`，绕到侧面看圆头贴着布边的位置。小键盘 `0` 返回相机。
+Expand `Flexora · Spread` in the Outliner. Select `Flexora · Spreader.L` or `Flexora · Spreader.R`, press `Numpad .` to frame it and orbit to the side to see where the tip meets the fabric. Press `Numpad 0` to return to the camera.
 
-- 转到 **957** 帧，再逐帧走到 **979** 帧。选中一根木棒，在「物体属性 → 自定义属性」中读 `force_N` 和 `broken`。前者是这根棒的反力大小，后者是整片局部模型累计脱针数，两根棒显示的总数相同。每侧另有 26 根细纱沿半径 5.6 毫米的棒头弯曲。选中 `Flexora · Caught wales`，按 `H` 隐藏这层细纱即可对比，按 `Alt+H` 恢复。
-- 想改撕开时机或拉距，在代理布工程里调整第 4 节的抓点轨迹，重新烘焙，再生成两段镜头。只移动渲染工程中的木棒不会重算前 48 帧。想改的是棒头粗细，可调整 `pinch.py` 的 `spread()` 中的 `radius`，重新运行 `render.py` 和 `hook.py`，并复查木棒与腿面是否穿插。
+- Step through Blender frames **957–979**. On either dowel, open **Object Properties → Custom Properties**. The value `force_N` gives the reaction magnitude on that dowel. Both objects show the same `broken` count for the entire local patch. On each side 26 fine strands bend around the 5.6 mm tip radius. Select `Flexora · Caught wales`, press `H` to hide those strands for comparison and `Alt+H` to restore them.
+- To change when the tear starts or how far the grips travel, edit the paths in section 4, bake the proxy again and regenerate both shots. Moving the render objects alone leaves the first 48 frames of simulation unchanged. To change dowel thickness, adjust `radius` in `pinch.py` inside `spread()`. Run `render.py` and `hook.py` again, then check clearance against the leg.
 
-### 哪一针会先松开？
+### Which stitch slips first?
 
-代理布上的第一根横丝在第 19 帧断开。这时主梯纹和八条候选竖纹开始按各自的受力计算。每列先检查靠近破口的一针。它扛不住时，下一针才接着承力。一针松开后，两根棒能继续向外移动，其他列的受力也随之改变。如果棒头停在拉开的位置，仍在受力的针有可能继续松脱。解除夹持后，已脱开的线圈不会重新扣上。可延伸的方向和上限仍由原始破口轮廓决定。
+The first proxy cross thread breaks at frame 19. From that moment the main ladder and eight possible vertical runs each have their own load history. The loop closest to the tear carries the load until it slips. The next loop then takes over. Each release lets the tips move a little farther apart and redistributes the load across the other columns. Holding the targets still can keep stressed loops slipping. Once the grips let go, released loops stay open. The shape of the original cut limits the direction and available length of each run.
 
-打开[第 21 帧](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=zh&frame=21)，展开「双棒反力与逐列脱圈数」。这一帧两棒反力达到峰值，左棒约 **0.250 N**，右棒约 **0.279 N**，累计脱开 **25 针**。按 `→` 到第 31 帧，反力已下降，累计脱针增至 **99 针**。其中主梯纹 26 针，上方四列依次为 17、6、6、10 针，下方四列为 8、5、14、7 针。第 33 帧后仍保留这些数。播放器进入单棒特写后，双棒表格停在第 48 帧，后段的单棒脱针数单独统计。
+Open [frame 21](https://recode2025.github.io/Flexora/?v=1.9.0&scene=mizi&lang=en&frame=21) and expand **Dowel forces and dropped stitches**. Both reactions peak here at about **0.250 N** on the left and **0.279 N** on the right, with **25 stitches** released. Advance to frame 31 with `→`. The reactions have fallen, but the count has risen to **99**. The main ladder has dropped 26 stitches. Read left to right, the four upper runs have dropped 17, 6, 6 and 10 and the lower runs 8, 5, 14 and 7. The counts hold after frame 33. During the single-dowel close-up the panel holds the last two-dowel sample at frame 48. The second pull has its own count.
 
-**只改拉距会怎样？** 固定主破口起裂时机和夹持时序，按比例缩放局部模型收到的左右抓点位移。下表不改变 NeDO 的代理布缓存。反力和针数用于对比这次动画，材料常数未经实物标定。
+**What if you only change the pull distance?** Keep the first split and grip schedule fixed and scale the two grip displacements supplied to the local solver. This leaves the NeDO proxy cache untouched. Use the forces and counts to compare animation settings. The material constants have not been calibrated against physical samples.
 
-| 抓点位移 | 左棒峰值反力 | 右棒峰值反力 | 双棒阶段累计脱针 |
+| Grip displacement | Peak left reaction | Peak right reaction | Stitches dropped during the spread |
 | ---: | ---: | ---: | ---: |
 | 10% | 0.062 N | 0.063 N | 0 |
 | 30% | 0.156 N | 0.172 N | 10 |
 | 65% | 0.230 N | 0.258 N | 51 |
 | 100% | 0.250 N | 0.279 N | 99 |
 
-查看[逐帧数据](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json)中的 `spread.frames` 和 `spread.displacement_sweep`。要从自己的缓存生成同样的报告，在仓库根目录运行 `python examples/mizi/spread_report.py dist/mizi-take`，把最后一个参数换成实际缓存目录。
+See `spread.frames` and `spread.displacement_sweep` in the [frame data](https://github.com/recode2025/Flexora/blob/v1.9.0/docs/validation/mizi.json). To generate a report from your own cache, run `python examples/mizi/spread_report.py dist/mizi-take` from the repository root. Replace the final argument with your take directory.
 
-想让同一段拉扯更难脱针，可以把 `ladder.py` 中 `spread_load()` 的 `strength` 默认值从 1.0 调到 1.5，再按相同设置生成遮罩、双棒镜头和后半段。用自己的独立网格时，直接在插件里调整「双棒脱圈强度」，点 **烘焙双棒逐针撕裂**。详见[第 6 节的抓点关键帧练习](Arch-tear.md)。
+To make the same motion release fewer stitches, increase `SPREAD_STRENGTH` in `ladder.py` from 1.0 to 1.5. This sets the default `strength` in `spread_load()`. Use the same value to rebuild the mask, the spread and the second shot. On a separate garment mesh, change **Release Strength** in the add-on and click **Bake Two-Dowel Tear**. See [the grip keyframe exercise in section 6](Arch-tear.md).
 
-下面的参数在 `examples/mizi/ladder.py`，以当前破口宽度为单位。每次先改一项，换新路径重跑 `cover.py` 和 `render.py`。把渲染命令末尾的 `all` 换成 `28 48`，先对照双棒撑开和撤离后的两个状态。确认后再运行 `hook.py` 更新第二段镜头，无需重烘焙前半段的代理布。
+The following distances in `examples/mizi/ladder.py` are fractions of the opening width. Change one at a time and rerun `cover.py` and `render.py` with new output paths. Replace `all` at the end of the render command with `28 48` to compare the spread and release. Then rerun `hook.py` to update the second shot. You can reuse the proxy bake.
 
-| 想调整哪里 | 在 `ladder.py` 中怎么改 |
+| To adjust | Edit in `ladder.py` |
 | --- | --- |
-| 上缘的拱高 | 把 `ARCH_HEIGHT` 从 0.351 调到 0.30，上缘就会平一些。 |
-| 梯纹偏左的程度 | 把 `LADDER_OFFSET` 从 −0.265 往 0 调，梯纹会靠近中间。 |
-| 梯纹可用长度和两道横档 | `LADDER_LENGTH` 为 1.16，调小会减少主梯纹可供脱开的行数。`BARS` 每一对数值控制一道横档离下沿的距离和厚度。力道较小时，梯纹可能还没有延伸到第二道横档。 |
+| Height of the arch | Reduce `ARCH_HEIGHT` from 0.351 to 0.30 to flatten the upper edge. |
+| Ladder position | Move `LADDER_OFFSET` from −0.265 toward zero to bring the ladder closer to the center. |
+| Available ladder length and the two thicker bars | Reduce `LADDER_LENGTH` from 1.16 to limit the available rows. Each pair in `BARS` sets the distance from the lower edge and the bar thickness. A gentle pull may stop short of the second bar. |
 
-### 调整双棒撤离后的回弹
+### Adjust recoil after the dowels withdraw
 
-**想少回弹一点**，可以在 `fit.py` 把 `SET` 从 0.70 试着调到 0.80。想多回弹，试 0.50。设成 0 会关闭这项回缩限制，局部轮廓和梯纹处理仍然保留。改完同样从 `cover.py` 开始重做后续步骤。改变放开抓点的时间时，除了重烘焙，还要同步调整 `fit.py` 的 `HOLD_FRAME`、`ladder.py` 的抽丝和释放时段、`pinch.py` 的双棒接触和布片动画时段，以及 `render.py` 中遮罩的过渡时间。
+For less recoil, try raising `SET` in `fit.py` from 0.70 to 0.80. For more, try 0.50. At 0 the edges can close freely while the local contour and ladder adjustments remain active. Rebuild from `cover.py` onward. If you change when the grips release, bake again and synchronize `HOLD_FRAME` in `fit.py`, the run and release intervals in `ladder.py`, the contact and patch animation in `pinch.py` and the mask transition in `render.py`.
 
-`SET` 控制裂口两侧的位置，和面积不成正比。下图用同一次烘焙、同一台相机渲染第 48 帧。左边设为 0，右边设为 0.70。比较拱形开口的宽度和左下梯纹的长度，再看周围贴在原位的织纹。
+`SET` controls edge positions. The area of the opening does not scale linearly with it. The two renders below use frame 48 of the same bake and the same camera. The left uses 0 and the right 0.70. Compare the width of the arch and length of the ladder at lower left. Then check that the surrounding weave stays in place.
 
-![第 48 帧同机位对照，左侧正常收拢，右侧保留部分拉伸](../docs/media/mizi-recoil.jpg)
+![Frame 48 from the same camera. The edges close freely on the left and retain part of the stretch on the right.](../docs/media/mizi-recoil.jpg)
 
-把袜面沿圆柱展开，只量主破口的面积，排除梯纹和其他窄纹。用演示第 43–48 帧的平均面积除以各自在第 1–48 帧的峰值，左图这组得到 **0.2%**，右图这组为 **86.0%**。这个比例描述镜头里主破口保留了多少。脚本仅读取 PC2 文件，原求解结果保持不变。
+Unwrap the stocking on a cylinder and measure only the main opening, excluding the ladder and narrow runs. Divide the mean area at frames 43–48 by the peak area for that version over frames 1–48. The opening retains **0.2%** of its peak area on the left and **86.0%** on the right. The script only reads the PC2 files, preserving the original solve.
 
-## 7. 同一帧检查织纹和横丝
+## 7. Compare the weave and cross threads on one frame
 
-打开生成的 `WhiteStocking_MIZI-Flexora.blend`，时间轴输入 **996**。切到「着色」工作区，选中 `body_base`，在着色器编辑器里找到 `StockingWhite · Flexora` 材质中的 **Flexora · 贴合抽丝** 节点组。看不到节点时把鼠标放到节点区，按 `Home` 框显全部。
+Open the generated `WhiteStocking_MIZI-Flexora.blend` and enter **996** on the timeline. In the Shading workspace select `body_base` and open `StockingWhite · Flexora` in the Shader Editor. Find the node group whose name starts with `Flexora ·`. Hover over the editor and press `Home` to frame all nodes if necessary.
 
-保持这一帧和同一台相机，依次试下表的设置，按 `F12` 渲染。保留「原织纹」输入连线和「帧」动画。木棒撑着袜面时，局部立体布片也参与渲染。第 48 帧两根木棒已经撤离，单棒还没伸进来，适合做材质对照。
+The group uses Chinese labels in the saved scene. Leave the original weave connected to the first input and keep the frame animation on the fourth. Set inputs two and three as shown and press `F12` after each change. Keep the frame and camera fixed. Blender frame 996 corresponds to player frame 48, after the two dowels leave and before the single dowel enters. The raised patch has settled, so this is a good frame to isolate the material.
 
-| 想看什么 | 撕裂 | 横丝 | 脚本帧参数 |
+| View | Input 2, tear | Input 3, cross threads | Script frame argument |
 | --- | ---: | ---: | --- |
-| 原作材质 | 0 | 1 | `i48` |
-| 裂口形状 | 1 | 0 | `p48` |
-| 裂口和残留横丝 | 1 | 1 | `48` |
+| Original material | 0 | 1 | `i48` |
+| Shape of the opening | 1 | 0 | `p48` |
+| Opening and surviving threads | 1 | 1 | `48` |
 
-打开「横丝」时，材质还会使用同一张遮罩显示边缘纵纹和裂口内的近似接触阴影。
+Turning on the third input also uses the mask to show the vertical runs at the rim and approximate contact shadows inside the opening.
 
-**怎样检查贴合和纹理？** 先看小腿轮廓，再放大裂口旁边的织纹。切换三种状态时，轮廓应该保持一致，完整区域的织纹也应停在原位。
+**Check the fit.** Look first at the calf silhouette and then zoom in on the weave beside the opening. The silhouette should match in all three renders and the intact weave should stay in place.
 
-- 织纹变平或颜色改变，先检查材质里的 `StockingStretchMask`、`StockingDarkArea`、`StockingTearMask` 和凹凸节点是否仍按原样连着。别把模拟遮罩接到原贴图的颜色输入上。
-- 只看到代理布和碰撞体，检查是不是打开了模拟工程 `MIZI-Take.blend`。双棒撑开、单棒续撕和局部布片都在完整特写工程中查看。
-- 换了一次烘焙却还在显示旧裂口，确认遮罩和渲染用的是同一份新缓存。新烘焙后按 `cover.py`、`render.py`、`hook.py` 的顺序更新。
+- If the weave looks flat or the color changes, check the original connections to `StockingStretchMask`, `StockingDarkArea`, `StockingTearMask` and the bump nodes. Keep the simulation mask out of the original texture’s color input.
+- If you see only the proxy and collider, check whether you opened `MIZI-Take.blend`. The complete close-up project contains both dowel shots and the local patch.
+- If an old opening survives a new bake, confirm that the mask and render use the same new cache. Update `cover.py`, `render.py` and `hook.py` in that order.
 
-这套做法适合贴腿的抽丝特写。原角色的腿部网格没有切开，裂口里显示的是原材质中的皮肤。要查看未经画面调整的原始布面运动，可以打开模拟工程逐帧看。要近看一根纱如何脱圈，可以从[逐针编织练习](First-bake.md)开始。
+This approach works for a close-up on fitted fabric. The leg mesh stays whole and the opening reveals the skin in the original material. Open the simulation project to step through the raw cloth motion. For a close look at how one loop slips free, try the [individual stitch exercise](First-bake.md).
 
-## 8. 用圆头木棒从破口左上缘继续撕
+## 8. Extend the tear at the upper left rim with one dowel
 
-![第 76 帧，圆头木棒把上缘挑起，新脱开的短线圈垂在棒头旁，周围的织纹跟着弯曲](../docs/media/mizi-lift.png)
+![Frame 76. The rounded tip lifts the rim. Short loose loops hang beside the tip and the surrounding weave bends with it.](../docs/media/mizi-lift.png)
 
-### 打开特写工程，找到木棒的接触点
+### Find the contact point in the close-up project
 
-1. 用 Blender 5.2 读取第 6 节 `render.py` **另存的工程**，运行 `examples/mizi/hook.py`。参数依次是前半段使用的缓存目录、新输出目录和 `all`，会渲染第 49–96 帧。把 `all` 换成 `76 96` 可以先看两张图。两种方式都保存完整的 96 帧工程。[可复制的 PowerShell 命令](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)
-2. 两个目录里都有 `WhiteStocking_MIZI-Flexora.blend`。打开 **`hook.py` 输出目录**中的文件。时间轴应停在 **976**，对应演示第 **28** 帧的双棒撑开。转到 **1024**，查看第 **76** 帧的单棒续撕。按 `F12` 查看这一帧的光照和织纹。
-3. 在大纲视图展开 `Flexora · Under the rim`。球形空物体 **Flexora · Rod contact** 是受力后的接触点，整根木棒网格 `Flexora · Beech dowel` 跟着它移动。坐标轴形的 `Flexora · Pull target` 记录输入轨迹。按 `Shift+Alt+Z` 可切换叠加层。按住中键转到侧面观察两个位置的差距，小键盘 `0` 回到相机。
-4. 选中 **Flexora · Rod contact**，打开「物体属性 → 自定义属性」。`force_N` 是当前袜面对棒头的反作用力大小，单位为牛顿。`broken` 是这次续撕累计脱开的针数。用 `←`、`→` 在工程第 **1023–1027** 帧来回看，随着更多线圈脱开，木棒受到的阻力开始减小。
+1. Use Blender 5.2 to run `examples/mizi/hook.py` on the **new project saved by `render.py`** in section 6. Pass the first shot’s cache directory, a new output directory and `all` to render frames 49–96. Replace `all` with `76 96` for two quick stills. Both variants save the complete 96-frame project. [Copy the PowerShell commands](https://github.com/recode2025/Flexora/tree/v1.9.0/examples/mizi)
+2. Both output directories contain a file named `WhiteStocking_MIZI-Flexora.blend`. Open the one in the **`hook.py` output directory**. It should open at Blender frame **976**, the two-dowel spread at player frame **28**. Go to **1024** to see the second pull at player frame **76**. Press `F12` to see the lighting and weave.
+3. Expand `Flexora · Under the rim` in the Outliner. The spherical empty **Flexora · Rod contact** marks the contact point under load. The whole mesh `Flexora · Beech dowel` follows it. The axes named `Flexora · Pull target` record the input path. Use `Shift+Alt+Z` to toggle overlays. Orbit with the middle mouse button to compare the two positions from the side, then press `Numpad 0` for the camera.
+4. Select **Flexora · Rod contact** and open **Object Properties → Custom Properties**. Read `force_N` for the magnitude of the reaction on the tip in newtons and `broken` for the cumulative number of stitches released during **this second pull**. Step back and forth with `←` and `→` through Blender frames **1023–1027**. Resistance starts to drop as more loops come free.
 
-### 先微调画面，再决定是否重算
+### Preview a small adjustment
 
-停在 **1024** 帧，用全局坐标系，选 **Flexora · Rod contact**，在 3D 视图按 `G`、`X`，输入 `0.002`，让木棒整体横移 2 毫米。布片和上缘纱线会一起移动。按 `Esc` 取消，或回车确认，再把鼠标悬停在「项目 → 位置」上按 `I` 更新关键帧。改动后，从侧面检查棒头与袜面的间隙。
+At frame **1024**, choose Global transform orientation and select **Flexora · Rod contact**. In the 3D Viewport press `G`, `X` and type `0.002`. The entire rod shifts sideways 2 mm. The patch and upper yarn move with it. Press `Esc` to cancel, or confirm with Enter and press `I` over **Item → Location** to update the keyframe. Check the gap between the tip and fabric from the side.
 
-这样做只调整局部的支撑位置。已经脱开的针数和反力曲线保持原值。要改变脱圈结果，改的是**目标轨迹**。可以先在当前工程里小幅调整，也可以从前半段的文件重新生成镜头。
+This preview changes the support point while preserving the existing stitch count and reaction curves. To change which loops slip, edit the **target path**. For a small change, use the current project. For larger moves, regenerate the shot from the two-dowel file.
 
-### 在已有的 MIZI 工程里重算一次
+### Solve a new take in the existing project
 
-1. 把 1.9.0 版特写工程另存一份，保留完整的 Flexora 源码目录。转到 **1024** 帧，选中坐标轴形的 **Flexora · Pull target**。按 `G`、`Y`，输入 `-0.002`，回车。这个机位上，全局 Y 负方向大致朝向小腿。把鼠标放在「项目 → 位置」字段上按 `I` 插帧。这里只改一个关键帧。
-2. 切到「脚本编写」工作区，在**文本编辑器**选择「文本 → 打开」，从源码目录中打开 `examples/mizi/retake.py`。鼠标留在文本编辑器上，按 `Alt+P` 运行。脚本读取 49–96 帧的目标位置，重新计算脱圈、反力、木棒接触点的位置和上缘形态键。只移动目标不会触发这一步。如果提示找不到 `needle.py`，检查是否用「打开」载入了源码目录里的文件。
-3. 选回 **Flexora · Rod contact**。在发布镜头的副本上试这一步，**1024** 帧的 `broken` 从 46 变成 **44**，**1044** 帧从 59 变成 **55**。用侧视图检查棒头和棒身是否穿过布边。确认后按 `Ctrl+S` 保存。重算会改写木棒接触点的关键帧，此前对球形空物体的预览调整需要重新做。
+1. Save a copy of the 1.9.0 close-up and keep the full Flexora source tree. At frame **1024** select the axes named **Flexora · Pull target**. Press `G`, `Y`, type `-0.002` and press Enter. From this angle, negative world Y points roughly toward the calf. Hover over **Item → Location** and press `I`. Change just this one key.
+2. In the Scripting workspace, use **Text → Open** in the **Text Editor** to open `examples/mizi/retake.py` from the source tree. With the pointer over that editor, press `Alt+P`. The script samples target positions for player frames 49–96, then recalculates the released loops, reaction forces, rod contact positions and upper rim shape keys. Moving the target alone does not trigger a solve. If Blender cannot find `needle.py`, use **Open** to load the actual script from its source directory.
+3. Select **Flexora · Rod contact** again. On a copy of the published take, `broken` falls from 46 to **44** at frame **1024** and from 59 to **55** at **1044**. Check the tip and shaft from the side for intersections with the rim, then save with `Ctrl+S`. The solve replaces the contact keys. Repeat any preview adjustments to the spherical empty afterward.
 
-`retake.py` 用于原轨迹附近的小幅修改，沿用当前上缘的网格和余丝数量。大幅移动木棒、改变伸入方向或遇到穿插时，请按下表第一行重新生成镜头，核对棒头和布边的间距。
+Use `retake.py` for small changes near the original path. It preserves the upper rim mesh and the number of loose strands. For larger moves, a new insertion angle or intersections, follow the first row below to rebuild the shot and check clearance.
 
-| 你正在改什么 | 在哪里改 | 怎么重算 |
+| To adjust | What to edit | How to recalculate |
 | --- | --- | --- |
-| 从头生成 MIZI 的续撕镜头 | 在 `examples/mizi/needle.py` 的 `pull()` 中修改 `poses` | 重新用 `render.py` 保存的文件和同一份缓存运行 **`hook.py`**，换一个尚不存在的输出目录。保留前 48 帧和原遮罩 |
-| 下载的独立样布 | 编辑 `Tip · 指尖目标` 的位置关键帧。可在第 80 帧把 Z 位置改小，再悬停按 `I` 插帧 | 选回 `03 · 拱形破口`，按 **N → Flexora → 指尖续撕 · 逐针双向受力 → 烘焙指尖续撕**。观察 `Response · 受力指尖` 和面板的脱针数 |
-| 自己的独立袜面 | 在[拱形破口工具](Arch-tear.md)生成的副本上，给指尖目标设置位置关键帧 | 选中破口网格，点 **烘焙指尖续撕**。改轨迹或材料强度后再点一次 |
+| The full MIZI rim pull | Edit `poses` in `pull()` inside `examples/mizi/needle.py` | Run **`hook.py`** with the project saved by `render.py`, the same cache and a new output directory. This keeps frames 1–48 and the original mask. |
+| The standalone fingertip swatch | Change the Location keys on the target whose name starts with `Tip`. Try lowering Z at frame 80 and pressing `I` over the field. | Select the torn mesh beginning with `03`. Choose **N → Flexora → Rim Pull · Two-Way Stitch Forces → Bake Rim Pull**. Watch the object beginning with `Response` and the panel’s dropped stitch count. |
+| Your own separate garment mesh | On the copy created by the [arch tear tool](Arch-tear.md), animate the fingertip target’s Location. | Select the torn mesh and click **Bake Rim Pull**. Bake again after changing the path or material strength. |
 
-### 试一次轻拉对照
+### Compare a gentler pull
 
-`poses` 每行依次为演示帧号、沿破口左右的位置、高于两角连线的距离和朝袜面外侧的抬起量，后三个数的单位都是毫米。这里用破口的局部坐标。最后一项沿布面外法线，和 Blender 的世界 Z 轴方向不同。
+Each row of `poses` gives the player frame, the position along the line joining the corners of the opening, the height above that line and the outward lift. The last three values use millimeters in local coordinates. The lift follows the fabric’s outward normal, which differs from world Z.
 
-这里从原始轨迹重新开始。脚本会在第 73、76、79 帧之间插值，所以改动中间的点也会影响相邻帧，和上一节只改一个世界坐标关键帧的结果不同。
+Start again from the original trajectory. The script interpolates between poses 73, 76 and 79, so editing the middle pose also changes nearby frames. This is why the counts differ from the one-key edit in world coordinates above.
 
-在 `needle.py` 找到 `(76, -7.0, 15.6, 25.0)`，只把最后的 `25.0` 改为 `23.0`。执行上表第一行的操作，先渲染 `76 96`。下面两组数据由同一套局部求解器算出，区别只有这一处目标高度。
+In `needle.py` find `(76, -7.0, 15.6, 25.0)` and change only the last value from `25.0` to `23.0`. Follow the first row of the table above, rendering `76 96` first. Both runs use the same local solver with just that one change.
 
-| 第 76 帧的目标抬起量 | 受力后棒头接触点实际抬起 | 第 76 帧已脱开 | 第 96 帧累计脱开 |
-| ---: | ---: | ---: | ---: |
-| 25 mm，发布镜头 | 21.09 mm | 46 针 | 59 针 |
-| 23 mm，轻拉对照 | 19.49 mm | 39 针 | 50 针 |
+| Target lift at frame 76 | Tip lift under load | Stitches released by frame 76 | Stitches released by frame 96 |
+| --- | ---: | ---: | ---: |
+| 25 mm, published shot | 21.09 mm | 46 | 59 |
+| 23 mm, gentler pull | 19.49 mm | 39 | 50 |
 
-原动作在第 75 帧的反力最大，约 **3.79 N**。第 79 帧累计脱开 **59 针**，分布在 **14 列**，最深处 **5 排**。到第 96 帧，木棒已经退出，反力回到 0。对比第 49 帧尚未勾住的上缘，布边顶点沿世界 Z 轴最多升高约 **6.09 mm**。这些数值描述这组动画参数下的模拟，未用真实袜料做力学标定。
+In the original take, the reaction peaks at about **3.79 N** at frame 75. By frame 79, **59 stitches** have dropped across **14 columns**, up to **5 rows** deep. At frame 96 the dowel has cleared the fabric and the reaction is zero. Relative to the untouched upper edge at frame 49, the largest remaining rise of a rim vertex along world Z is about **6.09 mm**. These figures describe this animation model. Its material values have not been calibrated against real hosiery.
 
-![第 96 帧，木棒退出后左上缘仍向上敞开，新的小线圈和原来的梯纹都保留](../docs/media/mizi-after.png)
+![Frame 96. After withdrawal the upper left edge stays open, with short new loops above and the original ladder below.](../docs/media/mizi-after.png)
 
-### 这个镜头怎样保住原织纹
+### How the shot keeps the original weave
 
-- **受力与脱圈**　`needle.py` 调用插件同一份 `nedo_cloth/hook_physics.py`。上缘取 33 列、17 排线圈。棒头沿用插件的指腹接触模型，接触半径为 6.8 mm，断裂载荷倍率为 1.55。线圈受到棒头的挤压和摩擦，也会把阻力传给木棒。破口边缘的线圈受力累积到阈值后脱开，下一排开始承力。木棒退出后已脱开的线圈保持分离。
-- **布片与余丝**　`hook.py` 从第 48 帧的原曲面采样位置、UV、顶点色和 `FlexoraBind`。它把原织纹放在 `Flexora · Lifted knit` 上，边缘和短纵纹放在 `Flexora · Rim threads` 上。`needle.slide()` 根据各列第一针仍连接的线圈调整布边，`fringe()` 在脱圈处留下短弯丝。形态键记录开口变化，几何节点跟随木棒接触点把布片向外撑起。周围的袜面继续贴腿。
-- **木棒**　`dowel.py` 创建长约 22 厘米、半径 6.8 毫米的圆头榉木棒。受力后整根木棒跟着接触点移动，棒身保持原形。`hook.py` 让木棒绕接触处转动，逐帧检查棒身与布边、纱线的间隙。转向时沿棒身回撤最多 2.35 毫米，给腿面留出空间。局部求解只计算圆头与线圈的接触。改变轨迹后，还要从侧面核对棒身与腿面、布边的距离。
+- **Contact and stitch release.** The `needle.py` script uses the add-on’s `nedo_cloth/hook_physics.py` solver on 33 columns and 17 rows at the upper rim. The tip uses the fingertip contact model with a 6.8 mm radius and a break load multiplier of 1.55. Pressure and friction act on the loops, which resist the rod in turn. Once damage at an exposed loop reaches the threshold, it slips and the next row takes the load. Released loops stay apart after withdrawal.
+- **Patch and loose yarn.** The `hook.py` script samples positions, UVs, vertex colors and `FlexoraBind` from the original surface at player frame 48. It puts the weave on `Flexora · Lifted knit` and the edge and short runs on `Flexora · Rim threads`. The function `needle.slide()` locates the rim from the first intact stitch in each column. The function `fringe()` leaves short curved strands where loops have slipped. Shape keys store the changing opening. Geometry Nodes lift the patch around the contact point while the surrounding stocking stays fitted to the leg.
+- **Dowel.** The `dowel.py` script creates a rounded beech dowel about 22 cm long with a radius of 6.8 mm. The shaft stays rigid as it follows the contact point. The `hook.py` script pivots the dowel around that point and checks the shaft against the fabric and yarn at each frame. During the turn it slides back up to 2.35 mm along its axis for clearance from the calf. The local solver handles contact at the rounded tip only. After changing the path, check the shaft against the leg and rim from the side.
 
-如果拖动接触点时只有木棒在动，先回到 **1024** 帧，确认选的是球形空物体 **Flexora · Rod contact**，并让它靠近上缘。只看到前半段的双棒撑开时，检查是否打开了 `render.py` 输出目录中的同名工程。如果提示 `Check shaft clearance`，先检查报错帧附近的目标位置，减少单次抬起或横移的幅度。
+If only the dowel moves when dragging the contact point, return to frame **1024** and select the spherical **Flexora · Rod contact** empty close to the upper rim. If only the spread plays, check for the identically named file in the `hook.py` output directory. If you see `Check shaft clearance`, inspect the target position around the reported frame and reduce the lift or sideways travel in that step.
 
-[在自己的布面上生成破口](Arch-tear.md) · [其他织物的做法](Recipes.md) · [排查缓存和穿模问题](Troubleshooting.md)
+[Create an opening on your own fabric](Arch-tear.md) · [Other fabric setups](Recipes.md) · [Troubleshoot caches and intersections](Troubleshooting.md)

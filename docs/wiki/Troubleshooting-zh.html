@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题 · Flexora Wiki</title>
+<link rel="canonical" href="https://recode2025.github.io/Flexora/wiki/Troubleshooting-zh.html">
+<link rel="alternate" hreflang="en" href="https://recode2025.github.io/Flexora/wiki/Troubleshooting.html">
+<link rel="alternate" hreflang="zh-CN" href="https://recode2025.github.io/Flexora/wiki/Troubleshooting-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://recode2025.github.io/Flexora/wiki/Troubleshooting.html">
+<link rel="stylesheet" href="wiki.css?v=2">
+<script defer src="wiki.js?v=1"></script>
+<meta name="description" content="Flexora 1.9.0 中文指南 · 常见问题。在 Blender 中模拟抓握、撕裂与针织物抽丝。">
+</head>
+<body>
+<header><nav aria-label="项目">
+<a class="brand" href="index-zh.html">Flexora <span>Wiki</span></a>
+<a href="../?v=1.9.0&amp;lang=zh">看演示</a>
+<a href="https://github.com/recode2025/Flexora/wiki/Troubleshooting-zh">GitHub</a>
+<a id="language" lang="en" hreflang="en" href="Troubleshooting.html">English</a>
+</nav></header>
+<div class="layout">
+<aside>
+<nav aria-label="指南"><a href="index-zh.html">使用指南</a><a href="First-bake-zh.html">安装与首次烘焙</a><a href="Arch-tear-zh.html">双棒撕裂与指尖挑起</a><a href="Panel-zh.html">面板与按键</a><a href="Recipes-zh.html">按效果选模拟方式</a><a href="WhiteStocking-MIZI-zh.html">MIZI 白丝袜实作</a><a href="Troubleshooting-zh.html" aria-current="page">常见问题</a></nav>
+<details open><summary>本页目录</summary><div class="toc">
+<ul>
+<li><a href="#section">烘焙排错、移动缓存和渲染动画</a><ul>
+<li><a href="#section_1">找不到 Flexora，或烘焙按钮按不了</a></li>
+<li><a href="#section_2">拱形破口和指尖没有按预期移动</a></li>
+<li><a href="#section_3">指尖续撕不生效或结果不对</a></li>
+<li><a href="#section_4">Windows 环境检查</a></li>
+<li><a href="#section_7">衣服掉了、穿模，或一直拉不断</a></li>
+<li><a href="#section_8">网格和材质问题</a></li>
+<li><a href="#section_9">NeDO 缓存放在哪里，怎么移到另一台电脑</a></li>
+<li><a href="#section_10">把确认过的镜头渲染成视频</a></li>
+<li><a href="#section_11">找到具体错误</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</aside>
+<main>
+<article><h1 id="section">烘焙排错、移动缓存和渲染动画</h1>
+<p><strong>拱形破口或指尖续撕有问题</strong>，直接从本页的「拱形破口」或「指尖续撕」一节开始。这两项无需安装 NeDO 计算环境。</p>
+<p><strong>NeDO 烘焙有问题</strong>，用一个另存的新场景试「拉伸 → 衣料」，保留均衡档，烘焙 48 帧。小样也失败，先查环境和日志。小样成功而自己的衣物失败，先在工程副本里关逐指和分股，检查起始网格、固定组和动作。每次只恢复一个选项。</p>
+<h2 id="section_1">找不到 Flexora，或烘焙按钮按不了</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>看到什么</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按 <code>N</code> 没有 Flexora</td>
+<td>鼠标放在 3D 视图。检查「编辑 → 偏好设置 → 插件」是否启用了 Flexora。4.2 起选普通 ZIP，3.6、4.0、4.1 选 legacy ZIP</td>
+</tr>
+<tr>
+<td>只有样布按钮</td>
+<td><code>Tab</code> 回物体模式，选中衣物源网格。不要选空物体、骨架或相机</td>
+</tr>
+<tr>
+<td>只有「缓存就绪」和统计</td>
+<td>选中的是结果。点「切回源网格」或「切回整组源网格」</td>
+</tr>
+<tr>
+<td>未找到独立 NeDO 环境</td>
+<td>检查插件偏好中的「NeDO 引擎 Python」。手填的旧路径优先于机器登记值，先清空该栏再看</td>
+</tr>
+<tr>
+<td>烘焙按钮消失</td>
+<td>看面板底部的错误说明。检查「止」晚于「起」，抓握时段与烘焙范围相交，左右组和控制器一一对应</td>
+</tr>
+<tr>
+<td>提示先暂停时间轴</td>
+<td>用播放按钮停下，再点「烘焙到新物体」</td>
+</tr>
+<tr>
+<td>没有联合烘焙入口</td>
+<td>活动物体需要「逐针编织」或「渔网袜 · 逐线」，并开启微纤维和全空间独立碰撞。物体模式至少选中两件相同条件的源衣物，取消选择身体、手套和旧结果</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section_2">拱形破口和指尖没有按预期移动</h2>
+<p>先在<a href="Arch-tear-zh.html">水平平面练习</a>里把指尖沿 Z 轴抬高 10 毫米。这个练习可以直接在 Blender 里完成，无需配置求解环境。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>看到什么</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到「生成拱形破口」</td>
+<td>确认安装的是 1.9.0。回到物体模式，选衣物源网格，在侧栏展开「拱形破口与指尖挑起」</td>
+</tr>
+<tr>
+<td>提示超出布面或局部重叠</td>
+<td>将游标移到平整、连续的外层，避开布边和褶皱。先减小破口宽度，再缩短梯纹</td>
+</tr>
+<tr>
+<td>透过破口直接看见背景</td>
+<td>检查袜子和腿是否共用同一张网格。先做独立袜面，保留完整腿部底层。也可参考 <a href="WhiteStocking-MIZI-zh.html">MIZI 案例</a></td>
+</tr>
+<tr>
+<td>实时预览时手指动了，布边不动</td>
+<td>查看「指尖接触点」对应的物体原点是否在上弧附近。让原点从贴着表面的位置沿外法线抬起。抬高超过松脱高度，或离弧边过远，影响会归零</td>
+</tr>
+<tr>
+<td>球形指尖在渲染里消失</td>
+<td>自动生成的是控制用空物体。按教程将接触点绑到真实手指上，由手指网格负责外观</td>
+</tr>
+<tr>
+<td>找不到「烘焙双棒逐针撕裂」</td>
+<td>安装 1.9.0。回到物体模式选中拱形破口网格，在指尖续撕下方找「双棒拉开 · 逐针双向受力」。选中木棒、抓点或源衣物时看不到这一栏</td>
+</tr>
+<tr>
+<td>双棒在动，反力始终为零</td>
+<td>确认「夹持程度」在拉开时为 1，左右抓点是两个不同的动画目标。检查场景范围和抓点的横向间距。两个抓点一起平移不会撑开布。若提示缩放错误，保持破口副本等比缩放，烘焙中不要改变缩放</td>
+</tr>
+<tr>
+<td>有反力，竖纹却没有变长</td>
+<td>线圈承受的载荷可能还不够。保持动作不变，降低「双棒脱圈强度」后重新烘焙，查看逐列脱圈数。某一列已经脱完时，这一列的长度不会再增长</td>
+</tr>
+<tr>
+<td>木棒看不出受阻，改动作也不影响裂口</td>
+<td>模型应跟随「左棒接触点」和「右棒接触点」。改输入抓点的关键帧，再选破口网格重新烘焙。避免把输入抓点反过来绑定到输出接触点</td>
+</tr>
+<tr>
+<td>角色走动，破口留在原位</td>
+<td>生成时复制的是当前姿势。要让它跟随角色，还需额外绑定。原有的动画、修改器与求解缓存仍保留在源物体上</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section_3">指尖续撕不生效或结果不对</h2>
+<p>先按<a href="Arch-tear-zh.html">水平平面重拉练习</a>试一次。默认破口宽 36 毫米，目标 Z 从 0 抬到 25 毫米，保持几帧再放下。选中破口副本，点击 <strong>烘焙指尖续撕</strong>，看侧栏的峰值和脱针数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查与调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只看到实时挑起，找不到续撕</td>
+<td>确认已启用 1.9.0，回到物体模式，选择带有「拱形破口」的网格副本。缺少纱线、指尖或预览修改器时，从保留的源网格重新生成</td>
+</tr>
+<tr>
+<td>拖动目标，布边没有跟着变</td>
+<td>已烘焙时按缓存回放。更新目标关键帧后再点「烘焙指尖续撕」。只想拖动查看，请点「清除续撕并恢复实时预览」</td>
+</tr>
+<tr>
+<td>峰值为 0</td>
+<td>检查场景起止帧是否包含拉起动作。目标的原点要靠近上缘，沿外法线抬起时「勾住程度」应接近 1。确认动画加在输入目标上</td>
+</tr>
+<tr>
+<td>有反力却脱开 0 针</td>
+<td>轻拉时会出现这种情况。先保持几帧或多拉一点，再试将「断裂载荷倍率」降到 0.8。一次改一项，重新烘焙</td>
+</tr>
+<tr>
+<td>尚未伸进破口就脱针</td>
+<td>「勾住程度」默认是 1。给伸入前的帧插 0，靠近上缘后再插 1，抽出前降到 0。检查插值曲线</td>
+</tr>
+<tr>
+<td>再拉时上次的缺口不见了</td>
+<td>每次烘焙都从场景起始帧重算。保留上一次动作，把第二次拉扯接在后面，从头烘焙</td>
+</tr>
+<tr>
+<td>布在动，手指看不出被拉住</td>
+<td>两个球的位置分别表示目标与受力结果。让独立的手指或 IK 目标跟随「受力指尖」。手指太硬时降低「指尖刚度倍率」。避免让输入反过来依赖输出</td>
+</tr>
+<tr>
+<td>指甲或指节穿过布面</td>
+<td>续撕只算一个指腹的接触。转到侧视图核对原点、抬起方向和指节角度，必要时改手势或调整「指腹半径」。整手接触另见<a href="Recipes-zh.html">逐指碰撞</a></td>
+</tr>
+<tr>
+<td>提示网格共享或缩放不一致</td>
+<td>破口与横丝要使用各自独立的数据。先备份，检查是否做过关联复制。需要非等比缩放时，在源网格完成缩放再生成新副本</td>
+</tr>
+<tr>
+<td>找不到续撕的 PC2 文件</td>
+<td>上缘位移存在当前工程隐藏的「Flexora · 线圈位移」物体中。不要删除这些物体或修改器，保存整个 <code>.blend</code> 即可</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MIZI 前半段仍出现手指，或只看到旧版纵纹</strong>　下载并解压 <a href="https://github.com/recode2025/Flexora/archive/refs/tags/v1.9.0.zip">1.9.0 完整源码</a>。按 <a href="WhiteStocking-MIZI-zh.html">MIZI 第 6 节</a>，用同一份代理布缓存重新运行 <code>cover.py</code>、<code>render.py</code> 和 <code>hook.py</code>。旧工程中的遮罩、纱线和木棒动画不会随插件安装自动更新。要改变代理布初裂的时机和拉距，先在模拟工程中修改左右控制器并重新烘焙。若只想在插件面板调整双棒动作，建议先打开<a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/Flexora-Spread-1.9.0.blend">双棒样布</a>。</p>
+<p><strong>MIZI 后半段木棒没有带动上缘</strong>　先打开 <code>hook.py</code> 生成的完整特写工程，停在工程第 <strong>1024</strong> 帧。检查 <code>Flexora · Beech dowel</code> 是否跟随 <code>Flexora · Rod contact</code>。要改变脱针数，给 <code>Flexora · Pull target</code> 插帧，再按 <a href="WhiteStocking-MIZI-zh.html">MIZI 教程第 8 节</a>运行 <code>retake.py</code>。直接移动木棒网格只会改变它和接触点的相对位置。</p>
+<h2 id="section_4">Windows 环境检查</h2>
+<p>使用 NeDO 进行新烘焙需要支持 CUDA 13 的 NVIDIA 驱动，以及独立 64 位 Python 3.12–3.14。只有回放缓存时可以跳过这一节。</p>
+<h3 id="section_5">在 Flexora 偏好设置中检查</h3>
+<p>在「编辑 → 偏好设置 → 插件」展开 <strong>Flexora</strong>，等待后台检测。</p>
+<ul>
+<li><strong>安装计算环境</strong>按钮不可用时，先等烘焙结束，再到「偏好设置 → 系统」允许联网。找不到独立 Python 时，手动选择「安装用 Python」。</li>
+<li>已有环境检测失败时，点 <strong>查看日志</strong>。确认「NeDO 引擎 Python」指向现有环境的 <code>Scripts\python.exe</code>，修正后点 <strong>重新检测</strong>。</li>
+<li>点 <strong>卸载计算环境</strong> 前，先停止其他 Blender 中的烘焙。核对路径再确认，卸载共享环境会影响共用它的其他 Blender 版本。外部环境只解除关联，已烘焙的缓存会保留。取消勾选「仅使用插件管理的环境」可恢复自动查找外部环境。</li>
+</ul>
+<h3 id="section_6">使用独立脚本检查</h3>
+<p>若旧版插件没有环境管理按钮，可<a href="First-bake-zh.html">重新下载并安装对应的 ZIP</a>，也可以用独立脚本核验或安装环境。</p>
+<ol>
+<li>打开保存 <a href="https://github.com/recode2025/Flexora/releases/download/v1.9.0/setup_runtime.py">setup_runtime.py</a> 的文件夹，在资源管理器地址栏输入 <code>powershell</code> 回车。</li>
+<li>若脚本从未成功运行，执行 <code>python .\setup_runtime.py</code>。如果此前已经装好环境，下面的命令会检查发行版默认环境，并在成功后重新登记解释器，不会重新下载依赖。</li>
+</ol>
+<pre><code class="language-powershell">python .\setup_runtime.py --verify-only
+</code></pre>
+<ol start="3">
+<li>若当初自己指定了环境目录，改用下方命令，将示例路径换成包含 <code>pyvenv.cfg</code> 的环境文件夹。这里的 <code>--env</code> 接受目录，Blender 偏好中的「NeDO 引擎 Python」接受该目录下的 <code>Scripts\python.exe</code>。</li>
+</ol>
+<pre><code class="language-powershell">python .\setup_runtime.py --env &quot;D:\FlexoraRuntime&quot; --verify-only
+</code></pre>
+<ol start="4">
+<li>看到 <code>NeDO Python</code> 给出的解释器路径后回到插件偏好核对。默认登记文件是 <code>%LOCALAPPDATA%\NeDOCloth\python-v1.txt</code>。从源码目录运行脚本时默认使用项目的 <code>.venv</code>，单独下载脚本时默认使用 <code>%LOCALAPPDATA%\NeDOCloth\runtime-v1</code>。</li>
+</ol>
+<p><strong>如果命令提示找不到 Python</strong>，换用已安装的 64 位解释器完整路径。在 PowerShell 中可写成 <code>&amp; "D:\Python314\python.exe" .\setup_runtime.py</code>，先把示例路径换成自己的。不要把插件的计算库装进 Blender 自带的 Python。</p>
+<p><strong>如果停在首次编译</strong>，先查本次 <code>worker.log</code> 是否还在更新。首次用到某些网格和选项时会编译内核。若日志明确报 CUDA Graph 捕获错误，切回源网格，在「求解与缓存设置」里关闭「复用 CUDA Graph」再试。这个选项只控制复用，求解仍需要 CUDA。</p>
+<h2 id="section_7">衣服掉了、穿模，或一直拉不断</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查与调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整件布往下掉</td>
+<td>检查固定组是否填入正确字段，至少留一圈权重 ≥ 0.5 的点。若依靠身体支撑，确认已指定碰撞体。固定目标只驱动固定点</td>
+</tr>
+<tr>
+<td>报左右手抓握区重叠</td>
+<td>回编辑模式，取消全选，依次用顶点组的「选择」检查。两组间任意微小的正权重也会算抓点。把多余点从错误组移除，固定点也要排除</td>
+</tr>
+<tr>
+<td>控制器在走，布很快滑掉</td>
+<td>确认勾了「手撕 · 局部抓握」，夹紧时控制器还在布边，开始猛拉时尚未松手。提高抓区中心的权重，再调夹持力和指腹摩擦</td>
+</tr>
+<tr>
+<td>改了夹紧帧，手套没跟着变</td>
+<td>已生成的控制器保留原来的位置、旋转和缩放曲线。一起移动相关关键帧。演示手套还要同步调整 <code>Release</code> 形态键的开合时间</td>
+</tr>
+<tr>
+<td>画了易撕区却没有裂口</td>
+<td>检查「允许撕裂」、两侧抓点的相对位移和固定点保护。两只手同向平移容易只把布拖走。先让它们向外拉，再逐步降低断裂拉伸比</td>
+</tr>
+<tr>
+<td>夹紧就炸开一片</td>
+<td>检查第 1 帧是否已经穿插，控制器是否突跳，起始网格尺寸是否正常。缩小弱区，暂时关掉疲劳，逐项恢复</td>
+</tr>
+<tr>
+<td>手指穿过网眼</td>
+<td>先检查指节胶囊的尺寸和方向。已有手部模型需要变形骨或空物体代理。逐针、渔网建议打开高速扫掠，急动作可增加每帧子步</td>
+</tr>
+<tr>
+<td>身体穿出布面</td>
+<td>检查碰撞体法线、起始间距、运动中是否跳帧。用平滑且拓扑固定的简化代理，按模型尺寸小幅调整碰撞间距。面片太稀时先加密接触区域</td>
+</tr>
+<tr>
+<td>面板提示「密集接触达到轮数上限」</td>
+<td>先看叠压最重的几帧。排除初始深度重叠后，将纤维碰撞轮数从 3 提到 4–6 试算。高速动作优先增加子步</td>
+</tr>
+<tr>
+<td>有断股统计，画面还是一根线</td>
+<td>勾选「近景分股几何」再烘焙。已有中心线缓存不能仅靠打开开关补出以前的分股轨迹</td>
+</tr>
+<tr>
+<td>对象单独算都正常，叠起来却穿过去</td>
+<td>同时选中源衣物，用「联合烘焙所选 2 件衣物」。分别算出的两份缓存不会补算跨物体接触</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section_8">网格和材质问题</h2>
+<p><strong>报「逐针编织仅支持四边面」或「针织方向不连续」</strong>。检查视图中启用的修改器。三角化、实体化和不规则极点都可能破坏排针。先在副本上关闭这些修改器。若只需要原来的贴图、轮廓和裂口横丝，改用「丝袜 · 抽丝」并关闭逐针。</p>
+<p><strong>报重叠三角形、零面积面、孤立顶点或非流形边</strong>。在副本上进编辑模式，检查重面、孤点和三面共边。带面衣服可用「网格 → 清理」处理松散几何，再检查 UV 接缝和固定组。纯边渔网要保留线段，不能把所有松散边一起删掉。若提示固定目标或碰撞体拓扑变化，关闭动态重网格和数量随时间变化的阵列，确保每帧顶点顺序稳定。</p>
+<p><strong>烘焙后图案或顶点色变了</strong>。面片结果会带上起始帧的材质槽、面材质、UV、平滑标记和常用颜色属性。点域与面角域颜色输出为面角属性，局部细分处按原三角形插值。顶点组驱动的着色、自定义法线或其他自定义属性需要单独核对。逐针、网线和残留横丝以第一个非空材质生成线条，原布面 UV 不会变成纱线 UV。可先试一个单色材质排除贴图依赖。</p>
+<p><strong>源物体和结果重叠</strong>。检查「完成时隐藏源物体」和大纲视图的眼睛、相机图标。结果是按世界空间新建的物体。原来的骨骼和形态键仍留在源物体上，给回放结果重复添加同一套变形会导致二次变形。</p>
+<h2 id="section_9">NeDO 缓存放在哪里，怎么移到另一台电脑</h2>
+<p>先保存 <code>.blend</code> 再烘焙，缓存默认在工程旁的 <code>NeDO_Cache</code>。每次烘焙创建新的 <code>take_…</code> 目录。未保存时使用 Blender 本地数据目录。要指定位置，展开「求解与缓存设置 → 缓存目录」，选一个绝对路径，或在已保存工程中填 <code>//NeDO_Cache</code>。</p>
+<pre><code class="language-text">KnitTest/
+  KnitTest.blend
+  NeDO_Cache/
+    take_…/                  单件烘焙
+      cloth.pc2
+      rungs.pc2              有残留横丝时
+      fibers.pc2             导出近景分股时
+    take_…/                  另一次联合烘焙
+      object_0000/
+        cloth.pc2
+        fibers.pc2
+      object_0001/
+        cloth.pc2
+        fibers.pc2
+</code></pre>
+<p>上面只列回放相关文件。不同材料生成的文件不同。结果物体上的 <strong>NeDO · PC2</strong> 修改器指向当前使用的文件。启用近景分股输出后，主结果直接读 <code>fibers.pc2</code>。面片横丝的 <code>rungs.pc2</code> 由子物体读取。</p>
+<ol>
+<li>在原电脑选中结果，在修改器里看 <strong>NeDO · PC2</strong> 的文件路径。以 <code>//</code> 起头表示相对当前工程。同一盘符下已保存的工程会优先使用相对路径。</li>
+<li>按 <code>Ctrl+S</code> 保存。把 <code>.blend</code>、整份 <code>NeDO_Cache</code> 和外部材质贴图一起复制，保持相对位置。不要只发单个 <code>.blend</code>。</li>
+<li>在新电脑打开副本，查看首帧、裂口出现时和末帧。如果不动，检查每个结果及横丝子物体的修改器路径。绝对路径失效时用文件夹按钮选回对应文件。多份缓存都可能叫 <code>cloth.pc2</code>，请核对 <code>take_…</code> 和 <code>object_…</code> 两级目录。</li>
+<li>核对修改器使用场景帧、开始帧等于烘焙起始帧、帧缩放 1。不要在缓存修改器之前加会增减顶点的修改器。保存修好的副本，再重新打开一次确认。</li>
+</ol>
+<p>磁盘不足时先缩短帧范围，关闭不需要的近景分股，逐针的每边针数从 1 开始。单份 PC2 大小约为 <strong>32 + 12 × 缓存顶点数 × 帧数</strong> 字节。临时采样文件还会占用额外空间。确认没有工程引用旧缓存并完成备份后，再考虑清理。</p>
+<h2 id="section_10">把确认过的镜头渲染成视频</h2>
+<ol>
+<li>打开最后确认的缓存，停在裂口最大的画面。检查场景相机，小键盘 <code>0</code> 进入相机视图。新建场景的相机往往离样布太远。在 3D 视图调好角度后，用「视图 → 对齐视图 → 活动相机对齐当前视图」调整相机。若没有相机，先在物体模式用 <code>Shift+A</code> 添加相机。</li>
+<li>确认衣物结果、手套和必要的灯光参与渲染。按 <code>F12</code> 试一张，重点看断头粗细、材质、灯光以及源网格是否也被渲出来。</li>
+<li>在「输出属性」设好分辨率、帧率和帧范围。先用原烘焙帧率，例如 24 fps、1–48 帧。指定新目录，如 <code>//render/shot_</code>，格式选 PNG。按 <code>Ctrl+F12</code> 渲染动画。中断时可以保留已完成的帧。</li>
+<li>要输出 MP4，可另建视频编辑工程，帧率和分辨率与上一步一致。在序列编辑器选择「添加 → 图像/序列」，按文件名顺序加入整组 PNG。让片段从第 1 帧开始，把结束帧设为最后一张图的帧号。输出路径另选，文件格式选 FFmpeg 视频，封装选 MPEG-4，视频编码选 H.264，再渲染动画。</li>
+<li>看一遍最终视频。整帧正常但运动模糊处穿插时，先关运动模糊对照。PC2 在帧间线性插值，整帧检查无法覆盖全部子帧。需要更密的时间采样时，按新帧率同步调整动作关键帧和抓握时间，再烘焙。</li>
+</ol>
+<h2 id="section_11">找到具体错误</h2>
+<p>在最新一次 <code>take_…</code> 目录查 <code>worker.log</code>。求解进程报错时，<code>error.json</code> 常有较短的原因。若一开始就被面板拦下，可能还没有日志。<code>job.json</code> 记录烘焙参数，<code>result.json</code> 记录断裂事件和统计。联合烘焙在根目录给出整组记录，每件的详情在 <code>object_0000</code> 等子目录。</p>
+<ul>
+<li><code>grip.slipped_out</code> 记录滑脱的抓点数，<code>grip.vertices</code> 是参与抓握的点数。</li>
+<li><code>fingers.contact_ids</code> 列出真正发生接触的手指编号。</li>
+<li><code>fiber_collision.clearance_budget_hits</code> 大于 0 时，重点查看紧密缠结处。</li>
+<li><code>mean_ms</code> 是每帧求解均值。48 帧练习按第 3–48 帧统计，不含安装、启动、场景采样、写盘和渲染时间。</li>
+</ul>
+<p>需要<a href="https://github.com/recode2025/Flexora/issues">反馈问题</a>时，附 Blender 和插件版本、显卡、触发步骤、错误末尾几行及最小可复现场景。发布前检查日志中的本机路径和工程信息。</p></article>
+<footer><a href="https://github.com/recode2025/Flexora/blob/main/wiki/Troubleshooting-zh.md">查看 Markdown</a>
+<a href="index-zh.html">使用指南 →</a></footer>
+</main>
+</div>
+</body></html>
